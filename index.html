@@ -256,6 +256,18 @@ textarea,.f input,.f select{width:100%;border:1px solid var(--line);border-radiu
 .tg.intro{background:#617068}
 .kpi .ipr{display:inline-block;margin:3px 0 4px;color:#fff;font-size:13px}.kpi div>span:last-child{display:block}
 .fishn{list-style:none;margin:0;padding:0}.fishn li{padding:8px 0;border-bottom:1px solid var(--line)}.fishn b{display:block}.fishn small{display:block;color:var(--mut)}.fishn p{margin:4px 0}
+.sec{border-top:1px solid var(--line);margin-top:8px}
+.sec>summary{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 8px;padding:13px 28px 9px 0;cursor:pointer;list-style:none;position:relative;font:700 18px/1.25 'Archivo Narrow',sans-serif}
+.sec>summary::-webkit-details-marker{display:none}
+.sec>summary::after{content:'';position:absolute;right:8px;top:17px;width:8px;height:8px;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:rotate(45deg);transition:transform .15s}
+.sec[open]>summary::after{transform:rotate(-135deg);top:21px}
+.sec>summary small{font:500 14px 'Source Sans 3',sans-serif;color:var(--mut)}
+.sec>div{padding-bottom:10px}
+.segl{align-self:center;font-size:14px;color:var(--mut);margin-right:2px}
+.h2s{margin-top:26px;padding-top:14px;border-top:1px solid var(--line);font-size:21px}
+.pecheb{margin:14px 0;padding:10px 12px;border-radius:10px;background:color-mix(in srgb,#0e7490 10%,var(--bg));font-size:14.5px}
+.pecheb ul{margin:6px 0 0;padding-left:18px}.pecheb li{margin:4px 0}.pecheb a{color:var(--acc)}
+.qzc .chips{justify-content:center;margin:8px 0 4px}
 [hidden]{display:none!important}
 .locb{display:grid!important;place-items:center;color:#15231d}
 @media (max-width:720px){
@@ -297,7 +309,7 @@ textarea,.f input,.f select{width:100%;border:1px solid var(--line);border-radiu
     <button class="tool" data-tab="filt" aria-pressed="false"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg><span>Carte</span><b id="nShown"></b></button>
     <button class="tool" data-tab="season" aria-pressed="false"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Saison</span></button>
     <button class="tool" data-tab="jardin" aria-pressed="false" aria-label="Chez moi : plan de jardin"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-9"/><path d="M12 12c0-4.5 3-7.5 8-7.5 0 5-3 8-8 7.5z"/><path d="M12 14.5c0-3.5-2.5-6-7-6 0 4 2.5 6.5 7 6z"/></svg><span>Jardin</span></button>
-    <button class="tool" data-tab="book" aria-pressed="false"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg><span>Carnet</span></button>
+    <button class="tool" data-tab="book" aria-pressed="false"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Profil</span></button>
     <button class="tool" data-tab="aide" aria-pressed="false" aria-label="Aide et contacts"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.8"/><path d="M5.6 5.6l3.7 3.7M14.7 14.7l3.7 3.7M18.4 5.6l-3.7 3.7M9.3 14.7l-3.7 3.7"/></svg><span>Aide</span></button>
   </nav>
 </header>
@@ -696,7 +708,24 @@ function stationHTML(st){
   return `<div class="stbox"><p>${esc(st.season)}${st.since?' · '+esc(st.since):''}${st.ele?' · '+fmt(st.ele)+' m':''}</p><p>${esc(st.what)}</p><p><b>Accès :</b> ${esc(st.access)}</p><p><b>T’impliquer :</b> ${esc(st.help)}</p>${st.contact?`<p><b>Contact :</b> ${esc(st.contact)}</p>`:''}<p>${(st.links||[]).map(([t,u])=>safeUrl(u)?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`:'').join(' · ')}</p></div>`;
 }
 const TABS=[['bird','Oiseaux'],['mam','Mammifères'],['rare','Raretés']];
-const spHead=m=>S.cls==='rare'?'Espèces rares signalées ici <small>sur 10 ans, dans un rayon de</small>':`À chercher ${S.month==null?'en ce moment':'en '+MOL[m]} <small>${winTxt(m)}, dans un rayon de</small>`;
+const INTS=[['bird','Oiseaux'],['mam','Mammifères'],['fish','Poissons et rivières'],['peche','Je pêche']];
+const intSet=()=>new Set(Array.isArray(S.int)?S.int:['bird','mam','fish']);
+const hasI=k=>intSet().has(k);
+const tabsF=()=>TABS.filter(([k])=>k==='rare'?hasI('bird')||hasI('mam'):hasI(k));
+function fixCls(){const t=tabsF();if(t.length&&!t.some(([k])=>k===S.cls))S.cls=t[0][0]}
+fixCls();
+function intChips(){return `<div class="chips" role="group" aria-label="Ce qui t’intéresse">${INTS.map(([k,t])=>`<button class="chip" data-int="${k}" aria-pressed="${hasI(k)}">${t}</button>`).join('')}</div>`}
+function toggleInt(k){const x=intSet();
+  if(x.has(k)){if(k!=='peche'&&['bird','mam','fish'].filter(g=>x.has(g)).length===1){toast('Garde au moins un groupe d’animaux');return}x.delete(k);if(k==='fish')x.delete('peche')}
+  else{x.add(k);if(k==='peche'){x.add('fish');if(!S.ov.includes('fish'))setOv('fish',true)}}
+  S.int=[...x];fixCls();saveS();
+  document.querySelectorAll('[data-int]').forEach(b=>b.setAttribute('aria-pressed',x.has(b.dataset.int)));
+  if(tab==='book'||tab==='season')renderDrawer();
+  if(selId&&!zoneView){const sp=byId.get(selId);if(sp){renderSpot(sp);loadSpecies(sp);loadZones(sp);loadQuiet(sp);loadWx(sp)}}
+}
+const DEFSEC={sp:1};
+const secOpen=k=>(S.sec&&k in S.sec?S.sec[k]:DEFSEC[k])?' open':'';
+const spHead=m=>S.cls==='rare'?'Espèces rares signalées ici <small>sur 10 ans</small>':`À chercher ${S.month==null?'en ce moment':'en '+MOL[m]} <small>${winTxt(m)}</small>`;
 async function loadSpecies(s){
   const pm=$('#spot [data-a=pickMonth]');if(pm)pm.hidden=S.cls==='rare';
   const m=curMonth(),r=S.radius,cls=S.cls,ck=cls==='rare'?[s.id,r,'rare'].join('|'):[s.id,m,r,cls].join('|'),box=$('#spBox');if(!box)return;
@@ -727,6 +756,7 @@ async function loadZones(s){
   let r=zoneCache.get(s.id);if(r===undefined){r=await zonesAt(s.lat,s.lng);if(r)zoneCache.set(s.id,r)}
   const box=$('#zoneBox');if(selId!==s.id||!box)return;
   if(r===null){box.innerHTML='<p class="hint">Services cartographiques injoignables pour le moment.</p>';return}
+  {const c=$('#cntZones');if(c)c.textContent=r.length?r.length+(r.length>1?' espaces protégés ou inventaires':' espace protégé ou inventaire'):'aucun ici'}
   box.innerHTML=r.length?`<ul class="zl">${r.map(z=>`<li><b>${esc(z.name||z.lab)}</b><small>${esc(z.lab)}${z.gest?' · '+esc(z.gest):''}${z.url?` · <a href="${esc(z.url)}" target="_blank" rel="noopener">fiche</a>`:''}</small><button class="lnk" data-zone="${zref(z)}">Bilan naturaliste de la zone</button></li>`).join('')}</ul>`:'<p class="hint">Hors des espaces protégés et inventaires recensés (France et Suisse).</p>';
 }
 function geomToWKT(g){
@@ -767,7 +797,7 @@ function renderZone(){
   const v=zoneView,z=v.z,c=v.c;
   $('#zBody').innerHTML=`${z.url?`<p class="small"><a href="${esc(z.url)}" target="_blank" rel="noopener">Fiche officielle de la zone</a></p>`:''}
   <h3>Bilan naturaliste <small>10 dernières années, données GBIF</small></h3><div id="zKpi"><p class="load">Calcul…</p></div>
-  <div class="tabs" role="group" aria-label="Groupe">${TABS.map(([k,t])=>`<button data-a="zcls" data-v="${k}" aria-pressed="${S.cls===k}">${t}</button>`).join('')}</div>
+  <div class="tabs" role="group" aria-label="Groupe">${tabsF().map(([k,t])=>`<button data-a="zcls" data-v="${k}" aria-pressed="${S.cls===k}">${t}</button>`).join('')}</div>
   <div id="zSp"><p class="load">Recherche des observations GBIF…</p></div>
   ${sensSection(v.geo,c.lat,c.lng,'Ces espèces ont été signalées dans cette zone au cours des 10 dernières années.')}
   ${invSection(v.geo,c.lat,c.lng,'dans cette zone')}
@@ -823,6 +853,7 @@ async function loadQuiet(s){
   let r=quietCache.get(s.id);
   if(!r){try{r=await bioFetch(L.latLngBounds([s.lat-.02,s.lng-.03],[s.lat+.02,s.lng+.03]));quietCache.set(s.id,r)}catch(e){const b=$('#quietBox');if(b&&selId===s.id)b.innerHTML="<p class=\"hint\">Biodiv'Sports injoignable pour le moment.</p>";return}}
   const box=$('#quietBox');if(selId!==s.id||!box||zoneView)return;nearLayer.clearLayers();
+  {const c=$('#cntQuiet'),na=r.filter(f=>inMonth(f.properties.period)).length;if(c)c.textContent=r.length?r.length+' zone'+(r.length>1?'s':'')+(na?', dont '+na+' active'+(na>1?'s':'')+' ce mois-ci':''):'aucune à moins de 2 km'}
   if(!r.length){box.innerHTML="<p class=\"hint\">Aucune zone de quiétude Biodiv'Sports à moins de 2 km. La base couvre surtout la France : en Suisse, active « Zones de tranquillité » dans l’onglet Carte.</p>";return}
   const sorted=[...r].sort((a,b)=>inMonth(b.properties.period)-inMonth(a.properties.period));
   sorted.forEach(f=>{const g=L.geoJSON(f,{bubblingMouseEvents:false,style:{...bioStyle(f.properties),weight:1.4},onEachFeature:(x,l)=>l.on('click',e=>L.popup({maxWidth:320}).setLatLng(e.latlng).setContent(bioPopup(f.properties,f.id)).openOn(map))});g.addTo(nearLayer);g.bringToBack()});
@@ -836,6 +867,7 @@ async function loadWx(s){
   if(!w||Date.now()-w.t>36e5){try{const j=await getJSON(`https://api.open-meteo.com/v1/forecast?latitude=${s.lat.toFixed(3)}&longitude=${s.lng.toFixed(3)}&daily=sunrise,sunset,weather_code,precipitation_sum,wind_speed_10m_max,temperature_2m_min,temperature_2m_max&forecast_days=3&timezone=auto`);w={t:Date.now(),d:j.daily};wxCache.set(s.id,w)}
     catch(e){const b=$('#wxBox');if(b&&selId===s.id)b.innerHTML='<p class="hint">Prévisions indisponibles pour le moment.</p>';return}}
   const box=$('#wxBox');if(selId!==s.id||!box)return;const d=w.d,hm=x=>x?x.slice(11,16).replace(':',' h '):'?';
+  {const c=$('#cntWx');if(c)c.textContent='lever '+hm(d.sunrise[0]).replace(/^0/,'')+', coucher '+hm(d.sunset[0]).replace(/^0/,'')}
   const lab=i=>i===0?'Aujourd’hui':i===1?'Demain':new Date(d.time[i]+'T12:00').toLocaleDateString('fr-FR',{weekday:'long'}).replace(/^./,c=>c.toUpperCase());
   box.innerHTML=`<ul class="wx">${d.time.map((t,i)=>`<li><b>${lab(i)}</b><span>${esc(WMO(d.weather_code[i]))}, ${fmt(d.temperature_2m_min[i])} à ${fmt(d.temperature_2m_max[i])} °C${d.precipitation_sum[i]>=.5?', '+fmt(d.precipitation_sum[i],1)+' mm':''}, vent ${fmt(d.wind_speed_10m_max[i])} km/h</span><small>☀ ${hm(d.sunrise[i])} → ${hm(d.sunset[i])}</small></li>`).join('')}</ul><p class="hint">Les oiseaux sont les plus actifs dans les deux heures qui suivent le lever du soleil. Prévisions Open-Meteo.</p>`;
 }
@@ -873,26 +905,29 @@ function renderSpot(s){
     ${t.opening_hours&&t.opening_hours!=='24/7'?`<p class="small"><b>Horaires :</b> ${esc(t.opening_hours)}</p>`:''}
     ${s.src==='station'?stationHTML(s.st):''}${s.src==='trail'?trailHTML(s.tr):''}
     <div class="bookb" role="group" aria-label="Carnet"><button data-a="st" data-v="vu" aria-pressed="${b.st==='vu'}">Visité</button><button data-a="st" data-v="todo" aria-pressed="${b.st==='todo'}">À visiter</button><button data-a="st" data-v="fav" aria-pressed="${!!b.fav}">★ Favori</button></div>
-    <h3 id="spHead">${spHead(m)}</h3>
-    <div class="seg" role="group" aria-label="Rayon">${[1,3,5].map(k=>`<button data-a="radius" data-v="${k}" aria-pressed="${r===k}">${k} km</button>`).join('')}<button data-a="pickMonth">Changer de mois</button></div>
-    <div class="tabs" role="group" aria-label="Groupe">${TABS.map(([k,c])=>`<button data-a="cls" data-v="${k}" aria-pressed="${S.cls===k}">${c}</button>`).join('')}</div>
+    ${tabsF().length?`<details class="sec" data-sec="sp"${secOpen('sp')}><summary><span id="spHead">${spHead(m)}</span></summary><div class="secb">
+    <div class="seg" role="group" aria-label="Rayon"><span class="segl">Dans un rayon de</span>${[1,3,5].map(k=>`<button data-a="radius" data-v="${k}" aria-pressed="${r===k}">${k} km</button>`).join('')}<button data-a="pickMonth">Changer de mois</button></div>
+    <div class="tabs" role="group" aria-label="Groupe">${tabsF().map(([k,c])=>`<button data-a="cls" data-v="${k}" aria-pressed="${S.cls===k}">${c}</button>`).join('')}</div>
     <div id="spBox"><p class="load">Recherche des observations GBIF…</p></div>
-    ${sensSection(geoSector(s.lat,s.lng),s.lat,s.lng,'Ces espèces ont été signalées dans un rayon d’environ 25 km au cours des 10 dernières années.')}
+    </div></details>
+    ${sensSection(geoSector(s.lat,s.lng),s.lat,s.lng,'Ces espèces ont été signalées dans un rayon d’environ 25 km au cours des 10 dernières années.')}`:''}
     ${invSection(geoSpot(s,5),s.lat,s.lng,'à moins de 5 km')}
-    ${fishSection(s.lat,s.lng)}
-    <h3>Espaces naturels</h3><div id="zoneBox"><p class="load">Recherche des espaces protégés…</p></div>
-    <h3>Quiétude de la faune</h3><div id="quietBox"><p class="load">Recherche des zones de quiétude…</p></div>
-    <h3>Agir près d’ici</h3><div id="agirBox">${agirHTML(s.lat,s.lng)}</div>
+    ${hasI('fish')?fishSection(s.lat,s.lng,hasI('peche')):''}
+    <details class="sec" data-sec="zones"${secOpen('zones')}><summary>Espaces naturels <small id="cntZones"></small></summary><div id="zoneBox"><p class="load">Recherche des espaces protégés…</p></div></details>
+    <details class="sec" data-sec="quiet"${secOpen('quiet')}><summary>Quiétude de la faune <small id="cntQuiet"></small></summary><div id="quietBox"><p class="load">Recherche des zones de quiétude…</p></div></details>
+    <details class="sec" data-sec="agir"${secOpen('agir')}><summary>Agir près d’ici</summary><div id="agirBox">${agirHTML(s.lat,s.lng)}</div></details>
     <p class="small"><button class="lnk" data-a="aide">Animal blessé ou en détresse ? Contacts utiles près d’ici</button></p>
-    <h3>Lumière et météo</h3><div id="wxBox"><p class="load">Chargement des prévisions…</p></div>
-    <h3>Mon carnet</h3>
+    <details class="sec" data-sec="wx"${secOpen('wx')}><summary>Lumière et météo <small id="cntWx"></small></summary><div id="wxBox"><p class="load">Chargement des prévisions…</p></div></details>
+    <details class="sec" data-sec="book"${b.note||(b.sorties||[]).length?' open':''}><summary>Mon carnet <small>${(b.sorties||[]).length?(b.sorties.length+' sortie'+(b.sorties.length>1?'s':'')):''}</small></summary><div class="secb">
     <label class="lab" for="note">Notes perso</label><textarea id="note" rows="3" placeholder="Accès, meilleure heure, ce qu'il faut emporter…">${esc(b.note||'')}</textarea>
     <form id="sortieF" class="f"><div class="two"><input id="soD" type="date" value="${today()}" aria-label="Date de la sortie"><input id="soC" placeholder="Météo, durée…" aria-label="Conditions"></div><input id="soS" placeholder="Espèces vues, séparées par des virgules" aria-label="Espèces vues"><button class="btn">Noter une sortie</button></form>
     <ul class="sorties">${(b.sorties||[]).map((v,i)=>`<li><span><b>${esc(dateFR(v.d))}</b> ${esc(v.sp||'')}${v.c?' · '+esc(v.c):''}</span><button data-a="delso" data-i="${i}" aria-label="Supprimer cette sortie">×</button></li>`).join('')}</ul>
+    </div></details>
     <div class="links">${links.join('')}</div>
     <p class="foot">Spot : ${s.src==='perso'?'ton carnet':s.src==='station'?'agenda Affût':s.src==='trail'?'sélection Affût, sources citées':'contributeurs OpenStreetMap (ODbL)'}. Espèces : GBIF.org et ses fournisseurs de données (licences CC0 et CC BY 4.0 uniquement). Fiches : Wikipédia (CC BY-SA) et textes Affût.</p>
   </div>`;
   const nsb=el.querySelector('.sb');if(nsb)nsb.scrollTop=top;
+  const fd=el.querySelector('details.fish[open]');if(fd)loadFishNear(fd);
 }
 function openSpot(id){
   const s=byId.get(id);if(!s)return;
@@ -1023,7 +1058,7 @@ const qkey=f=>String(f||'').replace(/^File:/,'').replace(/_/g,' ').normalize('NF
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 async function openQuiz(welcome){
   const el=$('#quiz'),qz=GD.quiz;if(!qz)return;el.hidden=false;
-  if(welcome){el.innerHTML=`<div class="qzc"><h2>Bienvenue sur Affût</h2><p>Avant de partir, un petit test : ${esc(qz.intro)}</p><div class="row"><button class="btn pri" data-q="start">Tester mon niveau</button><button class="btn ghost" data-q="later">Plus tard</button></div><p class="small mut">Tu le retrouveras dans Aide et dans Carnet.</p></div>`;el.querySelector('[data-q=start]').focus();return}
+  if(welcome){el.innerHTML=`<div class="qzc"><h2>Bienvenue sur Affût</h2><p>Qu’est-ce qui t’intéresse ? Les fiches n’afficheront que ces groupes.</p>${intChips()}<p>Et avant de partir, un petit test : ${esc(qz.intro)}</p><div class="row"><button class="btn pri" data-q="start">Tester mon niveau</button><button class="btn ghost" data-q="later">Plus tard</button></div><p class="small mut">Tu retrouveras le quiz et ces choix dans ton profil.</p></div>`;el.querySelector('[data-q=start]').focus();return}
   QZ={i:0,score:0,ans:[],imgs:{},order:qz.q.map(q=>shuffle(q.o.map((t,j)=>({t,ok:j===0}))))};
   el.innerHTML='<div class="qzc"><p class="load">Chargement des photos…</p></div>';
   try{
@@ -1044,14 +1079,14 @@ function renderQ(){
 function endQuiz(){
   const qz=GD.quiz,s=QZ.score,lv=[...qz.levels].reverse().find(l=>s>=l.min)||qz.levels[0];
   S.lvl={k:lv.k,t:lv.t,s,d:today()};S.qskip=1;saveS();
-  $('#quiz').innerHTML=`<div class="qzc end"><p class="score">${s}<small>/${qz.q.length}</small></p><h2>${esc(lv.t)}</h2><p>${esc(lv.d)}</p><div class="row"><button class="btn pri" data-q="close">C’est parti</button></div><p class="small mut">Tu retrouveras ton niveau dans Aide et dans Carnet.</p></div>`;
+  $('#quiz').innerHTML=`<div class="qzc end"><p class="score">${s}<small>/${qz.q.length}</small></p><h2>${esc(lv.t)}</h2><p>${esc(lv.d)}</p><div class="row"><button class="btn pri" data-q="close">C’est parti</button></div><p class="small mut">Tu retrouveras ton niveau dans Aide et dans ton profil.</p></div>`;
   if(tab)renderDrawer();
 }
 function closeQuiz(){QZ=null;$('#quiz').hidden=true;$('#quiz').innerHTML=''}
 
 /* ---------- rivières et poissons (Hub'Eau, France) ---------- */
 const HUB='https://hubeau.eaufrance.fr/api/v1/etat_piscicole/';
-const STF='code_station,code_point_prelevement_aspe,libelle_station,libelle_entite_hydrographique,libelle_commune,latitude,longitude,uri_station';
+const STF='code_station,code_point_prelevement_aspe,libelle_station,libelle_entite_hydrographique,code_entite_hydrographique,libelle_commune,latitude,longitude,uri_station';
 async function hubGet(path){try{return await getJSON(HUB+path,{},9000)}catch(e){return await getJSON(HUB+path+(path.includes('?')?'&':'?')+'r=1',{},15000)}}
 const fKey=st=>String(st.code_point_prelevement_aspe||st.code_station||'');
 const fQ=k=>/^\d{8}$/.test(k)?'code_station='+encodeURIComponent(k):'code_point_prelevement_aspe='+encodeURIComponent(k);
@@ -1119,12 +1154,39 @@ async function openFish(key){
   ${old?'<p class="hint">Attention : la dernière pêche date de plus de 10 ans, la situation a pu changer.</p>':''}
   ${last?(sp.length?`<h3>Pêchés le ${esc(dateFR(String(last.date).slice(0,10)))}</h3><ul class="sp fishl">${sp.map(e=>fishSpBtn(e,fmt(e.n)+(/^(Pacifastacus|Faxonius|Orconectes|Procambarus|Austropotamobius|Astacus)\b/.test(e.la)?' individu':' poisson')+(e.n>1?'s':''))).join('')}</ul>`:`<h3>Pêche du ${esc(dateFR(String(last.date).slice(0,10)))}</h3><p class="hint">Aucun poisson capturé ce jour-là.</p>`):''}
   ${d.recent.length?'<div id="fOld"><p class="load">Recherche des autres espèces pêchées depuis 10 ans…</p></div>':''}
+  ${st.code_entite_hydrographique?`<div id="fRiv"><button class="btn" data-a="friv" data-c="${esc(st.code_entite_hydrographique)}">Voir les poissons de toute la rivière</button></div>`:''}
   ${d.ipr.length?`<h3>État des poissons au fil des pêches</h3><div class="iprh">${d.ipr.slice(0,10).map(i=>`<span>${esc(yearOf(i.date_operation))} ${iprChip(i)}</span>`).join('')}</div><p class="hint">L’indice poissons rivière (IPR) compare les poissons pêchés à ceux qu’on attendrait dans une rivière peu perturbée du même type : plus la note est basse, meilleur est l’état.</p>`:''}
+  ${hasI('peche')?pecheHTML():''}
   <p class="hint">Pêches scientifiques à l’électricité réalisées par l’Office français de la biodiversité et ses partenaires, en général de mai à octobre en basses eaux. Données Hub’Eau (Eaufrance), France uniquement.${safeUrl(st.uri_station)?` <a href="${esc(st.uri_station)}" target="_blank" rel="noopener">Fiche de la station</a>`:''}</p>`;
   if(!d.recent.length)return;
   let older=[];try{older=await fishOlder(d)}catch(e){}
   const box=$('#fOld');if(zoneView!==v||!box)return;
   box.innerHTML=older.length?`<h3>Aussi pêchés depuis 10 ans</h3><ul class="sp fishl">${older.map(e=>fishSpBtn(e,'en '+e.y)).join('')}</ul>`:'';
+}
+function pecheHTML(){return `<div class="pecheb"><b>Pour les pêcheurs</b><ul>
+<li>Carte de pêche obligatoire : adhésion à une association agréée (AAPPMA) et cotisation pour les milieux aquatiques, en vente sur <a href="https://www.cartedepeche.fr/" target="_blank" rel="noopener">cartedepeche.fr</a>.</li>
+<li>Chaque cours d’eau est classé en 1re catégorie (truites, ombres) ou en 2e catégorie. Dates d’ouverture, tailles minimales et quotas en dépendent et sont précisés par arrêté préfectoral : consulte le guide de la fédération de pêche du département.</li>
+<li>Écrevisse à pattes blanches : espèce protégée, sa pêche est interdite ou très encadrée.</li>
+<li>Perche soleil, poisson-chat, pseudorasbora, écrevisses américaines : leur transport vivant est interdit, et certains départements interdisent aussi leur remise à l’eau.</li>
+<li>Ce point est une station de suivi scientifique, pas un parcours de pêche : vérifie qu’il n’est pas en réserve et renseigne-toi sur l’accès aux berges, souvent privées.</li></ul></div>`}
+async function fishRiver(code){
+  const box=$('#fRiv'),v=zoneView;if(!box||!code)return;
+  box.innerHTML='<p class="load">Recherche des pêches sur toute la rivière…</p>';
+  const y0=new Date().getFullYear()-10,c=encodeURIComponent(code);
+  try{
+    const [op,sj]=await Promise.all([hubGet(`operations?code_entite_hydrographique=${c}&date_operation_min=${y0}-01-01&size=1000&format=json&fields=code_operation,date_operation,code_point_prelevement_aspe`),
+      hubGet(`stations?code_entite_hydrographique=${c}&size=1000&format=json&fields=${STF}`).catch(()=>({data:[]}))]);
+    const ops=(op.data||[]).filter(o=>o.date_operation).sort((a,b)=>String(b.date_operation).localeCompare(String(a.date_operation))).slice(0,12);
+    if(zoneView!==v||!$('#fRiv'))return;
+    if(!ops.length){$('#fRiv').innerHTML='<p class="hint">Aucune pêche publiée sur ce cours d’eau depuis 10 ans.</p>';return}
+    const res=(await pool(ops,3,o=>hubGet(`observations?code_operation=${encodeURIComponent(o.code_operation)}&size=20000&format=json&fields=${OBSF}`).then(j=>({o,sp:sumLots(j.data)})).catch(()=>null))).filter(Boolean);
+    if(zoneView!==v||!$('#fRiv'))return;
+    const m=new Map(),pts=new Set();res.forEach(r=>{const pk=String(r.o.code_point_prelevement_aspe||r.o.code_operation);pts.add(pk);r.sp.forEach(e=>{const x=m.get(e.la)||{la:e.la,fr:e.fr,pts:new Set(),y:''};x.pts.add(pk);const y=yearOf(r.o.date_operation);if(y>x.y)x.y=y;m.set(e.la,x)})});
+    const list=[...m.values()].sort((a,b)=>b.pts.size-a.pts.size||a.fr.localeCompare(b.fr,'fr'));
+    (sj.data||[]).forEach(st=>{const k=fKey(st);if(st.latitude==null||!k)return;if(!fishSeen.has(k))fishSeen.set(k,st);L.circleMarker([st.latitude,st.longitude],{radius:5,color:'#fff',weight:1.5,fillColor:'#0e7490',fillOpacity:.9,bubblingMouseEvents:false}).on('click',e=>L.popup({maxWidth:280}).setLatLng(e.latlng).setContent(fishPopup(st)).openOn(map)).addTo(nearLayer)});
+    const oldest=yearOf(ops[ops.length-1].date_operation);
+    $('#fRiv').innerHTML=`<h3>Poissons de toute la rivière</h3><p class="hint">D’après les ${res.length} dernière${res.length>1?'s':''} pêche${res.length>1?'s':''} publiée${res.length>1?'s':''} (depuis ${oldest}) sur ${pts.size} station${pts.size>1?'s':''}. Les stations de la rivière sont affichées sur la carte.</p><ul class="sp fishl">${list.map(e=>fishSpBtn(e,(e.pts.size>1?e.pts.size+' stations':'1 station')+' · '+e.y)).join('')}</ul>`;
+  }catch(e){if($('#fRiv'))$('#fRiv').innerHTML='<p class="hint">Hub’Eau ne répond pas pour le moment. Réessaie plus tard.</p>'}
 }
 async function toggleFishSp(btn){
   const li=btn.parentElement,box=li.querySelector('.ses'),open=btn.getAttribute('aria-expanded')==='true';
@@ -1133,14 +1195,14 @@ async function toggleFishSp(btn){
   const inv=FISH_INV.has(la)?`<div class="blk invb"><b>Espèce exotique envahissante</b>Introduite par l’humain, elle concurrence les espèces d’ici. Ne la déplace jamais d’un plan d’eau à l’autre.</div>`:'';
   box.innerHTML=`<div class="fiche">${wikiHTML(w)||'<p class="hint">Pas de fiche Wikipédia trouvée.</p>'}${inv}</div>`;
 }
-function fishSection(lat,lng){return `<details class="inv fish" data-flat="${lat}" data-flng="${lng}"><summary>Poissons des rivières proches <small>stations de suivi à moins de 5 km</small></summary><div><div class="fbox"><p class="load">Recherche…</p></div></div></details>`}
+function fishSection(lat,lng,open){return `<details class="inv fish"${open?' open':''} data-flat="${lat}" data-flng="${lng}"><summary>Poissons des rivières proches <small>stations de suivi à moins de 5 km</small></summary><div><div class="fbox"><p class="load">Recherche…</p></div></div></details>`}
 async function loadFishNear(det){
   if(det.dataset.done)return;det.dataset.done='1';const box=det.querySelector('.fbox'),lat=+det.dataset.flat,lng=+det.dataset.flng;
   try{const j=await hubGet(`stations?latitude=${lat.toFixed(5)}&longitude=${lng.toFixed(5)}&distance=5&size=200&format=json&fields=${STF}`);
     const seen=new Set(),all=(j.data||[]).filter(s=>s.latitude!=null&&fKey(s)).map(s=>({s,k:fKey(s),d:hav([lat,lng],[s.latitude,s.longitude])})).filter(x=>x.d<=5200).sort((a,b)=>a.d-b.d)
       .filter(x=>{const g=x.s.latitude.toFixed(3)+','+x.s.longitude.toFixed(3)+','+riverName(x.s);if(seen.has(g))return false;seen.add(g);return true}).slice(0,8);
     all.forEach(x=>{if(!fishSeen.has(x.k))fishSeen.set(x.k,x.s)});
-    if(!all.length){box.innerHTML=`<p class="hint">Pas de station de suivi des poissons à moins de 5 km.${countryOf(lat,lng)==='CH'?' En Suisse, les données de pêche sont gérées par les cantons.':''}</p>`;return}
+    if(!all.length){box.innerHTML=`<p class="hint">Pas de station de suivi des poissons à moins de 5 km.${countryOf(lat,lng)==='CH'?' En Suisse, les données de pêche sont gérées par les cantons.'+(hasI('peche')?' Pour pêcher, il faut un permis cantonal : courte durée sans formation, annuel avec l’attestation de compétence SaNa (<a href="https://www.ge.ch/node/1245" target="_blank" rel="noopener">Genève</a>, <a href="https://www.vd.ch/peche" target="_blank" rel="noopener">Vaud</a>).':''):''}</p>`;return}
     const ds=await pool(all.map(x=>x.k),3,k=>fishData(k).catch(()=>null));
     const limit=String(new Date().getFullYear()-10);
     const rows=all.map((x,i)=>({...x,dd:ds[i]})).filter(x=>x.dd&&x.dd.last);
@@ -1249,10 +1311,10 @@ function drawerHTML(){
   if(tab==='season'){const m=curMonth(),now=new Date().getMonth();return head('Saison et agenda',`Ce que les naturalistes signalent ${winTxt(m)}`)+`<div class="db">
   <h3>Mois</h3><div class="months">${MO.map((t,i)=>`<button data-month="${i}" class="${i===now?'now':''}" aria-pressed="${i===m}">${t}</button>`).join('')}</div>
   <p class="hint">${S.month==null?'Mois en cours. ':''}Le mois choisi vaut aussi pour les fiches des spots. On compte le mois précédent et le suivant pour lisser.</p>
-  <h3>Dans la zone affichée</h3>
-  <div class="tabs" role="group" aria-label="Groupe">${TABS.map(([k,c])=>`<button data-a="cls" data-v="${k}" aria-pressed="${S.cls===k}">${c}</button>`).join('')}</div>
-  <div id="zoneSp"><p class="load">Recherche des observations GBIF…</p></div>
-  ${map.getZoom()>=10?sensSection(geoBox(map.getBounds()),map.getCenter().lat,map.getCenter().lng,'Ces espèces ont été signalées dans la zone affichée au cours des 10 dernières années.')+invSection(geoBox(map.getBounds()),map.getCenter().lat,map.getCenter().lng,'dans la zone affichée'):''}
+  ${tabsF().length?`  <h3>Dans la zone affichée</h3>
+  <div class="tabs" role="group" aria-label="Groupe">${tabsF().map(([k,c])=>`<button data-a="cls" data-v="${k}" aria-pressed="${S.cls===k}">${c}</button>`).join('')}</div>
+  <div id="zoneSp"><p class="load">Recherche des observations GBIF…</p></div>`:''}
+  ${map.getZoom()>=10?(tabsF().length?sensSection(geoBox(map.getBounds()),map.getCenter().lat,map.getCenter().lng,'Ces espèces ont été signalées dans la zone affichée au cours des 10 dernières années.'):'')+invSection(geoBox(map.getBounds()),map.getCenter().lat,map.getCenter().lng,'dans la zone affichée'):''}
   ${agendaHTML()}</div>`}
   if(tab==='aide')return head('Aide et contacts')+`<div class="db">${aideHTML()}</div>`;
   if(tab==='jardin')return head('Chez moi','Plan de jardin pour la faune')+`<div class="db">${jardinHTML()}</div>`;
@@ -1261,9 +1323,11 @@ function drawerHTML(){
     const spp=new Set(all.flatMap(x=>String(x.sp||'').split(/[,;]+/).map(y=>nrm(y.trim())).filter(Boolean)));
     const lst=(f,emp)=>{const ss=e.filter(([id,v])=>f(v)&&byId.get(id)).map(([id])=>byId.get(id));return ss.length?`<ul class="list">${ss.map(s=>`<li><button data-open="${esc(s.id)}">${esc(title(s))}<small>${esc(TYPES[s.cat][0])}${(bkr(s.id).sorties||[]).length?' · '+bkr(s.id).sorties.length+' sortie(s)':''}</small></button></li>`).join('')}</ul>`:`<p class="hint">${emp}</p>`};
     const rec=all.sort((a,b)=>b.d.localeCompare(a.d)).slice(0,8),lifeArr=Object.entries(B.life||{}).sort((a,b)=>(b[1].d||'').localeCompare(a[1].d||''));
-    return head('Mon carnet')+`<div class="db">
+    return head('Mon profil')+`<div class="db">
+    <h3>Ce qui t’intéresse</h3><p class="hint">Les fiches des spots n’affichent que ces groupes. Avec « Je pêche », les stations de suivi des poissons s’affichent sur la carte et chaque station rappelle les règles de base.</p>${intChips()}
+    <h3>Mon niveau</h3><p class="small">${S.lvl?`Ton niveau : <b>${esc(S.lvl.t)}</b> · <button class="lnk" data-a="quiz">refaire le quiz</button>`:`<button class="lnk" data-a="quiz">Tester mon niveau en 10 photos</button>`}</p>
+    <h3 class="h2s">Mon carnet</h3>
     <div class="stat"><div><b>${cnt(v=>v.st==='vu')}</b><span>spots visités</span></div><div><b>${all.length}</b><span>sorties notées</span></div><div><b>${lifeArr.length}</b><span>espèces dans ta liste de vie</span></div></div>
-    <p class="small">${S.lvl?`Ton niveau : <b>${esc(S.lvl.t)}</b> · <button class="lnk" data-a="quiz">refaire le quiz</button>`:`<button class="lnk" data-a="quiz">Tester mon niveau en 10 photos</button>`}</p>
     <div class="row"><button class="btn pri" data-a="newspot">+ Ajouter un spot perso</button></div>
     <h3>Dernières sorties</h3>${rec.length?`<ul class="list">${rec.map(x=>{const s=byId.get(x.id);return s?`<li><button data-open="${esc(s.id)}">${esc(dateFR(x.d))} · ${esc(title(s))}<small>${esc(x.sp||'')}</small></button></li>`:''}).join('')}</ul>`:'<p class="hint">Note une sortie depuis la fiche d’un spot.</p>'}
     <h3>À visiter</h3>${lst(v=>v.st==='todo','Marque des spots « À visiter » pour préparer tes sorties.')}
@@ -1398,6 +1462,7 @@ $('#spot').addEventListener('click',e=>{
   if(a==='sheet'){if(innerWidth<=720&&(e.target===t||e.target.closest('.st'))&&!e.target.closest('button'))$('#spot').classList.toggle('full');return}
   if(a==='zclose'){closeZone(false);syncBack();return}
   if(a==='zback'){closeZone(true);return}
+  if(a==='friv'){fishRiver(t.dataset.c);return}
   if(a==='zcls'){S.cls=t.dataset.v;saveS();document.querySelectorAll('#spot [data-a=zcls]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===S.cls));loadZoneSp();return}
   if(a==='aide'){openDrawer('aide');return}
   if(a==='quiz'){openQuiz(false);return}
@@ -1435,6 +1500,8 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-zone],[dat
   if(t.dataset.fish){openFish(t.dataset.fish);return}
   if(t.dataset.zone){const z=ZREF.get(t.dataset.zone);if(z)openZone(z)}
   else{const f=BIOF.get(t.dataset.bio);if(f)openZone({src:'bio',name:f.properties.name||'Zone de quiétude',lab:"Zone de quiétude Biodiv'Sports",gest:'',url:safeUrl(f.properties.info_url),geom:f.geometry})}});
+document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.matches&&d.matches('details.sec[data-sec]')&&d.dataset.sec!=='book'){S.sec=S.sec||{};if(!!S.sec[d.dataset.sec]!==d.open||!(d.dataset.sec in S.sec)){S.sec[d.dataset.sec]=d.open;saveS()}}},true);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-int]');if(!b)return;e.preventDefault();toggleInt(b.dataset.int)});
 document.addEventListener('toggle',e=>{const d=e.target;if(!d||!d.matches||!d.open)return;if(d.matches('details.fish'))loadFishNear(d);else if(d.matches('details.sens'))loadSens(d);else if(d.matches('details.inv'))loadInv(d)},true);
 $('#quiz').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b){if(e.target.id==='quiz'&&!QZ){S.qskip=1;saveS();closeQuiz()}return}const a=b.dataset.q;
   if(a==='start')openQuiz(false);

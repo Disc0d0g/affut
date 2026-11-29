@@ -10,12 +10,13 @@ Adresse : https://disc0d0g.github.io/affut/
 - Pour chaque spot : les oiseaux et mammifères les plus signalés autour (1, 3 ou 5 km) pour le mois choisi, les espèces rares de la région, les espèces sensibles du secteur (sans position) et les espèces exotiques envahissantes. Données GBIF sous licences CC0 et CC BY 4.0 uniquement.
 - Fiche de chaque espèce : calendrier, description et photo Wikipédia, rôle dans la nature, conduite à tenir, comment l'accueillir chez soi, où signaler une observation.
 - Espaces protégés et inventaires où se trouve le spot (France : PatriNat et IGN ; Suisse : OFEV), avec un bilan naturaliste de chaque zone, zones de quiétude Biodiv'Sports, lever et coucher du soleil, météo à 3 jours.
-- Rivières et poissons (France) : les stations de suivi proches de chaque spot, les poissons pêchés lors de la dernière pêche scientifique, ceux vus depuis 10 ans, les espèces exotiques envahissantes et l'état des poissons (indice poissons rivière). Couche « Stations de suivi des poissons » dans Carte.
+- Rivières et poissons (France) : les stations de suivi proches de chaque spot, les poissons pêchés lors de la dernière pêche scientifique, ceux vus depuis 10 ans, les poissons de toute la rivière, les espèces exotiques envahissantes et l'état des poissons (indice poissons rivière). Couche « Stations de suivi des poissons » dans Carte. Pour les pêcheurs, rappel des règles de base en France et en Suisse.
 - Saison et agenda : les espèces du moment dans la zone affichée, les sorties et comptages près de chez toi ou dans toute l'Europe.
 - Aide : que faire face à un animal sauvage en détresse, centres de soins et gardes proches, outils pour identifier et signaler.
 - Chez moi : un plan de jardin selon tes objectifs (oiseaux, pollinisateurs, hérisson, chauves-souris, haie, poules, moustiques) et ton terrain, avec les actions saison par saison, les rappels pour ton agenda et des plantes locales conseillées.
 - Quiz de niveau en 10 photos, qui adapte l'aide à l'identification.
-- Carnet : spots visités, à visiter, favoris, notes, sorties, liste de vie, spots perso, export et import.
+- Profil : ce qui t'intéresse (oiseaux, mammifères, poissons, pêche), choisi dès la première visite, qui allège les fiches des spots ; niveau du quiz ; carnet (spots visités, à visiter, favoris, notes, sorties, liste de vie, spots perso, export et import).
+- Fiches des spots en sections dépliables, avec un résumé visible (nombre d'espaces protégés, zones de quiétude actives, lever et coucher du soleil).
 
 ## Installer sur Android
 Ouvre l'adresse dans Chrome, puis menu ⋮ et « Installer l'application ».
