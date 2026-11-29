@@ -394,7 +394,7 @@ async function nameOf(key){
   const [sp,vn]=await Promise.all([getJSON(GBIF+'species/'+key),getJSON(GBIF+'species/'+key+'/vernacularNames?limit=300').catch(()=>({results:[]}))]);
   const fr=(vn.results||[]).filter(v=>v.language==='fra'&&v.vernacularName);
   const best=fr.find(v=>/taxref/i.test(v.source||''))||fr.find(v=>/eunis|catalogue of life/i.test(v.source||''))||fr[0];
-  const n={fr:cap(best?best.vernacularName:''),sci:sp.canonicalName||sp.scientificName||'',ord:sp.order||'',cls:sp.class||''};
+  const n={fr:cap(best?best.vernacularName.split(',')[0].trim():''),sci:sp.canonicalName||sp.scientificName||'',ord:sp.order||'',cls:sp.class||''};
   NAMES[key]=n;if(++namesDirty%10===0)store.set(K.names,NAMES);return n;
 }
 async function speciesList(geo,cls,m){
@@ -408,7 +408,7 @@ async function speciesList(geo,cls,m){
 function spListHTML(r,geo,emptyMsg){
   if(!r.list.length)return `<p class="hint">${emptyMsg}</p>`+(r.hidden?`<p class="hint">${r.hidden} espèce${r.hidden>1?'s':''} sensible${r.hidden>1?'s':''} non affichée${r.hidden>1?'s':''}.</p>`:'');
   const mx=r.list[0].n||1;
-  return `<ul class="sp" data-geo="${esc(geo)}">${r.list.map(x=>`<li><button data-sp="${esc(x.key)}" aria-expanded="false"><span class="nm"><b>${esc(x.nm.fr||x.nm.sci)}</b>${x.nm.fr?`<i>${esc(x.nm.sci)}</i>`:''}</span><span class="bar"><i style="width:${Math.max(4,Math.round(x.n/mx*100))}%"></i></span><small>${fmt(x.n)}</small></button><div class="ses" hidden></div></li>`).join('')}</ul>
+  return `<ul class="sp" data-geo="${esc(geo)}">${r.list.map(x=>`<li><button data-sp="${esc(x.key)}" aria-expanded="false"><span class="nm"><b>${esc((x.nm.fr||'').split(',')[0]||x.nm.sci)}</b>${x.nm.fr?`<i>${esc(x.nm.sci)}</i>`:''}</span><span class="bar"><i style="width:${Math.max(4,Math.round(x.n/mx*100))}%"></i></span><small>${fmt(x.n)}</small></button><div class="ses" hidden></div></li>`).join('')}</ul>
   <p class="hint">${fmt(r.total)} observations sur 10 ans pour ces mois. Le nombre reflète aussi le passage des observateurs, pas seulement l’abondance.${r.hidden?` ${r.hidden} espèce${r.hidden>1?'s':''} sensible${r.hidden>1?'s':''} (rapaces nicheurs, tétras, loup, lynx, chauves-souris…) non affichée${r.hidden>1?'s':''}.`:''} Touche une espèce pour son calendrier.</p>`;
 }
 async function toggleSeason(btn){
@@ -434,8 +434,10 @@ async function loadSpecies(s){
 async function loadZones(s){
   let r=zoneCache.get(s.id);
   if(!r){
-    const d=.0004,bb=`${(s.lat-d).toFixed(5)},${(s.lng-d).toFixed(5)},${(s.lat+d).toFixed(5)},${(s.lng+d).toFixed(5)},urn:ogc:def:crs:EPSG::4326`;
-    const fr=await Promise.all(FRZ.map(([tn,lab,rk])=>getJSON(`https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=${tn}&OUTPUTFORMAT=application/json&PROPERTYNAME=nom_site,url_fiche,gest_site&BBOX=${bb}&COUNT=5`,{},15000)
+    /* contour exact (le filtre BBOX du service ne compare que les rectangles englobants), avec ~30 m de marge */
+    const d=.0003,a=s.lng-d,b=s.lat-d,c=s.lng+d,e=s.lat+d,f=x=>x.toFixed(5);
+    const cql=encodeURIComponent(`INTERSECTS(geom,SRID=4326;POLYGON((${f(a)} ${f(b)},${f(c)} ${f(b)},${f(c)} ${f(e)},${f(a)} ${f(e)},${f(a)} ${f(b)})))`);
+    const fr=await Promise.all(FRZ.map(([tn,lab,rk])=>getJSON(`https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=${tn}&OUTPUTFORMAT=application/json&PROPERTYNAME=nom_site,url_fiche,gest_site&CQL_FILTER=${cql}&COUNT=5`,{},15000)
       .then(j=>(j.features||[]).map(f=>({lab,rk,name:f.properties.nom_site,url:safeUrl(f.properties.url_fiche),gest:f.properties.gest_site}))).catch(()=>null)));
     const ch=await getJSON(`https://api3.geo.admin.ch/rest/services/api/MapServer/identify?geometry=${s.lng},${s.lat}&geometryType=esriGeometryPoint&sr=4326&layers=all:${CHZ}&tolerance=0&returnGeometry=false&lang=fr&mapExtent=5.9,45.8,10.5,47.8&imageDisplay=100,100,96`,{},15000)
       .then(j=>(j.results||[]).map(x=>({lab:x.layerName||'Inventaire fédéral',rk:/oiseaux|francs|tranquillit/i.test(x.layerName||'')?1:2,name:(x.attributes&&(x.attributes.label||x.attributes.name))||'',url:safeUrl(x.attributes&&(x.attributes.refobjblatt||x.attributes.refobjblat)),gest:''}))).catch(()=>null);
