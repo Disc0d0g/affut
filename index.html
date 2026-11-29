@@ -292,7 +292,7 @@ async function liveSearch(){
   store.set(K.live,LIVE);buildAll();renderMarkers();updHere();
   toast(rows.length?`${rows.length} spots trouvés dans la zone${n<rows.length?' ('+n+' nouveaux)':''}`:'Aucun observatoire ni panneau nature recensé ici dans OpenStreetMap');
 }
-function openFromHash(){const m=location.hash.match(/^#s=(.+)$/);if(m){const id=decodeURIComponent(m[1]);if(byId.get(id))openSpot(id)}}
+function openFromHash(){const m=location.hash.match(/^#s=(.+)$/);if(m){const id=decodeURIComponent(m[1]);try{history.replaceState(history.state,'',location.pathname+location.search)}catch(e){}if(byId.get(id))openSpot(id)}}
 
 /* ---------- carte ---------- */
 const v0=store.get(K.view,null);
@@ -729,7 +729,7 @@ map.on('click',e=>{if(!picking)return;const ll=e.latlng;cancelPick();openEdit({i
 let vT,zT;map.on('moveend',()=>{clearTimeout(vT);vT=setTimeout(()=>{const c=map.getCenter();store.set(K.view,{c:[+c.lat.toFixed(5),+c.lng.toFixed(5)],z:map.getZoom()})},400);updHere();clearTimeout(bioT);bioT=setTimeout(loadBio,350);if(tab==='season'){clearTimeout(zT);zT=setTimeout(()=>loadZoneSpecies(),600)}});
 map.on('zoomend',()=>{$('#map').classList.toggle('lbl',map.getZoom()>=13);for(const s of ALL)if(s.cat==='b')updMarker(s)});
 document.addEventListener('keydown',e=>{if(e.key!=='Escape'||e.target.matches('input,textarea,select'))return;setTimeout(syncBack,0);if(picking)cancelPick();else if(tab)closeDrawer();else if(editing){editing=null;pickLayer.clearLayers();$('#spot').hidden=true}else if(selId)closeSpot()});
-addEventListener('hashchange',()=>{const m=location.hash.match(/^#s=(.+)$/);if(m&&decodeURIComponent(m[1])!==selId)openSpot(decodeURIComponent(m[1]))});
+addEventListener('hashchange',()=>{if(ignorePop)return;const m=location.hash.match(/^#s=(.+)$/);if(m&&decodeURIComponent(m[1])!==selId)openFromHash()});
 
 /* ---------- démarrage ---------- */
 setBase(S.base);S.ov.slice().forEach(k=>{if(OV[k])setOv(k,true)});
