@@ -1,5 +1,5 @@
 {
- "_info": "Agenda Affût : sorties, comptages et actions réels, relevés le 29/11/2026 avec leur source. scope : local (rayon autour du lieu), country (tout le pays), alps (arc alpin), europe. sp : noms scientifiques ou ord:Ordre.",
+ "_info": "Agenda Affût : sorties, comptages et actions réels, relevés le 29/11/2026 avec leur source. scope : local (rayon autour du lieu), country (tout le pays), alps (arc alpin), europe. sp : noms scientifiques ou ord:Ordre.",
  "events": [
   {
    "id": "cdv-2026-11-30",
@@ -44,7 +44,7 @@
   {
    "id": "annecy-atelier-2026-12-02",
    "kind": "Atelier",
-   "t": "Atelier découverte : histoire naturelle du lac d'Annecy",
+   "t": "Atelier découverte : histoire naturelle du lac d'Annecy",
    "org": "Ville d'Annecy, animé par France Nature Environnement",
    "d1": "2026-12-02",
    "time": "14 h à 16 h",
@@ -54,7 +54,7 @@
    "scope": "local",
    "sp": [],
    "desc": "Comment le lac et les montagnes se sont formés, du fond de l'océan au grand glacier. Gratuit, sous réserve de météo favorable.",
-   "contact": "Réservation : animations.dpb@annecy.fr",
+   "contact": "Réservation : animations.dpb@annecy.fr",
    "url": "https://www.haute-savoie-tourisme.org/evenements/nature-detente/7477155-atelier-decouverte-histoire-naturelle-du-lac-d-annecy"
   },
   {
@@ -73,7 +73,7 @@
     "Strix aluco"
    ],
    "desc": "Sortie du groupe Jeunes de la LPO Haute-Savoie.",
-   "contact": "Inscription : groupejeunes.haute-savoie@lpo.fr",
+   "contact": "Inscription : groupejeunes.haute-savoie@lpo.fr",
    "url": "https://auvergne-rhone-alpes.lpo.fr/wp-content/uploads/2025/12/agenda-2026_comp.pdf"
   },
   {
@@ -91,7 +91,7 @@
     "ord:Strigiformes"
    ],
    "desc": "Balade de nuit en montagne, suivie d'une fondue.",
-   "contact": "Inscription auprès de la LPO Haute-Savoie : haute-savoie@lpo.fr, 04 37 61 05 06",
+   "contact": "Inscription auprès de la LPO Haute-Savoie : haute-savoie@lpo.fr, 04 37 61 05 06",
    "url": "https://auvergne-rhone-alpes.lpo.fr/wp-content/uploads/2025/12/agenda-2026_comp.pdf"
   },
   {
@@ -123,7 +123,7 @@
    "org": "LPO Auvergne-Rhône-Alpes, Haute-Savoie",
    "d1": "2027-01-16",
    "d2": "2027-01-17",
-   "note": "Mi-janvier, dates à confirmer (en 2026 : 17 et 18 janvier)",
+   "note": "Mi-janvier, dates à confirmer (en 2026 : 17 et 18 janvier)",
    "place": "Rives françaises du Léman et lac d'Annecy",
    "lat": 46.35,
    "lng": 6.36,
@@ -136,7 +136,7 @@
     "Phalacrocorax carbo"
    ],
    "desc": "Le grand comptage annuel des oiseaux d'eau hivernants, coordonné à l'échelle internationale. Les bénévoles sont les bienvenus.",
-   "contact": "LPO Haute-Savoie : haute-savoie@lpo.fr, 04 37 61 05 06",
+   "contact": "LPO Haute-Savoie : haute-savoie@lpo.fr, 04 37 61 05 06",
    "url": "https://auvergne-rhone-alpes.lpo.fr/lpo-locales/haute-savoie/"
   },
   {
@@ -251,15 +251,15 @@
     "Ciconia ciconia",
     "ord:Accipitriformes"
    ],
-   "desc": "Chaque jour, des observateurs comptent les migrateurs qui passent entre le Jura et le Vuache. Viens les rejoindre : c'est le meilleur endroit pour apprendre à identifier les rapaces en vol.",
-   "contact": "LPO Haute-Savoie : haute-savoie@lpo.fr, 04 37 61 05 06",
+   "desc": "Chaque jour, des observateurs comptent les migrateurs qui passent entre le Jura et le Vuache. Viens les rejoindre : c'est le meilleur endroit pour apprendre à identifier les rapaces en vol.",
+   "contact": "LPO Haute-Savoie : haute-savoie@lpo.fr, 04 37 61 05 06",
    "url": "https://auvergne-rhone-alpes.lpo.fr/lpo-locales/haute-savoie/"
   },
   {
    "id": "iod-2027",
    "kind": "Science participative",
    "t": "Prospection internationale du Gypaète barbu",
-   "org": "Vulture Conservation Foundation ; Asters (CEN 74) pour les Alpes françaises",
+   "org": "Vulture Conservation Foundation ; Asters (CEN 74) pour les Alpes françaises",
    "d1": "2027-10-09",
    "note": "Un samedi d'octobre, date 2027 à confirmer (10 octobre en 2026)",
    "place": "Postes d'observation dans toutes les Alpes et les Pyrénées",
@@ -326,7 +326,7 @@
    "id": "iod-2026",
    "kind": "Science participative",
    "t": "Prospection internationale du Gypaète barbu 2026",
-   "org": "Vulture Conservation Foundation ; Asters (CEN 74) pour les Alpes françaises",
+   "org": "Vulture Conservation Foundation ; Asters (CEN 74) pour les Alpes françaises",
    "d1": "2026-10-10",
    "place": "Toutes les Alpes et les Pyrénées",
    "scope": "alps",
@@ -349,7 +349,7 @@
   {
    "id": "geai-2026",
    "kind": "Action",
-   "t": "Opération geai des chênes : ramassage de glands en forêt",
+   "t": "Opération geai des chênes : ramassage de glands en forêt",
    "org": "Canopée, avec l'association Quercus et Garrulus",
    "d1": "2026-10-10",
    "d2": "2026-10-11",
@@ -470,7 +470,7 @@
    "ele": 1923,
    "season": "De fin juillet à début novembre",
    "since": "Suivi depuis 1958",
-   "access": "Accessible uniquement à pied : depuis Barme, au-dessus de Champéry, ou depuis la France par le col de Coux. Une réserve de 567 ha, créée en 1991, protège le site côté suisse.",
+   "access": "Accessible uniquement à pied : depuis Barme, au-dessus de Champéry, ou depuis la France par le col de Coux. Une réserve de 567 ha, créée en 1991, protège le site côté suisse.",
    "what": "Les ornithologues y capturent, baguent et relâchent chaque automne des milliers de migrateurs qui franchissent les Alpes. En randonnée, tu peux observer le passage depuis le col en restant à distance des filets.",
    "help": "Pour proposer ton aide ou te renseigner sur le bénévolat, contacte la Station ornithologique suisse.",
    "links": [
@@ -491,8 +491,8 @@
    "season": "D'août à octobre",
    "since": "En 2004, près de 12 000 oiseaux bagués sur la saison",
    "access": "Col au-dessus de Montreux, accessible par la route ou à pied.",
-   "what": "Station de baguage sur une voie de migration importante entre le Léman et les Préalpes. Des animations publiques y sont parfois organisées, comme « La migration des oiseaux en direct » en octobre 2026.",
-   "help": "En Suisse, le baguage est coordonné par la Station ornithologique suisse : c'est le bon point d'entrée pour proposer ton aide.",
+   "what": "Station de baguage sur une voie de migration importante entre le Léman et les Préalpes. Des animations publiques y sont parfois organisées, comme « La migration des oiseaux en direct » en octobre 2026.",
+   "help": "En Suisse, le baguage est coordonné par la Station ornithologique suisse : c'est le bon point d'entrée pour proposer ton aide.",
    "links": [
     [
      "Comptages de la station (Trektellen)",
@@ -516,7 +516,7 @@
    "access": "Observatoire au-dessus du Rhône, entre Chevrier (74) et Léaz (01).",
    "what": "Pas de baguage ici, mais un comptage quotidien des migrateurs, rapaces en tête, qui empruntent ce couloir entre Jura et Vuache. Les visiteurs sont les bienvenus pour apprendre auprès des observateurs.",
    "help": "Les observateurs bénévoles sont recherchés chaque saison.",
-   "contact": "LPO Haute-Savoie, 46 route de la Fruitière, 74650 Chavanod ; 04 37 61 05 06 ; haute-savoie@lpo.fr",
+   "contact": "LPO Haute-Savoie, 46 route de la Fruitière, 74650 Chavanod ; 04 37 61 05 06 ; haute-savoie@lpo.fr",
    "links": [
     [
      "LPO Haute-Savoie",
@@ -542,7 +542,7 @@
   },
   {
    "t": "EURING",
-   "d": "Union européenne pour le baguage des oiseaux : liste des centres nationaux de baguage en Europe.",
+   "d": "Union européenne pour le baguage des oiseaux : liste des centres nationaux de baguage en Europe.",
    "url": "https://euring.org/"
   }
  ]

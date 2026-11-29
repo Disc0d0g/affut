@@ -1,5 +1,5 @@
 /* Affût : cache de l'appli, des spots de la zone test et des fonds de carte déjà vus */
-const APP = 'affut-app-v5';
+const APP = 'affut-app-v6';
 const TILES = 'affut-tiles-v1';
 const MAX_TILES = 3000;
 const SHELL = ['./', './index.html', './manifest.webmanifest', './spots-leman.json', './especes.json', './agenda.json', './guide.json', './icon-192.png', './icon-512.png',
