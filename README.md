@@ -12,6 +12,7 @@ Adresse : https://disc0d0g.github.io/affut/
 - Espaces protégés et inventaires où se trouve le spot (France : PatriNat et IGN ; Suisse : OFEV), avec un bilan naturaliste de chaque zone, zones de quiétude Biodiv'Sports, lever et coucher du soleil, météo à 3 jours.
 - Saison et agenda : les espèces du moment dans la zone affichée, les sorties et comptages près de chez toi ou dans toute l'Europe.
 - Aide : que faire face à un animal sauvage en détresse, centres de soins et gardes proches, outils pour identifier et signaler.
+- Chez moi : un plan de jardin selon tes objectifs (oiseaux, pollinisateurs, hérisson, chauves-souris, haie, poules, moustiques) et ton terrain, avec les actions saison par saison, les rappels pour ton agenda et des plantes locales conseillées.
 - Quiz de niveau en 10 photos, qui adapte l'aide à l'identification.
 - Carnet : spots visités, à visiter, favoris, notes, sorties, liste de vie, spots perso, export et import.
 

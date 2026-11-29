@@ -1,0 +1,1468 @@
+{
+ "_info": "Module « Chez moi » d'Affût : objectifs, questions sur le terrain, actions par saison, plantes locales. Contenu provisoire du 29/11/2026, à relire et compléter (fiches haies de Bastien).",
+ "goals": [
+  {
+   "id": "oiseaux",
+   "t": "Attirer plus d'oiseaux",
+   "d": "Nourriture naturelle, nichoirs, eau, sécurité."
+  },
+  {
+   "id": "pollin",
+   "t": "Des pollinisateurs pour le potager",
+   "d": "Abeilles sauvages, bourdons, papillons et syrphes."
+  },
+  {
+   "id": "herisson",
+   "t": "Un jardin pour le hérisson",
+   "d": "Passages, abris et zéro piège."
+  },
+  {
+   "id": "chauves",
+   "t": "Accueillir les chauves-souris",
+   "d": "Gîtes, insectes de nuit, obscurité."
+  },
+  {
+   "id": "haie",
+   "t": "Une haie qui cache et qui abrite",
+   "d": "Brise-vue d'essences locales, plein de vie."
+  },
+  {
+   "id": "poules",
+   "t": "Protéger mes poules",
+   "d": "Contre le renard et la fouine, sans leur nuire."
+  },
+  {
+   "id": "moustiques",
+   "t": "Moins de moustiques, sans insecticide",
+   "d": "Supprimer leurs lieux de ponte, laisser faire les prédateurs."
+  }
+ ],
+ "q": [
+  {
+   "id": "espace",
+   "t": "Ton espace",
+   "o": [
+    [
+     "balcon",
+     "Balcon ou terrasse"
+    ],
+    [
+     "petit",
+     "Petit jardin"
+    ],
+    [
+     "moyen",
+     "Jardin moyen"
+    ],
+    [
+     "grand",
+     "Grand terrain"
+    ]
+   ],
+   "def": "moyen"
+  },
+  {
+   "id": "haie",
+   "t": "Ta haie aujourd'hui",
+   "o": [
+    [
+     "non",
+     "Pas de haie"
+    ],
+    [
+     "mono",
+     "Thuyas, lauriers ou une seule essence"
+    ],
+    [
+     "mixte",
+     "Haie variée"
+    ]
+   ],
+   "def": "non",
+   "hide": {
+    "espace": [
+     "balcon"
+    ]
+   }
+  },
+  {
+   "id": "pelouse",
+   "t": "Une pelouse ?",
+   "o": [
+    [
+     "oui",
+     "Oui"
+    ],
+    [
+     "non",
+     "Non"
+    ]
+   ],
+   "def": "oui",
+   "hide": {
+    "espace": [
+     "balcon"
+    ]
+   }
+  },
+  {
+   "id": "potager",
+   "t": "Un potager ou un verger ?",
+   "o": [
+    [
+     "oui",
+     "Oui"
+    ],
+    [
+     "non",
+     "Non"
+    ]
+   ],
+   "def": "non"
+  },
+  {
+   "id": "eau",
+   "t": "Un point d'eau ?",
+   "o": [
+    [
+     "non",
+     "Aucun"
+    ],
+    [
+     "bassin",
+     "Bassin ou mare"
+    ]
+   ],
+   "def": "non",
+   "hide": {
+    "espace": [
+     "balcon"
+    ]
+   }
+  },
+  {
+   "id": "bati",
+   "t": "Une maison avec avant-toit, grange ou combles ?",
+   "o": [
+    [
+     "oui",
+     "Oui"
+    ],
+    [
+     "non",
+     "Non"
+    ]
+   ],
+   "def": "oui"
+  },
+  {
+   "id": "chat",
+   "t": "Un chat ?",
+   "o": [
+    [
+     "oui",
+     "Oui"
+    ],
+    [
+     "non",
+     "Non"
+    ]
+   ],
+   "def": "non"
+  },
+  {
+   "id": "poules",
+   "t": "Des poules ?",
+   "o": [
+    [
+     "oui",
+     "Oui"
+    ],
+    [
+     "non",
+     "Non"
+    ]
+   ],
+   "def": "non",
+   "hide": {
+    "espace": [
+     "balcon"
+    ]
+   }
+  }
+ ],
+ "actions": [
+  {
+   "id": "b-pesticides",
+   "g": [
+    "base"
+   ],
+   "once": true,
+   "t": "Passe au zéro pesticide",
+   "how": "Pas d'insecticide, d'herbicide ni d'anti-limaces chimiques : ils tuent les insectes qui nourrissent oiseaux, hérissons et chauves-souris. En France, les pesticides de synthèse sont interdits aux particuliers depuis 2019. Contre les limaces : pièges à bière, cendre, et les hérissons, crapauds et orvets feront le reste.",
+   "m": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  {
+   "id": "b-tonte",
+   "g": [
+    "base"
+   ],
+   "t": "Tonds moins, et à plusieurs hauteurs",
+   "how": "Garde une bande ou un coin sans tondre jusqu'à fin juin ou juillet, puis fauche-le et laisse sécher l'herbe sur place quelques jours pour que les graines tombent. Ailleurs, tonds haut et moins souvent. Avant de tondre ou de débroussailler, fais le tour à pied : hérissons, crapauds et oisillons se cachent dans l'herbe haute.",
+   "m": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "rem": "04-01",
+   "need": {
+    "pelouse": [
+     "oui"
+    ],
+    "espace": [
+     "petit",
+     "moyen",
+     "grand"
+    ]
+   }
+  },
+  {
+   "id": "b-coin",
+   "g": [
+    "base"
+   ],
+   "t": "Laisse un coin sauvage",
+   "how": "Un tas de bois mort, de pierres ou de feuilles, un massif d'orties au fond du jardin : abris pour les insectes, les hérissons et les reptiles, et nourriture pour les chenilles de papillons comme le paon du jour ou le vulcain.",
+   "m": [
+    10,
+    11
+   ],
+   "rem": "10-15",
+   "need": {
+    "espace": [
+     "petit",
+     "moyen",
+     "grand"
+    ]
+   }
+  },
+  {
+   "id": "b-eau",
+   "g": [
+    "base"
+   ],
+   "t": "Offre un point d'eau peu profond",
+   "how": "Une soucoupe ou un bain d'oiseaux de 2 à 5 cm de profondeur, avec une pierre pour se poser, à l'abri des chats. Change l'eau et brosse-le chaque semaine : c'est aussi ce qui empêche les moustiques de s'y installer. Sur un grand terrain, une petite mare naturelle à berges en pente douce, sans poissons, attire libellules, tritons et grenouilles.",
+   "m": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "once": true
+  },
+  {
+   "id": "b-lumiere",
+   "g": [
+    "base"
+   ],
+   "once": true,
+   "t": "Éteins dehors la nuit",
+   "how": "L'éclairage nocturne désoriente insectes, chauves-souris et oiseaux migrateurs. Éteins les lumières extérieures, ou passe à un détecteur de présence avec une lumière chaude dirigée vers le sol.",
+   "m": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  {
+   "id": "b-vitres",
+   "g": [
+    "base"
+   ],
+   "once": true,
+   "t": "Rends tes baies vitrées visibles",
+   "how": "Les oiseaux ne voient pas le verre. Colle à l'extérieur des motifs serrés (bandes ou points espacés d'une largeur de main au plus) : une silhouette de rapace isolée ne suffit pas.",
+   "m": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  {
+   "id": "b-chat",
+   "g": [
+    "base"
+   ],
+   "t": "Limite la chasse de ton chat",
+   "how": "De mai à juillet, quand les jeunes oiseaux quittent le nid, garde ton chat à l'intérieur tôt le matin et en soirée. Un collier coloré le rend plus visible. Faire stériliser son chat protège aussi le chat forestier de l'hybridation.",
+   "m": [
+    5,
+    6,
+    7
+   ],
+   "rem": "05-01",
+   "need": {
+    "chat": [
+     "oui"
+    ]
+   }
+  },
+  {
+   "id": "b-dehors",
+   "g": [
+    "base"
+   ],
+   "once": true,
+   "t": "Agis aussi hors de chez toi, avec accord",
+   "how": "Un nichoir dans le parc voisin, un abri à hérisson au bord d'un chemin, une haie sur le terrain de ta copropriété : c'est utile, mais demande toujours l'accord du propriétaire ou de la commune avant. Beaucoup acceptent volontiers, surtout si tu proposes de t'en occuper.",
+   "m": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  {
+   "id": "o-arbustes",
+   "g": [
+    "oiseaux",
+    "haie"
+   ],
+   "t": "Plante des arbustes à baies",
+   "how": "Aubépine, sureau noir, cornouiller sanguin, viornes, églantier, houx, lierre : des baies de l'été à la fin de l'hiver. Choisis des plants d'origine locale (voir les plantes conseillées plus bas).",
+   "m": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "rem": "11-15",
+   "need": {
+    "espace": [
+     "petit",
+     "moyen",
+     "grand"
+    ]
+   }
+  },
+  {
+   "id": "o-balcon",
+   "g": [
+    "oiseaux",
+    "pollin"
+   ],
+   "t": "Des jardinières utiles",
+   "how": "Thym, sauge, lavande, ciboulette en fleur, origan, sédum : du nectar pour les insectes, qui attirent à leur tour mésanges et rougequeues. Ajoute une petite soucoupe d'eau.",
+   "m": [
+    3,
+    4,
+    5
+   ],
+   "rem": "03-20",
+   "need": {
+    "espace": [
+     "balcon"
+    ]
+   }
+  },
+  {
+   "id": "o-nichoirs",
+   "g": [
+    "oiseaux"
+   ],
+   "t": "Pose des nichoirs",
+   "how": "Trou de 28 mm pour la mésange bleue, 32 mm pour la charbonnière, 35 mm environ pour le moineau. Pose-les à 2 à 5 m de haut, dès l'automne pour qu'ils servent d'abri en hiver, trou à l'abri des vents dominants et du plein soleil, hors de portée des chats. Pas de perchoir sous le trou, il aide les prédateurs. Bois brut, jamais traité.",
+   "m": [
+    10,
+    11,
+    12,
+    1,
+    2
+   ],
+   "rem": "10-20",
+   "links": [
+    [
+     "Plan de nichoir à fabriquer (LPO)",
+     "https://auvergne-rhone-alpes.lpo.fr/wp-content/uploads/Nichoir-a-passereaux-plan-conseils.pdf"
+    ],
+    [
+     "Fiche nichoirs des Refuges LPO",
+     "https://auvergne-rhone-alpes.lpo.fr/wp-content/uploads/NEWFicheRefugesLPO_Nichoirs.pdf"
+    ],
+    [
+     "Boutique LPO",
+     "https://boutique.lpo.fr/"
+    ]
+   ]
+  },
+  {
+   "id": "o-nettoyage",
+   "g": [
+    "oiseaux"
+   ],
+   "t": "Nettoie les nichoirs",
+   "how": "Retire le vieux nid et brosse l'intérieur à l'eau bouillante, sans produit. En septembre et octobre, tu risques peu de déranger une chauve-souris, un loir ou un nid de guêpes.",
+   "m": [
+    9,
+    10
+   ],
+   "rem": "09-20"
+  },
+  {
+   "id": "o-nourrir",
+   "g": [
+    "oiseaux"
+   ],
+   "t": "Nourrissage d'hiver, si tu peux être régulier",
+   "how": "De mi-novembre à fin mars, quand le froid s'installe : graines de tournesol, mélanges sans blé, boules de graisse sans filet. Jamais de pain ni de lait. Mangeoire en hauteur, près d'un buisson mais hors de portée des chats, nettoyée chaque semaine pour éviter les maladies.",
+   "m": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "rem": "11-15"
+  },
+  {
+   "id": "o-stop",
+   "g": [
+    "oiseaux"
+   ],
+   "t": "Arrête le nourrissage",
+   "how": "Diminue progressivement fin mars : au printemps, les oisillons ont besoin d'insectes, pas de graines, et les adultes doivent rester sur leur territoire.",
+   "m": [
+    3,
+    4
+   ],
+   "rem": "03-31"
+  },
+  {
+   "id": "o-taille",
+   "g": [
+    "oiseaux",
+    "haie"
+   ],
+   "t": "Ne taille pas les haies pendant les nids",
+   "how": "Évite de tailler de mi-mars à fin juillet : c'est la période de nidification, et détruire un nid d'espèce protégée est interdit. Taille plutôt en fin d'automne ou en hiver, hors gel, et pas tous les ans partout.",
+   "m": [
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "rem": "03-15",
+   "need": {
+    "espace": [
+     "petit",
+     "moyen",
+     "grand"
+    ]
+   }
+  },
+  {
+   "id": "o-toit",
+   "g": [
+    "oiseaux",
+    "moustiques"
+   ],
+   "t": "Garde des places sous le toit",
+   "how": "Martinets et hirondelles reviennent en avril et mai. Garde les accès sous les tuiles lors des rénovations, pose des nichoirs à martinets sous l'avant-toit ou des nids artificiels d'hirondelles avec une planchette 30 cm sous le nid pour les fientes. La destruction de leurs nids est interdite.",
+   "m": [
+    1,
+    2,
+    3
+   ],
+   "rem": "02-01",
+   "need": {
+    "bati": [
+     "oui"
+    ]
+   }
+  },
+  {
+   "id": "p-fleurs",
+   "g": [
+    "pollin"
+   ],
+   "t": "Des fleurs de février à octobre",
+   "how": "Plante en automne (ou sème au printemps) : les pollinisateurs ont besoin de fleurs toute la saison : saule marsault et noisetier en fin d'hiver, fruitiers et aubépine au printemps, sauge, thym, origan, bourrache, phacélie l'été, lierre en automne, dernière grande source de nectar de l'année.",
+   "m": [
+    9,
+    10,
+    11
+   ],
+   "rem": "10-01"
+  },
+  {
+   "id": "p-prairie",
+   "g": [
+    "pollin",
+    "oiseaux"
+   ],
+   "t": "Sème un coin de prairie fleurie locale",
+   "how": "Sur un sol plutôt pauvre, sème en automne (ou au printemps) un mélange de fleurs sauvages d'origine locale (label Végétal local en France, semences indigènes en Suisse). Fauche une ou deux fois par an, tard, en exportant l'herbe.",
+   "m": [
+    9,
+    10
+   ],
+   "rem": "09-15",
+   "need": {
+    "pelouse": [
+     "oui"
+    ],
+    "espace": [
+     "petit",
+     "moyen",
+     "grand"
+    ]
+   },
+   "links": [
+    [
+     "Le label Végétal local (OFB)",
+     "https://ofb.gouv.fr/vegetal-local"
+    ]
+   ]
+  },
+  {
+   "id": "p-potager",
+   "g": [
+    "pollin"
+   ],
+   "t": "Laisse fleurir quelques légumes",
+   "how": "Laisse monter en fleur un peu de radis, roquette, choux, poireaux, persil ou carottes, et sème entre les rangs soucis, bourrache ou phacélie. Les syrphes qui viennent butiner ont des larves grandes mangeuses de pucerons.",
+   "m": [
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "rem": "04-15",
+   "need": {
+    "potager": [
+     "oui"
+    ]
+   }
+  },
+  {
+   "id": "p-abris",
+   "g": [
+    "pollin"
+   ],
+   "t": "Offre des abris aux abeilles sauvages",
+   "how": "La plupart des abeilles sauvages nichent dans le sol : garde quelques coins de terre nue et ensoleillée. Pour les autres, des fagots de tiges creuses (bambou, sureau, ronce) et des bûches de feuillus percées de trous de 3 à 10 mm, à l'abri de la pluie, face au sud-est. Ces petits abris servent plus qu'un grand hôtel à insectes décoratif.",
+   "m": [
+    2,
+    3
+   ],
+   "rem": "02-15"
+  },
+  {
+   "id": "p-automne",
+   "g": [
+    "pollin",
+    "herisson",
+    "oiseaux"
+   ],
+   "t": "Ne coupe pas tout à l'automne",
+   "how": "Laisse les tiges sèches, les graines et quelques feuilles mortes jusqu'au printemps : des insectes y passent l'hiver et les oiseaux y trouvent des graines. Tu couperas en mars.",
+   "m": [
+    10,
+    11
+   ],
+   "rem": "10-10",
+   "need": {
+    "espace": [
+     "petit",
+     "moyen",
+     "grand"
+    ]
+   }
+  },
+  {
+   "id": "h-passages",
+   "g": [
+    "herisson"
+   ],
+   "once": true,
+   "t": "Ouvre des passages de 13 cm",
+   "how": "Un trou de 13 × 13 cm au bas des clôtures et des murets, et propose à tes voisins d'en faire autant : un hérisson parcourt plusieurs centaines de mètres à quelques kilomètres par nuit pour se nourrir.",
+   "m": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "need": {
+    "espace": [
+     "petit",
+     "moyen",
+     "grand"
+    ]
+   }
+  },
+  {
+   "id": "h-abri",
+   "g": [
+    "herisson"
+   ],
+   "t": "Prépare un abri pour l'hiver",
+   "how": "Un tas de feuilles et de branches dans un coin calme, ou un abri en bois sous une haie. Ensuite, ne le dérange plus de novembre à mars : il hiberne.",
+   "m": [
+    9,
+    10
+   ],
+   "rem": "09-25",
+   "need": {
+    "espace": [
+     "petit",
+     "moyen",
+     "grand"
+    ]
+   }
+  },
+  {
+   "id": "h-pieges",
+   "g": [
+    "herisson"
+   ],
+   "once": true,
+   "t": "Supprime les pièges",
+   "how": "Une planche ou une rampe dans les bassins et piscines pour qu'il puisse ressortir, les filets relevés, pas de robot-tondeuse la nuit, et regarde sous les tas de branches avant de les déplacer.",
+   "m": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "need": {
+    "espace": [
+     "petit",
+     "moyen",
+     "grand"
+    ]
+   }
+  },
+  {
+   "id": "h-secheresse",
+   "g": [
+    "herisson"
+   ],
+   "t": "En été sec, une soucoupe d'eau",
+   "how": "Une soucoupe d'eau au ras du sol. Jamais de lait, qu'il ne digère pas. Un hérisson dehors en plein jour est souvent en difficulté : appelle un centre de soins (onglet Aide).",
+   "m": [
+    6,
+    7,
+    8
+   ],
+   "rem": "07-01",
+   "need": {
+    "espace": [
+     "petit",
+     "moyen",
+     "grand"
+    ]
+   }
+  },
+  {
+   "id": "h-balcon",
+   "g": [
+    "herisson"
+   ],
+   "once": true,
+   "t": "Parle-en autour de toi",
+   "how": "Le hérisson a besoin de jardins au sol reliés entre eux. Sans jardin, tu peux aider ta copropriété ou ta commune à ouvrir des passages et laisser des coins sauvages.",
+   "m": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "need": {
+    "espace": [
+     "balcon"
+    ]
+   }
+  },
+  {
+   "id": "c-gite",
+   "g": [
+    "chauves"
+   ],
+   "t": "Pose un gîte à chauves-souris",
+   "how": "Un gîte plat en bois brut non traité, à 3 m de haut au moins, sur une façade ou un arbre bien ensoleillé, sans obstacle devant l'entrée. Sois patient : une installation peut prendre plusieurs années.",
+   "m": [
+    2,
+    3,
+    4
+   ],
+   "rem": "02-20"
+  },
+  {
+   "id": "c-combles",
+   "g": [
+    "chauves"
+   ],
+   "once": true,
+   "t": "Laisse un accès aux combles",
+   "how": "Une petite ouverture dans un comble, une grange ou un abri de jardin peut accueillir une colonie. Si des chauves-souris sont déjà là, évite les travaux de toiture de mai à août et demande conseil à un réseau chauves-souris (onglet Aide).",
+   "m": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "need": {
+    "bati": [
+     "oui"
+    ]
+   }
+  },
+  {
+   "id": "c-fleurs",
+   "g": [
+    "chauves"
+   ],
+   "t": "Des fleurs qui attirent les papillons de nuit",
+   "how": "Chèvrefeuille des bois, silène blanc, saponaire : leurs fleurs parfumées le soir attirent les papillons de nuit que les chauves-souris viendront chasser. Garde le jardin dans le noir.",
+   "m": [
+    3,
+    4
+   ],
+   "rem": "03-25"
+  },
+  {
+   "id": "haie-prepa",
+   "g": [
+    "haie"
+   ],
+   "t": "Prépare ta haie",
+   "how": "Choisis 5 à 8 essences locales, en mélangeant persistants ou marcescents (houx, troène, charme) et arbustes à fleurs et à baies. Plante en double rang en quinconce, un plant tous les 50 à 80 cm. Vérifie les distances avec la limite (voir Bon voisinage). Fiches détaillées des haies : à venir.",
+   "m": [
+    9,
+    10
+   ],
+   "rem": "09-25",
+   "need": {
+    "espace": [
+     "petit",
+     "moyen",
+     "grand"
+    ]
+   }
+  },
+  {
+   "id": "haie-planter",
+   "g": [
+    "haie"
+   ],
+   "t": "Plante pendant le repos de la végétation",
+   "how": "De novembre à mars, hors gel : des jeunes plants de 60 à 90 cm reprennent mieux que de grands sujets. Paille avec des feuilles ou du broyat et arrose la première année en cas de sécheresse.",
+   "m": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "rem": "11-25",
+   "need": {
+    "espace": [
+     "petit",
+     "moyen",
+     "grand"
+    ]
+   }
+  },
+  {
+   "id": "haie-remplacer",
+   "g": [
+    "haie",
+    "oiseaux"
+   ],
+   "t": "Remplace peu à peu thuyas et lauriers",
+   "how": "Thuyas et lauriers-cerises nourrissent très peu la faune, et le laurier-cerise est envahissant. En Suisse, sa vente est interdite depuis le 1er septembre 2024, mais les plants déjà en place n'ont pas à être arrachés. Remplace la haie par tronçons, en plantant les essences locales avant d'enlever les anciennes pour garder ton intimité.",
+   "m": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "rem": "11-20",
+   "need": {
+    "haie": [
+     "mono"
+    ],
+    "espace": [
+     "petit",
+     "moyen",
+     "grand"
+    ]
+   }
+  },
+  {
+   "id": "po-fermer",
+   "g": [
+    "poules"
+   ],
+   "t": "Ferme le poulailler chaque soir",
+   "how": "Renard et fouine chassent surtout la nuit. Une porte automatique qui se ferme au crépuscule évite les oublis. Ramasse aussi les œufs chaque jour.",
+   "m": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "need": {
+    "poules": [
+     "oui"
+    ]
+   },
+   "once": true
+  },
+  {
+   "id": "po-grillage",
+   "g": [
+    "poules"
+   ],
+   "once": true,
+   "t": "Grillage solide, petites mailles et enterré",
+   "how": "Sur le poulailler, des mailles de 13 mm au plus : belette et fouine passent par de petites ouvertures. Autour du parcours, enterre le grillage de 30 à 40 cm ou retourne-le vers l'extérieur au sol, contre le renard qui creuse.",
+   "m": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "need": {
+    "poules": [
+     "oui"
+    ]
+   }
+  },
+  {
+   "id": "po-nourriture",
+   "g": [
+    "poules"
+   ],
+   "once": true,
+   "t": "Rien à manger dehors la nuit",
+   "how": "Rentre la nourriture des poules le soir : elle attire rats, fouines et renards.",
+   "m": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "need": {
+    "poules": [
+     "oui"
+    ]
+   }
+  },
+  {
+   "id": "po-respect",
+   "g": [
+    "poules"
+   ],
+   "once": true,
+   "t": "Protéger plutôt que piéger",
+   "how": "Renards et fouines mangent aussi beaucoup de rongeurs. Mieux vaut protéger le poulailler : le piégeage et la destruction de ces animaux sont strictement encadrés par la loi.",
+   "m": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "need": {
+    "poules": [
+     "oui"
+    ]
+   }
+  },
+  {
+   "id": "m-eau",
+   "g": [
+    "moustiques"
+   ],
+   "t": "Vide les eaux stagnantes chaque semaine",
+   "how": "Soucoupes de pots, seaux, jouets, bâches, gouttières bouchées : le moustique tigre pond dans de toutes petites quantités d'eau, et quand il fait chaud une larve devient adulte en une semaine environ. Couvre les récupérateurs d'eau de pluie d'une moustiquaire.",
+   "m": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "rem": "05-01"
+  },
+  {
+   "id": "m-predateurs",
+   "g": [
+    "moustiques"
+   ],
+   "t": "Laisse travailler les prédateurs",
+   "how": "Une mare équilibrée, avec des plantes et sans poissons rouges, accueille libellules, tritons et autres insectes d'eau qui mangent les larves. Hirondelles, martinets et chauves-souris chassent aussi des moustiques, sans les faire disparaître à eux seuls.",
+   "m": [
+    3,
+    4,
+    5
+   ],
+   "rem": "03-15"
+  },
+  {
+   "id": "m-pieges",
+   "g": [
+    "moustiques"
+   ],
+   "once": true,
+   "t": "Oublie les insecticides et les pièges lumineux",
+   "how": "Les pièges électriques tuent surtout des papillons de nuit et d'autres insectes utiles. Contre les piqûres : moustiquaires, vêtements longs le soir et un ventilateur sur la terrasse, car les moustiques volent mal dans le vent.",
+   "m": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  }
+ ],
+ "plants": [
+  {
+   "fr": "Noisetier",
+   "sci": "Corylus avellana",
+   "type": "Arbuste",
+   "leaf": "Caduc",
+   "h": "3 à 6 m",
+   "fl": [
+    1,
+    2,
+    3
+   ],
+   "fruit": [
+    8,
+    9,
+    10
+   ],
+   "for": [
+    "pollin",
+    "oiseaux",
+    "haie"
+   ],
+   "note": "Pollen très tôt pour les abeilles, noisettes pour écureuils, geais et mulots."
+  },
+  {
+   "fr": "Saule marsault",
+   "sci": "Salix caprea",
+   "type": "Arbuste",
+   "leaf": "Caduc",
+   "h": "3 à 8 m",
+   "fl": [
+    2,
+    3,
+    4
+   ],
+   "for": [
+    "pollin",
+    "haie"
+   ],
+   "note": "Premier repas des bourdons et abeilles à la sortie de l'hiver."
+  },
+  {
+   "fr": "Cornouiller mâle",
+   "sci": "Cornus mas",
+   "type": "Arbuste",
+   "leaf": "Caduc",
+   "h": "3 à 6 m",
+   "fl": [
+    2,
+    3
+   ],
+   "fruit": [
+    8,
+    9
+   ],
+   "for": [
+    "pollin",
+    "oiseaux",
+    "haie"
+   ],
+   "note": "Fleurs jaunes avant les feuilles, fruits rouges appréciés des oiseaux."
+  },
+  {
+   "fr": "Prunellier",
+   "sci": "Prunus spinosa",
+   "type": "Arbuste épineux",
+   "leaf": "Caduc",
+   "h": "1 à 4 m",
+   "fl": [
+    3,
+    4
+   ],
+   "fruit": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "for": [
+    "pollin",
+    "oiseaux",
+    "haie"
+   ],
+   "note": "Floraison blanche précoce, abri épineux pour les nids. Drageonne beaucoup."
+  },
+  {
+   "fr": "Aubépine monogyne",
+   "sci": "Crataegus monogyna",
+   "type": "Arbuste épineux",
+   "leaf": "Caduc",
+   "h": "2 à 6 m",
+   "fl": [
+    4,
+    5
+   ],
+   "fruit": [
+    9,
+    10,
+    11,
+    12,
+    1
+   ],
+   "for": [
+    "pollin",
+    "oiseaux",
+    "haie"
+   ],
+   "note": "Une des meilleures essences pour la faune : fleurs, baies d'hiver et abri sûr. Supporte la taille."
+  },
+  {
+   "fr": "Amélanchier",
+   "sci": "Amelanchier ovalis",
+   "type": "Arbuste",
+   "leaf": "Caduc",
+   "h": "1 à 3 m",
+   "fl": [
+    4,
+    5
+   ],
+   "fruit": [
+    7,
+    8
+   ],
+   "for": [
+    "pollin",
+    "oiseaux",
+    "haie"
+   ],
+   "note": "Indigène des Alpes et du Jura, aime les sols secs ; fruits pour les oiseaux et pour toi."
+  },
+  {
+   "fr": "Érable champêtre",
+   "sci": "Acer campestre",
+   "type": "Arbre ou arbuste",
+   "leaf": "Caduc",
+   "h": "3 à 15 m",
+   "fl": [
+    4,
+    5
+   ],
+   "for": [
+    "pollin",
+    "haie"
+   ],
+   "note": "Supporte bien la taille en haie, fleurs mellifères au printemps."
+  },
+  {
+   "fr": "Charme",
+   "sci": "Carpinus betulus",
+   "type": "Arbre ou arbuste",
+   "leaf": "Marcescent",
+   "h": "Taillé à la hauteur voulue",
+   "fl": [
+    4,
+    5
+   ],
+   "for": [
+    "haie",
+    "oiseaux"
+   ],
+   "note": "Garde ses feuilles sèches en hiver : un brise-vue naturel toute l'année."
+  },
+  {
+   "fr": "Viorne lantane",
+   "sci": "Viburnum lantana",
+   "type": "Arbuste",
+   "leaf": "Caduc",
+   "h": "2 à 4 m",
+   "fl": [
+    4,
+    5,
+    6
+   ],
+   "fruit": [
+    8,
+    9,
+    10
+   ],
+   "for": [
+    "pollin",
+    "oiseaux",
+    "haie"
+   ],
+   "note": "Sols secs et calcaires ; baies rouges puis noires."
+  },
+  {
+   "fr": "Viorne obier",
+   "sci": "Viburnum opulus",
+   "type": "Arbuste",
+   "leaf": "Caduc",
+   "h": "2 à 4 m",
+   "fl": [
+    5,
+    6
+   ],
+   "fruit": [
+    9,
+    10,
+    11,
+    12,
+    1,
+    2
+   ],
+   "for": [
+    "pollin",
+    "oiseaux",
+    "haie"
+   ],
+   "note": "Sols frais ; baies rouges qui restent tard en hiver.",
+   "tox": "Baies toxiques crues pour l'humain."
+  },
+  {
+   "fr": "Cornouiller sanguin",
+   "sci": "Cornus sanguinea",
+   "type": "Arbuste",
+   "leaf": "Caduc",
+   "h": "2 à 4 m",
+   "fl": [
+    5,
+    6
+   ],
+   "fruit": [
+    9,
+    10
+   ],
+   "for": [
+    "pollin",
+    "oiseaux",
+    "haie"
+   ],
+   "note": "Baies noires pour les oiseaux, rameaux rouges en hiver. Drageonne."
+  },
+  {
+   "fr": "Sureau noir",
+   "sci": "Sambucus nigra",
+   "type": "Arbuste",
+   "leaf": "Caduc",
+   "h": "3 à 7 m",
+   "fl": [
+    5,
+    6
+   ],
+   "fruit": [
+    8,
+    9
+   ],
+   "for": [
+    "pollin",
+    "oiseaux",
+    "haie"
+   ],
+   "note": "Croissance rapide ; ses baies font partie des préférées des oiseaux.",
+   "tox": "Baies crues et feuilles toxiques pour l'humain."
+  },
+  {
+   "fr": "Églantier",
+   "sci": "Rosa canina",
+   "type": "Arbuste épineux",
+   "leaf": "Caduc",
+   "h": "1 à 3 m",
+   "fl": [
+    5,
+    6
+   ],
+   "fruit": [
+    10,
+    11,
+    12,
+    1,
+    2
+   ],
+   "for": [
+    "pollin",
+    "oiseaux",
+    "haie"
+   ],
+   "note": "Cynorhodons consommés tout l'hiver."
+  },
+  {
+   "fr": "Troène commun",
+   "sci": "Ligustrum vulgare",
+   "type": "Arbuste",
+   "leaf": "Semi-persistant",
+   "h": "2 à 4 m",
+   "fl": [
+    6,
+    7
+   ],
+   "fruit": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "for": [
+    "pollin",
+    "oiseaux",
+    "haie"
+   ],
+   "note": "Fleurs très visitées, garde une partie de ses feuilles l'hiver.",
+   "tox": "Baies toxiques pour l'humain."
+  },
+  {
+   "fr": "Houx",
+   "sci": "Ilex aquifolium",
+   "type": "Arbuste",
+   "leaf": "Persistant",
+   "h": "2 à 10 m",
+   "fl": [
+    5,
+    6
+   ],
+   "fruit": [
+    11,
+    12,
+    1,
+    2
+   ],
+   "for": [
+    "oiseaux",
+    "haie"
+   ],
+   "note": "Abri persistant en hiver ; baies seulement sur les pieds femelles.",
+   "tox": "Baies toxiques pour l'humain."
+  },
+  {
+   "fr": "Bourdaine",
+   "sci": "Frangula alnus",
+   "type": "Arbuste",
+   "leaf": "Caduc",
+   "h": "2 à 5 m",
+   "fl": [
+    5,
+    6,
+    7,
+    8
+   ],
+   "fruit": [
+    8,
+    9,
+    10
+   ],
+   "for": [
+    "pollin",
+    "oiseaux",
+    "haie"
+   ],
+   "note": "Fleurit très longtemps ; plante-hôte du papillon citron. Sols frais."
+  },
+  {
+   "fr": "Lierre",
+   "sci": "Hedera helix",
+   "type": "Grimpante",
+   "leaf": "Persistant",
+   "h": "Grimpe sur murs et arbres",
+   "fl": [
+    9,
+    10,
+    11
+   ],
+   "fruit": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "for": [
+    "pollin",
+    "oiseaux",
+    "chauves",
+    "haie"
+   ],
+   "note": "Nectar en automne, baies en fin d'hiver, abri pour nids et insectes.",
+   "tox": "Baies toxiques pour l'humain."
+  },
+  {
+   "fr": "Chèvrefeuille des bois",
+   "sci": "Lonicera periclymenum",
+   "type": "Grimpante",
+   "leaf": "Caduc",
+   "h": "Grimpe jusqu'à 6 m",
+   "fl": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "fruit": [
+    8,
+    9,
+    10
+   ],
+   "for": [
+    "pollin",
+    "chauves",
+    "oiseaux"
+   ],
+   "note": "Parfum du soir pour les papillons de nuit, que chassent les chauves-souris."
+  }
+ ],
+ "neighbours": {
+  "t": "Bon voisinage",
+  "p": [
+   "En France, sauf règle locale (renseigne-toi en mairie), une plantation qui dépasse 2 m de haut doit être à au moins 2 m de la limite de propriété, et une plantation plus basse à au moins 50 cm. La distance se mesure depuis le centre du tronc.",
+   "En Suisse, les distances dépendent du canton : renseigne-toi auprès de ta commune avant de planter près d'une limite.",
+   "Les branches qui dépassent chez le voisin restent à ta charge : une haie libre bien placée demande moins de taille qu'une haie serrée contre la clôture.",
+   "Hors de chez toi, toujours l'accord du propriétaire ou de la commune avant d'installer un nichoir, un abri ou de planter."
+  ]
+ },
+ "buy": "Achète des plants d'origine locale : label Végétal local en France, pépinières de plantes indigènes en Suisse. Ils sont adaptés au climat et à la faune d'ici."
+}
