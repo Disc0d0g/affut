@@ -1,0 +1,647 @@
+{
+ "_info": "Contenu Affût : quiz de niveau, balades en famille, contacts utiles, outils, espèces exotiques envahissantes. Première sélection du 29/11/2026, sources citées par entrée.",
+ "quiz": {
+  "intro": "10 photos, de la plus facile à la plus coriace. Pas de piège, enfin presque. Ton résultat sert à adapter les fiches à ton niveau.",
+  "q": [
+   {
+    "sci": "Vulpes vulpes",
+    "file": "Portrait_of_a_red_fox_in_Rautas_fjällurskog_(4×3).jpg",
+    "o": [
+     "Renard roux",
+     "Cheval",
+     "Chauve-souris",
+     "Poisson rouge"
+    ],
+    "ok": "Bien vu ! Le cheval était tentant, on sait.",
+    "ko": "C'est un renard roux. On t'avait pourtant tendu la perche."
+   },
+   {
+    "sci": "Sciurus vulgaris",
+    "file": "Eichhörnchen_Düsseldorf_Hofgarten_edit.jpg",
+    "o": [
+     "Écureuil roux",
+     "Ornithorynque",
+     "Dauphin",
+     "Pigeon"
+    ],
+    "ok": "Évidemment. L'ornithorynque était là pour la déco.",
+    "ko": "Écureuil roux ! Le dauphin grimpe rarement aux arbres."
+   },
+   {
+    "sci": "Erithacus rubecula",
+    "file": "030_European_robin_in_the_Camargue_Photo_by_Giles_Laurent.jpg",
+    "o": [
+     "Rougegorge familier",
+     "Autruche",
+     "Manchot empereur",
+     "Moustique"
+    ],
+    "ok": "Le rougegorge, le plus curieux des jardiniers.",
+    "ko": "Rougegorge familier, celui qui te suit quand tu bêches."
+   },
+   {
+    "sci": "Ardea cinerea",
+    "file": "Ardea_cinerea_2013-09-16_2.jpg",
+    "o": [
+     "Héron cendré",
+     "Cigogne blanche",
+     "Flamant rose",
+     "Cygne tuberculé"
+    ],
+    "ok": "Héron cendré, la patience faite oiseau.",
+    "ko": "Héron cendré : gris, long cou, immobile au bord de l'eau. La cigogne est blanche et noire."
+   },
+   {
+    "sci": "Capreolus capreolus",
+    "file": "Rehbock_Bruchtorf_(cropped).JPG",
+    "o": [
+     "Chevreuil",
+     "Cerf élaphe",
+     "Chamois",
+     "Daim"
+    ],
+    "ok": "Chevreuil, un brocard même : bois courts, museau noir.",
+    "ko": "Chevreuil (un mâle, le brocard). Le cerf est bien plus grand et ses bois bien plus longs."
+   },
+   {
+    "sci": "Buteo buteo",
+    "file": "Common_Buzzard_by_caroline_legg_(cropped).jpg",
+    "o": [
+     "Buse variable",
+     "Aigle royal",
+     "Milan noir",
+     "Faucon crécerelle"
+    ],
+    "ok": "Buse variable, la reine des piquets de clôture.",
+    "ko": "Buse variable. Sur un piquet au bord de la route, c'est presque toujours elle, pas un aigle."
+   },
+   {
+    "sci": "Mergus merganser",
+    "file": "MERGANSER,_COMMON_(10-28-07)_san_sim_-03_(1626164148).jpg",
+    "o": [
+     "Harle bièvre",
+     "Harle huppé",
+     "Grèbe huppé",
+     "Canard colvert"
+    ],
+    "ok": "Harle bièvre femelle : la limite nette entre le cou roux et la poitrine blanche ne trompe pas.",
+    "ko": "Harle bièvre femelle. Le harle huppé a un roux qui se fond dans la poitrine, sans limite nette."
+   },
+   {
+    "sci": "Phylloscopus collybita",
+    "file": "Chiffchaff_-_Phylloscopus_collybita.jpg",
+    "o": [
+     "Pouillot véloce",
+     "Pouillot fitis",
+     "Fauvette des jardins",
+     "Rousserolle effarvatte"
+    ],
+    "ok": "Pouillot véloce : pattes sombres, sourcil discret. Tu as l'œil.",
+    "ko": "Pouillot véloce. Le fitis a les pattes claires et un sourcil plus marqué. Au printemps, le chant tranche : « tchif tchaf »."
+   },
+   {
+    "sci": "Anthus pratensis",
+    "file": "Meadow_pipit_(Anthus_pratensis)_Oppdal.jpg",
+    "o": [
+     "Pipit farlouse",
+     "Pipit des arbres",
+     "Pipit spioncelle",
+     "Alouette des champs"
+    ],
+    "ok": "Pipit farlouse ! Peu de gens le sortent sur photo.",
+    "ko": "Pipit farlouse. Le pipit des arbres a une poitrine plus chaude et des flancs finement striés. Celle-là, on la rate tous."
+   },
+   {
+    "sci": "Larus michahellis",
+    "file": "Larus_michahellis_familier.jpg",
+    "o": [
+     "Goéland leucophée",
+     "Goéland argenté",
+     "Goéland brun",
+     "Goéland pontique"
+    ],
+    "ok": "Goéland leucophée : pattes jaunes, manteau gris moyen. Respect.",
+    "ko": "Goéland leucophée : regarde les pattes, elles sont jaunes. L'argenté les a roses, le brun a le dos bien plus sombre."
+   }
+  ],
+  "levels": [
+   {
+    "min": 0,
+    "k": "deb",
+    "t": "Promeneur curieux",
+    "d": "Tu démarres, et c'est le meilleur moment : tout est nouveau. Les fiches te proposeront Merlin, iNaturalist ou Seek pour confirmer une identification."
+   },
+   {
+    "min": 5,
+    "k": "int",
+    "t": "Œil attentif",
+    "d": "Les espèces communes n'ont plus de secret. Les fiches te guideront sur les confusions classiques et les outils d'identification restent à portée de main."
+   },
+   {
+    "min": 7,
+    "k": "conf",
+    "t": "Naturaliste",
+    "d": "Tu sais regarder les détails. Les raretés et les bilans de zones sont faits pour toi."
+   },
+   {
+    "min": 9,
+    "k": "exp",
+    "t": "Expert de terrain",
+    "d": "Pattes jaunes, sourcil discret… rien ne t'échappe. Pense à partager tes observations : elles comptent pour les suivis."
+   }
+  ]
+ },
+ "trails": [
+  {
+   "id": "tr-lynx",
+   "t": "Le parcours du Lynx",
+   "place": "Crozet (Ain), parking de la télécabine du Fierney",
+   "lat": 46.28285,
+   "lng": 6.00621,
+   "dist": "3,7 km en boucle",
+   "dur": "1 h 30",
+   "level": "Très facile, +186 m",
+   "stroller": false,
+   "wheel": false,
+   "dogs": "Chiens autorisés",
+   "what": "Une boucle en forêt ponctuée de panneaux sur le lynx boréal, le plus grand félin sauvage d'Europe. Le lynx est très discret : tu verras surtout ses histoires, rarement l'animal.",
+   "tips": "Le sentier longe des pistes de VTT de descente : garde les enfants près de toi. Ouvert toute l'année, selon l'enneigement.",
+   "org": "Office de tourisme du Pays de Gex",
+   "url": "https://www.paysdegex-montsjura.com/?p=23634"
+  },
+  {
+   "id": "tr-etournel",
+   "t": "Marais de l'Étournel",
+   "place": "Pougny (Ain), parking du marais, près du pont Carnot",
+   "lat": 46.12856,
+   "lng": 5.95735,
+   "dist": "Sentier pédagogique de 500 m",
+   "dur": "30 min à 1 h",
+   "level": "Très facile, plat",
+   "stroller": true,
+   "wheel": true,
+   "dogs": "Chiens en laisse",
+   "what": "Zone humide de près de 200 ha entre Jura et Rhône : étangs, roselières, observatoire et stations d'interprétation. Halte migratoire importante, surtout pour les rapaces en automne.",
+   "tips": "Sentier accessible à tous, y compris aux personnes malvoyantes. En automne, combine avec le suivi de la migration au Défilé de l'Écluse, tout proche.",
+   "rules": "Baignade interdite, berges du Rhône et roselières interdites d'accès, pas de feu ni de bruit. Du 15 septembre au 15 novembre, site fermé de 18 h à 8 h (brame du cerf).",
+   "org": "Espace naturel sensible du département de l'Ain, PNR du Haut-Jura",
+   "url": "https://www.ain-tourisme.com/en/offers/marais-de-letournel-ens-de-lain-pougny-en-5410951/"
+  },
+  {
+   "id": "tr-boutdulac",
+   "t": "Réserve naturelle du Bout du Lac d'Annecy",
+   "place": "Doussard, parking de la réserve (route de la Vieille Église)",
+   "lat": 45.78495,
+   "lng": 6.22714,
+   "dist": "1,6 km accessibles, environ 4 km avec la tour de Beauvivier",
+   "dur": "1 h 30",
+   "level": "Très facile, plat",
+   "stroller": true,
+   "wheel": true,
+   "dogs": "Ni chiens ni vélos dans la réserve",
+   "what": "Sentier sur pilotis à travers forêt alluviale, prairie humide et roselière, point d'observation du castor et tour médiévale de Beauvivier devenue observatoire. Un audioguide accompagne la balade.",
+   "tips": "Prends des jumelles pour les canards hivernants et le harle bièvre. L'été, navette gratuite depuis Annecy et Doussard.",
+   "org": "Asters-CEN74 et les Amis de la réserve",
+   "url": "https://hautesavoiemontblanc-tourisme.com/offres/sentier-pedestre-de-la-reserve-naturelle-du-bout-du-lac-dannecy-doussard-fr-5866820/"
+  },
+  {
+   "id": "tr-dranse",
+   "t": "Réserve naturelle du Delta de la Dranse",
+   "place": "Thonon-les-Bains, parking de la réserve, avenue de Saint-Disdille",
+   "lat": 46.40004,
+   "lng": 6.50591,
+   "dur": "1 h environ",
+   "level": "Facile",
+   "dogs": "Chiens interdits",
+   "what": "La plus petite réserve naturelle de Haute-Savoie : l'étang de Saint-Disdille et ses îles, avec un observatoire, puis l'embouchure de la Dranse où l'on voit hérons, harles bièvres, chevaliers guignettes et petits gravelots.",
+   "tips": "Visites guidées pour les familles en saison, sur inscription à l'Office de tourisme de Thonon (04 50 71 55 55).",
+   "rules": "Accès réglementé : reste sur le sentier et suis les panneaux.",
+   "org": "Asters-CEN74",
+   "url": "https://www.haute-savoie-tourisme.org/nature/lacs/128327-reserve-naturelle-du-delta-de-la-dranse"
+  },
+  {
+   "id": "tr-bise",
+   "t": "Pointe à la Bise",
+   "place": "Collonge-Bellerive (GE), chemin de la Réserve",
+   "lat": 46.24414,
+   "lng": 6.19372,
+   "dur": "1 h et plus",
+   "level": "Très facile",
+   "what": "Un des rares rivages naturels du Petit-Lac : roselière, tour d'observation, sentier didactique et centre nature avec des animations pour les enfants.",
+   "tips": "Bus E, arrêt La Bise, ou parking à côté de la cabane Pro Natura.",
+   "open": "Centre nature : d'avril à octobre, mercredi, samedi, dimanche et fériés de 10 h à 18 h ; de novembre à mars, le dimanche de 10 h à 16 h. Entrée libre.",
+   "tel": "+41 22 752 53 59",
+   "org": "Pro Natura Genève",
+   "url": "https://www.geneve.com/fr/attractions/detail/centre-nature-de-la-pointe-a-la-bise-pro-natura"
+  },
+  {
+   "id": "tr-moulin",
+   "t": "Réserve naturelle du Moulin-de-Vert",
+   "place": "Cartigny (GE), arrêt Cartigny-Moulin-de-Vert",
+   "lat": 46.175,
+   "lng": 6.02216,
+   "dist": "Boucles de 4 à 6,5 km",
+   "dur": "1 h à 1 h 45",
+   "level": "Facile",
+   "dogs": "Ni chiens ni vélos dans la réserve",
+   "what": "Ancien méandre du Rhône avec étangs, forêts et prairies : le site le plus riche en espèces du canton de Genève. Castors, oiseaux d'eau, grenouilles et même des tortues.",
+   "tips": "Combine avec les Teppes de Verbois, de l'autre côté du barrage, pour une demi-journée."
+  },
+  {
+   "id": "tr-grangettes",
+   "t": "Réserve naturelle des Grangettes",
+   "place": "Noville (VD), route des Saviez, près du camping",
+   "lat": 46.38626,
+   "lng": 6.90423,
+   "dist": "Boucle d'environ 2 à 3 km jusqu'à la tour",
+   "dur": "1 h",
+   "level": "Facile, plat",
+   "what": "Le delta du Rhône au bout du Léman : roselières, forêts alluviales, tour d'observation de 10 m et observatoire. Zone d'importance internationale pour les oiseaux d'eau.",
+   "tips": "Visites guidées gratuites de Pro Natura Vaud d'avril à octobre, sans inscription, et animations pour les familles en été. Grand parking gratuit près du camping.",
+   "org": "Pro Natura Vaud",
+   "url": "https://www.vaud.ch/en/tourism/activites/the-grangettes-nature-reserve"
+  },
+  {
+   "id": "tr-mategnin",
+   "t": "Sentier nature des marais de Mategnin",
+   "place": "Meyrin (GE), marais des Crêts",
+   "lat": 46.24384,
+   "lng": 6.0782,
+   "dur": "45 min",
+   "level": "Très facile",
+   "what": "Une des premières réserves du canton de Genève : passerelle, observatoire et panneaux didactiques au cœur du marais.",
+   "org": "Pro Natura Genève",
+   "url": "https://www.ge.ch/document/14433/annexe/3"
+  },
+  {
+   "id": "tr-allondon",
+   "t": "Centre nature du Vallon de l'Allondon",
+   "place": "Dardagny (GE), domaine des Granges-Malval, route de l'Allondon 150",
+   "lat": 46.21604,
+   "lng": 5.99576,
+   "dur": "1 h à la demi-journée",
+   "level": "Facile",
+   "what": "Balade le long de l'Allondon, rivière restée sauvage, et centre nature Pro Natura avec des activités pour tous.",
+   "open": "Centre ouvert de mars à novembre, mercredi, samedi, dimanche et fériés de 10 h à 18 h. Balade possible toute l'année.",
+   "org": "Pro Natura Genève",
+   "url": "https://www.ge.ch/document/14433/annexe/0"
+  }
+ ],
+ "help": {
+  "title": "Un animal sauvage en détresse ?",
+  "steps": [
+   "Observe d'abord de loin. Un jeune seul n'est pas forcément abandonné : faons, levrauts et oisillons sortis du nid sont souvent nourris par leurs parents. N'interviens que s'il est blessé ou en danger immédiat.",
+   "Appelle avant de toucher. Le centre de soins ou les gardes te diront s'il faut agir et comment.",
+   "Si on te demande de le transporter : un carton aéré avec du papier, dans une pièce sombre, calme et tempérée. Ne lui donne ni à manger ni à boire, jamais de médicament.",
+   "Ne le garde pas chez toi. En France, seuls les centres de soins sont habilités à héberger et soigner un animal sauvage ; le transport rapide vers un centre est toléré. En Suisse, adresse-toi aux stations de soins ou aux gardes-faune.",
+   "Chauves-souris : ne les touche jamais à mains nues, appelle directement un centre ou un réseau chauves-souris.",
+   "Collision ou animal qui gêne la circulation : préviens la police ou la gendarmerie (117 en Suisse, 17 en France)."
+  ]
+ },
+ "contacts": [
+  {
+   "id": "c-ge-gardes",
+   "t": "Gardes de l'environnement (Genève)",
+   "kind": "Urgence faune",
+   "what": "Animal sauvage blessé, en danger ou accidenté dans le canton de Genève (pour un oiseau blessé, appelle directement le COR).",
+   "tel": "022 388 55 00",
+   "tel2": "117",
+   "hours": "022 388 55 00 en journée, 117 24 h/24",
+   "lat": 46.2018,
+   "lng": 6.1466,
+   "area": [
+    [
+     46.12,
+     5.95
+    ],
+    [
+     46.37,
+     6.32
+    ]
+   ],
+   "url": "https://www.ge.ch/cohabiter-faune-sauvage/animal-mort-detresse",
+   "country": "CH"
+  },
+  {
+   "id": "c-cor",
+   "t": "Centre ornithologique de réadaptation (COR)",
+   "kind": "Station de soins oiseaux",
+   "what": "Oiseaux sauvages blessés, malades ou tombés du nid, Genève et alentours.",
+   "tel": "079 624 33 07",
+   "hours": "Tous les jours de 8 h à 18 h",
+   "addr": "Chemin des Chênes 47, 1294 Genthod",
+   "lat": 46.26355,
+   "lng": 6.14504,
+   "url": "https://www.cor-ge.ch"
+  },
+  {
+   "id": "c-vauxlierre",
+   "t": "Centre de soins de la Vaux-Lierre",
+   "kind": "Station de soins oiseaux",
+   "what": "Oiseaux sauvages blessés, malades ou orphelins, canton de Vaud.",
+   "tel": "021 808 74 95",
+   "hours": "Tous les jours de 8 h à 19 h",
+   "addr": "Chemin de la Vaux 17, 1163 Etoy",
+   "lat": 46.48566,
+   "lng": 6.41023,
+   "url": "https://www.vaux-lierre.ch"
+  },
+  {
+   "id": "c-garenne",
+   "t": "La Garenne, centre de soins",
+   "kind": "Centre de soins faune sauvage",
+   "what": "Faune sauvage en détresse, région de Nyon et Jura vaudois.",
+   "tel": "022 366 11 14",
+   "addr": "Route du Bois Laurent, 1261 Le Vaud",
+   "lat": 46.47955,
+   "lng": 6.24734,
+   "url": "https://www.lagarenne.ch"
+  },
+  {
+   "id": "c-ritaroux",
+   "t": "Station de soins Rita Roux (Fribourg)",
+   "kind": "Centre de soins faune sauvage",
+   "what": "Faune sauvage du canton de Fribourg. Appel obligatoire avant tout dépôt.",
+   "tel": "+41 26 305 89 00",
+   "addr": "Musée d'histoire naturelle, Fribourg",
+   "lat": 46.79315,
+   "lng": 7.15714,
+   "url": "https://www.fr.ch/mhnf/culture-et-tourisme/musees/station-de-soins-rita-roux-pour-la-faune-sauvage"
+  },
+  {
+   "id": "c-tetras",
+   "t": "Le Tétras Libre",
+   "kind": "Centre de soins faune sauvage",
+   "what": "Animaux sauvages blessés, malades ou affaiblis de Savoie, Haute-Savoie et d'une partie de l'Ain. Centre situé près de Chambéry ; le numéro SOS est sur la carte du Réseau des centres de soins.",
+   "lat": 45.5646,
+   "lng": 5.9178,
+   "country": "FR",
+   "url": "https://www.reseau-soins-faune-sauvage.com/faune-sauvage-en-detresse/jai-trouve-un-animal-en-detresse/trouver-un-centre-pres-de-chez-moi/",
+   "url2": "https://www.helloasso.com/associations/centre-de-sauvegarde-de-la-faune-sauvage-des-pays-de-savoie"
+  },
+  {
+   "id": "c-reseau",
+   "t": "Trouver un centre de soins en France",
+   "kind": "Carte nationale",
+   "what": "Carte interactive du Réseau des centres de soins faune sauvage.",
+   "country": "FR",
+   "url": "https://www.reseau-soins-faune-sauvage.com/faune-sauvage-en-detresse/jai-trouve-un-animal-en-detresse/trouver-un-centre-pres-de-chez-moi/"
+  },
+  {
+   "id": "c-sfepm",
+   "t": "SOS Chauves-souris (France)",
+   "kind": "Chauves-souris",
+   "what": "Réseau de la SFEPM pour une chauve-souris trouvée ou installée chez toi.",
+   "country": "FR",
+   "url": "https://www.sfepm.org/sos-chauves-souris.html"
+  },
+  {
+   "id": "c-ge-cco",
+   "t": "Chauves-souris à Genève (CCO-Genève)",
+   "kind": "Chauves-souris",
+   "what": "Centre de coordination ouest pour l'étude et la protection des chauves-souris, conseils et prise en charge.",
+   "lat": 46.2018,
+   "lng": 6.1466,
+   "area": [
+    [
+     46.12,
+     5.95
+    ],
+    [
+     46.37,
+     6.32
+    ]
+   ],
+   "url": "https://www.ge.ch/cohabiter-faune-sauvage/animal-mort-detresse",
+   "country": "CH"
+  }
+ ],
+ "tools": {
+  "identify": [
+   {
+    "t": "Merlin Bird ID",
+    "d": "Oiseaux, par le chant, la photo ou quelques questions. Gratuit.",
+    "url": "https://merlin.allaboutbirds.org/"
+   },
+   {
+    "t": "iNaturalist",
+    "d": "Toutes les espèces, avec une communauté qui vérifie tes observations.",
+    "url": "https://www.inaturalist.org/"
+   },
+   {
+    "t": "Seek",
+    "d": "La version famille d'iNaturalist, sans compte, avec des défis.",
+    "url": "https://www.inaturalist.org/pages/seek_app"
+   },
+   {
+    "t": "Guides de La Salamandre",
+    "d": "Guides papier et magazines nature pour petits et grands.",
+    "url": "https://www.salamandre.org/"
+   }
+  ],
+  "report": [
+   {
+    "t": "Faune-France",
+    "d": "Saisir tes observations naturalistes en France.",
+    "url": "https://www.faune-france.org/",
+    "country": "FR"
+   },
+   {
+    "t": "ornitho.ch",
+    "d": "Saisir tes observations en Suisse.",
+    "url": "https://www.ornitho.ch/",
+    "country": "CH"
+   },
+   {
+    "t": "INPN Espèces",
+    "d": "Appli nationale pour signaler une espèce, y compris une espèce exotique envahissante.",
+    "url": "https://inpn.mnhn.fr/informations/inpn-especes",
+    "country": "FR"
+   },
+   {
+    "t": "info fauna (Webfauna)",
+    "d": "Signaler une espèce animale en Suisse, dont les écrevisses et autres exotiques.",
+    "url": "https://www.infofauna.ch/",
+    "country": "CH"
+   },
+   {
+    "t": "frelonasiatique.ch",
+    "d": "Plateforme suisse pour signaler un nid de frelon asiatique.",
+    "url": "https://www.frelonasiatique.ch/",
+    "country": "CH"
+   },
+   {
+    "t": "Sentinelles de la nature",
+    "d": "Signaler une atteinte à l'environnement (décharge, pollution, destruction) ou une initiative positive, réseau France Nature Environnement.",
+    "url": "https://sentinellesdelanature.fr/",
+    "country": "FR"
+   }
+  ]
+ },
+ "invasive": {
+  "Trachemys scripta": {
+   "k": [
+    2443002
+   ],
+   "fr": "Tortue de Floride",
+   "g": "Reptile",
+   "w": "Ancien animal de compagnie très vendu, relâchée dans les étangs. Elle s'installe sur les lieux de ponte de la cistude d'Europe, notre tortue locale, qui peine depuis à se reproduire. Son importation et sa vente sont interdites dans l'Union européenne.",
+   "c": "Ne la nourris pas et ne la déplace pas. Si tu en as une chez toi, ne la relâche jamais : un refuge ou la SPA peut la prendre en charge."
+  },
+  "Myocastor coypus": {
+   "k": [
+    4264680
+   ],
+   "fr": "Ragondin",
+   "g": "Mammifère",
+   "w": "Venu d'Amérique du Sud pour sa fourrure, il creuse les berges et broute la végétation aquatique, ce qui fragilise roselières et digues.",
+   "c": "Ne le nourris pas : le pain le rend familier et concentre les animaux. Garde tes distances, il peut mordre."
+  },
+  "Procyon lotor": {
+   "k": [
+    5218786
+   ],
+   "fr": "Raton laveur",
+   "g": "Mammifère",
+   "w": "Échappé ou relâché de captivité, il pille les nids et concurrence la faune locale.",
+   "c": "Ne le nourris jamais et ne laisse pas de nourriture dehors. N'essaie pas de l'attraper."
+  },
+  "Ondatra zibethicus": {
+   "k": [
+    5219858
+   ],
+   "fr": "Rat musqué",
+   "g": "Mammifère",
+   "w": "Venu d'Amérique du Nord, il creuse terriers et galeries dans les berges et les digues.",
+   "c": "Observe-le sans le nourrir."
+  },
+  "Nyctereutes procyonoides": {
+   "k": [
+    2434552
+   ],
+   "fr": "Chien viverrin",
+   "g": "Mammifère",
+   "w": "Originaire d'Asie de l'Est, il progresse vers l'ouest de l'Europe et chasse oiseaux nichant au sol et amphibiens.",
+   "c": "Encore rare ici : une photo et un signalement sont précieux pour suivre sa progression."
+  },
+  "Mustela vison": {
+   "k": [
+    5218823,
+    2433652
+   ],
+   "fr": "Vison d'Amérique",
+   "g": "Mammifère",
+   "w": "Échappé des élevages à fourrure, il concurrence le vison d'Europe et chasse oiseaux d'eau et amphibiens.",
+   "c": "Signale-le avec une photo : on le confond souvent avec le putois ou la loutre."
+  },
+  "Tamias sibiricus": {
+   "k": [
+    2437450
+   ],
+   "fr": "Tamia de Sibérie",
+   "g": "Mammifère",
+   "w": "Ancien animal de compagnie relâché, il concurrence les petits rongeurs locaux et peut entretenir des tiques porteuses de la maladie de Lyme.",
+   "c": "Ne le nourris pas et ne relâche jamais un animal de compagnie."
+  },
+  "Branta canadensis": {
+   "k": [
+    5232437
+   ],
+   "fr": "Bernache du Canada",
+   "g": "Oiseau",
+   "w": "Introduite comme oiseau d'ornement, elle se reproduit vite, piétine et enrichit les berges et peut gêner d'autres oiseaux d'eau.",
+   "c": "Ne la nourris pas : le pain lui fait du mal et favorise les grosses concentrations."
+  },
+  "Alopochen aegyptiaca": {
+   "k": [
+    2498252
+   ],
+   "fr": "Ouette d'Égypte",
+   "g": "Oiseau",
+   "w": "Échappée de parcs, elle est très territoriale et chasse d'autres oiseaux de leurs sites de nidification.",
+   "c": "Ne la nourris pas et signale les couples nicheurs."
+  },
+  "Psittacula krameri": {
+   "k": [
+    2479226
+   ],
+   "fr": "Perruche à collier",
+   "g": "Oiseau",
+   "w": "Issue d'oiseaux échappés, elle occupe les cavités d'arbres convoitées par pics, sittelles, chouettes et chauves-souris.",
+   "c": "Évite de la nourrir aux mangeoires et signale les colonies."
+  },
+  "Oxyura jamaicensis": {
+   "k": [
+    2498305
+   ],
+   "fr": "Érismature rousse",
+   "g": "Oiseau",
+   "w": "Canard américain qui s'hybride avec l'érismature à tête blanche, menacée en Europe.",
+   "c": "Signale-la : chaque observation est suivie."
+  },
+  "Threskiornis aethiopicus": {
+   "k": [
+    2480764
+   ],
+   "fr": "Ibis sacré",
+   "g": "Oiseau",
+   "w": "Échappé de parcs, il mange œufs et poussins dans les colonies d'oiseaux d'eau.",
+   "c": "Signale-le avec une photo."
+  },
+  "Lithobates catesbeianus": {
+   "k": [
+    2427091
+   ],
+   "fr": "Grenouille taureau",
+   "g": "Amphibien",
+   "w": "Très grosse grenouille américaine qui avale tout ce qui passe, y compris d'autres amphibiens, et transporte des maladies qui les déciment.",
+   "c": "Ne déplace jamais têtards ni grenouilles d'une mare à l'autre. Signale-la avec une photo."
+  },
+  "Vespa velutina": {
+   "k": [
+    1311477
+   ],
+   "fr": "Frelon asiatique",
+   "g": "Insecte",
+   "w": "Arrivé en France en 2004 dans des poteries venues de Chine, il chasse les abeilles domestiques et d'autres insectes.",
+   "c": "Ne t'approche pas d'un nid et ne tente pas de le détruire toi-même, c'est dangereux. Signale-le : en Suisse sur frelonasiatique.ch, en France à ta mairie ou à la FREDON de ta région."
+  },
+  "Pacifastacus leniusculus": {
+   "k": [
+    2226990
+   ],
+   "fr": "Écrevisse signal",
+   "g": "Crustacé",
+   "w": "Écrevisse américaine porteuse de la peste de l'écrevisse, mortelle pour l'écrevisse à pattes blanches, notre espèce locale.",
+   "c": "Ne transporte jamais d'écrevisses vivantes d'un cours d'eau à l'autre ; nettoie et sèche bottes et matériel entre deux rivières."
+  },
+  "Faxonius limosus": {
+   "k": [
+    8909595
+   ],
+   "fr": "Écrevisse américaine",
+   "g": "Crustacé",
+   "w": "Elle porte la peste de l'écrevisse et concurrence les écrevisses locales.",
+   "c": "Ne la déplace jamais ; nettoie et sèche ton matériel entre deux plans d'eau."
+  },
+  "Procambarus clarkii": {
+   "k": [
+    2227300
+   ],
+   "fr": "Écrevisse de Louisiane",
+   "g": "Crustacé",
+   "w": "Très résistante, elle creuse les berges, dévore la végétation aquatique et porte la peste de l'écrevisse.",
+   "c": "Ne la déplace jamais et signale-la."
+  },
+  "Dreissena bugensis": {
+   "k": [
+    2287073,
+    4371623
+   ],
+   "fr": "Moule quagga",
+   "g": "Mollusque",
+   "w": "Arrivée récemment dans les lacs suisses et le Léman, elle tapisse les fonds et filtre le plancton dont dépendent d'autres espèces.",
+   "c": "Nettoie, vide et sèche bateau, paddle et matériel de pêche avant de changer de lac."
+  }
+ }
+}

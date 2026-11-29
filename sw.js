@@ -1,8 +1,8 @@
 /* Affût : cache de l'appli, des spots de la zone test et des fonds de carte déjà vus */
-const APP = 'affut-app-v4';
+const APP = 'affut-app-v5';
 const TILES = 'affut-tiles-v1';
 const MAX_TILES = 3000;
-const SHELL = ['./', './index.html', './manifest.webmanifest', './spots-leman.json', './especes.json', './agenda.json', './icon-192.png', './icon-512.png',
+const SHELL = ['./', './index.html', './manifest.webmanifest', './spots-leman.json', './especes.json', './agenda.json', './guide.json', './icon-192.png', './icon-512.png',
   'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css', 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'];
 const TILE_HOSTS = ['tile.opentopomap.org', 'data.geopf.fr', 'wmts.geo.admin.ch', 'wms.geo.admin.ch', 'server.arcgisonline.com'];
 const isTileHost = h => TILE_HOSTS.some(t => h === t || h.endsWith('.' + t));
@@ -38,7 +38,7 @@ self.addEventListener('fetch', e => {
   }
 
   // Données de l'appli (spots, fiches espèces, agenda) : réseau d'abord, cache hors ligne
-  if (['./spots-leman.json', './especes.json', './agenda.json'].some(f => u.href === new URL(f, self.location).href)) {
+  if (['./spots-leman.json', './especes.json', './agenda.json', './guide.json'].some(f => u.href === new URL(f, self.location).href)) {
     e.respondWith(fetch(req.url, { cache: 'no-cache' }).then(r => { if (r.ok) { const cp = r.clone(); caches.open(APP).then(c => c.put(req, cp)); } return r; })
       .catch(() => caches.match(req)));
     return;
