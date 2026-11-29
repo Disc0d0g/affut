@@ -1052,6 +1052,7 @@ function closeQuiz(){QZ=null;$('#quiz').hidden=true;$('#quiz').innerHTML=''}
 /* ---------- rivières et poissons (Hub'Eau, France) ---------- */
 const HUB='https://hubeau.eaufrance.fr/api/v1/etat_piscicole/';
 const STF='code_station,code_point_prelevement_aspe,libelle_station,libelle_entite_hydrographique,libelle_commune,latitude,longitude,uri_station';
+async function hubGet(path){try{return await getJSON(HUB+path,{},9000)}catch(e){return await getJSON(HUB+path+(path.includes('?')?'&':'?')+'r=1',{},15000)}}
 const fKey=st=>String(st.code_point_prelevement_aspe||st.code_station||'');
 const fQ=k=>/^\d{8}$/.test(k)?'code_station='+encodeURIComponent(k):'code_point_prelevement_aspe='+encodeURIComponent(k);
 const fishLayer=L.layerGroup(),fishSeen=new Map(),fishCache=new Map();
@@ -1064,7 +1065,7 @@ const SMALLW=new Set(['de','du','des','en','sur','sous','la','le','les','lès','
 function titleFR(s){return String(s||'').trim().toLowerCase().replace(/[\p{L}]+/gu,(w,i)=>i>0&&SMALLW.has(w)?w:w.charAt(0).toUpperCase()+w.slice(1)).replace(/\b(D|L)'/g,(m,c)=>c.toLowerCase()+'’').replace(/^./,c=>c.toUpperCase())}
 const riverName=st=>cap(String(st.libelle_entite_hydrographique||'').trim())||titleFR(st.libelle_station)||'Cours d’eau';
 const stPlace=st=>st.libelle_commune?'à '+titleFR(st.libelle_commune):'';
-const fishFr=(la,fr)=>FISHFR[la]||cap(String(fr||la||'').replace(/riviere/g,'rivière').replace(/^Ecrevisse/,'Écrevisse'));
+const fishFr=(la,fr)=>FISHFR[la]||cap(String(fr||la||'').replace(/riviere/g,'rivière').replace(/^Ecrevisse/,'Écrevisse').replace(/ indétermin[ée]+s?(\s.*)?$/i,' (espèce non précisée)'));
 function fishTag(la){return FISH_INV.has(la)?'<span class="tg inv">Exotique envahissante</span>':FISH_INTRO.has(la)?'<span class="tg intro">Introduite</span>':FISH_KEY.has(la)?'<span class="tg vu">Espèce à enjeu</span>':''}
 const iprChip=i=>i&&i.ipr_libelle_classe?`<span class="ipr" style="--c:${IPRC[String(i.ipr_code_classe)]||'#617068'}">${esc(i.ipr_libelle_classe)}</span>`:'<span class="ipr" style="--c:#617068">Non calculé</span>';
 const yearOf=d=>String(d||'').slice(0,4);
@@ -1077,7 +1078,7 @@ async function loadFish(){
   if(!map.hasLayer(fishLayer))return;
   if(map.getZoom()<9){if(!fishWarned){toast('Zoome davantage pour afficher les stations de suivi des poissons');fishWarned=true}return}
   const b=map.getBounds(),bb=[b.getWest(),b.getSouth(),b.getEast(),b.getNorth()].map(x=>x.toFixed(4)).join(',');
-  try{const j=await getJSON(HUB+`stations?bbox=${bb}&size=2000&format=json&fields=${STF}`,{},20000);(j.data||[]).forEach(addFish)}catch(e){toast('Hub’Eau injoignable pour le moment')}
+  try{const j=await hubGet(`stations?bbox=${bb}&size=2000&format=json&fields=${STF}`);(j.data||[]).forEach(addFish)}catch(e){toast('Hub’Eau injoignable pour le moment')}
 }
 const OBSF='code_lot,effectif_lot,nom_commun_taxon,nom_latin_taxon';
 function sumLots(rows){const lots=new Map();(rows||[]).forEach(r=>{const k=r.code_lot!=null?r.code_lot:r.nom_latin_taxon;if(!lots.has(k))lots.set(k,r)});
@@ -1085,12 +1086,12 @@ function sumLots(rows){const lots=new Map();(rows||[]).forEach(r=>{const k=r.cod
 async function fishData(key){
   let d=fishCache.get(key);if(d)return d;const q=fQ(key);
   const [op,ind,st]=await Promise.all([
-    getJSON(HUB+`operations?${q}&size=500&format=json&fields=code_operation,date_operation`,{},20000),
-    getJSON(HUB+`indicateurs?${q}&size=60&format=json&fields=date_operation,ipr_note,ipr_code_classe,ipr_libelle_classe`,{},20000).catch(()=>({data:[]})),
-    fishSeen.get(key)?Promise.resolve(fishSeen.get(key)):getJSON(HUB+`stations?${q}&format=json&fields=${STF}`,{},20000).then(j=>(j.data||[])[0]||null).catch(()=>null)]);
+    hubGet(`operations?${q}&size=500&format=json&fields=code_operation,date_operation`),
+    hubGet(`indicateurs?${q}&size=60&format=json&fields=date_operation,ipr_note,ipr_code_classe,ipr_libelle_classe`).catch(()=>({data:[]})),
+    fishSeen.get(key)?Promise.resolve(fishSeen.get(key)):hubGet(`stations?${q}&format=json&fields=${STF}`).then(j=>(j.data||[])[0]||null).catch(()=>null)]);
   const ops=(op.data||[]).filter(o=>o.date_operation).sort((a,b)=>String(b.date_operation).localeCompare(String(a.date_operation)));
   let last=null;
-  if(ops[0]){const ob=await getJSON(HUB+`observations?code_operation=${encodeURIComponent(ops[0].code_operation)}&size=20000&format=json&fields=${OBSF}`,{},30000);last={date:ops[0].date_operation,sp:sumLots(ob.data)}}
+  if(ops[0]){const ob=await hubGet(`observations?code_operation=${encodeURIComponent(ops[0].code_operation)}&size=20000&format=json&fields=${OBSF}`);last={date:ops[0].date_operation,sp:sumLots(ob.data)}}
   const limit=String(new Date().getFullYear()-10);
   const il=(ind.data||[]).filter(i=>i.ipr_libelle_classe).sort((a,b)=>String(b.date_operation).localeCompare(String(a.date_operation)));
   if(st&&!fishSeen.has(key))fishSeen.set(key,st);
@@ -1098,7 +1099,7 @@ async function fishData(key){
 }
 async function fishOlder(d){
   if(d.older)return d.older;
-  const res=await pool(d.recent,3,o=>getJSON(HUB+`observations?code_operation=${encodeURIComponent(o.code_operation)}&size=20000&format=json&fields=${OBSF}`,{},30000).then(j=>({y:yearOf(o.date_operation),sp:sumLots(j.data)})).catch(()=>null));
+  const res=await pool(d.recent,3,o=>hubGet(`observations?code_operation=${encodeURIComponent(o.code_operation)}&size=20000&format=json&fields=${OBSF}`).then(j=>({y:yearOf(o.date_operation),sp:sumLots(j.data)})).catch(()=>null));
   const m=new Map();res.filter(Boolean).forEach(r=>r.sp.forEach(e=>{if(d.last&&d.last.sp.has(e.la))return;const o=m.get(e.la);if(!o||r.y>o.y)m.set(e.la,{...e,y:r.y})}));
   d.older=[...m.values()].sort((a,b)=>b.y.localeCompare(a.y)||a.fr.localeCompare(b.fr,'fr'));return d.older;
 }
@@ -1135,7 +1136,7 @@ async function toggleFishSp(btn){
 function fishSection(lat,lng){return `<details class="inv fish" data-flat="${lat}" data-flng="${lng}"><summary>Poissons des rivières proches <small>stations de suivi à moins de 5 km</small></summary><div><div class="fbox"><p class="load">Recherche…</p></div></div></details>`}
 async function loadFishNear(det){
   if(det.dataset.done)return;det.dataset.done='1';const box=det.querySelector('.fbox'),lat=+det.dataset.flat,lng=+det.dataset.flng;
-  try{const j=await getJSON(HUB+`stations?latitude=${lat.toFixed(5)}&longitude=${lng.toFixed(5)}&distance=5&size=200&format=json&fields=${STF}`,{},20000);
+  try{const j=await hubGet(`stations?latitude=${lat.toFixed(5)}&longitude=${lng.toFixed(5)}&distance=5&size=200&format=json&fields=${STF}`);
     const seen=new Set(),all=(j.data||[]).filter(s=>s.latitude!=null&&fKey(s)).map(s=>({s,k:fKey(s),d:hav([lat,lng],[s.latitude,s.longitude])})).filter(x=>x.d<=5200).sort((a,b)=>a.d-b.d)
       .filter(x=>{const g=x.s.latitude.toFixed(3)+','+x.s.longitude.toFixed(3)+','+riverName(x.s);if(seen.has(g))return false;seen.add(g);return true}).slice(0,8);
     all.forEach(x=>{if(!fishSeen.has(x.k))fishSeen.set(x.k,x.s)});
