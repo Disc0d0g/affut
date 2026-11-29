@@ -1,5 +1,5 @@
 /* Affût : cache de l'appli, des spots de la zone test et des fonds de carte déjà vus */
-const APP = 'affut-app-v2';
+const APP = 'affut-app-v3';
 const TILES = 'affut-tiles-v1';
 const MAX_TILES = 3000;
 const SHELL = ['./', './index.html', './manifest.webmanifest', './spots-leman.json', './icon-192.png', './icon-512.png',
@@ -29,17 +29,17 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET') return;
   const u = new URL(req.url);
 
-  // Page de l'appli : réseau d'abord (mises à jour), cache si hors ligne
+  // Page de l'appli : réseau d'abord en revalidant (GitHub Pages met 10 min en cache), cache si hors ligne
   if (req.mode === 'navigate') {
     if (!req.url.startsWith(SCOPE)) return;
-    e.respondWith(fetch(req).then(r => { if (r.ok) { const cp = r.clone(); caches.open(APP).then(c => c.put('./index.html', cp)); } return r; })
+    e.respondWith(fetch(req.url, { cache: 'no-cache', credentials: 'same-origin' }).then(r => { if (r.ok) { const cp = r.clone(); caches.open(APP).then(c => c.put('./index.html', cp)); } return r; })
       .catch(() => caches.match('./index.html')));
     return;
   }
 
   // Spots de la zone test : réseau d'abord, cache hors ligne
   if (u.href === new URL('./spots-leman.json', self.location).href) {
-    e.respondWith(fetch(req).then(r => { if (r.ok) { const cp = r.clone(); caches.open(APP).then(c => c.put(req, cp)); } return r; })
+    e.respondWith(fetch(req.url, { cache: 'no-cache' }).then(r => { if (r.ok) { const cp = r.clone(); caches.open(APP).then(c => c.put(req, cp)); } return r; })
       .catch(() => caches.match(req)));
     return;
   }
