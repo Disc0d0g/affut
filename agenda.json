@@ -1,0 +1,549 @@
+{
+ "_info": "Agenda Affût : sorties, comptages et actions réels, relevés le 29/11/2026 avec leur source. scope : local (rayon autour du lieu), country (tout le pays), alps (arc alpin), europe. sp : noms scientifiques ou ord:Ordre.",
+ "events": [
+  {
+   "id": "cdv-2026-11-30",
+   "kind": "Sortie",
+   "t": "Les oiseaux hivernants du lac Léman",
+   "org": "Association Cycle de vie",
+   "d1": "2026-11-30",
+   "place": "Lagune et plage des Eaux-Vives, Genève",
+   "lat": 46.2095,
+   "lng": 6.16,
+   "scope": "local",
+   "sp": [
+    "ord:Anseriformes",
+    "ord:Podicipediformes",
+    "Phalacrocorax carbo",
+    "Chroicocephalus ridibundus"
+   ],
+   "desc": "Découverte des oiseaux d'eau qui passent l'hiver sur le Léman.",
+   "url": "https://association-cycledevie.ch/",
+   "src": "https://www.genevaenvironmentnetwork.org/events/world-migratory-bird-day-2026-2/"
+  },
+  {
+   "id": "cdv-2026-12-15",
+   "kind": "Sortie",
+   "t": "Les oiseaux hivernants du lac Léman",
+   "org": "Association Cycle de vie",
+   "d1": "2026-12-15",
+   "place": "Bains des Pâquis, Genève",
+   "lat": 46.2105,
+   "lng": 6.152,
+   "scope": "local",
+   "sp": [
+    "ord:Anseriformes",
+    "ord:Podicipediformes",
+    "Phalacrocorax carbo",
+    "Chroicocephalus ridibundus"
+   ],
+   "desc": "Découverte des oiseaux d'eau qui passent l'hiver sur le Léman.",
+   "url": "https://association-cycledevie.ch/",
+   "src": "https://www.genevaenvironmentnetwork.org/events/world-migratory-bird-day-2026-2/"
+  },
+  {
+   "id": "annecy-atelier-2026-12-02",
+   "kind": "Atelier",
+   "t": "Atelier découverte : histoire naturelle du lac d'Annecy",
+   "org": "Ville d'Annecy, animé par France Nature Environnement",
+   "d1": "2026-12-02",
+   "time": "14 h à 16 h",
+   "place": "Table d'orientation du Pâquier, promenade Jacquet, Annecy",
+   "lat": 45.9005,
+   "lng": 6.133,
+   "scope": "local",
+   "sp": [],
+   "desc": "Comment le lac et les montagnes se sont formés, du fond de l'océan au grand glacier. Gratuit, sous réserve de météo favorable.",
+   "contact": "Réservation : animations.dpb@annecy.fr",
+   "url": "https://www.haute-savoie-tourisme.org/evenements/nature-detente/7477155-atelier-decouverte-histoire-naturelle-du-lac-d-annecy"
+  },
+  {
+   "id": "lpo74-bourget-2026-12-06",
+   "kind": "Sortie",
+   "t": "Oiseaux hivernants du lac du Bourget et chouette hulotte (groupe Jeunes)",
+   "org": "LPO Auvergne-Rhône-Alpes, Haute-Savoie",
+   "d1": "2026-12-06",
+   "place": "Entre l'abbaye d'Hautecombe et le site des Aigrettes, lac du Bourget",
+   "lat": 45.705,
+   "lng": 5.855,
+   "scope": "local",
+   "sp": [
+    "ord:Anseriformes",
+    "ord:Podicipediformes",
+    "Strix aluco"
+   ],
+   "desc": "Sortie du groupe Jeunes de la LPO Haute-Savoie.",
+   "contact": "Inscription : groupejeunes.haute-savoie@lpo.fr",
+   "url": "https://auvergne-rhone-alpes.lpo.fr/wp-content/uploads/2025/12/agenda-2026_comp.pdf"
+  },
+  {
+   "id": "lpo74-saxonnex-2026-12-12",
+   "kind": "Sortie",
+   "t": "Sortie nocturne et fondue en montagne",
+   "org": "LPO Auvergne-Rhône-Alpes, Haute-Savoie",
+   "d1": "2026-12-12",
+   "time": "18 h à 22 h environ",
+   "place": "Parking de l'église, Mont-Saxonnex",
+   "lat": 46.0503,
+   "lng": 6.4843,
+   "scope": "local",
+   "sp": [
+    "ord:Strigiformes"
+   ],
+   "desc": "Balade de nuit en montagne, suivie d'une fondue.",
+   "contact": "Inscription auprès de la LPO Haute-Savoie : haute-savoie@lpo.fr, 04 37 61 05 06",
+   "url": "https://auvergne-rhone-alpes.lpo.fr/wp-content/uploads/2025/12/agenda-2026_comp.pdf"
+  },
+  {
+   "id": "lpo74-annecy-2026-12-13",
+   "kind": "Comptage",
+   "t": "Comptage des oiseaux d'eau du lac d'Annecy",
+   "org": "LPO Auvergne-Rhône-Alpes, Haute-Savoie",
+   "d1": "2026-12-13",
+   "time": "8 h à 12 h environ",
+   "place": "Parking des Marquisats, Annecy",
+   "lat": 45.8935,
+   "lng": 6.137,
+   "scope": "local",
+   "sp": [
+    "ord:Anseriformes",
+    "ord:Podicipediformes",
+    "Fulica atra",
+    "Phalacrocorax carbo",
+    "Ardea cinerea"
+   ],
+   "desc": "Participe au recensement mensuel des oiseaux d'eau hivernants. Idéal pour apprendre à reconnaître canards, grèbes et fuligules.",
+   "contact": "Inscription obligatoire via l'agenda en ligne de la LPO Haute-Savoie",
+   "url": "https://auvergne-rhone-alpes.lpo.fr/lpo-locales/haute-savoie/"
+  },
+  {
+   "id": "wetlands-2027",
+   "kind": "Comptage",
+   "t": "Comptage international des oiseaux d'eau (Wetlands) sur le Léman et le lac d'Annecy",
+   "org": "LPO Auvergne-Rhône-Alpes, Haute-Savoie",
+   "d1": "2027-01-16",
+   "d2": "2027-01-17",
+   "note": "Mi-janvier, dates à confirmer (en 2026 : 17 et 18 janvier)",
+   "place": "Rives françaises du Léman et lac d'Annecy",
+   "lat": 46.35,
+   "lng": 6.36,
+   "scope": "local",
+   "sp": [
+    "ord:Anseriformes",
+    "ord:Podicipediformes",
+    "ord:Gaviiformes",
+    "Fulica atra",
+    "Phalacrocorax carbo"
+   ],
+   "desc": "Le grand comptage annuel des oiseaux d'eau hivernants, coordonné à l'échelle internationale. Les bénévoles sont les bienvenus.",
+   "contact": "LPO Haute-Savoie : haute-savoie@lpo.fr, 04 37 61 05 06",
+   "url": "https://auvergne-rhone-alpes.lpo.fr/lpo-locales/haute-savoie/"
+  },
+  {
+   "id": "odj-2027-01",
+   "kind": "Science participative",
+   "t": "Comptage national des oiseaux des jardins",
+   "org": "LPO, Muséum national d'Histoire naturelle (Vigie-Nature), OFB",
+   "d1": "2027-01-30",
+   "d2": "2027-01-31",
+   "note": "Dernier week-end de janvier, dates à confirmer",
+   "place": "Partout en France, dans ton jardin ou un parc",
+   "scope": "country",
+   "country": [
+    "FR"
+   ],
+   "sp": [
+    "Parus major",
+    "Cyanistes caeruleus",
+    "Erithacus rubecula",
+    "Passer domesticus",
+    "Fringilla coelebs",
+    "Turdus merula",
+    "Carduelis carduelis",
+    "Pica pica",
+    "Coccothraustes coccothraustes"
+   ],
+   "desc": "Une heure d'observation dans un jardin, puis tu saisis ce que tu as vu. Ouvert à tous, débutants compris.",
+   "url": "https://www.oiseauxdesjardins.fr/"
+  },
+  {
+   "id": "jmzh-2027",
+   "kind": "Fête",
+   "t": "Journée mondiale des zones humides",
+   "org": "Convention de Ramsar, avec l'OFB et de nombreux partenaires",
+   "d1": "2027-02-02",
+   "note": "Animations en France de fin janvier à fin février",
+   "place": "Partout, dans les zones humides proches de chez toi",
+   "scope": "europe",
+   "country": [
+    "FR",
+    "CH"
+   ],
+   "sp": [
+    "ord:Anseriformes",
+    "ord:Gruiformes",
+    "Botaurus stellaris",
+    "Castor fiber",
+    "Lutra lutra"
+   ],
+   "desc": "Sorties, conférences et chantiers dans les marais, étangs et tourbières.",
+   "url": "https://www.zones-humides.org/journee-mondiale-zones-humides"
+  },
+  {
+   "id": "nuit-chouette-2027",
+   "kind": "Fête",
+   "t": "Nuit de la Chouette, 17e édition",
+   "org": "LPO et associations locales",
+   "d1": "2027-03-01",
+   "d2": "2027-03-31",
+   "note": "En mars, dates selon les animations locales",
+   "place": "Partout en France",
+   "scope": "country",
+   "country": [
+    "FR"
+   ],
+   "sp": [
+    "Strix aluco",
+    "Tyto alba",
+    "Athene noctua",
+    "Asio otus",
+    "Bubo bubo",
+    "Otus scops",
+    "ord:Strigiformes"
+   ],
+   "desc": "Sorties nocturnes et soirées pour écouter et découvrir les rapaces de nuit. Organisée tous les deux ans.",
+   "url": "https://www.lpo.fr/"
+  },
+  {
+   "id": "fdn-2027",
+   "kind": "Fête",
+   "t": "Fête de la Nature 2027",
+   "org": "Association Fête de la Nature et partenaires",
+   "d1": "2027-05-22",
+   "note": "Plusieurs jours autour du 22 mai, dates à confirmer",
+   "place": "Partout en France",
+   "scope": "country",
+   "country": [
+    "FR"
+   ],
+   "sp": [],
+   "desc": "Des milliers d'animations gratuites dans la nature, partout en France.",
+   "url": "https://fetedelanature.com/"
+  },
+  {
+   "id": "ecluse-2027",
+   "kind": "Suivi",
+   "t": "Suivi de la migration au Défilé de l'Écluse",
+   "org": "LPO Auvergne-Rhône-Alpes, Haute-Savoie",
+   "d1": "2027-07-15",
+   "d2": "2027-11-15",
+   "note": "De mi-juillet à novembre, dates de la saison 2027 à confirmer",
+   "place": "Défilé de l'Écluse, Chevrier (Haute-Savoie) et Léaz (Ain)",
+   "lat": 46.1172,
+   "lng": 5.9148,
+   "scope": "local",
+   "sp": [
+    "Milvus migrans",
+    "Milvus milvus",
+    "Pernis apivorus",
+    "Columba palumbus",
+    "Grus grus",
+    "Ciconia ciconia",
+    "ord:Accipitriformes"
+   ],
+   "desc": "Chaque jour, des observateurs comptent les migrateurs qui passent entre le Jura et le Vuache. Viens les rejoindre : c'est le meilleur endroit pour apprendre à identifier les rapaces en vol.",
+   "contact": "LPO Haute-Savoie : haute-savoie@lpo.fr, 04 37 61 05 06",
+   "url": "https://auvergne-rhone-alpes.lpo.fr/lpo-locales/haute-savoie/"
+  },
+  {
+   "id": "iod-2027",
+   "kind": "Science participative",
+   "t": "Prospection internationale du Gypaète barbu",
+   "org": "Vulture Conservation Foundation ; Asters (CEN 74) pour les Alpes françaises",
+   "d1": "2027-10-09",
+   "note": "Un samedi d'octobre, date 2027 à confirmer (10 octobre en 2026)",
+   "place": "Postes d'observation dans toutes les Alpes et les Pyrénées",
+   "scope": "alps",
+   "area": [
+    [
+     42.3,
+     -2.0
+    ],
+    [
+     48.2,
+     16.5
+    ]
+   ],
+   "sp": [
+    "Gypaetus barbatus"
+   ],
+   "desc": "Le même jour, des centaines d'observateurs postés sur les cols et crêtes recensent les gypaètes. Ouvert aux bénévoles, débutants accompagnés.",
+   "url": "https://4vultures.org/"
+  },
+  {
+   "id": "ebw-2027",
+   "kind": "Science participative",
+   "t": "EuroBirdwatch",
+   "org": "BirdLife et ses partenaires (LPO, BirdLife Suisse…)",
+   "d1": "2027-10-02",
+   "d2": "2027-10-03",
+   "note": "Premier week-end d'octobre, dates 2027 à confirmer (3 et 4 octobre en 2026)",
+   "place": "Partout en Europe",
+   "scope": "europe",
+   "country": [
+    "FR",
+    "CH"
+   ],
+   "sp": [
+    "Grus grus",
+    "Columba palumbus",
+    "Fringilla coelebs",
+    "ord:Accipitriformes"
+   ],
+   "desc": "Le grand week-end européen d'observation de la migration, avec des stands et des sorties dans toute l'Europe.",
+   "url": "https://www.birdlife.org/"
+  },
+  {
+   "id": "colombiere-2026",
+   "kind": "Sortie",
+   "t": "Journée d'observation du Gypaète barbu au col de la Colombière",
+   "org": "Asters, Conservatoire d'espaces naturels de Haute-Savoie",
+   "d1": "2026-10-10",
+   "time": "À partir de 10 h",
+   "place": "Col de la Colombière (Le Reposoir, Le Grand-Bornand)",
+   "lat": 45.9869,
+   "lng": 6.4655,
+   "scope": "local",
+   "sp": [
+    "Gypaetus barbatus",
+    "Aquila chrysaetos",
+    "Gyps fulvus"
+   ],
+   "desc": "Longues-vues et documents à disposition avec un spécialiste d'Asters, dans le cadre de la prospection internationale.",
+   "url": "https://www.haute-savoie-tourisme.org/evenements/animaux/5633349-journee-d-observation-du-gypaete-barbu-au-col-de-la-colombiere"
+  },
+  {
+   "id": "iod-2026",
+   "kind": "Science participative",
+   "t": "Prospection internationale du Gypaète barbu 2026",
+   "org": "Vulture Conservation Foundation ; Asters (CEN 74) pour les Alpes françaises",
+   "d1": "2026-10-10",
+   "place": "Toutes les Alpes et les Pyrénées",
+   "scope": "alps",
+   "area": [
+    [
+     42.3,
+     -2.0
+    ],
+    [
+     48.2,
+     16.5
+    ]
+   ],
+   "sp": [
+    "Gypaetus barbatus"
+   ],
+   "desc": "En 2025, au moins 14 gypaètes adultes différents ont été vus en Haute-Savoie au cours de la journée.",
+   "url": "https://4vultures.org/"
+  },
+  {
+   "id": "geai-2026",
+   "kind": "Action",
+   "t": "Opération geai des chênes : ramassage de glands en forêt",
+   "org": "Canopée, avec l'association Quercus et Garrulus",
+   "d1": "2026-10-10",
+   "d2": "2026-10-11",
+   "place": "Sorties dans toute la France",
+   "scope": "country",
+   "country": [
+    "FR"
+   ],
+   "sp": [
+    "Garrulus glandarius"
+   ],
+   "desc": "Sorties pédagogiques gratuites pour ramasser des glands et aider la régénération des forêts, en s'inspirant du geai des chênes.",
+   "url": "https://www.carenews.com/evenements/operation-geai-des-chenes-participez-a-un-grand-ramassage-de-glands-en-foret"
+  },
+  {
+   "id": "ebw-2026-geneve",
+   "kind": "Sortie",
+   "t": "EuroBirdwatch à la jetée des Pâquis",
+   "org": "Groupe Ornithologique du Bassin Genevois (GOBG)",
+   "d1": "2026-10-04",
+   "place": "Jetée des Pâquis, Genève",
+   "lat": 46.2118,
+   "lng": 6.153,
+   "scope": "local",
+   "sp": [
+    "ord:Anseriformes",
+    "Phalacrocorax carbo"
+   ],
+   "desc": "Stand d'observation de la migration au bord du Léman.",
+   "url": "https://www.gobg.ch/agenda/eurobirdwatch-2026"
+  },
+  {
+   "id": "jaman-2026",
+   "kind": "Sortie",
+   "t": "La migration des oiseaux en direct au col de Jaman",
+   "org": "Muséum d'histoire naturelle de Genève",
+   "d1": "2026-10-05",
+   "d2": "2026-10-17",
+   "place": "Col de Jaman (Vaud)",
+   "lat": 46.4514,
+   "lng": 6.9772,
+   "scope": "local",
+   "sp": [
+    "Fringilla coelebs",
+    "Regulus regulus",
+    "ord:Passeriformes"
+   ],
+   "desc": "Découverte de la station de baguage et de la migration à travers le col.",
+   "url": "https://institutions.ville-geneve.ch/fr/mhn/votre-visite/agenda/la-migration-des-oiseaux-en-direct/"
+  },
+  {
+   "id": "pronatura-ge-2026-11-01",
+   "kind": "Atelier",
+   "t": "Aidons les oiseaux en hiver",
+   "org": "Pro Natura Genève",
+   "d1": "2026-11-01",
+   "place": "Centre Nature de la Pointe à la Bise, Collonge-Bellerive",
+   "lat": 46.2489,
+   "lng": 6.1923,
+   "scope": "local",
+   "sp": [
+    "Parus major",
+    "Cyanistes caeruleus",
+    "Erithacus rubecula"
+   ],
+   "desc": "Comment aider les oiseaux du jardin à passer l'hiver.",
+   "url": "https://www.pronatura-ge.ch/"
+  },
+  {
+   "id": "lpo74-annecy-2026-11-15",
+   "kind": "Comptage",
+   "t": "Comptages des oiseaux d'eau du lac d'Annecy et du Léman",
+   "org": "LPO Auvergne-Rhône-Alpes, Haute-Savoie",
+   "d1": "2026-11-15",
+   "place": "Annecy (Marquisats) et Excenevex (plage)",
+   "lat": 46.1,
+   "lng": 6.25,
+   "scope": "local",
+   "sp": [
+    "ord:Anseriformes",
+    "ord:Podicipediformes",
+    "Fulica atra"
+   ],
+   "desc": "Recensement mensuel des oiseaux d'eau.",
+   "url": "https://auvergne-rhone-alpes.lpo.fr/lpo-locales/haute-savoie/"
+  },
+  {
+   "id": "odj-2026-05",
+   "kind": "Science participative",
+   "t": "Comptage national des oiseaux des jardins (printemps)",
+   "org": "LPO, Muséum national d'Histoire naturelle (Vigie-Nature)",
+   "d1": "2026-05-30",
+   "d2": "2026-05-31",
+   "place": "Partout en France",
+   "scope": "country",
+   "country": [
+    "FR"
+   ],
+   "sp": [
+    "Parus major",
+    "Cyanistes caeruleus",
+    "Passer domesticus",
+    "Turdus merula",
+    "Apus apus"
+   ],
+   "desc": "Une heure d'observation dans un jardin pour suivre les oiseaux nicheurs.",
+   "url": "https://www.oiseauxdesjardins.fr/"
+  }
+ ],
+ "stations": [
+  {
+   "id": "st-bretolet",
+   "kind": "Station de baguage",
+   "t": "Station de baguage du col de Bretolet",
+   "org": "Station ornithologique suisse (Vogelwarte Sempach)",
+   "lat": 46.1425,
+   "lng": 6.79611,
+   "ele": 1923,
+   "season": "De fin juillet à début novembre",
+   "since": "Suivi depuis 1958",
+   "access": "Accessible uniquement à pied : depuis Barme, au-dessus de Champéry, ou depuis la France par le col de Coux. Une réserve de 567 ha, créée en 1991, protège le site côté suisse.",
+   "what": "Les ornithologues y capturent, baguent et relâchent chaque automne des milliers de migrateurs qui franchissent les Alpes. En randonnée, tu peux observer le passage depuis le col en restant à distance des filets.",
+   "help": "Pour proposer ton aide ou te renseigner sur le bénévolat, contacte la Station ornithologique suisse.",
+   "links": [
+    [
+     "Station ornithologique suisse",
+     "https://www.vogelwarte.ch/fr/"
+    ]
+   ]
+  },
+  {
+   "id": "st-jaman",
+   "kind": "Station de baguage",
+   "t": "Station de baguage du col de Jaman",
+   "org": "Exploitant à préciser",
+   "lat": 46.4514,
+   "lng": 6.9772,
+   "ele": 1512,
+   "season": "D'août à octobre",
+   "since": "En 2004, près de 12 000 oiseaux bagués sur la saison",
+   "access": "Col au-dessus de Montreux, accessible par la route ou à pied.",
+   "what": "Station de baguage sur une voie de migration importante entre le Léman et les Préalpes. Des animations publiques y sont parfois organisées, comme « La migration des oiseaux en direct » en octobre 2026.",
+   "help": "En Suisse, le baguage est coordonné par la Station ornithologique suisse : c'est le bon point d'entrée pour proposer ton aide.",
+   "links": [
+    [
+     "Comptages de la station (Trektellen)",
+     "https://beta.trektellen.nl/site/info/5019"
+    ],
+    [
+     "Station ornithologique suisse",
+     "https://www.vogelwarte.ch/fr/"
+    ]
+   ]
+  },
+  {
+   "id": "st-ecluse",
+   "kind": "Suivi de la migration",
+   "t": "Site de suivi de la migration du Défilé de l'Écluse",
+   "org": "LPO Auvergne-Rhône-Alpes, Haute-Savoie",
+   "lat": 46.1172,
+   "lng": 5.9148,
+   "season": "De mi-juillet à novembre",
+   "since": "Suivi régulier depuis 1993",
+   "access": "Observatoire au-dessus du Rhône, entre Chevrier (74) et Léaz (01).",
+   "what": "Pas de baguage ici, mais un comptage quotidien des migrateurs, rapaces en tête, qui empruntent ce couloir entre Jura et Vuache. Les visiteurs sont les bienvenus pour apprendre auprès des observateurs.",
+   "help": "Les observateurs bénévoles sont recherchés chaque saison.",
+   "contact": "LPO Haute-Savoie, 46 route de la Fruitière, 74650 Chavanod ; 04 37 61 05 06 ; haute-savoie@lpo.fr",
+   "links": [
+    [
+     "LPO Haute-Savoie",
+     "https://auvergne-rhone-alpes.lpo.fr/lpo-locales/haute-savoie/"
+    ],
+    [
+     "Migraction (résultats des suivis)",
+     "https://www.migraction.net/"
+    ]
+   ]
+  }
+ ],
+ "network": [
+  {
+   "t": "CRBPO, Muséum national d'Histoire naturelle (France)",
+   "d": "Coordonne le baguage en France. Les bagueurs sont surtout des bénévoles formés par le Muséum. C'est aussi là qu'on signale un oiseau bagué trouvé.",
+   "url": "https://crbpo.mnhn.fr/devenir-bagueur-se"
+  },
+  {
+   "t": "Station ornithologique suisse",
+   "d": "Coordonne le baguage en Suisse et gère plusieurs stations, dont le col de Bretolet.",
+   "url": "https://www.vogelwarte.ch/fr/"
+  },
+  {
+   "t": "EURING",
+   "d": "Union européenne pour le baguage des oiseaux : liste des centres nationaux de baguage en Europe.",
+   "url": "https://euring.org/"
+  }
+ ]
+}

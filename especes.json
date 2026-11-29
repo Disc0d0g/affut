@@ -1,0 +1,475 @@
+{
+ "_info": "Fiches Affût. r : rôle dans la nature ; c : si tu l'observes ; a : l'accueillir chez toi ; w : pourquoi l'espèce est masquée ; x : signaler une observation. Textes rédigés pour l'appli, à relire par un naturaliste.",
+ "groups": {
+  "Passeriformes": {
+   "r": "Au printemps, la plupart nourrissent leurs jeunes d'insectes (chenilles, pucerons, larves) ; en hiver, beaucoup passent aux graines et aux baies. Ils régulent les insectes et dispersent les graines.",
+   "c": "Au printemps, ne t'approche pas des nids et n'utilise pas d'enregistrement de chant pour les attirer : ça les détourne de leur nichée.",
+   "a": "Haies d'essences locales, coins de jardin non tondus, arbres et buissons à baies, zéro pesticide. Si tu nourris en hiver, fais-le de novembre à mars avec des graines adaptées et nettoie régulièrement les mangeoires."
+  },
+  "Anseriformes": {
+   "r": "Canards, cygnes et oies broutent les herbiers et filtrent la vase. En passant d'un plan d'eau à l'autre, ils transportent graines et œufs de petits invertébrés.",
+   "c": "En hiver, ils ont besoin de toute leur énergie : observe depuis la rive ou un observatoire sans les faire s'envoler. Ne donne pas de pain, mauvais pour eux comme pour la qualité de l'eau."
+  },
+  "Podicipediformes": {
+   "r": "Les grèbes pêchent petits poissons et invertébrés : leur présence signale un lac vivant.",
+   "c": "Au printemps, garde tes distances avec les nids flottants, en bateau comme en paddle."
+  },
+  "Gruiformes": {
+   "r": "Foulques et poules d'eau broutent les plantes aquatiques et entretiennent les herbiers ; les râles fouillent la vase des roselières.",
+   "c": "Reste sur les sentiers et dans les observatoires ; n'entre pas dans les roselières."
+  },
+  "Pelecaniformes": {
+   "r": "Hérons et aigrettes pêchent poissons et amphibiens, et chassent aussi les campagnols dans les prés.",
+   "c": "Observe depuis les rives et les observatoires ; au printemps, ne t'approche pas des colonies (héronnières)."
+  },
+  "Suliformes": {
+   "r": "Pêcheurs efficaces, les cormorans régulent les populations de poissons ; leurs dortoirs enrichissent localement le milieu.",
+   "c": "Observe les dortoirs de loin, surtout en fin de journée quand les oiseaux y reviennent."
+  },
+  "Charadriiformes": {
+   "r": "Les limicoles sondent la vase à la recherche de vers et de larves ; mouettes et goélands sont des opportunistes qui nettoient rivages et décharges.",
+   "c": "En migration, chaque envol forcé coûte de l'énergie : reste à distance sur les grèves et tiens ton chien en laisse."
+  },
+  "Accipitriformes": {
+   "r": "Rapaces et vautours sont au sommet des chaînes alimentaires : ils régulent rongeurs et petits prédateurs, et les charognards nettoient les carcasses.",
+   "c": "Observe-les en vol avec des jumelles. Ne t'approche jamais d'un nid ou d'une falaise occupée, et pas de drone."
+  },
+  "Falconiformes": {
+   "r": "Les faucons chassent rongeurs (crécerelle) ou oiseaux en vol (pèlerin, hobereau).",
+   "c": "Observe de loin, sans t'approcher des sites de nidification."
+  },
+  "Strigiformes": {
+   "r": "Chasseurs nocturnes, les rapaces de nuit consomment surtout des rongeurs : de précieux alliés des agriculteurs.",
+   "c": "Écoute-les au crépuscule. Pas de lampe braquée sur eux ni d'enregistrement de chant pour les attirer.",
+   "a": "Garde les vieux arbres creux, pose un nichoir adapté (chouette hulotte, effraie dans une grange) et limite l'éclairage nocturne."
+  },
+  "Piciformes": {
+   "r": "Les pics creusent des loges ensuite réutilisées par chouettes, mésanges, sittelles, chauves-souris ou martres. Ils mangent aussi les larves qui vivent dans le bois.",
+   "c": "Pas d'enregistrement ni de tambourinage imité pour les attirer.",
+   "a": "Laisse un arbre mort debout ou une souche haute s'il ne présente pas de danger : c'est un garde-manger et un futur logement."
+  },
+  "Galliformes": {
+   "r": "Proies de nombreux prédateurs, ils dispersent aussi des graines.",
+   "c": "Reste sur les chemins et tiens ton chien en laisse, surtout en hiver et pendant la reproduction."
+  },
+  "Columbiformes": {
+   "r": "Pigeons et tourterelles mangent graines et fruits et participent à leur dispersion.",
+   "c": "Rien de particulier : observe sans les nourrir en ville."
+  },
+  "Apodiformes": {
+   "r": "Les martinets passent presque toute leur vie en vol et avalent d'énormes quantités d'insectes volants.",
+   "c": "Un martinet au sol ne peut souvent pas redécoller seul : ne le lance pas en l'air, mets-le dans un carton et contacte un centre de soins.",
+   "a": "Garde les trous d'accès sous les toitures lors des rénovations, ou installe des nichoirs à martinets sous l'avant-toit."
+  },
+  "Coraciiformes": {
+   "r": "Martin-pêcheur et guêpier sont des indicateurs de milieux riches : rivières poissonneuses aux berges naturelles, insectes abondants.",
+   "c": "Observe de loin les berges ; n'approche pas des terriers creusés dans les talus."
+  },
+  "Cuculiformes": {
+   "r": "Le coucou mange des chenilles poilues que peu d'autres oiseaux consomment.",
+   "c": "Écoute-le au printemps ; il est plus souvent entendu que vu."
+  },
+  "Ciconiiformes": {
+   "r": "Les cigognes chassent insectes, amphibiens, rongeurs et petits reptiles dans les prairies humides.",
+   "c": "Observe de loin, sans t'approcher des nids."
+  },
+  "Gaviiformes": {
+   "r": "Les plongeons pêchent des poissons ; en hiver, ils fréquentent les grands lacs comme le Léman.",
+   "c": "Observe depuis la rive, sans approcher en bateau."
+  },
+  "Artiodactyla": {
+   "r": "Les grands herbivores façonnent la végétation en broutant ; ils nourrissent les grands prédateurs et, une fois morts, les charognards.",
+   "c": "En hiver, ne les fais pas fuir : chaque course dans la neige épuise des réserves difficiles à refaire. Jumelles plutôt qu'approche, chien en laisse."
+  },
+  "Carnivora": {
+   "r": "Les carnivores régulent rongeurs et lapins ; plusieurs (renard, blaireau, fouine) mangent aussi des fruits et dispersent leurs graines.",
+   "c": "Ne les nourris pas et ne t'approche pas des terriers ou des jeunes."
+  },
+  "Rodentia": {
+   "r": "Les rongeurs dispersent et enterrent des graines, aèrent le sol et sont les proies principales de nombreux prédateurs.",
+   "c": "Observe sans nourrir."
+  },
+  "Lagomorpha": {
+   "r": "Lièvres et lapins broutent les prairies et sont des proies importantes pour les rapaces et les carnivores.",
+   "c": "Un levraut seul dans l'herbe n'est pas abandonné : sa mère ne vient le nourrir que quelques minutes par jour. Ne le touche pas."
+  },
+  "Eulipotyphla": {
+   "r": "Hérissons, musaraignes et taupes sont insectivores : limaces, vers, larves et insectes.",
+   "c": "Un hérisson actif en plein jour est souvent en difficulté : contacte un centre de soins.",
+   "a": "Pas d'anti-limaces chimiques, des passages de 13 cm sous les clôtures, un tas de bois ou de feuilles, et vérifie les hautes herbes avant de débroussailler. Pas de robot-tondeuse la nuit."
+  },
+  "Erinaceomorpha": {
+   "r": "Le hérisson mange limaces, vers, larves et insectes.",
+   "c": "Un hérisson actif en plein jour est souvent en difficulté : contacte un centre de soins.",
+   "a": "Pas d'anti-limaces chimiques, des passages de 13 cm sous les clôtures, un tas de bois ou de feuilles, et vérifie les hautes herbes avant de débroussailler. Pas de robot-tondeuse la nuit."
+  },
+  "Soricomorpha": {
+   "r": "Musaraignes et taupes sont insectivores et aèrent le sol.",
+   "c": "Observe sans manipuler."
+  },
+  "Chiroptera": {
+   "r": "Les chauves-souris d'Europe sont insectivores : une pipistrelle peut consommer des centaines à quelques milliers de petits insectes par nuit.",
+   "c": "N'entre pas dans les grottes et souterrains en hiver, ne dérange pas les colonies d'été. Ne touche jamais une chauve-souris à mains nues.",
+   "a": "Gîte en bois sur une façade abritée, combles accessibles, jardin sans pesticides et éclairage extérieur éteint la nuit."
+  }
+ },
+ "species": {
+  "Garrulus glandarius": {
+   "r": "Le geai des chênes cache des milliers de glands chaque automne, de quelques mètres à environ 2 km de l'arbre. Il en oublie une bonne part, qui germe au printemps : c'est un vrai planteur de chênes.",
+   "c": "En automne, repère ses allers-retours avec des glands plein le jabot."
+  },
+  "Sciurus vulgaris": {
+   "r": "L'écureuil roux enterre noisettes, faines et graines de conifères dans des caches qu'il ne retrouve pas toutes : il participe à la régénération des forêts. Il disperse aussi les spores des champignons qu'il mange.",
+   "c": "Observe-le tôt le matin ; ne le nourris pas à la main.",
+   "a": "Noisetiers et grands arbres, un point d'eau peu profond en été. Sur les routes près des bois, roule doucement."
+  },
+  "Castor fiber": {
+   "r": "Le castor d'Europe abat des arbres, construit des barrages et creuse des terriers : il ralentit l'eau, crée des mares et des bras secondaires, retient les sédiments et redonne de la complexité aux rivières, au bénéfice des amphibiens, des libellules, des poissons et des oiseaux.",
+   "c": "Observe-le au crépuscule depuis la berge, en silence et sans lampe. Ne t'approche pas des huttes et des terriers."
+  },
+  "Nucifraga caryocatactes": {
+   "r": "Le cassenoix moucheté cache des graines d'arolle (pin cembro) dans le sol pour l'hiver. Celles qu'il oublie germent : c'est le principal planteur d'arolles en altitude.",
+   "c": "Écoute son cri rauque dans les forêts d'arolles et de mélèzes à la fin de l'été."
+  },
+  "Dryocopus martius": {
+   "r": "Le pic noir creuse de grandes loges réutilisées ensuite par la chouette de Tengmalm, le pigeon colombin, des chauves-souris ou la martre : sans lui, plusieurs espèces manqueraient de logement.",
+   "c": "Ne t'approche pas des arbres à loges au printemps."
+  },
+  "Turdus merula": {
+   "r": "Le merle noir disperse les graines des baies qu'il mange (sureau, lierre, aubépine) et chasse vers de terre et insectes.",
+   "a": "Haie d'arbustes à baies, un tas de feuilles mortes laissé en place, un bain d'oiseaux."
+  },
+  "Parus major": {
+   "r": "Pour élever une nichée, un couple de mésanges charbonnières apporte des milliers de chenilles : un allié précieux des vergers et des forêts.",
+   "a": "Nichoir à trou de 32 mm de diamètre, posé à l'automne à 2 à 3 m de haut, trou orienté à l'opposé des vents dominants."
+  },
+  "Cyanistes caeruleus": {
+   "r": "La mésange bleue consomme pucerons et petites chenilles en grand nombre au printemps.",
+   "a": "Nichoir à trou de 28 mm de diamètre, posé à l'automne."
+  },
+  "Erithacus rubecula": {
+   "r": "Le rougegorge chasse insectes et vers au sol et mange aussi des baies en hiver.",
+   "c": "Il suit volontiers le jardinier qui retourne la terre.",
+   "a": "Lierre, haies denses, tas de bois : il niche bas, dans les cavités et la végétation épaisse."
+  },
+  "Fringilla coelebs": {
+   "r": "Le pinson des arbres mange surtout des graines, mais nourrit ses jeunes d'insectes."
+  },
+  "Sitta europaea": {
+   "r": "La sittelle torchepot cache graines et noisettes dans les écorces : elle en oublie une partie, qui peut germer."
+  },
+  "Passer domesticus": {
+   "r": "Le moineau domestique mange graines et insectes ; ses populations urbaines ont fortement reculé.",
+   "a": "Garde les cavités dans les vieux murs et sous les tuiles, ou pose des nichoirs collectifs ; laisse pousser quelques herbes folles pour les graines."
+  },
+  "Hirundo rustica": {
+   "r": "L'hirondelle rustique chasse les insectes volants, dont mouches et moustiques, autour des fermes.",
+   "a": "Laisse une ouverture dans la grange ou l'étable au printemps et une flaque de boue pour construire le nid. La destruction des nids est interdite."
+  },
+  "Delichon urbicum": {
+   "r": "L'hirondelle de fenêtre chasse les insectes volants au-dessus des villages.",
+   "a": "Garde les nids existants (leur destruction est interdite), pose une planchette 30 cm sous le nid pour récupérer les fientes, ou installe des nids artificiels."
+  },
+  "Apus apus": {
+   "r": "Le martinet noir avale des milliers d'insectes volants par jour pour nourrir ses jeunes.",
+   "c": "Un martinet au sol ne redécolle souvent pas seul : ne le lance pas en l'air, mets-le dans un carton et contacte un centre de soins.",
+   "a": "Nichoirs à martinets sous l'avant-toit, conservation des accès sous les tuiles lors des rénovations."
+  },
+  "Ardea cinerea": {
+   "r": "Le héron cendré pêche poissons et grenouilles, et chasse aussi beaucoup de campagnols dans les prés."
+  },
+  "Phalacrocorax carbo": {
+   "r": "Le grand cormoran est un pêcheur efficace qui régule les populations de poissons ; ses dortoirs enrichissent localement le milieu."
+  },
+  "Fulica atra": {
+   "r": "La foulque macroule broute les plantes aquatiques et entretient les herbiers."
+  },
+  "Podiceps cristatus": {
+   "r": "Le grèbe huppé pêche de petits poissons ; sa parade nuptiale, au début du printemps, est l'une des plus spectaculaires d'Europe.",
+   "c": "Garde tes distances avec les nids flottants, en bateau comme en paddle."
+  },
+  "Cygnus olor": {
+   "r": "Le cygne tuberculé broute les herbiers aquatiques.",
+   "c": "Ne le nourris pas avec du pain. Au printemps, un cygne qui siffle et ouvre les ailes défend son nid : recule."
+  },
+  "Anas platyrhynchos": {
+   "r": "Le canard colvert transporte graines et petits invertébrés d'un plan d'eau à l'autre.",
+   "c": "Pas de pain : il gonfle sans nourrir et pollue l'eau."
+  },
+  "Aythya fuligula": {
+   "r": "Le fuligule morillon plonge pour manger des moules zébrées, une espèce invasive très abondante dans les lacs alpins."
+  },
+  "Aythya ferina": {
+   "r": "Le fuligule milouin plonge pour se nourrir de plantes aquatiques et d'invertébrés du fond."
+  },
+  "Mergus merganser": {
+   "r": "Le harle bièvre pêche de petits poissons en plongée."
+  },
+  "Alcedo atthis": {
+   "r": "Le martin-pêcheur ne vit que sur des eaux claires et poissonneuses avec des berges naturelles : sa présence est un bon signe pour la rivière.",
+   "c": "Repère-le d'abord à son cri aigu et à son vol rasant ; reste à distance des berges où il niche."
+  },
+  "Cinclus cinclus": {
+   "r": "Le cincle plongeur marche et plonge sous l'eau pour attraper des larves d'insectes. Il ne vit que dans les ruisseaux propres et bien oxygénés : c'est une sentinelle de la qualité de l'eau.",
+   "c": "Observe-le depuis un pont ou une berge, sans descendre dans le lit du ruisseau au printemps."
+  },
+  "Buteo buteo": {
+   "r": "La buse variable consomme surtout des campagnols : elle aide à réguler leurs pullulations dans les prairies."
+  },
+  "Falco tinnunculus": {
+   "r": "Le faucon crécerelle chasse les campagnols en vol sur place au-dessus des prés et des talus.",
+   "a": "Nichoir à crécerelle sur un grand bâtiment agricole ou un clocher, avec l'accord du propriétaire."
+  },
+  "Milvus milvus": {
+   "r": "Le milan royal est un chasseur opportuniste et un charognard qui nettoie les campagnes."
+  },
+  "Milvus migrans": {
+   "r": "Le milan noir est un charognard et chasseur opportuniste, souvent près des lacs et des rivières."
+  },
+  "Gyps fulvus": {
+   "r": "Le vautour fauve est un équarrisseur naturel : en éliminant rapidement les carcasses, il limite la propagation de maladies."
+  },
+  "Pyrrhocorax graculus": {
+   "r": "Le chocard à bec jaune mange insectes et baies en montagne et disperse les graines d'arbustes alpins.",
+   "c": "Ne le nourris pas au sommet : la nourriture humaine lui est néfaste."
+  },
+  "Tichodroma muraria": {
+   "r": "Le tichodrome échelette fouille les fissures des parois à la recherche d'insectes et d'araignées.",
+   "c": "En hiver, cherche-le sur les vieux murs et les falaises de basse altitude."
+  },
+  "Strix aluco": {
+   "r": "La chouette hulotte régule mulots et campagnols.",
+   "c": "Écoute-la à la fin de l'automne et en hiver, quand les couples chantent.",
+   "a": "Garde les vieux arbres creux ; un nichoir à hulotte peut être posé dans un grand arbre."
+  },
+  "Tyto alba": {
+   "r": "Un couple d'effraies et sa nichée consomment plusieurs milliers de rongeurs par an.",
+   "a": "Nichoir à effraie dans une grange ou un clocher, avec l'accord du propriétaire ; garde les ouvertures des combles."
+  },
+  "Athene noctua": {
+   "r": "La chevêche d'Athéna chasse insectes, vers et petits rongeurs dans les vergers et les prairies.",
+   "a": "Vieux vergers, arbres têtards, nichoirs spécifiques à chevêche."
+  },
+  "Rupicapra rupicapra": {
+   "r": "Le chamois broute les pelouses d'altitude ; ses carcasses nourrissent gypaète, aigle royal et renard.",
+   "c": "En hiver, garde tes distances : chaque fuite dans la neige lui coûte des réserves vitales."
+  },
+  "Capra ibex": {
+   "r": "Le bouquetin des Alpes, sauvé de justesse et réintroduit, broute les pentes rocheuses ; ses carcasses nourrissent les charognards.",
+   "c": "Ne le nourris pas et ne laisse pas tes affaires à sa portée : il est attiré par le sel de la sueur."
+  },
+  "Capreolus capreolus": {
+   "r": "Le chevreuil abroutit les jeunes pousses et façonne le sous-bois ; c'est la proie principale du lynx.",
+   "c": "Un faon seul dans l'herbe n'est pas abandonné : sa mère revient l'allaiter. Ne le touche surtout pas."
+  },
+  "Cervus elaphus": {
+   "r": "Le cerf élaphe façonne la forêt en broutant ; il est une proie du loup.",
+   "c": "Le brame a lieu de mi-septembre à mi-octobre : écoute à la tombée du jour, de loin, sans lampe ni appeau."
+  },
+  "Sus scrofa": {
+   "r": "Le sanglier retourne le sol, enfouit les graines et aère la litière forestière.",
+   "c": "Garde tes distances, surtout avec une laie suivie de marcassins. Ne le nourris jamais."
+  },
+  "Vulpes vulpes": {
+   "r": "Le renard roux consomme chaque année de nombreux campagnols ; il mange aussi charognes et fruits, dont il disperse les graines.",
+   "c": "Ne le nourris pas : un renard habitué à l'homme finit par poser problème."
+  },
+  "Meles meles": {
+   "r": "Le blaireau creuse de grands terriers que d'autres animaux réutilisent ; il mange vers de terre, larves, nids de guêpes et fruits.",
+   "c": "Pour l'observer à la sortie du terrier, arrive avant le crépuscule, place-toi à bonne distance avec le vent venant vers toi, et reste immobile et silencieux."
+  },
+  "Erinaceus europaeus": {
+   "r": "Le hérisson mange limaces, vers, larves et insectes.",
+   "c": "Un hérisson actif en plein jour est souvent en difficulté : mets-le dans un carton et contacte un centre de soins. Ne lui donne jamais de lait.",
+   "a": "Passages de 13 cm sous les clôtures, tas de bois ou de feuilles, pas d'anti-limaces chimiques, rampe de sortie dans les bassins. Vérifie les hautes herbes avant de débroussailler et pas de robot-tondeuse la nuit."
+  },
+  "Marmota marmota": {
+   "r": "La marmotte aère le sol alpin en creusant ; c'est la proie principale de l'aigle royal en été.",
+   "c": "Ne la nourris pas : la nourriture humaine la rend malade."
+  },
+  "Lepus europaeus": {
+   "r": "Le lièvre d'Europe broute les prairies et cultures ; ses populations dépendent des bordures et jachères.",
+   "c": "Un levraut seul n'est pas abandonné : ne le touche pas."
+  },
+  "Mustela erminea": {
+   "r": "L'hermine chasse campagnols et mulots jusqu'en haute montagne."
+  },
+  "Martes foina": {
+   "r": "La fouine mange rongeurs, oiseaux, œufs, mais aussi beaucoup de fruits dont elle disperse les graines."
+  },
+  "Martes martes": {
+   "r": "La martre des pins chasse rongeurs et écureuils et disperse des graines de fruits ; elle aime les vieilles forêts."
+  },
+  "Myocastor coypus": {
+   "r": "Le ragondin est une espèce introduite d'Amérique du Sud : il creuse les berges et consomme la végétation aquatique.",
+   "c": "Ne le nourris pas : ça favorise son installation."
+  },
+  "Procyon lotor": {
+   "r": "Le raton laveur est une espèce introduite d'Amérique du Nord, en expansion en Europe, qui concurrence la faune locale.",
+   "c": "Ne le nourris pas et signale-le à l'Office français de la biodiversité ou à ton canton."
+  },
+  "Ondatra zibethicus": {
+   "r": "Le rat musqué est une espèce introduite d'Amérique du Nord qui fragilise les berges.",
+   "c": "Ne le nourris pas."
+  }
+ },
+ "sensitive": {
+  "Gypaetus barbatus": {
+   "w": "Réintroduit dans les Alpes depuis 1986, il reste rare. Il niche en falaise en plein hiver (ponte de décembre à février) et le dérangement près de l'aire peut faire échouer la reproduction.",
+   "c": "Observe-le en vol depuis les sentiers et les cols, aux jumelles. Ne t'approche jamais d'une falaise où il se pose régulièrement, surtout de décembre à juillet. Pas de drone ; en parapente, garde tes distances avec les falaises. Note les plumes décolorées ou les bagues : elles permettent d'identifier l'oiseau.",
+   "r": "Seul vertébré à se nourrir surtout d'os : il termine le recyclage des carcasses d'ongulés en montagne.",
+   "x": "Signale ton observation sur gypaete-barbu.com (Asters, Conservatoire d'espaces naturels de Haute-Savoie)."
+  },
+  "Aquila chrysaetos": {
+   "w": "Il niche en falaise et reste très sensible au dérangement près de son aire de février à juillet.",
+   "c": "Observe-le de loin en vol. S'il crie ou tourne au-dessus de toi près d'une falaise, éloigne-toi : tu es peut-être près de son aire. Pas de drone, et respecte les fermetures temporaires de voies d'escalade.",
+   "r": "Superprédateur des montagnes : marmottes, lièvres, jeunes ongulés, renards ; en hiver, il nettoie aussi les carcasses."
+  },
+  "Falco peregrinus": {
+   "w": "Ses aires en falaise sont sensibles à l'escalade et ont longtemps été pillées.",
+   "c": "Respecte les fermetures temporaires de voies d'escalade (souvent de février à juin) et ne divulgue pas l'emplacement des aires.",
+   "r": "Chasseur d'oiseaux en vol, il régule pigeons et oiseaux moyens. Il a failli disparaître à cause de pesticides comme le DDT : son retour témoigne d'un environnement moins pollué."
+  },
+  "Bubo bubo": {
+   "w": "Il niche au sol, dans une corniche ou un éboulis ; un dérangement pendant la couvaison (janvier à avril) peut faire échouer la nichée.",
+   "c": "Écoute son chant grave au crépuscule en fin d'hiver, de loin. Pas d'enregistrement de chant pour l'attirer, pas de lampe puissante, pas d'approche des corniches.",
+   "r": "Plus grand rapace nocturne d'Europe, il chasse rats, hérissons, lapins et corneilles, et régule aussi d'autres prédateurs."
+  },
+  "Lyrurus tetrix": {
+   "w": "En hiver, il s'abrite dans des igloos creusés dans la neige à la limite des arbres. Chaque envol forcé lui fait perdre une énergie qu'il ne peut pas reconstituer avant le printemps.",
+   "c": "De décembre à avril, reste sur les pistes et itinéraires balisés, évite lisières et bosquets d'altitude en raquettes ou en hors-piste, et respecte les zones de quiétude. Au printemps, n'observe les parades que lors de sorties encadrées, sans approcher les places de chant.",
+   "r": "Espèce parapluie des lisières d'altitude : protéger son habitat protège aussi myrtilles, insectes et petits passereaux."
+  },
+  "Tetrao urogallus": {
+   "w": "Très rare et en forte régression dans le Jura et les Vosges, il ne supporte pas le dérangement, en hiver comme pendant la reproduction.",
+   "c": "Reste sur les chemins toute l'année, surtout de décembre à juin, chien en laisse, et respecte les zones de quiétude.",
+   "r": "Indicateur des vieilles forêts claires de montagne riches en myrtilles."
+  },
+  "Tetrastes bonasia": {
+   "w": "Petite poule forestière discrète, sensible au dérangement et au morcellement des forêts.",
+   "c": "Reste sur les chemins, chien en laisse, pas d'enregistrement de chant pour l'attirer.",
+   "r": "Indicatrice des forêts mixtes riches en sous-bois, en bourgeons et en baies."
+  },
+  "Lagopus muta": {
+   "w": "Il survit à l'hiver en s'enfouissant dans la neige et souffre du réchauffement comme du dérangement hivernal.",
+   "c": "En ski de randonnée ou en raquettes, évite les crêtes ventées et les zones de quiétude ; ne le pousse jamais à l'envol.",
+   "r": "Relique des glaciations et proie de l'aigle royal, c'est une sentinelle du climat en haute montagne."
+  },
+  "Glaucidium passerinum": {
+   "w": "Plus petite chouette d'Europe, elle niche dans d'anciennes loges de pics et reste vulnérable au dérangement.",
+   "c": "Pas d'enregistrement de chant pour l'attirer, pas d'approche des arbres à cavités d'avril à juin. Écoute-la à l'aube et au crépuscule en automne.",
+   "r": "Elle chasse campagnols et petits passereaux ; elle dépend des pics pour se loger."
+  },
+  "Aegolius funereus": {
+   "w": "Elle niche dans les loges du pic noir des forêts de montagne, en faible densité.",
+   "c": "Pas d'enregistrement de chant, pas de lampe sur les loges, ne frappe pas les troncs.",
+   "r": "Elle régule les micromammifères et dépend des vieux arbres et du pic noir."
+  },
+  "Strix uralensis": {
+   "w": "Très rare en Europe de l'Ouest, elle est sensible au dérangement près de son nid.",
+   "c": "Garde tes distances, pas d'enregistrement de chant.",
+   "r": "Grande chouette forestière qui régule les rongeurs."
+  },
+  "Ciconia nigra": {
+   "w": "Nicheuse forestière rare et très farouche, elle abandonne facilement son nid si elle est dérangée.",
+   "c": "Si tu la vois s'envoler d'un ruisseau forestier, éloigne-toi et ne cherche pas le nid.",
+   "r": "Elle pêche poissons et amphibiens dans les ruisseaux forestiers : un indicateur de forêts humides et tranquilles."
+  },
+  "Circaetus gallicus": {
+   "w": "Il niche dans un arbre sur un versant chaud et ne pond qu'un œuf par an.",
+   "c": "Admire son vol sur place de loin ; ne t'approche pas des boisements où il niche, de mars à août.",
+   "r": "Grand mangeur de serpents, il régule leurs populations."
+  },
+  "Hieraaetus pennatus": {
+   "w": "Rare, il niche en forêt et reste discret.",
+   "c": "Observe-le en vol, sans chercher le nid.",
+   "r": "Il chasse petits oiseaux, reptiles et petits mammifères."
+  },
+  "Neophron percnopterus": {
+   "w": "Rare et menacé, il niche en falaise.",
+   "c": "Observe-le en vol, loin des falaises de nidification.",
+   "r": "Petit vautour charognard, il nettoie carcasses et déchets organiques."
+  },
+  "Aquila fasciata": {
+   "w": "Un des rapaces les plus menacés de France, il niche en falaise dans le Midi.",
+   "c": "Observe-le en vol, loin des falaises de nidification.",
+   "r": "Superprédateur des garrigues : lapins, perdrix, pigeons."
+  },
+  "Botaurus stellaris": {
+   "w": "Très rare nicheur des grandes roselières, on l'entend plus qu'on ne le voit.",
+   "c": "Reste sur les sentiers et dans les observatoires, n'entre jamais dans la roselière, pas d'enregistrement de chant.",
+   "r": "Il régule poissons et amphibiens ; sa présence témoigne d'une roselière en bon état."
+  },
+  "Ixobrychus minutus": {
+   "w": "Plus petit héron d'Europe, il niche dans les roselières et y est très vulnérable au dérangement.",
+   "c": "Reste sur les sentiers et dans les observatoires, n'entre pas dans la roselière.",
+   "r": "Il pêche petits poissons, amphibiens et insectes aquatiques."
+  },
+  "Picoides tridactylus": {
+   "w": "Rare, il dépend des vieilles forêts de conifères d'altitude riches en bois mort.",
+   "c": "Pas d'enregistrement ni de tambourinage imité ; reste sur les chemins.",
+   "r": "Il consomme beaucoup de larves de scolytes, ces insectes qui s'attaquent aux épicéas, et laisse des loges pour d'autres espèces."
+  },
+  "Alectoris graeca": {
+   "w": "La perdrix bartavelle est en déclin sur les versants rocheux ensoleillés des Alpes.",
+   "c": "Garde tes distances, chien en laisse.",
+   "r": "Proie de l'aigle royal, elle disperse aussi des graines."
+  },
+  "Crex crex": {
+   "w": "Le râle des genêts niche au sol dans les prairies de fauche tardive et souffre de la fauche précoce.",
+   "c": "N'entre pas dans les prairies. Si tu entends son « crex crex » répété la nuit, signale-le à la LPO.",
+   "r": "Indicateur des prairies naturelles fauchées tard dans la saison."
+  },
+  "Otus scops": {
+   "w": "Petit hibou migrateur peu abondant, sensible au dérangement de ses cavités de nidification.",
+   "c": "Écoute son « tiou » monotone les nuits d'été, sans lampe ni enregistrement.",
+   "r": "Il mange de gros insectes : sauterelles, papillons de nuit, coléoptères."
+  },
+  "Burhinus oedicnemus": {
+   "w": "L'œdicnème criard niche au sol sur des terrains secs et caillouteux, très exposé au dérangement.",
+   "c": "Reste sur les chemins dans les friches et les grèves, chien en laisse.",
+   "r": "Il chasse gros insectes, escargots et vers à la tombée de la nuit."
+  },
+  "Canis lupus": {
+   "w": "Publier sa position expose les meutes au dérangement des tanières et aux tirs illégaux.",
+   "c": "Si tu le croises : reste calme, ne cours pas, ne cherche ni à l'approcher ni à le nourrir ; parle fort et éloigne-toi si besoin. Tiens ton chien en laisse. Contourne largement les troupeaux gardés par des chiens de protection.",
+   "r": "Il régule chevreuils, cerfs, chamois et sangliers et modifie leurs déplacements, ce qui aide la forêt à se régénérer ; les restes de ses proies nourrissent les charognards.",
+   "x": "Signale observations et indices (traces, crottes, photos) au réseau Loup-Lynx de l'Office français de la biodiversité, ou au KORA en Suisse."
+  },
+  "Lynx lynx": {
+   "w": "Réintroduit en Suisse à partir de 1971, il reste rare et très discret ; les collisions routières sont une cause importante de mortalité.",
+   "c": "Une observation est rare et précieuse : ne le suis pas. Si tu trouves une proie à demi recouverte de feuilles, n'y touche pas, il reviendra. La nuit, roule prudemment près des forêts.",
+   "r": "Il régule chevreuils et chamois.",
+   "x": "Signale observations et indices au réseau Loup-Lynx de l'Office français de la biodiversité, ou au KORA en Suisse."
+  },
+  "Felis silvestris": {
+   "w": "Le chat forestier est menacé par l'hybridation avec le chat domestique et par les collisions routières.",
+   "c": "Plus massif qu'un chat tigré, il a une queue épaisse aux anneaux nets et au bout noir arrondi. Ne ramasse jamais des chatons trouvés en forêt.",
+   "r": "Il chasse surtout campagnols et mulots : un allié des agriculteurs.",
+   "a": "Si tu as un chat domestique, fais-le stériliser : c'est ce qui protège le mieux le chat forestier de l'hybridation."
+  },
+  "Lutra lutra": {
+   "w": "La loutre recolonise lentement les rivières ; ses gîtes en berge sont très sensibles au dérangement.",
+   "c": "On la repère surtout à ses épreintes, des crottes déposées sur des pierres en bord de rivière, à l'odeur de poisson et de miel. Ne cherche pas ses gîtes.",
+   "r": "Superprédateur des rivières : poissons, écrevisses (y compris invasives), amphibiens. Sa présence indique une rivière en bonne santé.",
+   "x": "Signale traces et épreintes à ton association naturaliste locale."
+  },
+  "Ursus arctos": {
+   "w": "Environ une centaine d'ours vivent dans les Pyrénées ; leur tranquillité est essentielle.",
+   "c": "Si tu le croises : reste calme, signale ta présence en parlant, recule lentement sans courir et ne le nourris jamais.",
+   "r": "Omnivore, il disperse de nombreuses graines de fruits et nettoie des carcasses.",
+   "x": "Signale tes observations au réseau Ours brun de l'Office français de la biodiversité."
+  },
+  "Mustela lutreola": {
+   "w": "Le vison d'Europe est l'un des mammifères les plus menacés d'Europe ; il ne subsiste en France que dans le Sud-Ouest.",
+   "c": "Observe sans déranger ; ne le confonds pas avec le vison d'Amérique, invasif.",
+   "r": "Il régule rongeurs, amphibiens et poissons des zones humides."
+  },
+  "Chiroptera": {
+   "w": "Leurs gîtes d'hibernation et leurs colonies de mise bas sont très sensibles : un réveil forcé en hiver consomme des réserves vitales.",
+   "c": "N'entre pas dans les grottes, mines et souterrains de novembre à mars ; en été, ne dérange pas les colonies dans les combles ou sous les ponts. Ne touche jamais une chauve-souris à mains nues. Si tu en trouves une au sol ou chez toi, contacte SOS Chauves-souris (réseau de la SFEPM) ou un centre de soins.",
+   "r": "Insectivores, elles consomment chaque nuit d'énormes quantités de papillons de nuit, moucherons et autres insectes.",
+   "a": "Gîte en bois sur une façade abritée, combles accessibles, jardin sans pesticides et éclairage extérieur éteint la nuit."
+  }
+ }
+}
