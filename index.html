@@ -460,7 +460,9 @@ async function speciesList(geo,cls,m){
   return{total:j.count||0,list:list.slice(0,lim),hidden};
 }
 const life=k=>!!(B.life&&B.life[k]);
-const nmTxt=nm=>((nm&&nm.fr)||'').split(',')[0]||(nm&&nm.sci)||'';
+/* Noms français absents ou mal orthographiés dans GBIF */
+const FRFIX={'Pipistrellus kuhlii':'Pipistrelle de Kuhl','Rhinolophus hipposideros':'Petit rhinolophe','Rhinolophus ferrumequinum':'Grand rhinolophe','Myotis mystacinus':'Murin à moustaches','Hypsugo savii':'Vespère de Savi','Tadarida teniotis':'Molosse de Cestoni'};
+const nmTxt=nm=>(nm&&FRFIX[nm.sci])||((nm&&nm.fr)||'').split(',')[0]||(nm&&nm.sci)||'';
 const lifeTag=k=>life(k)?'<span class="tg vu">Déjà vue</span>':'';
 const sensNote=n=>n?`<p class="hint">${n} espèce${n>1?'s':''} sensible${n>1?'s':''} masquée${n>1?'s':''} dans cette liste : retrouve-les avec leurs consignes dans « Espèces sensibles du secteur ».</p>`:'';
 function spListHTML(r,geo,emptyMsg,ref,allYear){
@@ -497,7 +499,7 @@ function rareHTML(r,geo,ref){
   const head='<p class="hint">Espèces signalées ici au cours des 10 dernières années mais rares dans un carré d’environ 100 km autour (moins d’environ 1 observation sur 10 000).</p>';
   if(!r.list.length)return head+'<p class="hint">Aucune espèce rare partagée sous licence libre ici. Essaie un rayon plus large.</p>'+sensNote(r.hidden);
   return head+`<ul class="sp" data-geo="${esc(geo)}" data-ref="${esc(ref)}">${r.list.map(x=>`<li><button data-sp="${esc(x.key)}" aria-expanded="false"><span class="nm"><b>${esc(nmTxt(x.nm))}${life(x.key)?'<span class="tg vu">Déjà vue</span>':'<span class="tg">Nouvelle pour toi</span>'}</b>${x.nm.fr?`<i>${esc(x.nm.sci)}</i>`:''}<em>${x.very?'Très rare':'Rare'} dans la région : ${fmt(x.reg)} obs. en 10 ans<span data-last="${esc(x.key)}"></span></em></span><span class="bar"><i class="hot" style="width:${x.very?100:55}%"></i></span><small>${fmt(x.n)} ici</small></button><div class="ses" hidden></div></li>`).join('')}</ul>
-  <p class="hint">GBIF n’est pas en temps réel : les données arrivent avec quelques semaines à quelques mois de décalage. Pour les raretés du jour, regarde ${ALERTS}.</p>${sensNote(r.hidden)}`;
+  <p class="hint">La liste peut inclure des oiseaux échappés de captivité. GBIF n’est pas en temps réel : les données arrivent avec quelques semaines à quelques mois de décalage. Pour les raretés du jour, regarde ${ALERTS}.</p>${sensNote(r.hidden)}`;
 }
 async function fillLast(box,geo,list){
   await pool(list.slice(0,25),5,async x=>{const j=await getJSON(gbifQ(geo,x.key,null,'&facet=year&facetLimit=12'));const ys=(j.facets&&j.facets[0]?j.facets[0].counts:[]).map(c=>+c.name);if(!ys.length)return;const el=box.querySelector(`[data-last="${CSS.escape(x.key)}"]`);if(el)el.textContent=' · dernière ici : '+Math.max(...ys)});
@@ -566,8 +568,9 @@ const sensCache=new Map();
 async function sensList(geo){
   let r=sensCache.get(geo);if(r)return r;const y=new Date().getFullYear();
   const j=await getJSON(GBIF+`occurrence/search?${geo}${SENS_Q}&license=CC0_1_0&license=CC_BY_4_0&occurrenceStatus=PRESENT&hasGeospatialIssue=false&year=${y-10},${y}&limit=0&facet=speciesKey&facetLimit=80`,{},25000);
-  const keys=(j.facets&&j.facets[0]?j.facets[0].counts:[]).map(c=>c.name),names=await pool(keys,8,nameOf);store.set(K.names,NAMES);
-  const out=[],bats=[];names.forEach((nm,i)=>{if(!nm)return;if(nm.ord==='Chiroptera')bats.push(nm);else out.push({key:keys[i],nm})});
+  /* au moins 2 observations : écarte les erreurs d'identification isolées */
+  const keys=(j.facets&&j.facets[0]?j.facets[0].counts:[]).filter(c=>c.count>=2).map(c=>c.name),names=await pool(keys,8,nameOf);store.set(K.names,NAMES);
+  const out=[],bats=[],seen=new Set();names.forEach((nm,i)=>{if(!nm)return;const t=nmTxt(nm);if(seen.has(t))return;seen.add(t);if(nm.ord==='Chiroptera')bats.push(nm);else out.push({key:keys[i],nm})});
   out.sort((a,b)=>nmTxt(a.nm).localeCompare(nmTxt(b.nm),'fr'));
   if(bats.length)out.push({key:'734',nm:{fr:'Chauves-souris',sci:'Chiroptera',ord:'Chiroptera'},bats});
   sensCache.set(geo,out);return out;
@@ -628,13 +631,14 @@ async function loadSpecies(s){
 }
 
 /* ---------- espaces naturels ---------- */
+const fixCase=n=>n&&n.length>6&&n===n.toUpperCase()?cap(n.toLowerCase()).replace(/([dl][’'])(\p{L})/gu,(m,p,c)=>p+c.toUpperCase()):n;
 const ZREF=new Map();let zseq=0;const zref=z=>{const k='z'+(++zseq);ZREF.set(k,z);return k};
 async function zonesAt(lat,lng){
   /* contour exact (le filtre BBOX du service ne compare que les rectangles englobants), avec ~30 m de marge */
   const d=.0003,a=lng-d,b=lat-d,c=lng+d,e=lat+d,f=x=>x.toFixed(5);
   const cql=encodeURIComponent(`INTERSECTS(geom,SRID=4326;POLYGON((${f(a)} ${f(b)},${f(c)} ${f(b)},${f(c)} ${f(e)},${f(a)} ${f(e)},${f(a)} ${f(b)})))`);
   const fr=await Promise.all(FRZ.map(([tn,lab,rk])=>getJSON(`https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=${tn}&OUTPUTFORMAT=application/json&PROPERTYNAME=nom_site,url_fiche,gest_site,id_mnhn&CQL_FILTER=${cql}&COUNT=5`,{},15000)
-    .then(j=>(j.features||[]).map(x=>({src:'fr',tn,lab,rk,name:x.properties.nom_site,url:safeUrl(x.properties.url_fiche),gest:x.properties.gest_site,id:x.properties.id_mnhn}))).catch(()=>null)));
+    .then(j=>(j.features||[]).map(x=>({src:'fr',tn,lab,rk,name:fixCase(x.properties.nom_site),url:safeUrl(x.properties.url_fiche),gest:x.properties.gest_site,id:x.properties.id_mnhn}))).catch(()=>null)));
   const ch=await getJSON(`https://api3.geo.admin.ch/rest/services/api/MapServer/identify?geometry=${lng},${lat}&geometryType=esriGeometryPoint&sr=4326&layers=all:${CHZ}&tolerance=0&returnGeometry=false&lang=fr&mapExtent=5.9,45.8,10.5,47.8&imageDisplay=100,100,96`,{},15000)
     .then(j=>(j.results||[]).map(x=>({src:'ch',layer:x.layerBodId,fid:x.featureId??x.id,lab:x.layerName||'Inventaire fédéral',rk:/oiseaux|francs|tranquillit/i.test(x.layerName||'')?1:2,name:(x.attributes&&(x.attributes.label||x.attributes.name))||'',url:safeUrl(x.attributes&&(x.attributes.refobjblatt||x.attributes.refobjblat)),gest:''}))).catch(()=>null);
   const all=fr.concat([ch]);if(all.every(x=>x===null))return null;
