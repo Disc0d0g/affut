@@ -67,6 +67,9 @@ button{cursor:pointer}
 .drawer,.spot{position:fixed;top:56px;bottom:0;background:var(--bg);box-shadow:var(--sh);z-index:1050;display:flex;flex-direction:column}
 .drawer{left:0;width:350px}
 .spot{right:0;width:410px}
+.drawer.page{left:0;right:0;width:auto;top:56px;bottom:0;height:auto;border-radius:0;z-index:1070;box-shadow:none}
+.drawer.page .dh,.drawer.page .db{padding-left:max(16px,calc(50% - 390px));padding-right:max(16px,calc(50% - 390px))}
+.drawer.page .gpl{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));column-gap:28px}
 .dh,.sh{display:flex;align-items:flex-start;gap:10px;padding:14px 16px 10px;border-bottom:1px solid var(--line)}
 .dh h2,.sh h2{margin:0;font:700 26px/1.08 'Archivo Narrow',sans-serif;text-wrap:balance}
 .dh p,.sh p{margin:4px 0 0;color:var(--mut);font-size:14.5px}
@@ -276,6 +279,7 @@ textarea,.f input,.f select{width:100%;border:1px solid var(--line);border-radiu
   #top{gap:6px;padding:0 6px}
   .drawer,.spot{top:auto;left:0;right:0;width:auto;height:60vh;border-radius:16px 16px 0 0}
   .spot.full,.drawer.full{height:calc(100vh - 64px)}
+  .drawer.page{top:56px;height:auto;border-radius:0}
   .drawer{z-index:1060}
   .sh{cursor:ns-resize}
   #legend{bottom:28px;left:6px}
@@ -1363,8 +1367,8 @@ function agendaHTML(){
   <ul class="net">${(AG.network||[]).map(n=>`<li><a href="${esc(n.url)}" target="_blank" rel="noopener">${esc(n.t)}</a><small>${esc(n.d)}</small></li>`).join('')}</ul>`;
 }
 function renderDrawer(){const d=$('#drawer'),db=d.querySelector('.db'),top=db?db.scrollTop:0;d.innerHTML=drawerHTML();const n=d.querySelector('.db');if(n)n.scrollTop=top;renderMarkers();if(tab==='season')loadZoneSpecies()}
-function openDrawer(t){pushSheet();tab=t;$('#drawer').hidden=false;renderDrawer();document.querySelectorAll('.tool').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===t));if(innerWidth<=720&&(selId||editing))$('#spot').hidden=true}
-function closeDrawer(){tab=null;$('#drawer').hidden=true;$('#drawer').classList.remove('full');document.querySelectorAll('.tool').forEach(b=>b.setAttribute('aria-pressed','false'));if(innerWidth<=720&&(selId||editing))$('#spot').hidden=false}
+function openDrawer(t){pushSheet();tab=t;$('#drawer').hidden=false;$('#drawer').classList.toggle('page',t==='jardin');if(t==='jardin')$('#drawer').classList.remove('full');renderDrawer();document.querySelectorAll('.tool').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===t));if(innerWidth<=720&&(selId||editing))$('#spot').hidden=true}
+function closeDrawer(){tab=null;$('#drawer').hidden=true;$('#drawer').classList.remove('full','page');document.querySelectorAll('.tool').forEach(b=>b.setAttribute('aria-pressed','false'));if(innerWidth<=720&&(selId||editing))$('#spot').hidden=false}
 function legend(){
   const ic=k=>`<svg viewBox="-14 -14 28 28" aria-hidden="true"><rect x="-11.5" y="-11.5" width="23" height="23" rx="${k==='p'?11.5:6.5}" fill="${TYPES[k][1]}"/>${GLYPH[k].replace(/COL/g,TYPES[k][1])}</svg>`;
   $('#legendBody').innerHTML=`<span>${ic('h')}Observatoire</span><br><span>${ic('t')}Tour d’observation</span><br><span><svg viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" fill="#fff" stroke="#8a6d2f" stroke-width="2.4"/></svg>Panneau ou sentier nature</span><br><span>${ic('p')}Mon spot</span><br><span>${ic('s')}Baguage ou suivi de migration</span><br><span>${ic('f')}Balade en famille</span><br><span class="mut">✓ visité · ★ favori · contour orange : à visiter</span>`;

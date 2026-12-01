@@ -13,7 +13,7 @@ Adresse : https://disc0d0g.github.io/affut/
 - Rivières et poissons (France) : les stations de suivi proches de chaque spot, les poissons pêchés lors de la dernière pêche scientifique, ceux vus depuis 10 ans, les poissons de toute la rivière, les espèces exotiques envahissantes et l'état des poissons (indice poissons rivière). Couche « Stations de suivi des poissons » dans Carte. Pour les pêcheurs, rappel des règles de base en France et en Suisse.
 - Saison et agenda : les espèces du moment dans la zone affichée, les sorties et comptages près de chez toi ou dans toute l'Europe.
 - Aide : que faire face à un animal sauvage en détresse, centres de soins et gardes proches, outils pour identifier et signaler.
-- Chez moi : un plan de jardin selon tes objectifs (oiseaux, pollinisateurs, hérisson, chauves-souris, haie, poules, moustiques) et ton terrain, avec les actions saison par saison, les rappels pour ton agenda et des plantes locales conseillées.
+- Chez moi : un plan de jardin selon tes objectifs (oiseaux, pollinisateurs, hérisson, chauves-souris, haie, poules, moustiques) et ton terrain, avec les actions saison par saison, les rappels pour ton agenda et des plantes locales conseillées. S'ouvre en pleine page, sans la carte.
 - Quiz de niveau en 10 photos, qui adapte l'aide à l'identification.
 - Profil : ce qui t'intéresse (oiseaux, mammifères, poissons, pêche), choisi dès la première visite, qui allège les fiches des spots ; niveau du quiz ; carnet (spots visités, à visiter, favoris, notes, sorties, liste de vie, spots perso, export et import).
 - Fiches des spots en sections dépliables, avec un résumé visible (nombre d'espaces protégés, zones de quiétude actives, lever et coucher du soleil).
