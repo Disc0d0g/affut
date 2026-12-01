@@ -3,7 +3,7 @@
   "short_name": "Affût",
   "description": "Observatoires, tours et sentiers nature, espèces signalées autour de chaque spot selon la saison, carnet de sorties.",
   "lang": "fr",
-  "id": "./",
+  "id": "/affut/",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
