@@ -267,7 +267,10 @@ body.pg #legend{display:none}
 .drawer.page .gqty ul{columns:2 260px;column-gap:28px}.gqty li{break-inside:avoid}
 .gqty{margin:4px 0}.gqty>div{margin:6px 0}.gqty b{font-weight:700}.gqty small{color:var(--mut)}
 .gqty ul,.gmix ul,.gcare{margin:3px 0;padding-left:18px}.gqty li,.gcare li{margin:2px 0}.gqty li i,.gmix i{color:var(--mut);font-size:13px}
-.gcare li.now{font-weight:600}.gcare li .tg{display:inline-block;margin-right:5px;padding:0 6px;border-radius:8px;font:600 11.5px/18px 'Source Sans 3',sans-serif;background:var(--pine);color:#fff}
+.gcare li.now{font-weight:600}
+.gbud{margin:8px 0 2px}.gmod.lock{opacity:.75;border-style:dashed}
+.gl.lpo .ga small{font-size:12.5px}
+.gl.lpo .ga.done b{text-decoration:none;color:var(--ink)}.gl.lpo .ga.done{opacity:1}.gcare li .tg{display:inline-block;margin-right:5px;padding:0 6px;border-radius:8px;font:600 11.5px/18px 'Source Sans 3',sans-serif;background:var(--pine);color:#fff}
 .etude,.gpoll{margin:16px 0;padding:12px 14px;border-radius:10px;background:color-mix(in srgb,var(--pine) 9%,var(--bg));border:1px solid color-mix(in srgb,var(--pine) 35%,var(--bg))}
 .etude b,.gpoll b{display:block;font:700 17px/1.2 'Archivo Narrow',sans-serif}.etude p,.gpoll p{margin:6px 0}
 .gpoll .seg{flex-wrap:wrap}
@@ -374,6 +377,7 @@ const uid=()=>'u-'+Math.random().toString(36).slice(2,8)+Date.now().toString(36)
 const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
 const dateFR=s=>{try{return new Date(s+'T12:00').toLocaleDateString('fr-FR',{day:'numeric',month:'short',year:'numeric'})}catch(e){return s}};
 const cap=s=>s?s.charAt(0).toUpperCase()+s.slice(1):s;
+const NBSP='\u00a0';
 const safeUrl=u=>{u=String(u||'').trim();return /^https?:\/\//i.test(u)?u:''};
 const toText=h=>{try{return new DOMParser().parseFromString(String(h||''),'text/html').body.textContent.replace(/\s+\n/g,'\n').trim()}catch(e){return ''}};
 let toastT;function toast(m,ms=3400){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),ms)}
@@ -1534,9 +1538,9 @@ function gPlan(){
   ${SEASONS.map(([t],i)=>{const l=rec.filter(a=>season(a)===i);return l.length?`<h3>${t}</h3><ul class="gl">${l.map(a=>gItem(g,a)).join('')}</ul>`:''}).join('')}
   <h3>Tous les rappels dans ton agenda</h3><p class="small">Un fichier avec les ${rec.filter(a=>a.rem).length} rappels de ton plan, répétés chaque année. Sur iPhone, ouvre-le et touche « Tout ajouter ». Pour Google Agenda, importe-le depuis un ordinateur (Paramètres, Importer) ou ajoute les rappels un par un avec les liens ci-dessus.</p><div class="row"><button class="btn" data-a="gicsall">Télécharger mes rappels</button></div>
   ${plants.length?`<h3>Plantes conseillées <small>${plants.length} essences locales</small></h3><p class="hint">${esc(JD.buy||'')}</p><ul class="gpl">${plants.map(p=>`<li><b>${esc(p.fr)}</b> <i>${esc(p.sci)}</i><small>${esc([p.type,p.leaf,p.h].filter(Boolean).join(' · '))}</small><small>${p.fl?'Fleurs '+esc(monthsTxtF(p.fl)):''}${p.fruit?(p.fl?' · ':'')+'Fruits '+esc(monthsTxtF(p.fruit)):''}</small><span>${esc(p.note)}</span>${p.tox?`<em>${esc(p.tox)}</em>`:''}</li>`).join('')}</ul>`:''}
-  ${gModels(g)}${gElsewhere()}
+  ${gModels(g)}${gElsewhere()}${gLpo(g)}${gLog(g)}
   <h3>${esc((JD.neighbours||{}).t||'Bon voisinage')}</h3><ul class="steps">${((JD.neighbours||{}).p||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
-  ${gEtude()}
+  ${gAuthor()}${gEtude()}
   <p class="hint">Contenu relu et enrichi au fil des versions. <a href="https://www.lpo.fr/gestes-refuges" target="_blank" rel="noopener">Les gestes des Refuges LPO</a></p>`;
 }
 /* Sondage d'intérêt pour l'option payante. POLL_URL : adresse d'un formulaire (par exemple Google Forms) pour recevoir les réponses ; vide, elles restent sur l'appareil. */
@@ -1560,10 +1564,24 @@ function gAlloc(sp,c){
   raw.map((v,i)=>[v-Math.floor(v),i]).sort((a,b)=>b[0]-a[0]).forEach(([,i])=>{if(left>0){base[i]++;left--}});
   return sp.map((x,i)=>[x,base[i]]).filter(([,n])=>n>0);
 }
+const eur=v=>fmt(Math.round(v))+NBSP+'€',eurU=v=>new Intl.NumberFormat('fr-FR',{minimumFractionDigits:v%1?2:0,maximumFractionDigits:2}).format(v)+NBSP+'€';
+function gBudget(m,n){
+  if(m.mix){const sd=m.seed;if(!sd)return '';return `<p class="gbud"><b>Semences${NBSP}:</b> ${fmt(Math.round(n*sd.g[0]))} à ${fmt(Math.round(n*sd.g[1]))} g pour ${fmt(n)} m².</p><p class="hint">${esc(JD.seedNote||'')}</p>`}
+  let lo=0,hi=0;const parts=(m.strata||[]).map(st=>{const c=m.unit==='m'?Math.max(1,Math.round(n*st.r)):Math.round(n*st.r);if(!st.px)return '';lo+=c*st.px[0];hi+=c*st.px[1];return `${esc(st.t.toLowerCase())} ${eurU(st.px[0])} à ${eurU(st.px[1])} pièce`}).filter(Boolean);
+  if(!hi)return '';const W=JD.buyWhere||[];
+  return `<p class="gbud"><b>Budget des plants${NBSP}:</b> environ ${eur(lo)} à ${eur(hi)}</p><p class="hint">${esc(parts.join(' · '))}. ${esc(JD.buyNote||'')}${W[1]?` <a href="${esc(W[1])}" target="_blank" rel="noopener">${esc(W[0])}</a>`:''}</p>`;
+}
+function gListTxt(m,n){
+  const L=[m.t+' : '+fmt(n)+' '+m.unit];
+  if(m.mix){m.mix.forEach(x=>L.push(x.t+' : '+x.sp.join(', ')));if(m.seed)L.push('Semences : '+Math.round(n*m.seed.g[0])+' à '+Math.round(n*m.seed.g[1])+' g')}
+  else(m.strata||[]).forEach(st=>{const c=m.unit==='m'?Math.max(1,Math.round(n*st.r)):Math.round(n*st.r);L.push('');L.push(st.t+(st.f?' (force '+st.f+')':'')+' : '+c);gAlloc(st.sp,c).forEach(([x,k])=>L.push('- '+x[0]+' ('+x[1]+') : '+k))});
+  const b=gBudget(m,n).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();if(b)L.push('',b);
+  L.push('','Liste préparée avec Affût, Mon jardin : https://disc0d0g.github.io/affut/');return L.join('\n');
+}
 function gQty(m,n){
-  if(m.mix)return '';
+  if(m.mix)return gBudget(m,n);
   return (m.strata||[]).map(st=>{const c=m.unit==='m'?Math.max(1,Math.round(n*st.r)):Math.round(n*st.r);const al=gAlloc(st.sp,c);
-    return `<div><b>${esc(st.t)}</b> · ${c} plant${c>1?'s':''}${st.f?` <small>(force ${esc(st.f)})</small>`:''}<ul>${al.map(([x,k])=>`<li>${esc(x[0])} <i>${esc(x[1])}</i> : ${k}</li>`).join('')}</ul></div>`}).join('');
+    return `<div><b>${esc(st.t)}</b> · ${c} plant${c>1?'s':''}${st.f?` <small>(force ${esc(st.f)})</small>`:''}<ul>${al.map(([x,k])=>`<li>${esc(x[0])} <i>${esc(x[1])}</i> : ${k}</li>`).join('')}</ul></div>`}).join('')+gBudget(m,n);
 }
 const autYear=()=>{const d=new Date();return d.getMonth()>=8?d.getFullYear():d.getFullYear()-1};
 function gCare(m,pl){
@@ -1575,17 +1593,21 @@ function gModel(m,g){
   const st=(g.mq||{})[m.id],n=st||m.def,pl=(g.pl||{})[m.id],ay=autYear();
   const yrs=[];for(let y=ay;y>=ay-5;y--)yrs.push(y);
   return `<details class="gmod" data-mod="${m.id}"${gOpenMod.has(m.id)?' open':''}><summary><b>${esc(m.t)}</b><small>${esc(m.why)}</small></summary><div class="gmb">
-  ${m.mix?'':`<div class="gcalc"><label for="mq-${m.id}">${esc(m.q)}</label><input id="mq-${m.id}" type="number" inputmode="numeric" min="1" max="${m.max}" value="${n}" data-mq="${m.id}"><span>${esc(m.unit)}</span></div><div class="gqty" id="mqo-${m.id}">${gQty(m,n)}</div>`}
-  ${m.mix?`<div class="gmix">${m.mix.map(x=>`<h4>${esc(x.t)}</h4><p class="small">${esc(x.sp.join(', '))}</p>`).join('')}</div>`:''}
+  <div class="gcalc"><label for="mq-${m.id}">${esc(m.q)}</label><input id="mq-${m.id}" type="number" inputmode="numeric" min="1" max="${m.max}" value="${n}" data-mq="${m.id}"><span>${esc(m.unit)}</span><button class="lnk" data-mcopy="${m.id}">Copier ma liste de courses</button></div>${m.mix?'':`<div class="gqty" id="mqo-${m.id}">${gQty(m,n)}</div>`}
+  ${m.mix?`<div class="gqty" id="mqo-${m.id}">${gQty(m,n)}</div><div class="gmix">${m.mix.map(x=>`<h4>${esc(x.t)}</h4><p class="small">${esc(x.sp.join(', '))}</p>`).join('')}</div>`:''}
   <h4>Disposition</h4><p>${esc(m.layout)}</p><p class="small">${esc(m.ex)}</p>
   ${m.steps?`<h4>Semis et fauche</h4><ul class="gcare">${m.steps.map(([a,b])=>`<li><b>${esc(a)} :</b> ${esc(b)}</li>`).join('')}</ul>`:''}
   ${m.care&&((JD.care||{})[m.care]||[]).length?`<div class="gcalc"><label for="mp-${m.id}">Planté</label><select id="mp-${m.id}" data-mpl="${m.id}"><option value="">pas encore</option>${yrs.map(y=>`<option value="${y}"${pl&&pl.y===y?' selected':''}>l’hiver ${y}-${y+1}</option>`).join('')}</select>${pl?`<button class="lnk" data-mics="${m.id}">Rappels d’entretien dans mon agenda</button>`:''}</div>`:''}
   <div id="mc-${m.id}">${gCare(m,pl)}</div></div></details>`;
 }
 const gOpenMod=new Set();
+/* Option payante : JARDIN_LOCK à true réserve aux personnes qui ont débloqué Mon jardin les modèles au-delà du premier (budget, entretien, rappels). Ouvert pendant la phase de test. */
+const JARDIN_LOCK=false;
+const prem=()=>!JARDIN_LOCK||!!(B.gpoll&&B.gpoll.unlocked);
+const gTeaser=m=>`<div class="gmod lock"><div class="gmb"><b>${esc(m.t)}</b><p class="small">${esc(m.why)}</p><p class="small">Inclus dans l’option Mon jardin complet.</p></div></div>`;
 function gModels(g){
   const ms=(JD.models||[]).filter(m=>m.for.some(x=>g.goals.includes(x))&&needOk(m,g.ans));if(!ms.length)return '';
-  return `<h3>Modèles de plantation <small>${ms.length} pour tes objectifs</small></h3><p class="hint">${esc(JD.modelsSrc||'')}</p>${ms.map(m=>gModel(m,g)).join('')}
+  return `<h3>Modèles de plantation <small>${ms.length} pour tes objectifs</small></h3><p class="hint">${esc(JD.modelsSrc||'')}</p>${ms.map((m,i)=>i===0||prem()?gModel(m,g):gTeaser(m)).join('')}
   <details class="gmod"><summary><b>Bien planter</b><small>Les gestes communs à tous les modèles</small></summary><div class="gmb"><ul class="gcare">${(JD.plantHow||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></details>`;
 }
 function gCareIcs(m,pl){
@@ -1594,6 +1616,23 @@ function gCareIcs(m,pl){
     return ['BEGIN:VEVENT','UID:affut-'+m.id+'-'+pl.y+'-'+n+'@disc0d0g.github.io','DTSTAMP:'+now,'DTSTART;VALUE=DATE:'+d,'DTEND;VALUE=DATE:'+e,'SUMMARY:'+icsEsc(m.t+' : entretien année '+n+' (Affût)'),'DESCRIPTION:'+icsEsc(t),'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsEsc(m.t),'TRIGGER:PT9H','END:VALARM','END:VEVENT'].map(icsFold).join('\r\n')});
   return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Affut//Mon jardin//FR','CALSCALE:GREGORIAN'].concat(ev,['END:VCALENDAR']).join('\r\n');
 }
+function gLpo(g){const P=JD.lpo;if(!P)return '';const acts=JD.actions||[],man=g.lpo||{},pl=g.pl||{},logN=(g.log||[]).length;
+  const st=P.g.map(([t,ids,mods,kind],i)=>{const done=ids.filter(id=>{const a=acts.find(x=>x.id===id);return a&&isDone(g,a)});const planted=(mods||[]).filter(id=>pl[id]);
+    const auto=done.length>0||planted.length>0||(kind==='log'&&logN>0);return {t,i,ids,on:auto||!!man[i],auto,done,planted,kind}});
+  const n=st.filter(x=>x.on).length;
+  return `<h3>${esc(P.t)} <small>${n} geste${n>1?'s':''} sur 15</small></h3><p class="small">${esc(P.p)}</p><div class="gprog"><i style="width:${Math.round(n/15*100)}%"></i></div>
+  <ul class="gl lpo">${st.map(x=>{const inPlan=x.ids.map(id=>(acts.find(a=>a.id===id)||{}).t).filter(Boolean);
+    const why=x.auto?(x.kind==='log'?'Ton carnet du jardin compte':x.planted.length?'Plantation notée dans tes modèles':'Fait dans ton plan'):(inPlan.length?'Dans ton plan'+NBSP+': '+inPlan.slice(0,2).join(', '):'À cocher toi-même');
+    return `<li class="ga${x.on?' done':''}"><label><input type="checkbox" data-glpo="${x.i}"${x.on?' checked':''}${x.auto?' disabled':''}><span><b>${x.i+1}. ${esc(x.t)}</b><small>${esc(why)}</small></span></label></li>`}).join('')}</ul>
+  <details class="gmod"><summary><b>La charte et l’inscription</b><small>Les engagements, le prix, le lien</small></summary><div class="gmb"><ul class="gcare">${P.charter.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p>${esc(P.how)}</p><p><a href="${esc(P.url)}" target="_blank" rel="noopener">Créer un Refuge LPO dans son jardin</a></p></div></details>`}
+function gLog(g){const P=JD.log;if(!P)return '';const L=(g.log||[]).slice().sort((a,b)=>b.d.localeCompare(a.d));
+  const by={};L.forEach(x=>{const y=x.d.slice(0,4);(by[y]=by[y]||new Map());const k=nrm(x.sp);if(!by[y].has(k))by[y].set(k,x.sp)});const ys=Object.keys(by).sort().reverse();
+  const cmp=ys.length>1?`<p class="small">${ys.slice(0,3).map(y=>`${y}${NBSP}: ${by[y].size} espèce${by[y].size>1?'s':''}`).join(' · ')}</p>`:'';
+  return `<h3>${esc(P.t)} <small>${L.length?new Set(L.map(x=>nrm(x.sp))).size+' espèce'+(new Set(L.map(x=>nrm(x.sp))).size>1?'s':''):''}</small></h3><p class="small">${esc(P.p)}</p>
+  <form id="glogF" class="f gcalc"><input id="glogD" type="date" value="${today()}" aria-label="Date"><input id="glogS" placeholder="Espèce vue, par exemple Rouge-gorge" aria-label="Espèce vue" style="flex:1;min-width:160px;width:auto"><button class="btn sm">Ajouter</button></form>
+  ${cmp}${L.length?`<ul class="sorties">${L.slice(0,40).map(x=>`<li><span><b>${esc(dateFR(x.d))}</b> ${esc(x.sp)}</span><button data-glogdel="${esc(x.id)}" aria-label="Supprimer">×</button></li>`).join('')}</ul>`:''}
+  ${P.odj?`<p class="small">${esc(P.odj[0])} <a href="${esc(P.odj[1])}" target="_blank" rel="noopener">oiseauxdesjardins.fr</a></p>`:''}`}
+function gAuthor(){const A=JD.author;return A?`<div class="rules"><b>${esc(A.t)}</b><p>${esc(A.p)}</p></div>`:''}
 function gElsewhere(){const E=JD.elsewhere;if(!E)return '';
   return `<h3>${esc(E.t)}</h3><p class="small">${esc(E.p)}</p><ul class="law">${E.l.map(([t,d,u])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a> : ${esc(d)}</li>`).join('')}</ul><p class="small">${esc(E.cbn||'')}</p>`}
 function gEtude(){const E=JD.etude;if(!E)return '';const on=B.gpoll&&B.gpoll.etude;
@@ -1605,6 +1644,9 @@ function gClick(t){
     (JD.q||[]).forEach(q=>{const el=document.querySelector(`#drawer .gq[data-qid="${q.id}"]`);if(el)el.hidden=qHidden(q,ans)});return true}
   if(t.dataset.gpoll!=null){B.gpoll={a:t.dataset.gpoll,d:today()};if(t.dataset.gpoll==='non'){B.gpoll.p='';toast('Merci pour ta réponse')}saveB();sendPoll();renderDrawer();return true}
   if(t.dataset.gprix!=null){B.gpoll=B.gpoll||{a:'',d:today()};B.gpoll.p=t.dataset.gprix;saveB();sendPoll();renderDrawer();toast((JD.poll||{}).thanks||'Merci',4500);return true}
+  if(t.dataset.mcopy){const m=(JD.models||[]).find(x=>x.id===t.dataset.mcopy),g=gp();if(!m||!g)return true;const n=(g.mq||{})[m.id]||m.def,txt=gListTxt(m,n);
+    const dl=()=>download(`liste-${m.id}.txt`,txt,'text/plain');try{navigator.clipboard.writeText(txt).then(()=>toast('Liste copiée : colle-la dans un message ou une note'),dl)}catch(e){dl()}return true}
+  if(t.dataset.glogdel){const g=gp();if(!g)return true;g.log=(g.log||[]).filter(x=>x.id!==t.dataset.glogdel);saveB();const db=$('#drawer .db'),top=db?db.scrollTop:0;renderDrawer();const nn=$('#drawer .db');if(nn)nn.scrollTop=top;return true}
   if(t.dataset.mics){const m=(JD.models||[]).find(x=>x.id===t.dataset.mics),pl=gp()&&(gp().pl||{})[t.dataset.mics];if(m&&pl)download(`affut-entretien-${m.id}.ics`,gCareIcs(m,pl),'text/calendar');return true}
   if(t.dataset.gics){const a=JD.actions.find(x=>x.id===t.dataset.gics);if(a)download(`affut-${a.id}.ics`,icsFor([a]),'text/calendar');return true}
   const a=t.dataset.a;
@@ -1740,7 +1782,7 @@ function importBook(file){
       d.sorties.sort((x,y)=>y.d.localeCompare(x.d));
     }
     const mids=new Set(B.mine.map(m=>m.id));(Array.isArray(nb.mine)?nb.mine:[]).forEach(m=>{if(m&&m.id&&typeof m.lat==='number'&&typeof m.lng==='number'&&!mids.has(m.id))B.mine.push({id:String(m.id),lat:m.lat,lng:m.lng,name:String(m.name||'Mon spot'),kind:String(m.kind||''),desc:String(m.desc||'')})});
-    if(nb.garden&&typeof nb.garden==='object'&&Array.isArray(nb.garden.goals)&&!(B.garden&&B.garden.goals&&B.garden.goals.length))B.garden={goals:nb.garden.goals.map(String),ans:Object.assign({},nb.garden.ans),done:Object.assign({},nb.garden.done),d:String(nb.garden.d||today()),pl:Object.fromEntries(Object.entries(nb.garden.pl||{}).filter(([,v])=>v&&Number.isInteger(v.y)).map(([k,v])=>[k,{y:v.y}])),mq:Object.fromEntries(Object.entries(nb.garden.mq||{}).filter(([,v])=>Number.isFinite(v)&&v>0))};
+    if(nb.garden&&typeof nb.garden==='object'&&Array.isArray(nb.garden.goals)&&!(B.garden&&B.garden.goals&&B.garden.goals.length))B.garden={goals:nb.garden.goals.map(String),ans:Object.assign({},nb.garden.ans),done:Object.assign({},nb.garden.done),d:String(nb.garden.d||today()),pl:Object.fromEntries(Object.entries(nb.garden.pl||{}).filter(([,v])=>v&&Number.isInteger(v.y)).map(([k,v])=>[k,{y:v.y}])),mq:Object.fromEntries(Object.entries(nb.garden.mq||{}).filter(([,v])=>Number.isFinite(v)&&v>0)),lpo:Object.fromEntries(Object.entries(nb.garden.lpo||{}).filter(([k])=>/^\d+$/.test(k)).map(([k])=>[k,1])),log:(Array.isArray(nb.garden.log)?nb.garden.log:[]).filter(x=>x&&typeof x.d==='string'&&typeof x.sp==='string').slice(0,2000).map(x=>({id:String(x.id||uid()),d:x.d.slice(0,10),sp:x.sp.slice(0,80)}))};
     if(nb.life&&typeof nb.life==='object')for(const[k,v]of Object.entries(nb.life)){if(!B.life[k]&&v&&typeof v==='object')B.life[k]={fr:String(v.fr||''),sci:String(v.sci||''),d:String(v.d||(v.src?'':today())),...(v.src==='inat'||v.src==='ebird'?{src:v.src}:{}),...(Array.isArray(v.c)?{c:v.c.filter(x=>/^[A-Z]{2}$/.test(x))}:{})}}
     if(nb.acc&&typeof nb.acc==='object'){B.acc=B.acc||{};for(const k of ['inat','ebird','bubo','linkedin','web','other'])if(!B.acc[k]&&typeof nb.acc[k]==='string')B.acc[k]=nb.acc[k].slice(0,300)}
     saveB();buildAll();renderMarkers();if(tab)renderDrawer();toast(`Carnet importé (${n} spots)`);
@@ -1811,7 +1853,7 @@ $('#drawer').addEventListener('click',e=>{
   else if(a==='import')$('#fileIn').click();
   else if(a==='install'&&installEvt){installEvt.prompt();installEvt.userChoice.finally(()=>{installEvt=null;renderDrawer()})}
 });
-$('#drawer').addEventListener('change',e=>{const t=e.target;if(t.dataset.base)setBase(t.dataset.base);else if(t.dataset.ov)setOv(t.dataset.ov,t.checked);else if(t.dataset.gdone)gToggleDone(t.dataset.gdone,t.checked);else if(t.dataset.acc)accChange(t);else if(t.dataset.pref)setPref(t.dataset.pref,t.checked);else if(t.dataset.mpl!=null)gSetPlanted(t.dataset.mpl,t.value)});
+$('#drawer').addEventListener('change',e=>{const t=e.target;if(t.dataset.base)setBase(t.dataset.base);else if(t.dataset.ov)setOv(t.dataset.ov,t.checked);else if(t.dataset.gdone)gToggleDone(t.dataset.gdone,t.checked);else if(t.dataset.acc)accChange(t);else if(t.dataset.pref)setPref(t.dataset.pref,t.checked);else if(t.dataset.mpl!=null)gSetPlanted(t.dataset.mpl,t.value);else if(t.dataset.glpo!=null){const g=gp();if(g){g.lpo=g.lpo||{};if(t.checked)g.lpo[t.dataset.glpo]=1;else delete g.lpo[t.dataset.glpo];saveB();const db=$('#drawer .db'),top=db?db.scrollTop:0;renderDrawer();const nn=$('#drawer .db');if(nn)nn.scrollTop=top}}});
 function gSetPlanted(id,v){const g=gp();if(!g)return;g.pl=g.pl||{};if(v)g.pl[id]={y:+v};else delete g.pl[id];saveB();gOpenMod.add(id);
   const db=$('#drawer .db'),top=db?db.scrollTop:0;renderDrawer();const n=$('#drawer .db');if(n)n.scrollTop=top;if(v)toast('Entretien des premières années calé sur ta plantation')}
 function setPref(k,on){S[k]=!!on;saveS();
@@ -1852,6 +1894,8 @@ $('#spot').addEventListener('submit',e=>{
   const s=byId.get(selId);if(!s)return;
   if(f.id==='sortieF'){const b=bk(s.id);(b.sorties=b.sorties||[]).unshift({d:$('#soD').value||today(),sp:$('#soS').value.trim(),c:$('#soC').value.trim()});b.sorties.sort((x,y)=>y.d.localeCompare(x.d));if(b.st!=='vu')b.st='vu';saveB();refreshSpot(s.id);toast('Sortie notée')}
 });
+$('#drawer').addEventListener('submit',e=>{if(e.target.id!=='glogF')return;e.preventDefault();const g=gp();if(!g)return;const sp=$('#glogS').value.trim(),d=$('#glogD').value||today();if(!sp){toast('Indique l’espèce vue');return}
+  g.log=g.log||[];g.log.push({id:uid(),d,sp:cap(sp).slice(0,80)});saveB();const db=$('#drawer .db'),top=db?db.scrollTop:0;renderDrawer();const nn=$('#drawer .db');if(nn)nn.scrollTop=top;const f=$('#glogS');if(f)f.focus();toast('Ajouté au carnet de ton jardin')});
 let mqT;$('#drawer').addEventListener('input',e=>{const t=e.target;if(!t.dataset.mq||!JD)return;const m=(JD.models||[]).find(x=>x.id===t.dataset.mq),g=gp();if(!m||!g)return;
   const n=Math.min(m.max||1e5,Math.max(1,Math.round(+t.value||0)));if(!(+t.value>0))return;const o=$('#mqo-'+m.id);if(o)o.innerHTML=gQty(m,n);clearTimeout(mqT);mqT=setTimeout(()=>{g.mq=g.mq||{};g.mq[m.id]=n;saveB()},500)});
 document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.matches&&d.matches('details.gmod[data-mod]')){if(d.open)gOpenMod.add(d.dataset.mod);else gOpenMod.delete(d.dataset.mod)}},true);

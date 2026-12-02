@@ -1,5 +1,5 @@
 {
- "_info": "Module « Mon jardin » d'Affût : objectifs, questions sur le terrain, actions par saison, plantes locales, modèles de plantation (fiches de chantier de Bastien, Savoie 2020). Mise à jour du 02/12/2026.",
+ "_info": "Module « Mon jardin » d'Affût : objectifs, questions sur le terrain, actions par saison, plantes locales, modèles de plantation (fiches de chantier de Bastien Zanette, Savoie 2020), budget, carnet du jardin, parcours Refuge LPO. Mise à jour du 02/12/2026.",
  "goals": [
   {
    "id": "oiseaux",
@@ -1053,6 +1053,42 @@
     11,
     12
    ]
+  },
+  {
+   "id": "o-odj-janv",
+   "g": [
+    "oiseaux"
+   ],
+   "t": "Compte les oiseaux de ton jardin (janvier)",
+   "how": "Le dernier week-end de janvier, observe ton jardin pendant une heure, note le plus grand nombre d'oiseaux de chaque espèce vus en même temps, puis saisis tes données sur le site de l'Observatoire des oiseaux des jardins.",
+   "m": [
+    1
+   ],
+   "rem": "01-24",
+   "links": [
+    [
+     "Observatoire des oiseaux des jardins",
+     "https://www.oiseauxdesjardins.fr/"
+    ]
+   ]
+  },
+  {
+   "id": "o-odj-mai",
+   "g": [
+    "oiseaux"
+   ],
+   "t": "Compte les oiseaux de ton jardin (mai)",
+   "how": "Le dernier week-end de mai, même principe qu'en janvier : une heure d'observation, puis la saisie sur le site de l'Observatoire des oiseaux des jardins.",
+   "m": [
+    5
+   ],
+   "rem": "05-24",
+   "links": [
+    [
+     "Observatoire des oiseaux des jardins",
+     "https://www.oiseauxdesjardins.fr/"
+    ]
+   ]
   }
  ],
  "plants": [
@@ -1535,6 +1571,10 @@
        "Ulmus minor",
        1
       ]
+     ],
+     "px": [
+      15,
+      25
      ]
     },
     {
@@ -1612,6 +1652,10 @@
        "Cydonia oblonga",
        1
       ]
+     ],
+     "px": [
+      2,
+      5
      ]
     },
     {
@@ -1679,6 +1723,10 @@
        "Lonicera xylosteum",
        1
       ]
+     ],
+     "px": [
+      1.2,
+      3
      ]
     }
    ],
@@ -1759,6 +1807,10 @@
        "Mespilus germanica",
        1
       ]
+     ],
+     "px": [
+      2,
+      5
      ]
     },
     {
@@ -1826,6 +1878,10 @@
        "Lonicera xylosteum",
        1
       ]
+     ],
+     "px": [
+      1.7,
+      4
      ]
     }
    ],
@@ -1893,6 +1949,10 @@
        "Acer pseudoplatanus",
        1
       ]
+     ],
+     "px": [
+      15,
+      25
      ]
     }
    ],
@@ -1991,7 +2051,14 @@
      "Garde une zone refuge non fauchée, à un endroit différent chaque année : insectes et chenilles y passent l'hiver."
     ]
    ],
-   "care": "prairie"
+   "care": "prairie",
+   "seed": {
+    "g": [
+     3,
+     5
+    ],
+    "eur": 2.3
+   }
   },
   {
    "id": "grimpantes",
@@ -2036,6 +2103,10 @@
        "Clematis vitalba",
        1
       ]
+     ],
+     "px": [
+      8,
+      15
      ]
     }
    ],
@@ -2100,7 +2171,7 @@
   ]
  },
  "careNote": "Toujours sur des plants vigoureux : sinon, reporte l'opération à l'année suivante ou remplace le plant.",
- "modelsSrc": "Modèles tirés de fiches de chantier réelles en Savoie (2020) : ils valent pour les Alpes du Nord et une bonne partie de l'Auvergne-Rhône-Alpes.",
+ "modelsSrc": "Modèles conçus par Bastien Zanette, écologue, à partir de ses fiches de chantier en Savoie (2020) : ils valent pour les Alpes du Nord et une bonne partie de l'Auvergne-Rhône-Alpes.",
  "elsewhere": {
   "t": "Ailleurs en France et en Suisse",
   "p": "Les essences changent avec le climat et le sol. Pour adapter ces modèles à ta région :",
@@ -2167,8 +2238,139 @@
  },
  "etude": {
   "t": "Étude personnalisée sur place",
-  "p": "Un écologue vient chez toi : diagnostic du terrain et de la faune présente, plan détaillé (haies, prairie, mare, abris, nichoirs), compte rendu écrit et suivi. Service en préparation.",
+  "p": "Bastien vient chez toi, en Auvergne-Rhône-Alpes : diagnostic du terrain et de la faune présente, plan détaillé (haies, prairie, mare, abris, nichoirs), liste de courses chiffrée, compte rendu écrit et suivi. Tarif sur devis. Service en préparation.",
   "b": "Ça m'intéresse",
   "ok": "C'est noté ! Ton intérêt est enregistré sur cet appareil."
+ },
+ "buyNote": "Budget indicatif des plants jeunes en racines nues, d'après des catalogues de pépinières et de programmes de plantation 2025-2026 : hors livraison, tuteurs, protections et paillage. En conteneur, compte souvent trois à quatre fois plus.",
+ "seedNote": "Semis à 3 à 5 g/m² à l'automne. En petits sachets du commerce, compte environ 2,30 €/m² (exemple relevé : 6,99 € pour 3 m²). Pour une grande surface, achète en boîte ou auprès d'un producteur de semences locales : le prix au m² baisse nettement.",
+ "buyWhere": [
+  "Producteurs Végétal local",
+  "https://www.vegetal-local.fr/"
+ ],
+ "author": {
+  "t": "À propos de l'auteur",
+  "p": "Bastien Zanette est écologue, spécialiste des oiseaux et des mammifères : suivis naturalistes en France et à l'étranger, animation nature, conseil. Master en management, ingénierie et droit de l'environnement de l'Institut Supérieur de l'Environnement, suivi en alternance au Muséum national d'Histoire naturelle."
+ },
+ "log": {
+  "t": "Carnet de mon jardin",
+  "p": "Note les espèces que tu vois chez toi : année après année, tu verras l'effet de tes aménagements.",
+  "odj": [
+   "Deux fois par an, le dernier week-end de janvier et de mai, compte les oiseaux de ton jardin pendant une heure pour l'Observatoire des oiseaux des jardins (LPO et Muséum national d'Histoire naturelle).",
+   "https://www.oiseauxdesjardins.fr/"
+  ]
+ },
+ "lpo": {
+  "t": "Vers le label Refuge LPO",
+  "p": "Le réseau des Refuges LPO réunit des jardins, cours et balcons dont les propriétaires s'engagent pour la nature. Ton plan t'y prépare : voici où tu en es sur les 15 gestes recommandés par la LPO.",
+  "charter": [
+   "Exclure la chasse et la pêche de ton terrain.",
+   "Créer les conditions propices à la vie du sol, de la faune et de la flore sauvages.",
+   "Préserver ton refuge de toutes les pollutions.",
+   "Réduire ton impact sur l'environnement."
+  ],
+  "how": "Inscription en ligne sur le site de la LPO, sans surface minimale (balcon compris) : 35 € la première année avec un coffret d'accueil (panneau, nichoir, guides), puis 15 € par an. Affût n'est pas lié à la LPO : c'est elle qui gère le réseau et accompagne les refuges.",
+  "url": "https://www.lpo.fr/s-engager-a-nos-cotes/creer-un-refuge-lpo/dans-mon-jardin",
+  "g": [
+   [
+    "Un terrain sans chasse ni pêche",
+    []
+   ],
+   [
+    "Un sol vivant, sans produits chimiques",
+    [
+     "b-pesticides"
+    ]
+   ],
+   [
+    "Des gîtes naturels et des abris pour la faune",
+    [
+     "o-nichoirs",
+     "h-abri",
+     "c-gite",
+     "p-abris"
+    ]
+   ],
+   [
+    "Des zones d'herbes hautes et de fleurs sauvages",
+    [
+     "b-tonte",
+     "b-coin",
+     "p-prairie"
+    ],
+    [
+     "prairie"
+    ]
+   ],
+   [
+    "Des arbres et arbustes d'essences locales",
+    [
+     "o-arbustes",
+     "haie-planter"
+    ],
+    [
+     "haie-champetre",
+     "haie-arbustive",
+     "bosquet"
+    ]
+   ],
+   [
+    "De la nourriture naturelle pour la faune",
+    [
+     "o-arbustes",
+     "p-fleurs"
+    ]
+   ],
+   [
+    "Des passages pour que la faune circule",
+    [
+     "h-passages"
+    ]
+   ],
+   [
+    "Limiter les surfaces bétonnées ou bâchées",
+    []
+   ],
+   [
+    "Moins de lumière et de bruit la nuit",
+    [
+     "b-lumiere"
+    ]
+   ],
+   [
+    "Cohabiter avec la faune des bâtiments",
+    [
+     "o-toit",
+     "c-combles"
+    ]
+   ],
+   [
+    "Récupérer l'eau de pluie, offrir des points d'eau",
+    [
+     "b-eau"
+    ]
+   ],
+   [
+    "Composter ses déchets verts",
+    []
+   ],
+   [
+    "Neutraliser les pièges (vitres, bassins, trous)",
+    [
+     "b-vitres",
+     "h-pieges"
+    ]
+   ],
+   [
+    "Participer aux sciences participatives",
+    [],
+    [],
+    "log"
+   ],
+   [
+    "Devenir ambassadeur de la nature",
+    []
+   ]
+  ]
  }
 }
