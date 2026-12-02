@@ -272,6 +272,21 @@ textarea,.f input,.f select{width:100%;border:1px solid var(--line);border-radiu
 .pecheb{margin:14px 0;padding:10px 12px;border-radius:10px;background:color-mix(in srgb,#0e7490 10%,var(--bg));font-size:14.5px}
 .pecheb ul{margin:6px 0 0;padding-left:18px}.pecheb li{margin:4px 0}.pecheb a{color:var(--acc)}
 .qzc .chips{justify-content:center;margin:8px 0 4px}
+.fld{display:block;font-weight:600;font-size:14.5px;margin:12px 0 4px}.fld small{font-weight:400;color:var(--mut)}
+.fld input{display:block;width:100%;box-sizing:border-box;margin-top:4px;padding:9px 10px;border:1px solid var(--line);border-radius:8px;font:400 15px 'Source Sans 3',sans-serif;background:var(--bg);color:var(--ink)}
+.frow{display:flex;gap:8px;align-items:center}.frow input{flex:1;min-width:0}.frow .btn{flex:none;margin-top:4px}
+.inatl{list-style:none;margin:6px 0 10px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.inatl a{display:flex;gap:8px;align-items:flex-start;text-decoration:none;color:inherit}
+.inatl img,.inatl .noph{width:56px;height:56px;border-radius:8px;object-fit:cover;flex:none;background:var(--bg2)}
+.inatl b{display:block;font-size:14px;line-height:1.25}.inatl small{display:block;font-size:12px;color:var(--mut);line-height:1.3}
+.chips.lfc{justify-content:flex-start;margin:4px 0 8px}
+.fiche .blk.reg ul{margin:4px 0 0;padding-left:18px}.fiche .blk.reg li{margin:3px 0}.fiche .blk.reg li small{display:block;color:var(--mut);font-size:12.5px}
+.fiche details.more{margin-top:10px}
+.fiche .blk.reg li b{display:inline;font:inherit;font-weight:700;margin:0}
+.sorties .tg{display:inline-block;margin-left:5px;padding:0 6px;border-radius:8px;font:600 11.5px/17px 'Source Sans 3',sans-serif;color:#fff;background:#617068;vertical-align:1px}
+.pubs{margin:4px 0 8px;padding-left:18px}.pubs li{margin:5px 0}.pubs a{color:var(--acc)}.pubs small{display:block;color:var(--mut);font-size:12.5px}
+.rules{margin:10px 0 14px;padding:10px 12px;border-radius:8px;background:var(--bg2);font-size:14.5px}.rules b{display:block;font:700 15.5px 'Archivo Narrow',sans-serif}.rules p{margin:4px 0}
+.law{padding-left:18px;font-size:14.5px}.law li{margin:4px 0}
 [hidden]{display:none!important}
 .locb{display:grid!important;place-items:center;color:#15231d}
 @media (max-width:720px){
@@ -375,7 +390,7 @@ const S=Object.assign({},DEF,store.get(K.set,{}));S.month=null;if(!S.v2){if(!S.t
 const HASH0=location.hash;
 const saveS=()=>store.set(K.set,S);
 const B=store.get(K.book,{});B.spots=B.spots||{};B.mine=B.mine||[];B.life=B.life||{};
-const saveB=()=>{if(!store.set(K.book,B))toast('Carnet non enregistré : le stockage du navigateur est plein ou désactivé')};
+const saveB=()=>{LIFESCI=null;if(!store.set(K.book,B))toast('Carnet non enregistré : le stockage du navigateur est plein ou désactivé')};
 const bkr=id=>B.spots[id]||{};
 const bk=id=>B.spots[id]||(B.spots[id]={});
 const NAMES=store.get(K.names,{});let namesDirty=0;
@@ -552,7 +567,7 @@ async function speciesList(geo,cls,m){
   let hidden=0;const list=[];counts.forEach((c,i)=>{const nm=names[i];if(!nm)return;if(isSens(nm)){hidden++;return}list.push({...c,nm})});
   return{total:j.count||0,list:list.slice(0,lim),hidden};
 }
-const life=k=>!!(B.life&&B.life[k]);
+const life=k=>!!(B.life&&B.life[k])||!!(NAMES[k]&&NAMES[k].sci&&lifeIdx().has(nrmSci(NAMES[k].sci)));
 /* Noms français absents ou mal orthographiés dans GBIF */
 const FRFIX={'Pipistrellus kuhlii':'Pipistrelle de Kuhl','Rhinolophus hipposideros':'Petit rhinolophe','Rhinolophus ferrumequinum':'Grand rhinolophe','Myotis mystacinus':'Murin à moustaches','Hypsugo savii':'Vespère de Savi','Tadarida teniotis':'Molosse de Cestoni'};
 const nmTxt=nm=>(nm&&FRFIX[nm.sci])||((nm&&nm.fr)||'').split(',')[0]||(nm&&nm.sci)||'';
@@ -629,6 +644,7 @@ function ficheHTML(key,nm,inf,w,evs,ref){
   ${inf.x?`<div class="blk"><b>Signaler une observation</b>${esc(inf.x)}</div>`:''}
   ${evs.length?`<div class="blk"><b>Agir pour elle</b><ul class="ev">${evs.map(e=>evItem(e,ref[0],ref[1])).join('')}</ul></div>`:''}
   ${inf.w?'':idHelp()}
+  ${moreHTML(nm.sci,key)}
   <div class="row">${key&&!inf.noLife?`<button class="btn sm" data-life="${esc(key)}">${life(key)?'✓ Dans ma liste (retirer)':'+ Je l’ai vue'}</button>`:''}${key&&/^\d+$/.test(key)&&key!=='734'?`<a class="btn sm ghost" href="https://www.gbif.org/species/${encodeURIComponent(key)}" target="_blank" rel="noopener">Fiche GBIF</a>`:''}</div></div>`;
 }
 async function fillCal(el,geo,key){
@@ -649,11 +665,210 @@ async function toggleSpecies(btn){
   let w=null;try{w=await wikiOf(nm.sci)}catch(e){}
   const ok=ref.length===2&&!isNaN(ref[0]),evs=ok?eventsFor(ref[0],ref[1],nm).slice(0,3):[];
   const fb=box.querySelector('.fbox');if(fb)fb.innerHTML=ficheHTML(key,nm,inf,w,evs,ok?ref:[null,null]);
+  const rb=fb&&fb.querySelector('.regbox');if(rb)loadReg(rb,nm.sci,ok?ref:null);
 }
 function toggleLife(key,btn){
-  B.life=B.life||{};if(B.life[key])delete B.life[key];else{const nm=NAMES[key]||{};B.life[key]={fr:nmTxt(nm),sci:nm.sci||'',d:today()}}
-  saveB();if(btn&&btn.dataset.life)btn.textContent=B.life[key]?'✓ Dans ma liste (retirer)':'+ Je l’ai vue';
-  toast(B.life[key]?'Ajoutée à ta liste de vie':'Retirée de ta liste de vie');if(tab==='book')renderDrawer();
+  B.life=B.life||{};const nm=NAMES[key]||{},sn=nrmSci(nm.sci);
+  if(life(key)){delete B.life[key];if(sn.includes(' '))for(const[k,v]of Object.entries(B.life))if(nrmSci(v.sci)===sn)delete B.life[k]}else B.life[key]={fr:nmTxt(nm),sci:nm.sci||'',d:today()};
+  saveB();const on=life(key);if(btn&&btn.dataset.life)btn.textContent=on?'✓ Dans ma liste (retirer)':'+ Je l’ai vue';
+  toast(on?'Ajoutée à ta liste de vie':'Retirée de ta liste de vie');if(tab==='book')renderDrawer();
+}
+
+/* ---------- liste de vie : noms scientifiques, comptes iNaturalist et eBird ---------- */
+const nrmSci=s=>String(s||'').trim().toLowerCase().replace(/\s+/g,' ').split(' ').slice(0,2).join(' ');
+var LIFESCI=null;
+const lifeIdx=()=>LIFESCI||(LIFESCI=new Set(Object.values(B.life||{}).map(v=>nrmSci(v&&v.sci)).filter(x=>x.includes(' '))));
+const ACC=()=>B.acc||(B.acc={});
+const INAT='https://api.inaturalist.org/v1/';
+const INAT_ICON='Aves,Mammalia,Reptilia,Amphibia,Actinopterygii,Mollusca,Arachnida,Insecta,Animalia';
+let inatObs=null,lifeF='',lifeAll=false;
+const CNAME=(()=>{try{const d=new Intl.DisplayNames(['fr'],{type:'region'});return c=>{try{return d.of(c)||c}catch(e){return c}}}catch(e){return c=>c}})();
+const LNAME=(()=>{try{const d=new Intl.DisplayNames(['fr'],{type:'language'});return c=>{try{return c?d.of(c):''}catch(e){return c||''}}}catch(e){return c=>c||''}})();
+function lifeAdd(sci,fr,d,src,extra){
+  const s=nrmSci(sci);if(!s.includes(' '))return 0;B.life=B.life||{};
+  if(lifeIdx().has(s)){const e=Object.values(B.life).find(v=>nrmSci(v.sci)===s);if(e){if(src==='ebird'&&d&&(!e.d||e.src&&d<e.d))e.d=d;if(extra&&extra.c&&extra.c.length)e.c=[...new Set([...(e.c||[]),...extra.c])];if(!e.fr&&fr)e.fr=fr}return 0}
+  B.life['n:'+s]={fr:fr||'',sci:cap(s),d:d||'',src,...(extra&&extra.c&&extra.c.length?{c:extra.c}:{}),...(extra&&extra.en?{en:extra.en}:{})};lifeIdx().add(s);return 1;
+}
+async function inatSync(user){
+  user=String(user||'').trim().replace(/^@/,'');
+  if(!/^[\w.-]{2,40}$/.test(user)){toast('Indique ton pseudo iNaturalist');return}
+  toast('Synchronisation avec iNaturalist…',3000);
+  let n=0,tot=0;
+  try{
+    for(let page=1;page<=10;page++){
+      const j=await getJSON(INAT+`observations/species_counts?user_login=${encodeURIComponent(user)}&rank=species&iconic_taxa=${INAT_ICON}&locale=fr&per_page=500&page=${page}`,{},30000);
+      tot=j.total_results||0;(j.results||[]).forEach(r=>{const t=r.taxon||{};n+=lifeAdd(t.name,t.preferred_common_name?cap(t.preferred_common_name):'','','inat')});
+      if(page*500>=tot)break;
+    }
+    ACC().inat=user;ACC().inatD=today();LIFESCI=null;saveB();inatObs=null;
+    toast(tot?`${tot} espèce${tot>1?'s':''} sur iNaturalist, ${n} nouvelle${n>1?'s':''} dans ta liste de vie`:'Aucune observation publique d’animal trouvée pour ce pseudo',5000);
+  }catch(e){toast('iNaturalist ne répond pas pour le moment')}
+  if(tab==='book')renderDrawer();
+}
+async function loadInatObs(){
+  const u=ACC().inat;if(!u||!$('#inatObs'))return;
+  if(!inatObs){try{const j=await getJSON(INAT+`observations?user_login=${encodeURIComponent(u)}&order_by=observed_on&order=desc&per_page=6&locale=fr&photos=true`,{},20000);inatObs=j.results||[]}catch(e){const b=$('#inatObs');if(b)b.innerHTML='<p class="hint">iNaturalist ne répond pas pour le moment.</p>';return}}
+  const box=$('#inatObs');if(!box)return;
+  box.innerHTML=inatObs.length?`<ul class="inatl">${inatObs.map(o=>{const t=o.taxon||{},p=(o.photos||[])[0],img=p&&p.url&&safeUrl(p.url)?p.url:'';return `<li><a href="${esc(safeUrl(o.uri)?o.uri:'https://www.inaturalist.org/')}" target="_blank" rel="noopener">${img?`<img src="${esc(img)}" alt="" loading="lazy">`:'<span class="noph"></span>'}<span><b>${esc(cap(t.preferred_common_name||t.name||'Observation'))}</b><small>${esc([o.observed_on?dateFR(o.observed_on):'',o.place_guess||''].filter(Boolean).join(' · '))}</small>${p&&p.attribution?`<small class="mut">${esc(p.attribution)}</small>`:''}</span></a></li>`}).join('')}</ul>`:'<p class="hint">Pas encore d’observation publique.</p>';
+}
+async function unzipCsv(buf){
+  const dv=new DataView(buf),u8=new Uint8Array(buf);let e=-1;
+  for(let i=u8.length-22;i>=Math.max(0,u8.length-70000);i--){if(dv.getUint32(i,true)===0x06054b50){e=i;break}}
+  if(e<0)throw new Error('zip');
+  const n=dv.getUint16(e+10,true);let p=dv.getUint32(e+16,true);
+  for(let k=0;k<n;k++){
+    if(dv.getUint32(p,true)!==0x02014b50)break;
+    const meth=dv.getUint16(p+10,true),cs=dv.getUint32(p+20,true),nl=dv.getUint16(p+28,true),xl=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true),off=dv.getUint32(p+42,true);
+    const name=new TextDecoder().decode(u8.subarray(p+46,p+46+nl));p+=46+nl+xl+cl;
+    if(!/\.csv$/i.test(name))continue;
+    const st=off+30+dv.getUint16(off+26,true)+dv.getUint16(off+28,true),data=u8.subarray(st,st+cs);
+    if(meth===0)return new TextDecoder().decode(data);
+    if(meth===8&&typeof DecompressionStream!=='undefined'){const out=await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer();return new TextDecoder().decode(out)}
+    throw new Error('deflate');
+  }
+  throw new Error('csv');
+}
+function parseCSV(t){const rows=[];let row=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"')q=true;else if(c===','){row.push(f);f=''}else if(c==='\n'){row.push(f);rows.push(row);row=[];f=''}else if(c!=='\r')f+=c}if(f||row.length){row.push(f);rows.push(row)}return rows}
+async function readEbird(file){
+  if(!file)return;toast('Lecture du fichier eBird…',3000);
+  try{
+    const buf=await file.arrayBuffer(),h0=new Uint8Array(buf.slice(0,2));
+    const txt=h0[0]===0x50&&h0[1]===0x4b?await unzipCsv(buf):new TextDecoder().decode(buf);
+    const rows=parseCSV(txt.replace(/^﻿/,'')),h=(rows.shift()||[]).map(x=>x.trim().toLowerCase());
+    const iS=h.indexOf('scientific name'),iC=h.indexOf('common name'),iD=h.indexOf('date'),iP=h.indexOf('state/province');
+    if(iS<0||iD<0){toast('Ce fichier ne ressemble pas à un export eBird (MyEBirdData)',5000);return}
+    const sp=new Map();
+    rows.forEach(r=>{const sci=(r[iS]||'').trim(),com=(iC>=0?r[iC]||'':'').trim(),d=(r[iD]||'').trim().slice(0,10);
+      if(!sci||/ sp\.|\/| x |hybrid|domestic/i.test(sci+' '+com))return;
+      const s=nrmSci(sci);if(!s.includes(' '))return;
+      const c=iP>=0?String(r[iP]||'').split('-')[0].toUpperCase():'';
+      const e=sp.get(s)||{fr:com,d:'',c:new Set()};if(/^\d{4}-\d{2}-\d{2}$/.test(d)&&(!e.d||d<e.d))e.d=d;if(/^[A-Z]{2}$/.test(c))e.c.add(c);sp.set(s,e)});
+    let n=0;sp.forEach((e,s)=>{n+=lifeAdd(s,'',e.d,'ebird',{c:[...e.c],en:e.fr})});
+    ACC().ebirdD=today();LIFESCI=null;saveB();frFill();
+    toast(`${sp.size} espèce${sp.size>1?'s':''} dans le fichier eBird, ${n} nouvelle${n>1?'s':''} dans ta liste de vie`,5000);
+    if(tab==='book')renderDrawer();
+  }catch(e){toast('Impossible de lire ce fichier : choisis le fichier MyEBirdData reçu d’eBird',5000)}
+}
+async function frFill(){
+  const todo=Object.values(B.life||{}).filter(v=>!v.fr&&v.sci&&v.sci.includes(' '));if(!todo.length)return;
+  await pool(todo,6,async v=>{try{const m=await getJSON(GBIF+`species/match?name=${encodeURIComponent(v.sci)}`,{},15000);const k=m&&(m.speciesKey||m.usageKey);if(!k||m.matchType==='NONE')return;const nm=await nameOf(String(k));const f=nm&&nmTxt(nm);if(f&&f!==nm.sci)v.fr=f}catch(e){}});
+  store.set(K.names,NAMES);saveB();if(tab==='book')renderDrawer();
+}
+function pickEbird(){const i=document.createElement('input');i.type='file';i.accept='.csv,.zip,text/csv,application/zip';i.onchange=()=>readEbird(i.files[0]);i.click()}
+function accHTML(){
+  const a=B.acc||{},u=x=>x&&safeUrl(x)?x:'';
+  const prof=[[a.inat?'https://www.inaturalist.org/people/'+encodeURIComponent(a.inat):'','iNaturalist'],[u(a.ebird),'eBird'],[u(a.bubo),'Bubo'],[u(a.linkedin),'LinkedIn'],[u(a.web),'Site web'],[u(a.other),'Autre lien']].filter(x=>x[0]);
+  const fld=(k,lab,ph,sub)=>`<label class="fld">${lab}${sub?` <small>${sub}</small>`:''}<input data-acc="${k}" value="${esc(a[k]||'')}" placeholder="${esc(ph)}" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false"></label>`;
+  return `<h3>Mes comptes naturalistes</h3><p class="hint">Pour remplir ta liste de vie avec ce que tu as déjà vu ailleurs. Tout reste sur cet appareil.</p>
+  <label class="fld">Pseudo iNaturalist<span class="frow"><input id="accInat" data-acc="inat" value="${esc(a.inat||'')}" placeholder="ton pseudo" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn sm" data-a="inatsync">${a.inat?'Mettre à jour':'Synchroniser'}</button></span></label>
+  <p class="hint">Ajoute les espèces animales de tes observations publiques.${a.inatD?' Dernière synchronisation le '+esc(dateFR(a.inatD))+'.':''}</p>
+  ${a.inat?'<h4>Mes dernières observations iNaturalist</h4><div id="inatObs"><p class="load">Chargement…</p></div>':''}
+  ${fld('ebird','Mon profil eBird','https://ebird.org/profile/…','adresse de ta page de profil')}
+  <div class="row"><button class="btn sm" data-a="ebimport">Importer mes données eBird</button></div>
+  <p class="hint">eBird ne permet pas de synchronisation automatique. Dans eBird, ouvre « My eBird » puis « Download My Data » : tu reçois un fichier par e-mail, choisis-le ici (zip ou csv). La liste de vie de Merlin suit celle d’eBird : cet import la couvre aussi.${a.ebirdD?' Dernier import le '+esc(dateFR(a.ebirdD))+'.':''}</p>
+  ${fld('bubo','Mon profil Bubo','https://…')}
+  <h3>Mes liens</h3><p class="hint">LinkedIn, site pro, réseaux : ils restent sur cet appareil pour l’instant et serviront à ton profil public quand les comptes arriveront.</p>
+  ${fld('linkedin','LinkedIn','https://www.linkedin.com/in/…')}${fld('web','Site web','https://…')}${fld('other','Autre réseau','https://…')}
+  ${prof.length?`<p class="small">Mes profils : ${prof.map(x=>`<a href="${esc(x[0])}" target="_blank" rel="noopener">${x[1]}</a>`).join(' · ')}</p>`:''}`;
+}
+function accChange(t){
+  const k=t.dataset.acc,v=t.value.trim();
+  if(k==='inat'){ACC().inat=v.replace(/^@/,'');saveB();return}
+  if(v&&!/^https?:\/\/\S+$/i.test(v)){toast('Colle l’adresse complète, qui commence par https://');return}
+  ACC()[k]=v;saveB();toast(v?'Lien enregistré':'Lien retiré');renderDrawer();
+}
+function lifeListHTML(arr,empty){
+  const n=arr.length,f=lifeF;
+  const yrs=[...new Set(arr.map(([,v])=>(v.d||'').slice(0,4)).filter(y=>/^\d{4}$/.test(y)))].sort().reverse();
+  const cs=[...new Set(arr.flatMap(([,v])=>Array.isArray(v.c)?v.c:[]))].sort();
+  const sn=s=>arr.filter(([,v])=>v.src===s).length;
+  const flt=arr.filter(([,v])=>!f||(f[0]==='y'?(v.d||'').startsWith(f.slice(2)):f[0]==='c'?(v.c||[]).includes(f.slice(2)):f==='s:me'?!v.src:v.src===f.slice(2)));
+  const chip=(v,t)=>`<button class="chip" data-a="lifef" data-v="${esc(v)}" aria-pressed="${f===v}">${esc(t)}</button>`;
+  const chips=[chip('','Toutes'),...(sn('inat')||sn('ebird')?[chip('s:me','Notées ici'),sn('inat')?chip('s:inat','iNaturalist'):'',sn('ebird')?chip('s:ebird','eBird'):'']:[]),...yrs.slice(0,8).map(y=>chip('y:'+y,y)),...cs.map(c=>chip('c:'+c,CNAME(c)))].filter(Boolean);
+  const show=lifeAll?flt:flt.slice(0,150);
+  const src=v=>v.src==='inat'?' <span class="tg intro">iNat</span>':v.src==='ebird'?' <span class="tg intro">eBird</span>':'';
+  return `<h3>Ma liste de vie <small>${n} espèce${n>1?'s':''}${f?' · '+flt.length+' affichée'+(flt.length>1?'s':''):''}</small></h3>${n?`${chips.length>1?`<div class="chips lfc">${chips.join('')}</div>`:''}<ul class="sorties">${show.map(([k,v])=>`<li><span><b>${esc(v.fr||v.en||v.sci)}</b>${src(v)} <i class="mut">${esc(v.sci||'')}</i>${v.d?' · '+esc(dateFR(v.d)):''}</span><button data-unlife="${esc(k)}" aria-label="Retirer de ma liste">×</button></li>`).join('')}</ul>${flt.length>show.length?`<div class="row"><button class="btn sm" data-a="lifeall">Afficher les ${flt.length} espèces</button></div>`:''}`:empty}`;
+}
+
+/* ---------- statut et réglementation (TAXREF), pour aller plus loin (OpenAlex) ---------- */
+const TXR='https://taxref.mnhn.fr/api/',TXH={headers:{Accept:'application/hal+json;version=1'}},REGC=new Map();
+const RLL={RE:'Disparue',CR:'En danger critique',EN:'En danger',VU:'Vulnérable',NT:'Quasi menacée',LC:'Préoccupation mineure',DD:'Données insuffisantes'};
+const RLO=['RE','CR','EN','VU','NT','DD','LC'];
+function taxrefOf(sci){
+  const s=nrmSci(sci);if(REGC.has(s))return REGC.get(s);
+  const p=(async()=>{
+    const j=await getJSON(TXR+`taxa/autocomplete?term=${encodeURIComponent(cap(s))}&page=1&size=5`,TXH,15000);
+    const t=((j._embedded&&j._embedded.taxa)||[]).find(x=>nrmSci(x.scientificName)===s);if(!t)return null;
+    const id=t.referenceId||t.id,st=await getJSON(TXR+`taxa/${id}/status/lines?page=1&size=300`,TXH,15000);
+    return{id,st:(st._embedded&&st._embedded.status)||[]};
+  })().catch(()=>null);
+  REGC.set(s,p);return p;
+}
+function regHTML(d,ref){
+  const L=d.st,fr=l=>/^France( métropolitaine)?$/.test(l.locationName||''),has=f=>L.some(f),out=[];
+  const worst=a=>a.filter(l=>RLO.includes(l.statusCode)).sort((x,y)=>RLO.indexOf(x.statusCode)-RLO.indexOf(y.statusCode))[0];
+  const prot=L.find(l=>l.statusTypeName==='Protection nationale'&&fr(l));
+  if(prot)out.push(`<li><b>Espèce protégée en France.</b> La loi interdit notamment de la capturer, de la détruire, de la perturber intentionnellement et d’enlever ses œufs ou ses nids. Pour beaucoup d’espèces, ses lieux de reproduction et de repos sont aussi protégés.<small>${esc(prot.statusName||'')}</small></li>`);
+  if(!prot&&L.find(l=>fr(l)&&/gibier/i.test(l.statusName||'')))out.push('<li><b>Espèce chassable en France</b>, seulement pendant les périodes d’ouverture et selon les règles locales.</li>');
+  const lrn=worst(L.filter(l=>l.statusTypeName==='Liste rouge nationale'&&fr(l)));
+  if(lrn)out.push(`<li>Liste rouge France : <b>${esc(RLL[lrn.statusCode])}</b> (${esc(lrn.statusCode)})</li>`);
+  if(ref&&ref[0]>44.1&&ref[0]<46.9&&ref[1]>2&&ref[1]<7.2&&countryOf(ref[0],ref[1])!=='CH'){const lrr=worst(L.filter(l=>l.statusTypeName==='Liste rouge régionale'&&/^(Auvergne-Rhône-Alpes|Rhône-Alpes)$/.test(l.locationName||'')));if(lrr)out.push(`<li>Liste rouge ${esc(lrr.locationName)} : <b>${esc(RLL[lrr.statusCode])}</b> (${esc(lrr.statusCode)})</li>`)}
+  if(has(l=>l.statusCode==='CDO1'))out.push('<li>Annexe I de la directive Oiseaux : espèce d’intérêt européen, à l’origine de zones Natura 2000.</li>');
+  if(has(l=>l.statusCode==='CDH2'))out.push('<li>Annexe II de la directive Habitats : espèce d’intérêt européen, à l’origine de zones Natura 2000.</li>');
+  if(has(l=>l.statusCode==='CDH4'))out.push('<li>Annexe IV de la directive Habitats : protection stricte dans toute l’Union européenne.</li>');
+  if(has(l=>l.statusTypeName==='Plan national en cours'))out.push('<li>Fait l’objet d’un plan national d’actions en France.</li>');
+  if(has(l=>fr(l)&&/introduction/i.test(l.statusTypeName||'')))out.push('<li><b>Introduction dans le milieu naturel interdite</b> (espèce exotique envahissante réglementée).</li>');
+  const ch=ref&&countryOf(ref[0],ref[1])==='CH';
+  if(!out.length&&!ch)return '';
+  return `<div class="blk reg"><b>Statut et réglementation</b>${out.length?`<ul>${out.join('')}</ul>`:''}${ch?'<p class="small">En Suisse : les mammifères et oiseaux sauvages qui ne font pas partie des espèces chassables sont protégés (loi fédérale sur la chasse, art. 7). Les cantons fixent les règles locales.</p>':''}<p class="small mut">Source : <a href="https://inpn.mnhn.fr/espece/cd_nom/${encodeURIComponent(d.id)}/tab/statut" target="_blank" rel="noopener">INPN, référentiel TAXREF</a> (MNHN, OFB).</p></div>`;
+}
+async function loadReg(box,sci,ref){const d=await taxrefOf(sci);if(d&&box.isConnected)box.innerHTML=regHTML(d,ref)}
+const moreHTML=(sci,key)=>/^[A-Z][a-z]+ [a-z-]+/.test(sci||'')?`<div class="regbox"></div><details class="inv more" data-sci="${esc(sci)}" data-key="${esc(key||'')}"><summary>Pour aller plus loin <small>études récentes, fiches de référence</small></summary><div><div class="morebox"><p class="load">Recherche…</p></div></div></details>`:'';
+const OAW='https://api.openalex.org/works?select=display_name,publication_year,doi,primary_location,language,open_access&per-page=3&filter=';
+async function loadMore(det){
+  if(det.dataset.done)return;det.dataset.done='1';
+  const box=det.querySelector('.morebox'),sci=det.dataset.sci,key=det.dataset.key,y0=new Date().getFullYear()-5;
+  const f=`title_and_abstract.search:${encodeURIComponent('"'+sci+'"')},type:article,is_oa:true,from_publication_date:${y0}-01-01`;
+  const [a,b,t]=await Promise.all([getJSON(OAW+f+'&sort=cited_by_count:desc',{},20000).catch(()=>null),getJSON(OAW+f+'&sort=publication_date:desc',{},20000).catch(()=>null),taxrefOf(sci)]);
+  const seen=new Set(),pick=j=>((j&&j.results)||[]).filter(w=>{const k=w.doi||w.display_name;if(!w.display_name||seen.has(k))return false;seen.add(k);return true});
+  const it=w=>{const u=(w.open_access&&w.open_access.oa_url)||w.doi||'',src=w.primary_location&&w.primary_location.source&&w.primary_location.source.display_name;return safeUrl(u)?`<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(toText(w.display_name))}</a><small>${esc([w.publication_year,src,LNAME(w.language)].filter(Boolean).join(' · '))}</small></li>`:''};
+  const ci=pick(a),re=pick(b);
+  const links=[t?`<a href="https://inpn.mnhn.fr/espece/cd_nom/${encodeURIComponent(t.id)}" target="_blank" rel="noopener">Fiche INPN</a>`:'',/^\d+$/.test(key||'')?`<a href="https://www.gbif.org/species/${encodeURIComponent(key)}" target="_blank" rel="noopener">GBIF</a>`:'',`<a href="https://fr.wikipedia.org/wiki/${encodeURIComponent(sci.replace(/ /g,'_'))}" target="_blank" rel="noopener">Wikipédia</a>`].filter(Boolean);
+  if(!box.isConnected)return;
+  box.innerHTML=`<p class="small">${links.join(' · ')}</p>${ci.length?`<h4>Les plus citées depuis ${y0}</h4><ul class="pubs">${ci.map(it).join('')}</ul>`:''}${re.length?`<h4>Les plus récentes</h4><ul class="pubs">${re.map(it).join('')}</ul>`:''}${ci.length||re.length?'':'<p class="hint">Pas d’étude récente en accès libre trouvée pour cette espèce.</p>'}<p class="hint">Études scientifiques en accès libre, souvent en anglais, trouvées automatiquement (OpenAlex) : la sélection n’est pas vérifiée à la main.</p>`;
+}
+
+/* ---------- règles des espaces protégés ---------- */
+const ZRULE={'patrinat_rnn:rnn':'rn','patrinat_rnr:rnr':'rn','patrinat_rb:rb':'rb','patrinat_apb:apb':'apb','patrinat_pn:parc_national':'pn','patrinat_cen:cen':'cen','patrinat_ramsar:ramsar':'ramsar','patrinat_zps:zps':'n2000','patrinat_sic:sic':'n2000','patrinat_znieff1:znieff1':'znieff','patrinat_znieff2:znieff2':'znieff','patrinat_pnr:pnr':'pnr'};
+const RULES={
+  rn:'Réserve naturelle : chaque réserve a son propre règlement, affiché aux entrées. Il interdit souvent de quitter les sentiers, la cueillette, le feu, le camping et les drones, et encadre la venue des chiens.',
+  rb:'Réserve biologique en forêt publique : un règlement propre peut limiter l’accès, surtout dans les réserves intégrales laissées en libre évolution.',
+  apb:'Arrêté de protection de biotope : un arrêté préfectoral fixe des interdictions propres à ce site (accès, périodes, activités) pour protéger le milieu d’espèces protégées. Lis l’arrêté ou les panneaux sur place.',
+  pn:'Cœur de parc national : chaque parc a sa réglementation (chiens, cueillette, feu, bivouac, drones). Le directeur du parc peut interdire l’accès de certains lieux aux chiens, même tenus en laisse.',
+  cen:'Site géré par un Conservatoire d’espaces naturels, souvent avec son propriétaire : suis les sentiers balisés et les panneaux, et respecte les périodes de tranquillité.',
+  ramsar:'Site Ramsar : label international des zones humides, sans règlement propre. Les règles des autres protections du site s’appliquent.',
+  n2000:'Natura 2000 : pas d’interdiction générale pour les promeneurs. Les manifestations sportives et certains travaux peuvent devoir passer par une évaluation des incidences Natura 2000.',
+  znieff:'ZNIEFF : inventaire scientifique, sans réglementation propre. Les règles générales s’appliquent (espèces protégées, propriété privée).',
+  pnr:'Parc naturel régional : territoire habité, organisé par une charte, sans règlement propre pour les promeneurs. Les règles communales et générales s’appliquent.',
+  vog:'Réserve d’oiseaux d’eau et de migrateurs : la chasse y est interdite et les oiseaux doivent pouvoir s’y reposer sans être dérangés. Suis les panneaux (accès, chiens, navigation).',
+  jbg:'District franc fédéral : chasse interdite, zone refuge pour les mammifères et les oiseaux sauvages. Les règles d’accès et pour les chiens sont précisées par le canton et sur place.',
+  wrz:'Zone de tranquillité pour la faune : pendant la période indiquée (souvent l’hiver), reste sur les itinéraires autorisés ou n’y entre pas. Certaines sont obligatoires, d’autres recommandées.',
+  chinv:'Inventaire fédéral : les cantons fixent les mesures de protection. Reste sur les chemins, surtout dans les marais et les sites de reproduction des batraciens.',
+  fr:'Partout en France, pour les espèces protégées : interdiction de les détruire, de les capturer, de les perturber intentionnellement et d’enlever leurs œufs ou leurs nids (Code de l’environnement, art. L411-1). En forêt, chiens en laisse hors des allées du 15 avril au 30 juin.',
+  ch:'En Suisse, les mammifères et oiseaux sauvages qui ne sont pas chassables sont protégés (loi sur la chasse, art. 7), et les cantons assurent leur protection contre les dérangements.'
+};
+function zoneRulesHTML(z){
+  const k=z.src==='fr'?ZRULE[z.tn]:/vogelreservate/.test(z.layer||'')?'vog':/jagdbann/.test(z.layer||'')?'jbg':/wildruhe/.test(z.layer||'')?'wrz':z.src==='ch'?'chinv':'';
+  return `<div class="rules"><b>Règles à connaître</b>${RULES[k]?`<p>${RULES[k]}</p>`:''}<p class="small">${z.src==='ch'?RULES.ch:RULES.fr}</p></div>`;
+}
+
+/* ---------- poissons signalés (GBIF), lacs compris ---------- */
+const FISH_ORD=[1153,587,548,708,495,549,590,771,550,1313,538,1103,547,588,1067];
+async function fishGbif(lat,lng){
+  const j=await getJSON(gbifQ(`geoDistance=${lat.toFixed(5)},${lng.toFixed(5)},5km`,FISH_ORD.join('&taxonKey='),null,'&facet=speciesKey&facetLimit=40'),{},25000);
+  const counts=(j.facets&&j.facets[0]?j.facets[0].counts:[]).map(c=>({key:c.name,n:c.count}));
+  const names=await pool(counts.map(c=>c.key),8,nameOf);store.set(K.names,NAMES);
+  return counts.map((c,i)=>({...c,nm:names[i]})).filter(x=>x.nm&&x.nm.sci&&!isSens(x.nm));
 }
 
 /* ---------- espèces sensibles ---------- */
@@ -805,6 +1020,7 @@ async function openZone(z){
 function renderZone(){
   const v=zoneView,z=v.z,c=v.c;
   $('#zBody').innerHTML=`${z.url?`<p class="small"><a href="${esc(z.url)}" target="_blank" rel="noopener">Fiche officielle de la zone</a></p>`:''}
+  ${zoneRulesHTML(z)}
   <h3>Bilan naturaliste <small>10 dernières années, données GBIF</small></h3><div id="zKpi"><p class="load">Calcul…</p></div>
   <div class="tabs" role="group" aria-label="Groupe">${tabsF().map(([k,t])=>`<button data-a="zcls" data-v="${k}" aria-pressed="${S.cls===k}">${t}</button>`).join('')}</div>
   <div id="zSp"><p class="load">Recherche des observations GBIF…</p></div>
@@ -1055,6 +1271,7 @@ function aideHTML(){
   const c=map.getCenter(),h=GD.help||{},cs=contactsNear(c.lat,c.lng),lv=S.lvl,t=GD.tools||{};
   return `<h3>${esc(h.title||'Un animal sauvage en détresse ?')}</h3><ol class="steps">${(h.steps||[]).map(s=>`<li>${esc(s)}</li>`).join('')}</ol>
   <h3>Contacts utiles <small>près de la zone affichée</small></h3>${cs.length?`<ul class="ev ct">${cs.map(o=>contactItem(o,c.lat,c.lng)).join('')}</ul>`:'<p class="hint">Pas encore de contact enregistré pour ce secteur. En Suisse, les gardes-faune du canton ; en France, le service départemental de l’OFB.</p>'}
+  <h3>Ce que dit la loi</h3><ul class="law"><li>${RULES.fr}</li><li>${RULES.ch}</li><li>Un animal protégé blessé ne peut être gardé que par un centre de soins autorisé : appelle-le plutôt que de le soigner toi-même.</li><li>Hors de chez toi, demande l’accord du propriétaire ou de la commune avant d’installer un nichoir ou un abri.</li></ul>
   <h3>Identifier une espèce</h3><ul class="net">${(t.identify||[]).map(x=>`<li>${linkA(x)}<small>${esc(x.d)}</small></li>`).join('')}</ul>
   <h3>Signaler</h3><ul class="net">${reportLinks(c.lat,c.lng).map(x=>`<li>${linkA(x)}<small>${esc(x.d)}</small></li>`).join('')}</ul>
   <h3>Mon niveau</h3>${lv?`<p><b>${esc(lv.t)}</b> · ${esc(String(lv.s))}/10, le ${esc(dateFR(lv.d))}</p>`:'<p class="hint">Pas encore testé : 10 photos, deux minutes.</p>'}<div class="row"><button class="btn" data-a="quiz">${lv?'Refaire le quiz':'Tester mon niveau'}</button></div>
@@ -1203,10 +1420,16 @@ async function toggleFishSp(btn){
   btn.setAttribute('aria-expanded',!open);box.hidden=open;if(open||box.dataset.done)return;box.dataset.done='1';
   const la=btn.dataset.fsp;box.innerHTML='<p class="load">Fiche espèce…</p>';let w=null;try{w=await wikiOf(la)}catch(e){}
   const inv=FISH_INV.has(la)?`<div class="blk invb"><b>Espèce exotique envahissante</b>Introduite par l’humain, elle concurrence les espèces d’ici. Ne la déplace jamais d’un plan d’eau à l’autre.</div>`:'';
-  box.innerHTML=`<div class="fiche">${wikiHTML(w)||'<p class="hint">Pas de fiche Wikipédia trouvée.</p>'}${inv}</div>`;
+  box.innerHTML=`<div class="fiche">${wikiHTML(w)||'<p class="hint">Pas de fiche Wikipédia trouvée.</p>'}${inv}${moreHTML(la,'')}</div>`;
+  const rb=box.querySelector('.regbox');if(rb)loadReg(rb,la,null);
 }
-function fishSection(lat,lng,open){return `<details class="inv fish"${open?' open':''} data-flat="${lat}" data-flng="${lng}"><summary>Poissons des rivières proches <small>stations de suivi à moins de 5 km</small></summary><div><div class="fbox"><p class="load">Recherche…</p></div></div></details>`}
+function fishSection(lat,lng,open){return `<details class="inv fish"${open?' open':''} data-flat="${lat}" data-flng="${lng}"><summary>Poissons des rivières et des lacs proches <small>pêches scientifiques et observations à moins de 5 km</small></summary><div><div class="fbox"><p class="load">Recherche…</p></div></div></details>`}
 async function loadFishNear(det){
+  if(det.dataset.done)return;const lat=+det.dataset.flat,lng=+det.dataset.flng,gb=fishGbif(lat,lng).catch(()=>null);
+  await loadFishNear0(det);const l=await gb,box=det.querySelector('.fbox');if(!l||!l.length||!box||!det.dataset.done)return;
+  box.insertAdjacentHTML('beforeend',`<h4>Poissons signalés à moins de 5 km <small>lacs et rivières, observations GBIF des 10 dernières années</small></h4><ul class="sp fishl">${l.map(x=>fishSpBtn({la:x.nm.sci,fr:fishFr(x.nm.sci,nmTxt(x.nm))},fmt(x.n)+' obs.')).join('')}</ul>`);
+}
+async function loadFishNear0(det){
   if(det.dataset.done)return;det.dataset.done='1';const box=det.querySelector('.fbox'),lat=+det.dataset.flat,lng=+det.dataset.flng;
   try{const j=await hubGet(`stations?latitude=${lat.toFixed(5)}&longitude=${lng.toFixed(5)}&distance=5&size=200&format=json&fields=${STF}`);
     const seen=new Set(),all=(j.data||[]).filter(s=>s.latitude!=null&&fKey(s)).map(s=>({s,k:fKey(s),d:hav([lat,lng],[s.latitude,s.longitude])})).filter(x=>x.d<=5200).sort((a,b)=>a.d-b.d)
@@ -1336,6 +1559,7 @@ function drawerHTML(){
     return head('Mon profil')+`<div class="db">
     <h3>Ce qui t’intéresse</h3><p class="hint">Les fiches des spots n’affichent que ces groupes. Avec « Je pêche », les stations de suivi des poissons s’affichent sur la carte et chaque station rappelle les règles de base.</p>${intChips()}
     <h3>Mon niveau</h3><p class="small">${S.lvl?`Ton niveau : <b>${esc(S.lvl.t)}</b> · <button class="lnk" data-a="quiz">refaire le quiz</button>`:`<button class="lnk" data-a="quiz">Tester mon niveau en 10 photos</button>`}</p>
+    ${accHTML()}
     <h3 class="h2s">Mon carnet</h3>
     <div class="stat"><div><b>${cnt(v=>v.st==='vu')}</b><span>spots visités</span></div><div><b>${all.length}</b><span>sorties notées</span></div><div><b>${lifeArr.length}</b><span>espèces dans ta liste de vie</span></div></div>
     <div class="row"><button class="btn pri" data-a="newspot">+ Ajouter un spot perso</button></div>
@@ -1343,7 +1567,7 @@ function drawerHTML(){
     <h3>À visiter</h3>${lst(v=>v.st==='todo','Marque des spots « À visiter » pour préparer tes sorties.')}
     <h3>Favoris</h3>${lst(v=>v.fav,'Rien pour l’instant.')}
     <h3>Visités</h3>${lst(v=>v.st==='vu','Rien pour l’instant.')}
-    <h3>Ma liste de vie <small>${lifeArr.length} espèce${lifeArr.length>1?'s':''}</small></h3>${lifeArr.length?`<ul class="sorties">${lifeArr.map(([k,v])=>`<li><span><b>${esc(v.fr||v.sci)}</b> <i class="mut">${esc(v.sci||'')}</i> · ${esc(dateFR(v.d))}</span><button data-unlife="${esc(k)}" aria-label="Retirer de ma liste">×</button></li>`).join('')}</ul>`:'<p class="hint">Ouvre la fiche d’une espèce et touche « Je l’ai vue » pour commencer ta liste.</p>'}${spp.size?`<p class="hint">${spp.size} espèce${spp.size>1?'s':''} citée${spp.size>1?'s':''} dans tes sorties.</p>`:''}
+    ${lifeListHTML(lifeArr,'<p class="hint">Ouvre la fiche d’une espèce et touche « Je l’ai vue » pour commencer ta liste.</p>')}
     <h3>Mes spots</h3>${B.mine.length?`<ul class="list">${B.mine.map(m=>`<li><button data-open="${esc(m.id)}">${esc(m.name)}<small>${esc(m.kind||'')}</small></button></li>`).join('')}</ul>`:'<p class="hint">Ajoute tes propres affûts et coins à observer : ils restent sur cet appareil.</p>'}
     <h3>Sauvegarde et partage</h3><p class="hint">Le carnet vit dans ce navigateur. Exporte-le pour le sauvegarder ou l’envoyer à quelqu’un, qui l’importe de son côté.</p>
     <div class="row"><button class="btn" data-a="export">Exporter mon carnet</button><button class="btn" data-a="import">Importer un carnet</button></div>
@@ -1372,7 +1596,7 @@ function agendaHTML(){
   <p class="hint">Les stations de baguage accueillent souvent des bénévoles : c’est la meilleure façon d’apprendre à identifier les oiseaux en main. Pour devenir bagueur ou trouver une station :</p>
   <ul class="net">${(AG.network||[]).map(n=>`<li><a href="${esc(n.url)}" target="_blank" rel="noopener">${esc(n.t)}</a><small>${esc(n.d)}</small></li>`).join('')}</ul>`;
 }
-function renderDrawer(){const d=$('#drawer'),db=d.querySelector('.db'),top=db?db.scrollTop:0;d.innerHTML=drawerHTML();const n=d.querySelector('.db');if(n)n.scrollTop=top;renderMarkers();if(tab==='season')loadZoneSpecies()}
+function renderDrawer(){const d=$('#drawer'),db=d.querySelector('.db'),top=db?db.scrollTop:0;d.innerHTML=drawerHTML();const n=d.querySelector('.db');if(n)n.scrollTop=top;renderMarkers();if(tab==='season')loadZoneSpecies();if(tab==='book')loadInatObs()}
 function openDrawer(t){pushSheet();tab=t;$('#drawer').hidden=false;$('#drawer').classList.toggle('page',t==='jardin');if(t==='jardin')$('#drawer').classList.remove('full');renderDrawer();document.querySelectorAll('.tool').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===t));if(innerWidth<=720&&(selId||editing))$('#spot').hidden=true}
 function closeDrawer(){tab=null;$('#drawer').hidden=true;$('#drawer').classList.remove('full','page');document.querySelectorAll('.tool').forEach(b=>b.setAttribute('aria-pressed','false'));if(innerWidth<=720&&(selId||editing))$('#spot').hidden=false}
 function legend(){
@@ -1395,7 +1619,8 @@ function importBook(file){
     }
     const mids=new Set(B.mine.map(m=>m.id));(Array.isArray(nb.mine)?nb.mine:[]).forEach(m=>{if(m&&m.id&&typeof m.lat==='number'&&typeof m.lng==='number'&&!mids.has(m.id))B.mine.push({id:String(m.id),lat:m.lat,lng:m.lng,name:String(m.name||'Mon spot'),kind:String(m.kind||''),desc:String(m.desc||'')})});
     if(nb.garden&&typeof nb.garden==='object'&&Array.isArray(nb.garden.goals)&&!(B.garden&&B.garden.goals&&B.garden.goals.length))B.garden={goals:nb.garden.goals.map(String),ans:Object.assign({},nb.garden.ans),done:Object.assign({},nb.garden.done),d:String(nb.garden.d||today())};
-    if(nb.life&&typeof nb.life==='object')for(const[k,v]of Object.entries(nb.life)){if(!B.life[k]&&v&&typeof v==='object')B.life[k]={fr:String(v.fr||''),sci:String(v.sci||''),d:String(v.d||today())}}
+    if(nb.life&&typeof nb.life==='object')for(const[k,v]of Object.entries(nb.life)){if(!B.life[k]&&v&&typeof v==='object')B.life[k]={fr:String(v.fr||''),sci:String(v.sci||''),d:String(v.d||(v.src?'':today())),...(v.src==='inat'||v.src==='ebird'?{src:v.src}:{}),...(Array.isArray(v.c)?{c:v.c.filter(x=>/^[A-Z]{2}$/.test(x))}:{})}}
+    if(nb.acc&&typeof nb.acc==='object'){B.acc=B.acc||{};for(const k of ['inat','ebird','bubo','linkedin','web','other'])if(!B.acc[k]&&typeof nb.acc[k]==='string')B.acc[k]=nb.acc[k].slice(0,300)}
     saveB();buildAll();renderMarkers();if(tab)renderDrawer();toast(`Carnet importé (${n} spots)`);
   }).catch(()=>toast('Fichier de carnet illisible'));
 }
@@ -1455,11 +1680,15 @@ $('#drawer').addEventListener('click',e=>{
   else if(a==='clearLive'){LIVE.rows=[];LIVE.areas=[];store.set(K.live,LIVE);buildAll();renderMarkers();renderDrawer();updHere()}
   else if(a==='newspot')startPick();
   else if(a==='quiz')openQuiz(false);
+  else if(a==='inatsync')inatSync(($('#accInat')||{}).value);
+  else if(a==='ebimport')pickEbird();
+  else if(a==='lifef'){lifeF=t.dataset.v||'';lifeAll=false;renderDrawer()}
+  else if(a==='lifeall'){lifeAll=true;renderDrawer()}
   else if(a==='export')exportBook();
   else if(a==='import')$('#fileIn').click();
   else if(a==='install'&&installEvt){installEvt.prompt();installEvt.userChoice.finally(()=>{installEvt=null;renderDrawer()})}
 });
-$('#drawer').addEventListener('change',e=>{const t=e.target;if(t.dataset.base)setBase(t.dataset.base);else if(t.dataset.ov)setOv(t.dataset.ov,t.checked);else if(t.dataset.gdone)gToggleDone(t.dataset.gdone,t.checked)});
+$('#drawer').addEventListener('change',e=>{const t=e.target;if(t.dataset.base)setBase(t.dataset.base);else if(t.dataset.ov)setOv(t.dataset.ov,t.checked);else if(t.dataset.gdone)gToggleDone(t.dataset.gdone,t.checked);else if(t.dataset.acc)accChange(t)});
 $('#fileIn').addEventListener('change',e=>{const f=e.target.files[0];if(f)importBook(f);e.target.value=''});
 $('#spot').addEventListener('click',e=>{
   const t=e.target.closest('[data-a],[data-sp],[data-open],[data-life],[data-inv],[data-fsp]');if(!t)return;
@@ -1512,7 +1741,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-zone],[dat
   else{const f=BIOF.get(t.dataset.bio);if(f)openZone({src:'bio',name:f.properties.name||'Zone de quiétude',lab:"Zone de quiétude Biodiv'Sports",gest:'',url:safeUrl(f.properties.info_url),geom:f.geometry})}});
 document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.matches&&d.matches('details.sec[data-sec]')&&d.dataset.sec!=='book'){S.sec=S.sec||{};if(!!S.sec[d.dataset.sec]!==d.open||!(d.dataset.sec in S.sec)){S.sec[d.dataset.sec]=d.open;saveS()}}},true);
 document.addEventListener('click',e=>{const b=e.target.closest('[data-int]');if(!b)return;e.preventDefault();toggleInt(b.dataset.int)});
-document.addEventListener('toggle',e=>{const d=e.target;if(!d||!d.matches||!d.open)return;if(d.matches('details.fish'))loadFishNear(d);else if(d.matches('details.sens'))loadSens(d);else if(d.matches('details.inv'))loadInv(d)},true);
+document.addEventListener('toggle',e=>{const d=e.target;if(!d||!d.matches||!d.open)return;if(d.matches('details.more')){loadMore(d);return}if(d.matches('details.fish'))loadFishNear(d);else if(d.matches('details.sens'))loadSens(d);else if(d.matches('details.inv'))loadInv(d)},true);
 $('#quiz').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b){if(e.target.id==='quiz'&&!QZ){S.qskip=1;saveS();closeQuiz()}return}const a=b.dataset.q;
   if(a==='start')openQuiz(false);
   else if(a==='later'||a==='close'){S.qskip=1;saveS();closeQuiz()}

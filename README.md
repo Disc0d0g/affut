@@ -15,8 +15,10 @@ Adresse : https://disc0d0g.github.io/affut/
 - Aide : que faire face à un animal sauvage en détresse, centres de soins et gardes proches, outils pour identifier et signaler.
 - Chez moi : un plan de jardin selon tes objectifs (oiseaux, pollinisateurs, hérisson, chauves-souris, haie, poules, moustiques) et ton terrain, avec les actions saison par saison, les rappels pour ton agenda et des plantes locales conseillées. S'ouvre en pleine page, sans la carte.
 - Quiz de niveau en 10 photos, qui adapte l'aide à l'identification.
-- Profil : ce qui t'intéresse (oiseaux, mammifères, poissons, pêche), choisi dès la première visite, qui allège les fiches des spots ; niveau du quiz ; carnet (spots visités, à visiter, favoris, notes, sorties, liste de vie, spots perso, export et import).
+- Profil : ce qui t'intéresse (oiseaux, mammifères, poissons, pêche), choisi dès la première visite ; niveau du quiz ; comptes naturalistes (synchronisation iNaturalist par pseudo avec les dernières observations, import du fichier eBird qui couvre aussi Merlin, liens eBird, Bubo, LinkedIn, site web) ; carnet avec liste de vie filtrable par source, année et pays.
 - Fiches des spots en sections dépliables, avec un résumé visible (nombre d'espaces protégés, zones de quiétude actives, lever et coucher du soleil).
+- Fiches espèces : statut et réglementation en France (protection nationale, listes rouges, directives européennes, plan national d'actions, d'après TAXREF) et rappel suisse ; « Pour aller plus loin » avec des études récentes en accès libre (OpenAlex) et les fiches INPN, GBIF et Wikipédia.
+- Règles à connaître dans chaque espace protégé et rappel de la loi dans Aide (France et Suisse).
 
 ## Installer sur Android
 Ouvre l'adresse dans Chrome, puis menu ⋮ et « Installer l'application ».
