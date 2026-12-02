@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+<defs>
+ <radialGradient id="g" cx="256" cy="236" r="330" gradientUnits="userSpaceOnUse">
+  <stop offset="0" stop-color="#2e6a4c"/><stop offset=".55" stop-color="#174235"/><stop offset="1" stop-color="#0f2b24"/>
+ </radialGradient>
+ <linearGradient id="s" x1="0" y1="88" x2="0" y2="388" gradientUnits="userSpaceOnUse">
+  <stop offset="0" stop-color="#fbe3a4"/><stop offset="1" stop-color="#f0b45a"/>
+ </linearGradient>
+ <clipPath id="c"><rect width="512" height="512" rx="112"/></clipPath>
+</defs>
+<g clip-path="url(#c)">
+<rect width="512" height="512" fill="url(#g)"/>
+<circle cx="256" cy="236" r="148" fill="url(#s)"/>
+<path d="M372 292 L386.28 314.04 L379.48 314.04 L389.0 332.6 L381.52 332.6 L392.4 350 L351.6 350 L362.48 332.6 L355.0 332.6 L364.52 314.04 L357.72 314.04Z M402 262 L420.48 293.92 L411.68 293.92 L424.0 320.8 L414.32 320.8 L428.4 346 L375.6 346 L389.68 320.8 L380.0 320.8 L392.32 293.92 L383.52 293.92Z M436 278 L451.12 302.32 L443.92 302.32 L454.0 322.8 L446.08 322.8 L457.6 342 L414.4 342 L425.92 322.8 L418.0 322.8 L428.08 302.32 L420.88 302.32Z M468 246 L487.32 280.96 L478.12 280.96 L491.0 310.4 L480.88 310.4 L495.6 338 L440.4 338 L455.12 310.4 L445.0 310.4 L457.88 280.96 L448.68 280.96Z M500 264 L515.96 290.6 L508.36 290.6 L519.0 313.0 L510.64 313.0 L522.8 334 L477.2 334 L489.36 313.0 L481.0 313.0 L491.64 290.6 L484.04 290.6Z" fill="#1f6b4a"/>
+<path d="M0 392 C110 352 250 362 512 330 V512 H0Z" fill="#1f6b4a"/>
+<path d="M0 440 C150 406 330 412 512 386 V512 H0Z" fill="#185a3e"/>
+<g stroke="#0b1f19" stroke-linecap="round" fill="none">
+ <path d="M30 354 C140 332 300 322 494 290" stroke-width="13"/>
+ <path d="M146 336 C138 314 126 298 108 284" stroke-width="8"/>
+ <path d="M262 300 l-4 22 M284 298 l2 22" stroke-width="6"/>
+</g>
+<path fill="#0b1f19" d="M380 207 L348 195 C343 178 322 168 302 176 C286 182 276 196 272 210 C270 224 242 244 214 262 L158 312 L172 324 L230 288 C254 302 292 302 318 282 C338 266 348 246 349 216 Z"/>
+<circle cx="329" cy="192" r="5.5" fill="#fbe3a4"/>
+<path fill="#6cc068" d="M108 284 C92 252 100 224 126 208 C140 238 134 264 108 284Z"/>
+<path fill="#58a957" d="M124 302 C148 286 176 290 194 306 C170 322 144 320 124 302Z"/>
+</g>
+</svg>
