@@ -1,5 +1,5 @@
 {
- "_info": "Module « Chez moi » d'Affût : objectifs, questions sur le terrain, actions par saison, plantes locales. Contenu provisoire du 29/11/2026, à relire et compléter (fiches haies de Bastien).",
+ "_info": "Module « Mon jardin » d'Affût : objectifs, questions sur le terrain, actions par saison, plantes locales, modèles de plantation (fiches de chantier de Bastien, Savoie 2020). Mise à jour du 02/12/2026.",
  "goals": [
   {
    "id": "oiseaux",
@@ -823,7 +823,7 @@
     "haie"
    ],
    "t": "Prépare ta haie",
-   "how": "Choisis 5 à 8 essences locales, en mélangeant persistants ou marcescents (houx, troène, charme) et arbustes à fleurs et à baies. Plante en double rang en quinconce, un plant tous les 50 à 80 cm. Vérifie les distances avec la limite (voir Bon voisinage). Fiches détaillées des haies : à venir.",
+   "how": "Choisis 5 à 8 essences locales, en mélangeant persistants ou marcescents (houx, troène, charme) et arbustes à fleurs et à baies. Vérifie les distances avec la limite (voir Bon voisinage). Les modèles de plantation plus bas donnent les essences, les quantités et l'espacement selon le type de haie.",
    "m": [
     9,
     10
@@ -1464,5 +1464,711 @@
    "Hors de chez toi, toujours l'accord du propriétaire ou de la commune avant d'installer un nichoir, un abri ou de planter."
   ]
  },
- "buy": "Achète des plants d'origine locale : label Végétal local en France, pépinières de plantes indigènes en Suisse. Ils sont adaptés au climat et à la faune d'ici."
+ "buy": "Achète des plants d'origine locale : label Végétal local en France, pépinières de plantes indigènes en Suisse. Ils sont adaptés au climat et à la faune d'ici.",
+ "models": [
+  {
+   "id": "haie-champetre",
+   "t": "Haie champêtre à trois étages",
+   "for": [
+    "haie",
+    "oiseaux",
+    "herisson",
+    "chauves",
+    "pollin"
+   ],
+   "need": {
+    "espace": [
+     "moyen",
+     "grand"
+    ]
+   },
+   "unit": "m",
+   "q": "Longueur de la haie",
+   "def": 30,
+   "max": 2000,
+   "why": "Le modèle le plus riche : de grands arbres, des arbustes à fruits et des buissons épineux. Refuge, nourriture et corridor pour la faune, et un vrai paysage.",
+   "layout": "Deux rangs décalés d'environ 60 cm, un plant tous les 1,7 m environ sur chaque rang. Répète une même séquence le long de la haie pour bien mélanger les étages et les essences.",
+   "ex": "Fiche de chantier : 59 plants pour 90 m (8 arbres, 22 arbustes et fruitiers, 29 buissons).",
+   "strata": [
+    {
+     "t": "Arbres de haut jet",
+     "f": "125/150",
+     "r": 0.08888888888888889,
+     "sp": [
+      [
+       "Châtaignier",
+       "Castanea sativa",
+       1
+      ],
+      [
+       "Érable sycomore",
+       "Acer pseudoplatanus",
+       1
+      ],
+      [
+       "Merisier",
+       "Prunus avium",
+       1
+      ],
+      [
+       "Chêne pédonculé",
+       "Quercus robur",
+       1
+      ],
+      [
+       "Tilleul à petites feuilles",
+       "Tilia cordata",
+       1
+      ],
+      [
+       "Frêne commun",
+       "Fraxinus excelsior",
+       1
+      ],
+      [
+       "Alisier torminal",
+       "Sorbus torminalis",
+       1
+      ],
+      [
+       "Orme champêtre",
+       "Ulmus minor",
+       1
+      ]
+     ]
+    },
+    {
+     "t": "Arbustes et fruitiers",
+     "f": "80/100",
+     "r": 0.24444444444444444,
+     "sp": [
+      [
+       "Noisetier",
+       "Corylus avellana",
+       2
+      ],
+      [
+       "Érable champêtre",
+       "Acer campestre",
+       2
+      ],
+      [
+       "Charme",
+       "Carpinus betulus",
+       2
+      ],
+      [
+       "Sorbier des oiseleurs",
+       "Sorbus aucuparia",
+       2
+      ],
+      [
+       "Pommier sauvage",
+       "Malus sylvestris",
+       2
+      ],
+      [
+       "Poirier sauvage",
+       "Pyrus pyraster",
+       2
+      ],
+      [
+       "Prunier",
+       "Prunus domestica",
+       2
+      ],
+      [
+       "Sureau noir",
+       "Sambucus nigra",
+       1
+      ],
+      [
+       "Sureau à grappes",
+       "Sambucus racemosa",
+       1
+      ],
+      [
+       "Amélanchier",
+       "Amelanchier ovalis",
+       1
+      ],
+      [
+       "Cormier",
+       "Sorbus domestica",
+       1
+      ],
+      [
+       "Alisier blanc (alouchier)",
+       "Sorbus aria",
+       1
+      ],
+      [
+       "Néflier",
+       "Mespilus germanica",
+       1
+      ],
+      [
+       "Cognassier",
+       "Cydonia oblonga",
+       1
+      ]
+     ]
+    },
+    {
+     "t": "Buissons",
+     "f": "40/60",
+     "r": 0.32222222222222224,
+     "sp": [
+      [
+       "Cornouiller mâle",
+       "Cornus mas",
+       3
+      ],
+      [
+       "Cornouiller sanguin",
+       "Cornus sanguinea",
+       3
+      ],
+      [
+       "Prunellier",
+       "Prunus spinosa",
+       3
+      ],
+      [
+       "Églantier",
+       "Rosa canina",
+       3
+      ],
+      [
+       "Aubépine monogyne",
+       "Crataegus monogyna",
+       3
+      ],
+      [
+       "Cassissier",
+       "Ribes nigrum",
+       3
+      ],
+      [
+       "Troène commun",
+       "Ligustrum vulgare",
+       2
+      ],
+      [
+       "Viorne obier",
+       "Viburnum opulus",
+       2
+      ],
+      [
+       "Viorne lantane",
+       "Viburnum lantana",
+       2
+      ],
+      [
+       "Saule des vanniers",
+       "Salix viminalis",
+       2
+      ],
+      [
+       "Fusain d'Europe",
+       "Euonymus europaeus",
+       2
+      ],
+      [
+       "Chèvrefeuille à balais",
+       "Lonicera xylosteum",
+       1
+      ]
+     ]
+    }
+   ],
+   "care": "haie"
+  },
+  {
+   "id": "haie-arbustive",
+   "t": "Haie libre d'arbustes",
+   "for": [
+    "haie",
+    "oiseaux",
+    "herisson",
+    "pollin",
+    "poules"
+   ],
+   "need": {
+    "espace": [
+     "petit",
+     "moyen",
+     "grand"
+    ]
+   },
+   "unit": "m",
+   "q": "Longueur de la haie",
+   "def": 15,
+   "max": 1000,
+   "why": "Une haie sans grands arbres, qui reste à hauteur d'homme : fleurs pour les pollinisateurs, baies pour les oiseaux, épines pour les nids et pour freiner le renard.",
+   "layout": "Un rang, en alternant arbustes et buissons, un plant tous les 1,5 à 1,7 m. Dans un petit jardin, pour un brise-vue plus rapide, resserre : double rang en quinconce, un plant tous les 50 à 80 cm.",
+   "ex": "Fiches de chantier : 40 plants pour 60 m, et 53 plants pour 80 m. Paillage : natte de jute ou de sisal (1 000 g/m², 1 m de large) ou paillage organique.",
+   "strata": [
+    {
+     "t": "Arbustes et fruitiers",
+     "f": "80/100",
+     "r": 0.3,
+     "sp": [
+      [
+       "Noisetier",
+       "Corylus avellana",
+       3
+      ],
+      [
+       "Sorbier des oiseleurs",
+       "Sorbus aucuparia",
+       2
+      ],
+      [
+       "Sureau noir",
+       "Sambucus nigra",
+       2
+      ],
+      [
+       "Sureau à grappes",
+       "Sambucus racemosa",
+       2
+      ],
+      [
+       "Alisier torminal",
+       "Sorbus torminalis",
+       2
+      ],
+      [
+       "Alisier blanc (alouchier)",
+       "Sorbus aria",
+       2
+      ],
+      [
+       "Amélanchier",
+       "Amelanchier ovalis",
+       2
+      ],
+      [
+       "Cormier",
+       "Sorbus domestica",
+       2
+      ],
+      [
+       "Néflier",
+       "Mespilus germanica",
+       1
+      ]
+     ]
+    },
+    {
+     "t": "Buissons",
+     "f": "60/80",
+     "r": 0.36,
+     "sp": [
+      [
+       "Cornouiller mâle",
+       "Cornus mas",
+       3
+      ],
+      [
+       "Cornouiller sanguin",
+       "Cornus sanguinea",
+       3
+      ],
+      [
+       "Prunellier",
+       "Prunus spinosa",
+       3
+      ],
+      [
+       "Églantier",
+       "Rosa canina",
+       3
+      ],
+      [
+       "Aubépine monogyne",
+       "Crataegus monogyna",
+       3
+      ],
+      [
+       "Cassissier",
+       "Ribes nigrum",
+       3
+      ],
+      [
+       "Troène commun",
+       "Ligustrum vulgare",
+       2
+      ],
+      [
+       "Viorne obier",
+       "Viburnum opulus",
+       2
+      ],
+      [
+       "Viorne lantane",
+       "Viburnum lantana",
+       2
+      ],
+      [
+       "Saule des vanniers",
+       "Salix viminalis",
+       2
+      ],
+      [
+       "Fusain d'Europe",
+       "Euonymus europaeus",
+       2
+      ],
+      [
+       "Chèvrefeuille à balais",
+       "Lonicera xylosteum",
+       1
+      ]
+     ]
+    }
+   ],
+   "care": "haie"
+  },
+  {
+   "id": "bosquet",
+   "t": "Bosquet ou verger sauvage",
+   "for": [
+    "oiseaux",
+    "chauves",
+    "pollin"
+   ],
+   "need": {
+    "espace": [
+     "moyen",
+     "grand"
+    ]
+   },
+   "unit": "arbres",
+   "q": "Nombre d'arbres",
+   "def": 6,
+   "max": 200,
+   "why": "Quelques arbres groupés : refuge, fleurs au printemps pour les pollinisateurs, fruits pour les oiseaux (et pour toi), un coin d'ombre.",
+   "layout": "Mélange les essences de façon homogène, en laissant à chaque arbre la place de son houppier adulte. Tuteure arbres et fruitiers à la plantation.",
+   "ex": "Fiches de chantier : un bosquet de 15 arbres et un petit verger de 8 fruitiers sauvages (merisiers, pommiers et poiriers).",
+   "strata": [
+    {
+     "t": "Arbres",
+     "f": "",
+     "r": 1,
+     "sp": [
+      [
+       "Merisier",
+       "Prunus avium",
+       4
+      ],
+      [
+       "Pommier sauvage",
+       "Malus sylvestris",
+       2
+      ],
+      [
+       "Poirier sauvage",
+       "Pyrus pyraster",
+       2
+      ],
+      [
+       "Châtaignier",
+       "Castanea sativa",
+       2
+      ],
+      [
+       "Chêne pédonculé",
+       "Quercus robur",
+       2
+      ],
+      [
+       "Tilleul à petites feuilles",
+       "Tilia cordata",
+       2
+      ],
+      [
+       "Érable sycomore",
+       "Acer pseudoplatanus",
+       1
+      ]
+     ]
+    }
+   ],
+   "care": "arbres"
+  },
+  {
+   "id": "prairie",
+   "t": "Prairie fleurie",
+   "for": [
+    "pollin",
+    "oiseaux",
+    "chauves",
+    "herisson"
+   ],
+   "need": {
+    "pelouse": [
+     "oui"
+    ],
+    "espace": [
+     "petit",
+     "moyen",
+     "grand"
+    ]
+   },
+   "unit": "m²",
+   "q": "Surface",
+   "def": 30,
+   "max": 100000,
+   "why": "Un morceau de pelouse rendu aux fleurs sauvages : nectar et pollen du printemps à l'automne, graines pour les oiseaux, insectes pour les hérissons et les chauves-souris.",
+   "layout": "Mélange d'au moins 25 espèces, d'origine locale si possible : environ 70 % de fleurs, 20 % de légumineuses, 10 % de graminées.",
+   "ex": "Fiche de chantier : 980 m² de prairie semée avec ce mélange.",
+   "mix": [
+    {
+     "t": "Fleurs (70 %)",
+     "sp": [
+      "Achillée millefeuille",
+      "Carotte sauvage",
+      "Valériane officinale",
+      "Camomille vraie",
+      "Millepertuis perforé",
+      "Coquelicot",
+      "Pâquerette vivace",
+      "Marguerite commune",
+      "Souci officinal",
+      "Myosotis des champs",
+      "Réséda jaune",
+      "Lin bisannuel",
+      "Vipérine faux-plantain",
+      "Petit rhinanthe",
+      "Origan commun",
+      "Petite pimprenelle",
+      "Bleuet des champs",
+      "Centaurée jacée",
+      "Scabieuse colombaire",
+      "Nielle des blés",
+      "Lamier pourpre",
+      "Sauge des prés",
+      "Bourrache officinale",
+      "Cardère",
+      "Brunelle commune",
+      "Bétoine",
+      "Liondent"
+     ]
+    },
+    {
+     "t": "Légumineuses (20 %)",
+     "sp": [
+      "Sainfoin",
+      "Lotier corniculé",
+      "Trèfle incarnat",
+      "Mélilot officinal",
+      "Anthyllide vulnéraire",
+      "Vesce commune"
+     ]
+    },
+    {
+     "t": "Graminées (10 %)",
+     "sp": [
+      "Houlque laineuse",
+      "Fétuque",
+      "Folle avoine"
+     ]
+    }
+   ],
+   "steps": [
+    [
+     "Année du semis",
+     "Prépare le sol avec deux faux semis (on travaille la terre, on laisse lever les herbes, on les détruit), puis sème entre début et fin septembre. Si l'herbe est haute à l'entrée de l'hiver, fauche à 10 cm."
+    ],
+    [
+     "Les années suivantes",
+     "Une fauche tardive, de fin septembre à début octobre, à 10 cm de haut, avec une barre de coupe plutôt qu'une tondeuse. Laisse sécher l'herbe sur place environ une semaine pour que les graines tombent, puis exporte-la : elle fait un bon paillage au pied des arbres et des arbustes."
+    ],
+    [
+     "Chaque année",
+     "Garde une zone refuge non fauchée, à un endroit différent chaque année : insectes et chenilles y passent l'hiver."
+    ]
+   ],
+   "care": "prairie"
+  },
+  {
+   "id": "grimpantes",
+   "t": "Plantes grimpantes",
+   "for": [
+    "oiseaux",
+    "pollin",
+    "chauves",
+    "haie"
+   ],
+   "need": {},
+   "unit": "pieds",
+   "q": "Nombre de pieds",
+   "def": 3,
+   "max": 200,
+   "why": "Pour habiller un grillage, une pergola ou un mur sans prendre de place : nids, baies en hiver, fleurs du soir pour les papillons de nuit.",
+   "layout": "Un pied tous les 1 à 2 m le long du support. Le lierre s'accroche seul ; le chèvrefeuille, le houblon et la clématite ont besoin d'un grillage ou de câbles.",
+   "ex": "Sur la fiche de chantier, une structure métallique à végétaliser : essences à choisir selon l'exposition.",
+   "strata": [
+    {
+     "t": "Grimpantes",
+     "f": "",
+     "r": 1,
+     "sp": [
+      [
+       "Lierre",
+       "Hedera helix",
+       2
+      ],
+      [
+       "Chèvrefeuille des bois",
+       "Lonicera periclymenum",
+       2
+      ],
+      [
+       "Houblon",
+       "Humulus lupulus",
+       1
+      ],
+      [
+       "Clématite des haies",
+       "Clematis vitalba",
+       1
+      ]
+     ]
+    }
+   ],
+   "care": "grimpantes"
+  }
+ ],
+ "plantHow": [
+  "Mélange les essences de façon homogène : prépare une courte séquence de plants et répète-la tout du long.",
+  "Pralinage : trempe les racines nues dans une boue de terre et d'eau juste avant de planter, elles reprennent mieux.",
+  "Ameublis et amende le fond du trou (compost mûr), plante sans enterrer le collet, tasse et arrose.",
+  "Paille aussitôt : natte biodégradable ou broyat, pour garder l'humidité et limiter les herbes.",
+  "Tuteure les arbres et les fruitiers, sans serrer le lien.",
+  "Achète de jeunes plants : la « force » indique leur hauteur en centimètres (80/100 : entre 80 cm et 1 m). Plus jeunes, ils reprennent mieux."
+ ],
+ "care": {
+  "haie": [
+   [
+    1,
+    "1re année après plantation : recèpe les arbustes et les buissons (coupe à quelques centimètres du sol en fin d'hiver) pour qu'ils repartent en touffe. Recharge le paillage pour éviter les herbes au pied."
+   ],
+   [
+    2,
+    "2e année : rabats les buissons à 15 ou 20 cm du sol. Garde 4 brins vigoureux par arbuste et par cépée de fruitier. Sur les jeunes arbres, supprime les fourches pour fortifier l'axe central. Taille les fruitiers en demi-tige. Recharge le paillage."
+   ],
+   [
+    3,
+    "3e année : supprime les branches du tiers inférieur du tronc des jeunes arbres, en coupant net près du tronc sans abîmer le bourrelet à la base de la branche."
+   ],
+   [
+    0,
+    "Chaque année : remplace les plants morts ou malades, et ne taille qu'au strict besoin, hors période de nidification (pas de mi-mars à fin juillet)."
+   ]
+  ],
+  "arbres": [
+   [
+    1,
+    "1re année : arrose en cas de sécheresse et recharge le paillage. Vérifie que les liens des tuteurs ne serrent pas."
+   ],
+   [
+    2,
+    "2e année : sur les jeunes arbres, supprime les fourches pour garder un axe central. Taille les fruitiers en demi-tige si tu le souhaites."
+   ],
+   [
+    3,
+    "3e année : supprime les branches du tiers inférieur du tronc, coupe net près du tronc sans abîmer le bourrelet. Enlève les tuteurs quand l'arbre tient seul."
+   ],
+   [
+    0,
+    "Chaque année : remplace les arbres morts, garde le bois mort qui ne gêne pas (insectes, pics, chauves-souris)."
+   ]
+  ],
+  "prairie": [],
+  "grimpantes": [
+   [
+    1,
+    "1re année : guide les tiges vers le support et paille le pied."
+   ],
+   [
+    0,
+    "Chaque année : taille seulement ce qui dépasse, en fin d'hiver. Garde le lierre fleuri : il nourrit les insectes en automne et les oiseaux en hiver."
+   ]
+  ]
+ },
+ "careNote": "Toujours sur des plants vigoureux : sinon, reporte l'opération à l'année suivante ou remplace le plant.",
+ "modelsSrc": "Modèles tirés de fiches de chantier réelles en Savoie (2020) : ils valent pour les Alpes du Nord et une bonne partie de l'Auvergne-Rhône-Alpes.",
+ "elsewhere": {
+  "t": "Ailleurs en France et en Suisse",
+  "p": "Les essences changent avec le climat et le sol. Pour adapter ces modèles à ta région :",
+  "l": [
+   [
+    "Guide des plantes de votre région (Fondation pour la Nature et l'Homme)",
+    "11 régions, arbres, arbustes et fleurs, avec des pépinières locales",
+    "https://fnh.org/wp-content/uploads/2024/11/JJP-guide-plantes-regions.pdf"
+   ],
+   [
+    "Végétal local (OFB)",
+    "le label des plants d'origine locale et la liste des producteurs",
+    "https://www.vegetal-local.fr/"
+   ],
+   [
+    "Floretia (Suisse)",
+    "plantes sauvages conseillées selon ton code postal et où les trouver",
+    "https://floretia.ch/fr/"
+   ],
+   [
+    "Info Flora (Suisse)",
+    "le centre national de données sur la flore sauvage",
+    "https://www.infoflora.ch/fr/"
+   ]
+  ],
+  "cbn": "Le Conservatoire botanique national de ta région publie souvent des listes d'essences locales pour les haies et les jardins."
+ },
+ "poll": {
+  "q": "Mon jardin pourrait devenir une option payante, à petit prix. Serais-tu intéressé(e) par des conseils pour accueillir plus d'animaux et enrichir la biodiversité de ton jardin ?",
+  "o": [
+   [
+    "oui",
+    "Oui, sûrement"
+   ],
+   [
+    "peut",
+    "Peut-être"
+   ],
+   [
+    "non",
+    "Non, pas pour moi"
+   ]
+  ],
+  "pq": "Et quel prix te semblerait juste, en une fois ?",
+  "po": [
+   [
+    "2",
+    "2 €"
+   ],
+   [
+    "5",
+    "5 €"
+   ],
+   [
+    "10",
+    "10 €"
+   ],
+   [
+    "plus",
+    "Plus, si c'est très complet"
+   ]
+  ],
+  "thanks": "Merci pour ta réponse ! Pendant la phase de test, Mon jardin reste ouvert à tous."
+ },
+ "etude": {
+  "t": "Étude personnalisée sur place",
+  "p": "Un écologue vient chez toi : diagnostic du terrain et de la faune présente, plan détaillé (haies, prairie, mare, abris, nichoirs), compte rendu écrit et suivi. Service en préparation.",
+  "b": "Ça m'intéresse",
+  "ok": "C'est noté ! Ton intérêt est enregistré sur cet appareil."
+ }
 }

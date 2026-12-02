@@ -160,10 +160,14 @@ textarea,.f input,.f select{width:100%;border:1px solid var(--line);border-radiu
 .load{color:var(--mut);font-size:14.5px}
 .load::before{content:"";display:inline-block;width:12px;height:12px;margin-right:7px;border:2px solid var(--line);border-top-color:var(--pine);border-radius:50%;vertical-align:-1px;animation:sp 0.8s linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
+@media (max-width:379px){.tool .mon{display:none}.tool span::first-letter{text-transform:uppercase}}
+.tool .mon{font-style:normal}
 #legend{position:fixed;left:10px;bottom:34px;z-index:900;background:var(--bg);border-radius:8px;box-shadow:var(--sh);font-size:13px;max-width:260px}
 #legend summary{padding:6px 10px;font-weight:600;cursor:pointer}
 #legend div{padding:0 10px 8px;line-height:1.9}
 #legend svg{width:16px;height:16px;vertical-align:-3px;margin-right:3px}
+body.drw #legend{left:360px}
+body.pg #legend{display:none}
 #pickbar{position:fixed;left:50%;top:68px;transform:translateX(-50%);z-index:1200;background:var(--ink);color:var(--bg);border-radius:12px;padding:8px 10px;display:flex;align-items:center;gap:10px;box-shadow:var(--sh);max-width:calc(100vw - 20px)}
 #pickbar button{min-height:38px;border-radius:8px;border:0;padding:4px 12px;background:#33463d;color:#fff;font-weight:600}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:1300;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;box-shadow:var(--sh);max-width:calc(100vw - 24px);opacity:0;pointer-events:none;transition:opacity .2s}
@@ -253,6 +257,20 @@ textarea,.f input,.f select{width:100%;border:1px solid var(--line);border-radiu
 .gl label b{display:block;font-size:15.5px;line-height:1.25}.gl label small{display:block;color:var(--mut);font-size:13px}
 .gl li.done label b{text-decoration:line-through;color:var(--mut)}
 .gl details{margin:4px 0 0 32px}.gl summary{cursor:pointer;color:var(--acc);font-size:14px}.gl details p{margin:5px 0;font-size:14.5px}
+.gmod{border:1px solid var(--line);border-radius:10px;margin:8px 0;background:var(--bg)}
+.gmod>summary{padding:10px 12px;cursor:pointer;list-style:none}.gmod>summary::-webkit-details-marker{display:none}
+.gmod>summary b{display:block;font:700 16.5px/1.2 'Archivo Narrow',sans-serif}.gmod>summary small{display:block;color:var(--mut);font-size:13px;margin-top:2px}
+.gmod>summary::after{content:"Voir le modèle";display:inline-block;margin-top:6px;color:var(--acc);font-weight:600;font-size:14px}.gmod[open]>summary::after{content:"Replier"}
+.gmb{padding:0 12px 12px;font-size:14.5px}.gmb p{margin:6px 0}.gmb h4{margin:12px 0 4px;font:700 15px 'Archivo Narrow',sans-serif}
+.gcalc{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:8px 0;padding:8px 10px;border-radius:8px;background:var(--bg2)}
+.gcalc input{width:84px;padding:6px 8px;border:1px solid var(--line);border-radius:6px;font:inherit}.gcalc select{padding:6px 8px;border:1px solid var(--line);border-radius:6px;font:inherit;background:var(--bg)}
+.drawer.page .gqty ul{columns:2 260px;column-gap:28px}.gqty li{break-inside:avoid}
+.gqty{margin:4px 0}.gqty>div{margin:6px 0}.gqty b{font-weight:700}.gqty small{color:var(--mut)}
+.gqty ul,.gmix ul,.gcare{margin:3px 0;padding-left:18px}.gqty li,.gcare li{margin:2px 0}.gqty li i,.gmix i{color:var(--mut);font-size:13px}
+.gcare li.now{font-weight:600}.gcare li .tg{display:inline-block;margin-right:5px;padding:0 6px;border-radius:8px;font:600 11.5px/18px 'Source Sans 3',sans-serif;background:var(--pine);color:#fff}
+.etude,.gpoll{margin:16px 0;padding:12px 14px;border-radius:10px;background:color-mix(in srgb,var(--pine) 9%,var(--bg));border:1px solid color-mix(in srgb,var(--pine) 35%,var(--bg))}
+.etude b,.gpoll b{display:block;font:700 17px/1.2 'Archivo Narrow',sans-serif}.etude p,.gpoll p{margin:6px 0}
+.gpoll .seg{flex-wrap:wrap}
 .gpl{list-style:none;margin:0;padding:0}.gpl li{padding:8px 0;border-bottom:1px solid var(--line);font-size:14.5px}
 .gpl i{color:var(--mut)}.gpl small{display:block;color:var(--mut);font-size:13px}.gpl span{display:block;margin-top:2px}.gpl em{display:block;font-style:normal;color:#a3261b;font-size:13px}
 .ipr{display:inline-block;padding:1px 8px;border-radius:9px;background:var(--c);color:#fff;font:600 12.5px/19px 'Source Sans 3',sans-serif;white-space:nowrap}
@@ -299,6 +317,7 @@ textarea,.f input,.f select{width:100%;border:1px solid var(--line);border-radiu
   .drawer{z-index:1060}
   .sh{cursor:ns-resize}
   #legend{bottom:28px;left:6px}
+  body.drw #legend,body.sht #legend{left:6px;top:64px;bottom:auto}
 }
 @media (max-width:680px){
   .brand{display:none}
@@ -328,7 +347,7 @@ textarea,.f input,.f select{width:100%;border:1px solid var(--line);border-radiu
   <nav class="tools" aria-label="Outils">
     <button class="tool" data-tab="filt" aria-pressed="false"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg><span>Carte</span><b id="nShown"></b></button>
     <button class="tool" data-tab="season" aria-pressed="false"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Saison</span></button>
-    <button class="tool" data-tab="jardin" aria-pressed="false" aria-label="Chez moi : plan de jardin"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-9"/><path d="M12 12c0-4.5 3-7.5 8-7.5 0 5-3 8-8 7.5z"/><path d="M12 14.5c0-3.5-2.5-6-7-6 0 4 2.5 6.5 7 6z"/></svg><span>Jardin</span></button>
+    <button class="tool" data-tab="jardin" aria-pressed="false" aria-label="Mon jardin : plan pour accueillir la faune"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-9"/><path d="M12 12c0-4.5 3-7.5 8-7.5 0 5-3 8-8 7.5z"/><path d="M12 14.5c0-3.5-2.5-6-7-6 0 4 2.5 6.5 7 6z"/></svg><span><i class="mon">Mon </i>jardin</span></button>
     <button class="tool" data-tab="book" aria-pressed="false"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Profil</span></button>
     <button class="tool" data-tab="aide" aria-pressed="false" aria-label="Aide et contacts"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.8"/><path d="M5.6 5.6l3.7 3.7M14.7 14.7l3.7 3.7M18.4 5.6l-3.7 3.7M9.3 14.7l-3.7 3.7"/></svg><span>Aide</span></button>
   </nav>
@@ -341,7 +360,7 @@ textarea,.f input,.f select{width:100%;border:1px solid var(--line);border-radiu
 <div id="pickbar" hidden><span>Touche la carte pour placer ton spot</span><button data-a="cancelPick">Annuler</button></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <div id="quiz" class="qz-ov" hidden role="dialog" aria-modal="true" aria-label="Quiz de niveau"></div>
-<input id="fileIn" type="file" accept=".json,application/json" hidden>
+<input id="fileIn" type="file" accept=".json,.gpx,.kml,application/json,application/gpx+xml,application/vnd.google-earth.kml+xml" hidden>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 {
@@ -539,7 +558,7 @@ function pad(){
 }
 function focusOn(ll,z){const p=pad(),pt=map.latLngToContainerPoint(ll),sz=map.getSize();
   const inside=pt.x>p.paddingTopLeft[0]&&pt.y>p.paddingTopLeft[1]&&pt.x<sz.x-p.paddingBottomRight[0]&&pt.y<sz.y-p.paddingBottomRight[1];
-  if(inside&&map.getZoom()>=z)return;const tz=Math.max(map.getZoom(),z);
+  if(S.noZoom)z=map.getZoom();if(inside&&map.getZoom()>=z)return;const tz=Math.max(map.getZoom(),z);
   const c=map.project(ll,tz).add([(p.paddingBottomRight[0]-p.paddingTopLeft[0])/2,(p.paddingBottomRight[1]-p.paddingTopLeft[1])/2]);map.setView(map.unproject(c,tz),tz)}
 
 /* ---------- GBIF : espèces signalées ---------- */
@@ -551,13 +570,24 @@ const hav=(a,b)=>{const R=6371e3,r=Math.PI/180,dl=(b[0]-a[0])*r,dg=(b[1]-a[1])*r
 const refOf=(lat,lng)=>`${(+lat).toFixed(4)},${(+lng).toFixed(4)}`;
 function gbifWeb(geoBounds){const b=geoBounds,w=b.getWest().toFixed(4),s=b.getSouth().toFixed(4),e=b.getEast().toFixed(4),n=b.getNorth().toFixed(4);return `https://www.gbif.org/occurrence/search?geometry=${encodeURIComponent(`POLYGON((${w} ${s},${e} ${s},${e} ${n},${w} ${n},${w} ${s}))`)}&license=CC0_1_0&license=CC_BY_4_0&taxon_key=212&taxon_key=359`}
 async function nameOf(key){
-  if(NAMES[key])return NAMES[key];
+  const c=NAMES[key];if(c&&(c.v===2||(c.fr&&!S.en)))return c;
   const [sp,vn]=await Promise.all([getJSON(GBIF+'species/'+key),getJSON(GBIF+'species/'+key+'/vernacularNames?limit=300').catch(()=>({results:[]}))]);
   const fr=(vn.results||[]).filter(v=>v.language==='fra'&&v.vernacularName);
   const best=fr.find(v=>/taxref/i.test(v.source||''))||fr.find(v=>/eunis|catalogue of life/i.test(v.source||''))||fr[0];
-  const n={fr:cap(best?best.vernacularName.split(',')[0].trim():''),sci:sp.canonicalName||sp.scientificName||'',ord:sp.order||'',cls:sp.class||''};
+  const n={fr:cap(best?best.vernacularName.split(',')[0].trim():''),sci:sp.canonicalName||sp.scientificName||'',ord:sp.order||'',cls:sp.class||'',en:enBest(vn.results),v:2};
+  /* nom français absent de GBIF : TAXREF (MNHN), y compris pour les synonymes (Arvicola scherman : Campagnol fouisseur) */
+  if((!n.fr||!n.en)&&/\s/.test(n.sci)){const t=await txVern(n.sci);if(t){if(!n.fr&&t.fr)n.fr=t.fr;if(!n.en&&t.en)n.en=t.en}}
   NAMES[key]=n;if(++namesDirty%10===0)store.set(K.names,NAMES);return n;
 }
+/* nom anglais : le plus cité par les référentiels de GBIF, IOC et eBird d'abord pour les oiseaux */
+function enBest(rs){const c=new Map();(rs||[]).filter(v=>v.language==='eng'&&v.vernacularName).forEach(v=>{const k=v.vernacularName.split(',')[0].trim(),l=k.toLowerCase();const e=c.get(l)||{t:k,n:0,ioc:0};e.n++;if(/ioc|avibase|clements|ebird/i.test(v.source||''))e.ioc=1;c.set(l,e)});
+  const a=[...c.values()].sort((x,y)=>y.ioc-x.ioc||y.n-x.n);if(!a.length)return '';const t=a[0].t;return /\p{Lu}/u.test(t)?t:t.replace(/(^|\s)\p{Ll}/gu,m=>m.toUpperCase())}
+const TXA=new Map();
+function txAuto(sci){const s=nrmSci(sci);if(TXA.has(s))return TXA.get(s);
+  const p=getJSON(TXR+`taxa/autocomplete?term=${encodeURIComponent(cap(s))}&page=1&size=5`,TXH,15000).then(j=>((j._embedded&&j._embedded.taxa)||[]).find(x=>nrmSci(x.scientificName)===s)||null).catch(()=>null);
+  TXA.set(s,p);return p}
+async function txVern(sci){try{const t=await txAuto(sci);if(!t)return null;const d=await getJSON(TXR+'taxa/'+t.id,TXH,15000);
+  const one=v=>cap(String(v||'').split(/[,;]/)[0].trim());return{fr:one(d.frenchVernacularName),en:one(d.englishVernacularName)}}catch(e){return null}}
 /* m : mois choisi (± 1 mois) ; null : toute l'année */
 async function speciesList(geo,cls,m){
   const [taxon,,lim]=CLS[cls];
@@ -571,12 +601,14 @@ const life=k=>!!(B.life&&B.life[k])||!!(NAMES[k]&&NAMES[k].sci&&lifeIdx().has(nr
 /* Noms français absents ou mal orthographiés dans GBIF */
 const FRFIX={'Pipistrellus kuhlii':'Pipistrelle de Kuhl','Rhinolophus hipposideros':'Petit rhinolophe','Rhinolophus ferrumequinum':'Grand rhinolophe','Myotis mystacinus':'Murin à moustaches','Hypsugo savii':'Vespère de Savi','Tadarida teniotis':'Molosse de Cestoni'};
 const nmTxt=nm=>(nm&&FRFIX[nm.sci])||((nm&&nm.fr)||'').split(',')[0]||(nm&&nm.sci)||'';
+const enTxt=nm=>S.en&&nm&&nm.en&&nm.en.toLowerCase()!==String(nm.fr||'').toLowerCase()?' · '+nm.en:'';
+const sciLine=nm=>nm&&(nm.fr||FRFIX[nm.sci])?`<i>${esc(nm.sci)}${esc(enTxt(nm))}</i>`:(S.en&&nm&&nm.en?`<i>${esc(nm.en)}</i>`:'');
 const lifeTag=k=>life(k)?'<span class="tg vu">Déjà vue</span>':'';
 const sensNote=n=>n?`<p class="hint">${n} espèce${n>1?'s':''} sensible${n>1?'s':''} masquée${n>1?'s':''} dans cette liste : retrouve-les avec leurs consignes dans « Espèces sensibles du secteur ».</p>`:'';
 function spListHTML(r,geo,emptyMsg,ref,allYear){
   if(!r.list.length)return `<p class="hint">${emptyMsg}</p>`+sensNote(r.hidden);
   const mx=r.list[0].n||1;
-  return `<ul class="sp" data-geo="${esc(geo)}" data-ref="${esc(ref)}">${r.list.map(x=>`<li><button data-sp="${esc(x.key)}" aria-expanded="false"><span class="nm"><b>${esc(nmTxt(x.nm))}${lifeTag(x.key)}${invTag(x.nm)}</b>${x.nm.fr?`<i>${esc(x.nm.sci)}</i>`:''}</span><span class="bar"><i style="width:${Math.max(4,Math.round(x.n/mx*100))}%"></i></span><small>${fmt(x.n)}</small></button><div class="ses" hidden></div></li>`).join('')}</ul>
+  return `<ul class="sp" data-geo="${esc(geo)}" data-ref="${esc(ref)}">${r.list.map(x=>`<li><button data-sp="${esc(x.key)}" aria-expanded="false"><span class="nm"><b>${esc(nmTxt(x.nm))}${lifeTag(x.key)}${invTag(x.nm)}</b>${sciLine(x.nm)}</span><span class="bar"><i style="width:${Math.max(4,Math.round(x.n/mx*100))}%"></i></span><small>${fmt(x.n)}</small></button><div class="ses" hidden></div></li>`).join('')}</ul>
   <p class="hint">${fmt(r.total)} observations sur 10 ans${allYear?'':' pour ces mois'}. Le nombre reflète aussi le passage des observateurs, pas seulement l’abondance. Touche une espèce pour sa fiche.</p>${sensNote(r.hidden)}`;
 }
 
@@ -606,7 +638,7 @@ const ALERTS=`<a href="https://www.faune-france.org/" target="_blank" rel="noope
 function rareHTML(r,geo,ref){
   const head='<p class="hint">Espèces signalées ici au cours des 10 dernières années mais rares dans un carré d’environ 100 km autour (moins d’environ 1 observation sur 10 000).</p>';
   if(!r.list.length)return head+'<p class="hint">Aucune espèce rare partagée sous licence libre ici. Essaie un rayon plus large.</p>'+sensNote(r.hidden);
-  return head+`<ul class="sp" data-geo="${esc(geo)}" data-ref="${esc(ref)}">${r.list.map(x=>`<li><button data-sp="${esc(x.key)}" aria-expanded="false"><span class="nm"><b>${esc(nmTxt(x.nm))}${life(x.key)?'<span class="tg vu">Déjà vue</span>':'<span class="tg">Nouvelle pour toi</span>'}${invTag(x.nm)}</b>${x.nm.fr?`<i>${esc(x.nm.sci)}</i>`:''}<em>${x.very?'Très rare':'Rare'} dans la région : ${fmt(x.reg)} obs. en 10 ans<span data-last="${esc(x.key)}"></span></em></span><span class="bar"><i class="hot" style="width:${x.very?100:55}%"></i></span><small>${fmt(x.n)} ici</small></button><div class="ses" hidden></div></li>`).join('')}</ul>
+  return head+`<ul class="sp" data-geo="${esc(geo)}" data-ref="${esc(ref)}">${r.list.map(x=>`<li><button data-sp="${esc(x.key)}" aria-expanded="false"><span class="nm"><b>${esc(nmTxt(x.nm))}${life(x.key)?'<span class="tg vu">Déjà vue</span>':'<span class="tg">Nouvelle pour toi</span>'}${invTag(x.nm)}</b>${sciLine(x.nm)}<em>${x.very?'Très rare':'Rare'} dans la région : ${fmt(x.reg)} obs. en 10 ans<span data-last="${esc(x.key)}"></span></em></span><span class="bar"><i class="hot" style="width:${x.very?100:55}%"></i></span><small>${fmt(x.n)} ici</small></button><div class="ses" hidden></div></li>`).join('')}</ul>
   <p class="hint">La liste peut inclure des oiseaux échappés de captivité. GBIF n’est pas en temps réel : les données arrivent avec quelques semaines à quelques mois de décalage. Pour les raretés du jour, regarde ${ALERTS}.</p>${sensNote(r.hidden)}`;
 }
 async function fillLast(box,geo,list){
@@ -797,8 +829,7 @@ const RLO=['RE','CR','EN','VU','NT','DD','LC'];
 function taxrefOf(sci){
   const s=nrmSci(sci);if(REGC.has(s))return REGC.get(s);
   const p=(async()=>{
-    const j=await getJSON(TXR+`taxa/autocomplete?term=${encodeURIComponent(cap(s))}&page=1&size=5`,TXH,15000);
-    const t=((j._embedded&&j._embedded.taxa)||[]).find(x=>nrmSci(x.scientificName)===s);if(!t)return null;
+    const t=await txAuto(s);if(!t)return null;
     const id=t.referenceId||t.id,st=await getJSON(TXR+`taxa/${id}/status/lines?page=1&size=300`,TXH,15000);
     return{id,st:(st._embedded&&st._embedded.status)||[]};
   })().catch(()=>null);
@@ -890,7 +921,7 @@ function sensSection(sgeo,lat,lng,txt){
 async function loadSens(det){
   if(det.dataset.done)return;det.dataset.done='1';const box=det.querySelector('.sbox');
   try{const r=await sensList(det.dataset.sgeo);
-    box.innerHTML=r.length?`<ul class="sp sensl" data-sens="1" data-geo="" data-ref="${esc(det.dataset.ref)}">${r.map(x=>`<li><button data-sp="${esc(x.key)}" aria-expanded="false"><span class="nm"><b>${esc(nmTxt(x.nm))}</b><i>${x.bats?esc(x.bats.length+' espèce'+(x.bats.length>1?'s':'')+' : '+x.bats.map(nmTxt).join(', ')):esc(x.nm.sci)}</i></span><small>Fiche</small></button><div class="ses" hidden></div></li>`).join('')}</ul>`:'<p class="hint">Aucune espèce sensible de la liste n’a été signalée ici sur GBIF.</p>';
+    box.innerHTML=r.length?`<ul class="sp sensl" data-sens="1" data-geo="" data-ref="${esc(det.dataset.ref)}">${r.map(x=>`<li><button data-sp="${esc(x.key)}" aria-expanded="false"><span class="nm"><b>${esc(nmTxt(x.nm))}</b><i>${x.bats?esc(x.bats.length+' espèce'+(x.bats.length>1?'s':'')+' : '+x.bats.map(nmTxt).join(', ')):esc(x.nm.sci)+enTxt(x.nm)}</i></span><small>Fiche</small></button><div class="ses" hidden></div></li>`).join('')}</ul>`:'<p class="hint">Aucune espèce sensible de la liste n’a été signalée ici sur GBIF.</p>';
   }catch(e){det.dataset.done='';box.innerHTML='<p class="hint">GBIF ne répond pas pour le moment. Referme et rouvre pour réessayer.</p>'}
 }
 
@@ -1113,6 +1144,7 @@ function renderSpot(s){
   const el=$('#spot'),sb=el.querySelector('.sb'),top=sb?sb.scrollTop:0,b=bkr(s.id),t=s.t,[tyL,tyC]=TYPES[s.cat],m=curMonth();
   const desc=[t.description&&t.description!==s.name?t.description:'',t.subject?'Thème : '+t.subject:'',t['board:title']&&t['board:title']!==s.name?t['board:title']:'',t.inscription&&t.inscription!==s.name?t.inscription:''].filter(Boolean);
   const links=[`<a href="https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lng}" target="_blank" rel="noopener">Itinéraire</a>`];
+  if(/Android/i.test(navigator.userAgent))links.push(`<a href="geo:${s.lat},${s.lng}?q=${s.lat},${s.lng}(${encodeURIComponent(title(s))})">Ouvrir dans une appli GPS</a>`);
   if(s.src==='osm'){const[ty,num]=[{n:'node',w:'way',r:'relation'}[s.id[0]],s.id.slice(1)];links.push(`<a href="https://www.openstreetmap.org/${ty}/${num}" target="_blank" rel="noopener">Voir ou corriger sur OpenStreetMap</a>`)}
   if(t.panoramax)links.push(`<a href="https://api.panoramax.xyz/#focus=pic&pic=${encodeURIComponent(t.panoramax)}" target="_blank" rel="noopener">Photo Panoramax</a>`);
   if(t.wikipedia){const[lg,...p]=t.wikipedia.split(':');if(p.length)links.push(`<a href="https://${encodeURIComponent(lg)}.wikipedia.org/wiki/${encodeURIComponent(p.join(':'))}" target="_blank" rel="noopener">Wikipédia</a>`)}
@@ -1120,9 +1152,9 @@ function renderSpot(s){
   const r=S.radius,box=L.latLng(s.lat,s.lng).toBounds(r*2000);
   links.push(`<a href="${esc(gbifWeb(box))}" target="_blank" rel="noopener">Toutes les observations sur GBIF</a>`);
   if(s.src==='perso')links.push(`<button class="lnk" data-a="edit">Modifier ce spot</button>`);
-  const sub=s.src==='station'?s.st.org:s.src==='trail'?s.tr.place:(s.name?tyL:'Sans nom dans OpenStreetMap')+(t.operator?' · '+t.operator:'');
+  const sub=s.src==='station'?s.st.org:s.src==='trail'?s.tr.place:[s.name?tyL:'',t.operator||''].filter(Boolean).join(' · ');
   el.innerHTML=`<div class="sh" data-a="sheet">
-    <div class="st"><h2>${esc(title(s))}</h2><p>${esc(sub)}</p></div>
+    <div class="st"><h2>${esc(title(s))}</h2>${sub?`<p>${esc(sub)}</p>`:''}</div>
     <button class="x" data-a="close" aria-label="Fermer la fiche">×</button></div>
   <div class="sb">
     <p class="tags"><span class="ty" style="--c:${tyC}">${esc(s.src==='station'?s.st.kind:tyL)}</span>${tagsOf(s).map(x=>`<span>${esc(x)}</span>`).join('')}</p>
@@ -1149,7 +1181,7 @@ function renderSpot(s){
     <ul class="sorties">${(b.sorties||[]).map((v,i)=>`<li><span><b>${esc(dateFR(v.d))}</b> ${esc(v.sp||'')}${v.c?' · '+esc(v.c):''}</span><button data-a="delso" data-i="${i}" aria-label="Supprimer cette sortie">×</button></li>`).join('')}</ul>
     </div></details>
     <div class="links">${links.join('')}</div>
-    <p class="foot">Spot : ${s.src==='perso'?'ton carnet':s.src==='station'?'agenda Affût':s.src==='trail'?'sélection Affût, sources citées':'contributeurs OpenStreetMap (ODbL)'}. Espèces : GBIF.org et ses fournisseurs de données (licences CC0 et CC BY 4.0 uniquement). Fiches : Wikipédia (CC BY-SA) et textes Affût.</p>
+    <p class="foot">${s.src==='osm'&&!s.name?'Ce spot n’a pas de nom dans OpenStreetMap : tu peux en proposer un avec le lien « Voir ou corriger ». ':''}Spot : ${s.src==='perso'?'ton carnet':s.src==='station'?'agenda Affût':s.src==='trail'?'sélection Affût, sources citées':'contributeurs OpenStreetMap (ODbL)'}. Espèces : GBIF.org et ses fournisseurs de données (licences CC0 et CC BY 4.0 uniquement). Fiches : Wikipédia (CC BY-SA) et textes Affût.</p>
   </div>`;
   const nsb=el.querySelector('.sb');if(nsb)nsb.scrollTop=top;
   const fd=el.querySelector('details.fish[open]');if(fd)loadFishNear(fd);
@@ -1463,7 +1495,7 @@ function nextDate(rem){const[mm,dd]=rem.split('-').map(Number),t=new Date(),y=t.
 const ymd=d=>`${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}`;
 function gcalUrl(a){
   const d=nextDate(a.rem),e=new Date(d);e.setDate(e.getDate()+1);
-  return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(a.t+' (Affût)')+'&dates='+ymd(d)+'/'+ymd(e)+'&details='+encodeURIComponent(a.how+'\n\nPlan « Chez moi » d’Affût')+'&recur='+encodeURIComponent('RRULE:FREQ=YEARLY');
+  return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(a.t+' (Affût)')+'&dates='+ymd(d)+'/'+ymd(e)+'&details='+encodeURIComponent(a.how+'\n\nPlan « Mon jardin » d’Affût')+'&recur='+encodeURIComponent('RRULE:FREQ=YEARLY');
 }
 const icsEsc=s=>String(s).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\r?\n/g,'\\n');
 function icsFold(l){const out=[];let s=l;while(s.length>72){out.push(s.slice(0,72));s=' '+s.slice(72)}out.push(s);return out.join('\r\n')}
@@ -1471,7 +1503,7 @@ function icsFor(list){
   const now=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+Z$/,'Z');
   const ev=list.filter(a=>a.rem).map(a=>{const d=nextDate(a.rem),e=new Date(d);e.setDate(e.getDate()+1);
     return ['BEGIN:VEVENT','UID:affut-'+a.id+'@disc0d0g.github.io','DTSTAMP:'+now,'DTSTART;VALUE=DATE:'+ymd(d),'DTEND;VALUE=DATE:'+ymd(e),'RRULE:FREQ=YEARLY','SUMMARY:'+icsEsc(a.t+' (Affût)'),'DESCRIPTION:'+icsEsc(a.how),'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsEsc(a.t),'TRIGGER:PT9H','END:VALARM','END:VEVENT'].map(icsFold).join('\r\n')});
-  return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Affut//Chez moi//FR','CALSCALE:GREGORIAN','X-WR-CALNAME:Affût, chez moi'].concat(ev,['END:VCALENDAR']).join('\r\n');
+  return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Affut//Mon jardin//FR','CALSCALE:GREGORIAN','X-WR-CALNAME:Affût, mon jardin'].concat(ev,['END:VCALENDAR']).join('\r\n');
 }
 function gForm(){
   const g=gp()||{goals:[],ans:{}},ans={};(JD.q||[]).forEach(q=>ans[q.id]=(g.ans&&g.ans[q.id])||q.def);
@@ -1502,18 +1534,78 @@ function gPlan(){
   ${SEASONS.map(([t],i)=>{const l=rec.filter(a=>season(a)===i);return l.length?`<h3>${t}</h3><ul class="gl">${l.map(a=>gItem(g,a)).join('')}</ul>`:''}).join('')}
   <h3>Tous les rappels dans ton agenda</h3><p class="small">Un fichier avec les ${rec.filter(a=>a.rem).length} rappels de ton plan, répétés chaque année. Sur iPhone, ouvre-le et touche « Tout ajouter ». Pour Google Agenda, importe-le depuis un ordinateur (Paramètres, Importer) ou ajoute les rappels un par un avec les liens ci-dessus.</p><div class="row"><button class="btn" data-a="gicsall">Télécharger mes rappels</button></div>
   ${plants.length?`<h3>Plantes conseillées <small>${plants.length} essences locales</small></h3><p class="hint">${esc(JD.buy||'')}</p><ul class="gpl">${plants.map(p=>`<li><b>${esc(p.fr)}</b> <i>${esc(p.sci)}</i><small>${esc([p.type,p.leaf,p.h].filter(Boolean).join(' · '))}</small><small>${p.fl?'Fleurs '+esc(monthsTxtF(p.fl)):''}${p.fruit?(p.fl?' · ':'')+'Fruits '+esc(monthsTxtF(p.fruit)):''}</small><span>${esc(p.note)}</span>${p.tox?`<em>${esc(p.tox)}</em>`:''}</li>`).join('')}</ul>`:''}
+  ${gModels(g)}${gElsewhere()}
   <h3>${esc((JD.neighbours||{}).t||'Bon voisinage')}</h3><ul class="steps">${((JD.neighbours||{}).p||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
-  <p class="hint">Contenu provisoire, relu et enrichi au fil des versions : les fiches détaillées des haies arrivent. <a href="https://www.lpo.fr/gestes-refuges" target="_blank" rel="noopener">Les gestes des Refuges LPO</a></p>`;
+  ${gEtude()}
+  <p class="hint">Contenu relu et enrichi au fil des versions. <a href="https://www.lpo.fr/gestes-refuges" target="_blank" rel="noopener">Les gestes des Refuges LPO</a></p>`;
+}
+/* Sondage d'intérêt pour l'option payante. POLL_URL : adresse d'un formulaire (par exemple Google Forms) pour recevoir les réponses ; vide, elles restent sur l'appareil. */
+const POLL_URL='';
+function sendPoll(){if(!POLL_URL||!B.gpoll)return;try{fetch(POLL_URL,{method:'POST',mode:'no-cors',body:new URLSearchParams({a:B.gpoll.a||'',p:B.gpoll.p||'',etude:B.gpoll.etude?'1':'',d:B.gpoll.d||''})}).catch(()=>{})}catch(e){}}
+function pollHTML(){
+  const P=JD.poll||{},g=B.gpoll;
+  if(!g)return `<div class="gpoll"><b>Une question avant d’entrer</b><p>${esc(P.q||'')}</p><div class="seg">${(P.o||[]).map(([v,t])=>`<button data-gpoll="${v}">${esc(t)}</button>`).join('')}</div><p class="hint">Ta réponse reste sur cet appareil et nous aide à décider de la suite.</p></div>`;
+  return `<div class="gpoll"><b>Merci !</b><p>${esc(P.pq||'')}</p><div class="seg">${(P.po||[]).map(([v,t])=>`<button data-gprix="${v}">${esc(t)}</button>`).join('')}</div><p><button class="lnk" data-gprix="">Passer</button></p></div>`;
 }
 function jardinHTML(){
   if(!JD)return '<p class="load">Chargement…</p>';
+  if(!B.gpoll||(B.gpoll.a!=='non'&&B.gpoll.p===undefined))return pollHTML();
   return gEdit||!gp()||!gp().goals.length?gForm():gPlan();
 }
+/* modèles de plantation : fiches de chantier, quantités selon la taille */
+function gAlloc(sp,c){
+  if(c<=0)return [];const tot=sp.reduce((a,x)=>a+(x[2]||1),0);
+  if(c<sp.length)return [...sp].map((x,i)=>[x,i]).sort((a,b)=>(b[0][2]||1)-(a[0][2]||1)||a[1]-b[1]).slice(0,c).sort((a,b)=>a[1]-b[1]).map(([x])=>[x,1]);
+  const raw=sp.map(x=>c*(x[2]||1)/tot),base=raw.map(Math.floor);let left=c-base.reduce((a,b)=>a+b,0);
+  raw.map((v,i)=>[v-Math.floor(v),i]).sort((a,b)=>b[0]-a[0]).forEach(([,i])=>{if(left>0){base[i]++;left--}});
+  return sp.map((x,i)=>[x,base[i]]).filter(([,n])=>n>0);
+}
+function gQty(m,n){
+  if(m.mix)return '';
+  return (m.strata||[]).map(st=>{const c=m.unit==='m'?Math.max(1,Math.round(n*st.r)):Math.round(n*st.r);const al=gAlloc(st.sp,c);
+    return `<div><b>${esc(st.t)}</b> · ${c} plant${c>1?'s':''}${st.f?` <small>(force ${esc(st.f)})</small>`:''}<ul>${al.map(([x,k])=>`<li>${esc(x[0])} <i>${esc(x[1])}</i> : ${k}</li>`).join('')}</ul></div>`}).join('');
+}
+const autYear=()=>{const d=new Date();return d.getMonth()>=8?d.getFullYear():d.getFullYear()-1};
+function gCare(m,pl){
+  const C=(JD.care||{})[m.care]||[];if(!C.length)return '';const k=pl?autYear()-pl.y:null;
+  return `<h4>Entretien des premières années</h4><ul class="gcare">${C.map(([n,t])=>{const now=pl&&n>0&&n===k;const when=pl&&n>0?`<span class="tg">${now?'cet hiver':'fin d’hiver '+(pl.y+1+n)}</span>`:'';return `<li${now?' class="now"':''}>${when}${esc(t)}</li>`}).join('')}</ul>
+  ${pl&&k>3?'<p class="small">Ta plantation a passé ses trois premières années : place à l’entretien courant.</p>':''}<p class="hint">${esc(JD.careNote||'')}</p>`;
+}
+function gModel(m,g){
+  const st=(g.mq||{})[m.id],n=st||m.def,pl=(g.pl||{})[m.id],ay=autYear();
+  const yrs=[];for(let y=ay;y>=ay-5;y--)yrs.push(y);
+  return `<details class="gmod" data-mod="${m.id}"${gOpenMod.has(m.id)?' open':''}><summary><b>${esc(m.t)}</b><small>${esc(m.why)}</small></summary><div class="gmb">
+  ${m.mix?'':`<div class="gcalc"><label for="mq-${m.id}">${esc(m.q)}</label><input id="mq-${m.id}" type="number" inputmode="numeric" min="1" max="${m.max}" value="${n}" data-mq="${m.id}"><span>${esc(m.unit)}</span></div><div class="gqty" id="mqo-${m.id}">${gQty(m,n)}</div>`}
+  ${m.mix?`<div class="gmix">${m.mix.map(x=>`<h4>${esc(x.t)}</h4><p class="small">${esc(x.sp.join(', '))}</p>`).join('')}</div>`:''}
+  <h4>Disposition</h4><p>${esc(m.layout)}</p><p class="small">${esc(m.ex)}</p>
+  ${m.steps?`<h4>Semis et fauche</h4><ul class="gcare">${m.steps.map(([a,b])=>`<li><b>${esc(a)} :</b> ${esc(b)}</li>`).join('')}</ul>`:''}
+  ${m.care&&((JD.care||{})[m.care]||[]).length?`<div class="gcalc"><label for="mp-${m.id}">Planté</label><select id="mp-${m.id}" data-mpl="${m.id}"><option value="">pas encore</option>${yrs.map(y=>`<option value="${y}"${pl&&pl.y===y?' selected':''}>l’hiver ${y}-${y+1}</option>`).join('')}</select>${pl?`<button class="lnk" data-mics="${m.id}">Rappels d’entretien dans mon agenda</button>`:''}</div>`:''}
+  <div id="mc-${m.id}">${gCare(m,pl)}</div></div></details>`;
+}
+const gOpenMod=new Set();
+function gModels(g){
+  const ms=(JD.models||[]).filter(m=>m.for.some(x=>g.goals.includes(x))&&needOk(m,g.ans));if(!ms.length)return '';
+  return `<h3>Modèles de plantation <small>${ms.length} pour tes objectifs</small></h3><p class="hint">${esc(JD.modelsSrc||'')}</p>${ms.map(m=>gModel(m,g)).join('')}
+  <details class="gmod"><summary><b>Bien planter</b><small>Les gestes communs à tous les modèles</small></summary><div class="gmb"><ul class="gcare">${(JD.plantHow||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></details>`;
+}
+function gCareIcs(m,pl){
+  const now=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+Z$/,'Z');
+  const ev=((JD.care||{})[m.care]||[]).filter(([n])=>n>0).map(([n,t])=>{const y=pl.y+1+n,d=`${y}0215`,e=`${y}0216`;
+    return ['BEGIN:VEVENT','UID:affut-'+m.id+'-'+pl.y+'-'+n+'@disc0d0g.github.io','DTSTAMP:'+now,'DTSTART;VALUE=DATE:'+d,'DTEND;VALUE=DATE:'+e,'SUMMARY:'+icsEsc(m.t+' : entretien année '+n+' (Affût)'),'DESCRIPTION:'+icsEsc(t),'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsEsc(m.t),'TRIGGER:PT9H','END:VALARM','END:VEVENT'].map(icsFold).join('\r\n')});
+  return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Affut//Mon jardin//FR','CALSCALE:GREGORIAN'].concat(ev,['END:VCALENDAR']).join('\r\n');
+}
+function gElsewhere(){const E=JD.elsewhere;if(!E)return '';
+  return `<h3>${esc(E.t)}</h3><p class="small">${esc(E.p)}</p><ul class="law">${E.l.map(([t,d,u])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a> : ${esc(d)}</li>`).join('')}</ul><p class="small">${esc(E.cbn||'')}</p>`}
+function gEtude(){const E=JD.etude;if(!E)return '';const on=B.gpoll&&B.gpoll.etude;
+  return `<div class="etude"><b>${esc(E.t)}</b><p>${esc(E.p)}</p>${on?`<p class="small">✓ ${esc(E.ok)}</p>`:`<button class="btn" data-a="etude">${esc(E.b)}</button>`}</div>`}
 function gClick(t){
   if(t.dataset.ggoal){const on=t.getAttribute('aria-pressed')!=='true';t.setAttribute('aria-pressed',on);const sv=$('#drawer [data-a=gsave]');if(sv)sv.disabled=!document.querySelector('#drawer [data-ggoal][aria-pressed=true]');return true}
   if(t.dataset.gq){document.querySelectorAll(`#drawer [data-gq="${t.dataset.gq}"]`).forEach(x=>x.setAttribute('aria-pressed',x===t));
     const ans={};document.querySelectorAll('#drawer [data-gq][aria-pressed=true]').forEach(x=>ans[x.dataset.gq]=x.dataset.v);
     (JD.q||[]).forEach(q=>{const el=document.querySelector(`#drawer .gq[data-qid="${q.id}"]`);if(el)el.hidden=qHidden(q,ans)});return true}
+  if(t.dataset.gpoll!=null){B.gpoll={a:t.dataset.gpoll,d:today()};if(t.dataset.gpoll==='non'){B.gpoll.p='';toast('Merci pour ta réponse')}saveB();sendPoll();renderDrawer();return true}
+  if(t.dataset.gprix!=null){B.gpoll=B.gpoll||{a:'',d:today()};B.gpoll.p=t.dataset.gprix;saveB();sendPoll();renderDrawer();toast((JD.poll||{}).thanks||'Merci',4500);return true}
+  if(t.dataset.mics){const m=(JD.models||[]).find(x=>x.id===t.dataset.mics),pl=gp()&&(gp().pl||{})[t.dataset.mics];if(m&&pl)download(`affut-entretien-${m.id}.ics`,gCareIcs(m,pl),'text/calendar');return true}
   if(t.dataset.gics){const a=JD.actions.find(x=>x.id===t.dataset.gics);if(a)download(`affut-${a.id}.ics`,icsFor([a]),'text/calendar');return true}
   const a=t.dataset.a;
   if(a==='gsave'){const goals=[...document.querySelectorAll('#drawer [data-ggoal][aria-pressed=true]')].map(x=>x.dataset.ggoal);if(!goals.length)return true;
@@ -1522,6 +1614,7 @@ function gClick(t){
   if(a==='gedit'){gEdit=true;renderDrawer();const db=$('#drawer .db');if(db)db.scrollTop=0;return true}
   if(a==='gcancel'){gEdit=false;renderDrawer();return true}
   if(a==='gicsall'){download('affut-rappels-jardin.ics',icsFor(gActions(gp())),'text/calendar');return true}
+  if(a==='etude'){B.gpoll=B.gpoll||{a:'',p:'',d:today()};B.gpoll.etude=1;saveB();sendPoll();const db=$('#drawer .db'),top=db?db.scrollTop:0;renderDrawer();const n=$('#drawer .db');if(n)n.scrollTop=top;toast((JD.etude||{}).ok||'C’est noté');return true}
   return false;
 }
 function gToggleDone(id,on){const g=gp();if(!g)return;g.done=g.done||{};const a=JD.actions.find(x=>x.id===id);if(!a)return;if(on)g.done[id]=a.once?1:yr();else delete g.done[id];saveB();
@@ -1550,7 +1643,7 @@ function drawerHTML(){
   ${map.getZoom()>=10?(tabsF().length?sensSection(geoBox(map.getBounds()),map.getCenter().lat,map.getCenter().lng,'Ces espèces ont été signalées dans la zone affichée au cours des 10 dernières années.'):'')+invSection(geoBox(map.getBounds()),map.getCenter().lat,map.getCenter().lng,'dans la zone affichée'):''}
   ${agendaHTML()}</div>`}
   if(tab==='aide')return head('Aide et contacts')+`<div class="db">${aideHTML()}</div>`;
-  if(tab==='jardin')return head('Chez moi','Plan de jardin pour la faune')+`<div class="db">${jardinHTML()}</div>`;
+  if(tab==='jardin')return head('Mon jardin','Plan pour accueillir la faune chez toi')+`<div class="db">${jardinHTML()}</div>`;
   if(tab==='book'){
     const e=Object.entries(B.spots),cnt=f=>e.filter(([,v])=>f(v)).length,all=e.flatMap(([id,v])=>(v.sorties||[]).map(x=>({...x,id})));
     const spp=new Set(all.flatMap(x=>String(x.sp||'').split(/[,;]+/).map(y=>nrm(y.trim())).filter(Boolean)));
@@ -1559,6 +1652,9 @@ function drawerHTML(){
     return head('Mon profil')+`<div class="db">
     <h3>Ce qui t’intéresse</h3><p class="hint">Les fiches des spots n’affichent que ces groupes. Avec « Je pêche », les stations de suivi des poissons s’affichent sur la carte et chaque station rappelle les règles de base.</p>${intChips()}
     <h3>Mon niveau</h3><p class="small">${S.lvl?`Ton niveau : <b>${esc(S.lvl.t)}</b> · <button class="lnk" data-a="quiz">refaire le quiz</button>`:`<button class="lnk" data-a="quiz">Tester mon niveau en 10 photos</button>`}</p>
+    <h3>Affichage</h3>
+    <label class="opt"><input type="checkbox" data-pref="en"${S.en?' checked':''}><span>Afficher aussi le nom anglais des espèces<small>Pratique pour suivre un guide ou une appli en anglais, comme eBird ou Merlin.</small></span></label>
+    <label class="opt"><input type="checkbox" data-pref="noZoom"${S.noZoom?' checked':''}><span>Ne pas zoomer sur un spot quand je le touche<small>La carte garde son échelle : elle se décale seulement si le spot passe sous la fiche.</small></span></label>
     ${accHTML()}
     <h3 class="h2s">Mon carnet</h3>
     <div class="stat"><div><b>${cnt(v=>v.st==='vu')}</b><span>spots visités</span></div><div><b>${all.length}</b><span>sorties notées</span></div><div><b>${lifeArr.length}</b><span>espèces dans ta liste de vie</span></div></div>
@@ -1571,6 +1667,8 @@ function drawerHTML(){
     <h3>Mes spots</h3>${B.mine.length?`<ul class="list">${B.mine.map(m=>`<li><button data-open="${esc(m.id)}">${esc(m.name)}<small>${esc(m.kind||'')}</small></button></li>`).join('')}</ul>`:'<p class="hint">Ajoute tes propres affûts et coins à observer : ils restent sur cet appareil.</p>'}
     <h3>Sauvegarde et partage</h3><p class="hint">Le carnet vit dans ce navigateur. Exporte-le pour le sauvegarder ou l’envoyer à quelqu’un, qui l’importe de son côté.</p>
     <div class="row"><button class="btn" data-a="export">Exporter mon carnet</button><button class="btn" data-a="import">Importer un carnet</button></div>
+    <p class="hint">Avec une appli GPS (Locus Map, OsmAnd, Garmin…) : exporte tes spots en GPX pour les retrouver hors ligne, ou importe ici un fichier GPX ou KML de tes points pour les ajouter à « Mes spots ». « Importer un carnet » accepte aussi ces fichiers.</p>
+    <div class="row"><button class="btn" data-a="gpx">Exporter mes spots en GPX</button></div>
     ${installEvt?'<div class="row"><button class="btn pri" data-a="install">Installer l’application</button></div>':''}
     <p class="foot">Prototype. Spots : contributeurs OpenStreetMap, licence ODbL. Espèces : GBIF.org et ses fournisseurs de données, licences CC0 et CC BY 4.0 uniquement ; les espèces sensibles sont masquées. Espaces naturels : PatriNat (OFB, MNHN) et IGN, OFEV et swisstopo. Zones de quiétude : Biodiv'Sports. Fiches espèces : Wikipédia (CC BY-SA) et textes Affût. Agenda, balades et contacts : sélection Affût, sources citées. Quiz : photos Wikimedia Commons. Météo : Open-Meteo. Les données d’observation dépendent de qui est passé : l’absence d’une espèce dans la liste ne veut pas dire qu’elle n’est pas là.</p></div>`;
   }
@@ -1607,6 +1705,30 @@ function legend(){
 /* ---------- export / import ---------- */
 function download(name,text,type){try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},800)}catch(e){toast('Téléchargement impossible dans ce navigateur')}}
 function exportBook(){download(`carnet-affut-${today()}.json`,JSON.stringify({app:'affut',v:1,date:new Date().toISOString(),book:B}),'application/json')}
+/* GPX : pour Locus Map, OsmAnd, Garmin et les autres applis GPS */
+const xmlEsc=v=>String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+function exportGpx(){
+  const pts=[];const seen=new Set();
+  B.mine.forEach(m=>{seen.add(m.id);pts.push({lat:m.lat,lng:m.lng,name:m.name||'Mon spot',desc:[m.kind,m.desc,(bkr(m.id).note||'')].filter(Boolean).join(' · '),type:'Mon spot'})});
+  Object.entries(B.spots).forEach(([id,v])=>{const s=byId.get(id);if(!s||seen.has(id)||!(v.st||v.fav||v.note||(v.sorties||[]).length))return;
+    pts.push({lat:s.lat,lng:s.lng,name:title(s),desc:[v.st==='vu'?'Visité':v.st==='todo'?'À visiter':'',v.fav?'Favori':'',v.note||''].filter(Boolean).join(' · '),type:TYPES[s.cat][0]})});
+  if(!pts.length){toast('Ton carnet est vide : marque des spots ou ajoute les tiens');return}
+  const g=['<?xml version="1.0" encoding="UTF-8"?>','<gpx version="1.1" creator="Affût" xmlns="http://www.topografix.com/GPX/1/1">',`<metadata><name>Carnet Affût</name><time>${new Date().toISOString()}</time></metadata>`]
+    .concat(pts.map(p=>`<wpt lat="${(+p.lat).toFixed(6)}" lon="${(+p.lng).toFixed(6)}"><name>${xmlEsc(p.name)}</name>${p.desc?`<desc>${xmlEsc(p.desc)}</desc>`:''}<type>${xmlEsc(p.type)}</type></wpt>`),['</gpx>']).join('\n');
+  download(`carnet-affut-${today()}.gpx`,g,'application/gpx+xml');toast(`${pts.length} spot${pts.length>1?'s':''} exporté${pts.length>1?'s':''} en GPX`);
+}
+function importPts(file){
+  file.text().then(t=>{
+    const d=new DOMParser().parseFromString(t,'application/xml');if(d.querySelector('parsererror'))throw new Error('xml');
+    const txt=(el,q)=>{const x=el.getElementsByTagName(q)[0];return x?x.textContent.trim():''};const out=[];
+    [...d.getElementsByTagName('wpt')].forEach(w=>out.push({lat:+w.getAttribute('lat'),lng:+w.getAttribute('lon'),name:txt(w,'name'),desc:txt(w,'desc')||txt(w,'cmt')}));
+    [...d.getElementsByTagName('Placemark')].forEach(pm=>{const c=txt(pm,'coordinates').split(/\s+/)[0].split(',');if(c.length>=2&&pm.getElementsByTagName('Point').length)out.push({lat:+c[1],lng:+c[0],name:txt(pm,'name'),desc:txt(pm,'description').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim()})});
+    const near=(a,b)=>Math.abs(a.lat-b.lat)<2e-5&&Math.abs(a.lng-b.lng)<2e-5;let n=0;
+    out.filter(p=>isFinite(p.lat)&&isFinite(p.lng)&&Math.abs(p.lat)<=90&&Math.abs(p.lng)<=180).slice(0,500).forEach(p=>{if(B.mine.some(m=>near(m,p)))return;
+      B.mine.push({id:uid(),lat:+p.lat.toFixed(5),lng:+p.lng.toFixed(5),name:String(p.name||'Point importé').slice(0,120),kind:KINDS[KINDS.length-1],desc:String(p.desc||'').slice(0,1000)});n++});
+    saveB();buildAll();renderMarkers();if(tab)renderDrawer();toast(n?`${n} point${n>1?'s':''} ajouté${n>1?'s':''} à tes spots`:'Aucun nouveau point dans ce fichier');
+  }).catch(()=>toast('Fichier GPX ou KML illisible'));
+}
 function importBook(file){
   file.text().then(t=>{
     const j=JSON.parse(t),nb=j.book||j;if(!nb||typeof nb!=='object'||!nb.spots)throw new Error('format');let n=0;
@@ -1618,7 +1740,7 @@ function importBook(file){
       d.sorties.sort((x,y)=>y.d.localeCompare(x.d));
     }
     const mids=new Set(B.mine.map(m=>m.id));(Array.isArray(nb.mine)?nb.mine:[]).forEach(m=>{if(m&&m.id&&typeof m.lat==='number'&&typeof m.lng==='number'&&!mids.has(m.id))B.mine.push({id:String(m.id),lat:m.lat,lng:m.lng,name:String(m.name||'Mon spot'),kind:String(m.kind||''),desc:String(m.desc||'')})});
-    if(nb.garden&&typeof nb.garden==='object'&&Array.isArray(nb.garden.goals)&&!(B.garden&&B.garden.goals&&B.garden.goals.length))B.garden={goals:nb.garden.goals.map(String),ans:Object.assign({},nb.garden.ans),done:Object.assign({},nb.garden.done),d:String(nb.garden.d||today())};
+    if(nb.garden&&typeof nb.garden==='object'&&Array.isArray(nb.garden.goals)&&!(B.garden&&B.garden.goals&&B.garden.goals.length))B.garden={goals:nb.garden.goals.map(String),ans:Object.assign({},nb.garden.ans),done:Object.assign({},nb.garden.done),d:String(nb.garden.d||today()),pl:Object.fromEntries(Object.entries(nb.garden.pl||{}).filter(([,v])=>v&&Number.isInteger(v.y)).map(([k,v])=>[k,{y:v.y}])),mq:Object.fromEntries(Object.entries(nb.garden.mq||{}).filter(([,v])=>Number.isFinite(v)&&v>0))};
     if(nb.life&&typeof nb.life==='object')for(const[k,v]of Object.entries(nb.life)){if(!B.life[k]&&v&&typeof v==='object')B.life[k]={fr:String(v.fr||''),sci:String(v.sci||''),d:String(v.d||(v.src?'':today())),...(v.src==='inat'||v.src==='ebird'?{src:v.src}:{}),...(Array.isArray(v.c)?{c:v.c.filter(x=>/^[A-Z]{2}$/.test(x))}:{})}}
     if(nb.acc&&typeof nb.acc==='object'){B.acc=B.acc||{};for(const k of ['inat','ebird','bubo','linkedin','web','other'])if(!B.acc[k]&&typeof nb.acc[k]==='string')B.acc[k]=nb.acc[k].slice(0,300)}
     saveB();buildAll();renderMarkers();if(tab)renderDrawer();toast(`Carnet importé (${n} spots)`);
@@ -1685,11 +1807,17 @@ $('#drawer').addEventListener('click',e=>{
   else if(a==='lifef'){lifeF=t.dataset.v||'';lifeAll=false;renderDrawer()}
   else if(a==='lifeall'){lifeAll=true;renderDrawer()}
   else if(a==='export')exportBook();
+  else if(a==='gpx')exportGpx();
   else if(a==='import')$('#fileIn').click();
   else if(a==='install'&&installEvt){installEvt.prompt();installEvt.userChoice.finally(()=>{installEvt=null;renderDrawer()})}
 });
-$('#drawer').addEventListener('change',e=>{const t=e.target;if(t.dataset.base)setBase(t.dataset.base);else if(t.dataset.ov)setOv(t.dataset.ov,t.checked);else if(t.dataset.gdone)gToggleDone(t.dataset.gdone,t.checked);else if(t.dataset.acc)accChange(t)});
-$('#fileIn').addEventListener('change',e=>{const f=e.target.files[0];if(f)importBook(f);e.target.value=''});
+$('#drawer').addEventListener('change',e=>{const t=e.target;if(t.dataset.base)setBase(t.dataset.base);else if(t.dataset.ov)setOv(t.dataset.ov,t.checked);else if(t.dataset.gdone)gToggleDone(t.dataset.gdone,t.checked);else if(t.dataset.acc)accChange(t);else if(t.dataset.pref)setPref(t.dataset.pref,t.checked);else if(t.dataset.mpl!=null)gSetPlanted(t.dataset.mpl,t.value)});
+function gSetPlanted(id,v){const g=gp();if(!g)return;g.pl=g.pl||{};if(v)g.pl[id]={y:+v};else delete g.pl[id];saveB();gOpenMod.add(id);
+  const db=$('#drawer .db'),top=db?db.scrollTop:0;renderDrawer();const n=$('#drawer .db');if(n)n.scrollTop=top;if(v)toast('Entretien des premières années calé sur ta plantation')}
+function setPref(k,on){S[k]=!!on;saveS();
+  if(k==='en'){zoneKey='';zoneRes=null;spCache.clear();if(selId&&!zoneView)refreshSpot(selId);toast(on?'Les noms anglais s’affichent dans les listes d’espèces':'Noms anglais masqués')}
+  else toast(on?'La carte ne zoomera plus sur les spots':'La carte zoome de nouveau sur les spots')}
+$('#fileIn').addEventListener('change',e=>{const f=e.target.files[0];if(f)(/\.(gpx|kml)$/i.test(f.name)?importPts(f):importBook(f));e.target.value=''});
 $('#spot').addEventListener('click',e=>{
   const t=e.target.closest('[data-a],[data-sp],[data-open],[data-life],[data-inv],[data-fsp]');if(!t)return;
   if(t.dataset.fsp){toggleFishSp(t);return}
@@ -1724,6 +1852,9 @@ $('#spot').addEventListener('submit',e=>{
   const s=byId.get(selId);if(!s)return;
   if(f.id==='sortieF'){const b=bk(s.id);(b.sorties=b.sorties||[]).unshift({d:$('#soD').value||today(),sp:$('#soS').value.trim(),c:$('#soC').value.trim()});b.sorties.sort((x,y)=>y.d.localeCompare(x.d));if(b.st!=='vu')b.st='vu';saveB();refreshSpot(s.id);toast('Sortie notée')}
 });
+let mqT;$('#drawer').addEventListener('input',e=>{const t=e.target;if(!t.dataset.mq||!JD)return;const m=(JD.models||[]).find(x=>x.id===t.dataset.mq),g=gp();if(!m||!g)return;
+  const n=Math.min(m.max||1e5,Math.max(1,Math.round(+t.value||0)));if(!(+t.value>0))return;const o=$('#mqo-'+m.id);if(o)o.innerHTML=gQty(m,n);clearTimeout(mqT);mqT=setTimeout(()=>{g.mq=g.mq||{};g.mq[m.id]=n;saveB()},500)});
+document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.matches&&d.matches('details.gmod[data-mod]')){if(d.open)gOpenMod.add(d.dataset.mod);else gOpenMod.delete(d.dataset.mod)}},true);
 let noteT;$('#spot').addEventListener('input',e=>{if(e.target.id!=='note'||!selId)return;const id=selId,v=e.target.value;clearTimeout(noteT);noteT=setTimeout(()=>{bk(id).note=v;saveB()},400)});
 $('#pickbar').addEventListener('click',e=>{if(e.target.dataset.a==='cancelPick'){cancelPick();syncBack()}});
 $('#here').addEventListener('click',liveSearch);
@@ -1756,6 +1887,10 @@ addEventListener('hashchange',()=>{if(ignorePop)return;const m=location.hash.mat
 setBase(S.base);S.ov.slice().forEach(k=>{if(OV[k])setOv(k,true)});
 $('#map').classList.toggle('lbl',map.getZoom()>=13);
 $('#legend').open=innerWidth>720;
+/* la légende reste visible à côté du tiroir et des fiches */
+function lgSync(){const d=$('#drawer'),sp=$('#spot'),dOn=!d.hidden,pg=dOn&&d.classList.contains('page');
+  document.body.classList.toggle('drw',dOn&&!pg);document.body.classList.toggle('pg',pg);document.body.classList.toggle('sht',!sp.hidden)}
+{const mo=new MutationObserver(lgSync);['#drawer','#spot'].forEach(q=>mo.observe($(q),{attributes:true,attributeFilter:['hidden','class']}));lgSync()}
 let installEvt=null;
 legend();buildAll();renderMarkers();loadExtras();loadBundle();fitPlaceholder();
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e;if(tab==='book')renderDrawer()});
