@@ -719,12 +719,16 @@ const hasI=k=>intSet().has(k);
 const tabsF=()=>TABS.filter(([k])=>k==='rare'?hasI('bird')||hasI('mam'):hasI(k));
 function fixCls(){const t=tabsF();if(t.length&&!t.some(([k])=>k===S.cls))S.cls=t[0][0]}
 fixCls();
-function intChips(){return `<div class="chips" role="group" aria-label="Ce qui t’intéresse">${INTS.map(([k,t])=>`<button class="chip" data-int="${k}" aria-pressed="${hasI(k)}">${t}</button>`).join('')}</div>`}
+function intChips(w){const L=w?[['bird','Oiseaux'],['mam','Mammifères'],['fishp','Poissons et rivières']]:INTS;return `<div class="chips" role="group" aria-label="Ce qui t’intéresse">${L.map(([k,t])=>`<button class="chip" data-int="${k}" aria-pressed="${hasI(k==='fishp'?'fish':k)}">${t}</button>`).join('')}</div>`}
 function toggleInt(k){const x=intSet();
+  if(k==='fishp'){if(x.has('fish')){if(!x.has('bird')&&!x.has('mam')){toast('Garde au moins un groupe d’animaux');return}x.delete('fish');x.delete('peche')}else{x.add('fish');x.add('peche');if(!S.ov.includes('fish'))setOv('fish',true)}}
+  else{
   if(x.has(k)){if(k!=='peche'&&['bird','mam','fish'].filter(g=>x.has(g)).length===1){toast('Garde au moins un groupe d’animaux');return}x.delete(k);if(k==='fish')x.delete('peche')}
   else{x.add(k);if(k==='peche'){x.add('fish');if(!S.ov.includes('fish'))setOv('fish',true)}}
+  }
+  if(intSet().has('peche')&&!x.has('peche')&&S.ov.includes('fish'))setOv('fish',false);
   S.int=[...x];fixCls();saveS();
-  document.querySelectorAll('[data-int]').forEach(b=>b.setAttribute('aria-pressed',x.has(b.dataset.int)));
+  document.querySelectorAll('[data-int]').forEach(b=>b.setAttribute('aria-pressed',x.has(b.dataset.int==='fishp'?'fish':b.dataset.int)));
   if(tab==='book'||tab==='season')renderDrawer();
   if(selId&&!zoneView){const sp=byId.get(selId);if(sp){renderSpot(sp);loadSpecies(sp);loadZones(sp);loadQuiet(sp);loadWx(sp)}}
 }
@@ -1062,8 +1066,9 @@ let QZ=null;
 const qkey=f=>String(f||'').replace(/^File:/,'').replace(/_/g,' ').normalize('NFC');
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 async function openQuiz(welcome){
+  if(welcome&&!Array.isArray(S.int)){S.int=['bird','mam'];fixCls();saveS()}
   const el=$('#quiz'),qz=GD.quiz;if(!qz)return;el.hidden=false;
-  if(welcome){el.innerHTML=`<div class="qzc"><h2>Bienvenue sur Affût</h2><p>Qu’est-ce qui t’intéresse ? Les fiches n’afficheront que ces groupes.</p>${intChips()}<p>Et avant de partir, un petit test : ${esc(qz.intro)}</p><div class="row"><button class="btn pri" data-q="start">Tester mon niveau</button><button class="btn ghost" data-q="later">Plus tard</button></div><p class="small mut">Tu retrouveras le quiz et ces choix dans ton profil.</p></div>`;el.querySelector('[data-q=start]').focus();return}
+  if(welcome){el.innerHTML=`<div class="qzc"><h2>Bienvenue sur Affût</h2><p>Qu’est-ce qui t’intéresse ? Les fiches n’afficheront que ces groupes. Avec « Poissons et rivières », la carte montre aussi les stations de suivi des poissons, avec les règles de base pour pêcher.</p>${intChips(true)}<p>Et avant de partir, un petit test : ${esc(qz.intro)}</p><div class="row"><button class="btn pri" data-q="start">Tester mon niveau</button><button class="btn ghost" data-q="later">Plus tard</button></div><p class="small mut">Tu retrouveras le quiz et ces choix dans ton profil.</p></div>`;el.querySelector('[data-q=start]').focus();return}
   QZ={i:0,score:0,ans:[],imgs:{},order:qz.q.map(q=>shuffle(q.o.map((t,j)=>({t,ok:j===0}))))};
   el.innerHTML='<div class="qzc"><p class="load">Chargement des photos…</p></div>';
   try{
@@ -1155,12 +1160,12 @@ async function openFish(key){
   if(st.latitude!=null){nearLayer.clearLayers();L.circleMarker([st.latitude,st.longitude],{radius:11,color:'#0e7490',weight:3,fill:false,interactive:false}).addTo(nearLayer);focusOn([st.latitude,st.longitude],13)}
   const last=d.last,sp=last?[...last.sp.values()].sort((a,b)=>b.n-a.n):[],lastIpr=d.ipr[0],old=last&&yearOf(last.date)<String(new Date().getFullYear()-10);
   const since=d.ops.length>1?`<p class="hint">${d.ops.length} pêches ici depuis ${esc(yearOf(d.ops[d.ops.length-1].date_operation))}.</p>`:'';
-  $('#fBody').innerHTML=`${last?`<div class="kpi"><div><b>${esc(yearOf(last.date))}</b><span>dernière pêche</span></div><div><b>${sp.length}</b><span>espèce${sp.length>1?'s':''} pêchée${sp.length>1?'s':''}</span></div><div>${iprChip(lastIpr)}<span>état des poissons</span></div></div>${since}`:'<p class="hint">Aucune pêche publiée pour cette station.</p>'}
+  $('#fBody').innerHTML=`${last?`<div class="kpi"><div><b>${esc(yearOf(last.date))}</b><span>dernière pêche</span></div><div><b>${sp.length}</b><span>espèce${sp.length>1?'s':''} pêchée${sp.length>1?'s':''}</span></div><div>${iprChip(lastIpr)}<span>indice poissons rivière</span></div></div>${since}`:'<p class="hint">Aucune pêche publiée pour cette station.</p>'}
   ${old?'<p class="hint">Attention : la dernière pêche date de plus de 10 ans, la situation a pu changer.</p>':''}
   ${last?(sp.length?`<h3>Pêchés le ${esc(dateFR(String(last.date).slice(0,10)))}</h3><ul class="sp fishl">${sp.map(e=>fishSpBtn(e,fmt(e.n)+(/^(Pacifastacus|Faxonius|Orconectes|Procambarus|Austropotamobius|Astacus)\b/.test(e.la)?' individu':' poisson')+(e.n>1?'s':''))).join('')}</ul>`:`<h3>Pêche du ${esc(dateFR(String(last.date).slice(0,10)))}</h3><p class="hint">Aucun poisson capturé ce jour-là.</p>`):''}
   ${d.recent.length?'<div id="fOld"><p class="load">Recherche des autres espèces pêchées depuis 10 ans…</p></div>':''}
   ${st.code_entite_hydrographique?`<div id="fRiv"><button class="btn" data-a="friv" data-c="${esc(st.code_entite_hydrographique)}">Voir les poissons de toute la rivière</button></div>`:''}
-  ${d.ipr.length?`<h3>État des poissons au fil des pêches</h3><div class="iprh">${d.ipr.slice(0,10).map(i=>`<span>${esc(yearOf(i.date_operation))} ${iprChip(i)}</span>`).join('')}</div><p class="hint">L’indice poissons rivière (IPR) compare les poissons pêchés à ceux qu’on attendrait dans une rivière peu perturbée du même type : plus la note est basse, meilleur est l’état.</p>`:''}
+  ${d.ipr.length?`<h3>Indice poissons rivière au fil des pêches</h3><div class="iprh">${d.ipr.slice(0,10).map(i=>`<span>${esc(yearOf(i.date_operation))} ${iprChip(i)}</span>`).join('')}</div><p class="hint">L’indice poissons rivière (IPR) compare les poissons pêchés à ceux qu’on attendrait dans une rivière peu perturbée du même type : plus la note est basse, meilleur est l’état.</p>`:''}
   ${hasI('peche')?pecheHTML():''}
   <p class="hint">Pêches scientifiques à l’électricité réalisées par l’Office français de la biodiversité et ses partenaires, en général de mai à octobre en basses eaux. Données Hub’Eau (Eaufrance), France uniquement.${safeUrl(st.uri_station)?` <a href="${esc(st.uri_station)}" target="_blank" rel="noopener">Fiche de la station</a>`:''}</p>`;
   if(!d.recent.length)return;
