@@ -305,6 +305,7 @@ body.pg #legend{display:none}
 .fiche details.more{margin-top:10px}
 .fiche .blk.reg li b{display:inline;font:inherit;font-weight:700;margin:0}
 .sorties .tg{display:inline-block;margin-left:5px;padding:0 6px;border-radius:8px;font:600 11.5px/17px 'Source Sans 3',sans-serif;color:#fff;background:#617068;vertical-align:1px}
+.obsl{margin:10px 0 4px}.obsl a{color:var(--acc);font-weight:600}
 .pubs{margin:4px 0 8px;padding-left:18px}.pubs li{margin:5px 0}.pubs a{color:var(--acc)}.pubs small{display:block;color:var(--mut);font-size:12.5px}
 .rules{margin:10px 0 14px;padding:10px 12px;border-radius:8px;background:var(--bg2);font-size:14.5px}.rules b{display:block;font:700 15.5px 'Archivo Narrow',sans-serif}.rules p{margin:4px 0}
 .law{padding-left:18px;font-size:14.5px}.law li{margin:4px 0}
@@ -670,6 +671,9 @@ function wikiHTML(w){
   const credit=w.img?(w.by?`Photo : ${esc(w.by)}${w.lic?', '+esc(w.lic):''}, via Wikimedia Commons.`:`<a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(w.file)}" target="_blank" rel="noopener">Auteur et licence de la photo</a>.`):'';
   return `<figure class="${w.img?'':'noimg'}">${w.img?`<img src="${esc(w.img)}" alt="${esc(w.title)}" loading="lazy">`:''}<figcaption>${esc(w.ex)}<small>Texte : Wikipédia (CC BY-SA). ${credit} ${safeUrl(w.url)?`<a href="${esc(w.url)}" target="_blank" rel="noopener">Lire la suite</a>`:''}</small></figcaption></figure>`;
 }
+/* Noter une observation : dans les outils des naturalistes (eBird, iNaturalist, Bubo), pas dans Affût. La liste des espèces déjà vues vient de l'import eBird ou d'iNaturalist. */
+function obsLinks(nm,key){const bird=nm.cls==='Aves';const L=[bird?['eBird','https://ebird.org/submit']:null,['iNaturalist','https://www.inaturalist.org/observations/upload'],bird?['Bubo','https://bubo.org/']:null].filter(Boolean);
+  return `<p class="small obsl">${life(key)?'<b>✓ Déjà dans tes espèces vues.</b> ':''}Noter cette observation${NBSP}: ${L.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join(' · ')}</p>`}
 function ficheHTML(key,nm,inf,w,evs,ref){
   const gen='<i> Conseil général pour ce groupe.</i>';
   const blk=(t,v,g)=>v?`<div class="blk"><b>${t}</b>${esc(v)}${g?gen:''}</div>`:'';
@@ -681,7 +685,7 @@ function ficheHTML(key,nm,inf,w,evs,ref){
   ${evs.length?`<div class="blk"><b>Agir pour elle</b><ul class="ev">${evs.map(e=>evItem(e,ref[0],ref[1])).join('')}</ul></div>`:''}
   ${inf.w?'':idHelp()}
   ${moreHTML(nm.sci,key)}
-  <div class="row">${key&&!inf.noLife?`<button class="btn sm" data-life="${esc(key)}">${life(key)?'✓ Dans ma liste (retirer)':'+ Je l’ai vue'}</button>`:''}${key&&/^\d+$/.test(key)&&key!=='734'?`<a class="btn sm ghost" href="https://www.gbif.org/species/${encodeURIComponent(key)}" target="_blank" rel="noopener">Fiche GBIF</a>`:''}</div></div>`;
+  ${key&&!inf.noLife?obsLinks(nm,key):''}<div class="row">${key&&/^\d+$/.test(key)&&key!=='734'?`<a class="btn sm ghost" href="https://www.gbif.org/species/${encodeURIComponent(key)}" target="_blank" rel="noopener">Fiche GBIF</a>`:''}</div></div>`;
 }
 async function fillCal(el,geo,key){
   const ck=geo+'|'+key;
@@ -823,7 +827,7 @@ function lifeListHTML(arr,empty){
   const chips=[chip('','Toutes'),...(sn('inat')||sn('ebird')?[chip('s:me','Notées ici'),sn('inat')?chip('s:inat','iNaturalist'):'',sn('ebird')?chip('s:ebird','eBird'):'']:[]),...yrs.slice(0,8).map(y=>chip('y:'+y,y)),...cs.map(c=>chip('c:'+c,CNAME(c)))].filter(Boolean);
   const show=lifeAll?flt:flt.slice(0,150);
   const src=v=>v.src==='inat'?' <span class="tg intro">iNat</span>':v.src==='ebird'?' <span class="tg intro">eBird</span>':'';
-  return `<h3>Ma liste de vie <small>${n} espèce${n>1?'s':''}${f?' · '+flt.length+' affichée'+(flt.length>1?'s':''):''}</small></h3>${n?`${chips.length>1?`<div class="chips lfc">${chips.join('')}</div>`:''}<ul class="sorties">${show.map(([k,v])=>`<li><span><b>${esc(v.fr||v.en||v.sci)}</b>${src(v)} <i class="mut">${esc(v.sci||'')}</i>${v.d?' · '+esc(dateFR(v.d)):''}</span><button data-unlife="${esc(k)}" aria-label="Retirer de ma liste">×</button></li>`).join('')}</ul>${flt.length>show.length?`<div class="row"><button class="btn sm" data-a="lifeall">Afficher les ${flt.length} espèces</button></div>`:''}`:empty}`;
+  return `<h3>Mes espèces déjà vues <small>${n} espèce${n>1?'s':''}${f?' · '+flt.length+' affichée'+(flt.length>1?'s':''):''}</small></h3>${n?`${chips.length>1?`<div class="chips lfc">${chips.join('')}</div>`:''}<ul class="sorties">${show.map(([k,v])=>`<li><span><b>${esc(v.fr||v.en||v.sci)}</b>${src(v)} <i class="mut">${esc(v.sci||'')}</i>${v.d?' · '+esc(dateFR(v.d)):''}</span><button data-unlife="${esc(k)}" aria-label="Retirer de ma liste">×</button></li>`).join('')}</ul>${flt.length>show.length?`<div class="row"><button class="btn sm" data-a="lifeall">Afficher les ${flt.length} espèces</button></div>`:''}`:empty}`;
 }
 
 /* ---------- statut et réglementation (TAXREF), pour aller plus loin (OpenAlex) ---------- */
@@ -1692,7 +1696,7 @@ function drawerHTML(){
     const lst=(f,emp)=>{const ss=e.filter(([id,v])=>f(v)&&byId.get(id)).map(([id])=>byId.get(id));return ss.length?`<ul class="list">${ss.map(s=>`<li><button data-open="${esc(s.id)}">${esc(title(s))}<small>${esc(TYPES[s.cat][0])}${(bkr(s.id).sorties||[]).length?' · '+bkr(s.id).sorties.length+' sortie(s)':''}</small></button></li>`).join('')}</ul>`:`<p class="hint">${emp}</p>`};
     const rec=all.sort((a,b)=>b.d.localeCompare(a.d)).slice(0,8),lifeArr=Object.entries(B.life||{}).sort((a,b)=>(b[1].d||'').localeCompare(a[1].d||''));
     return head('Mon profil')+`<div class="db">
-    <h3>Ce qui t’intéresse</h3><p class="hint">Les fiches des spots n’affichent que ces groupes. Avec « Je pêche », les stations de suivi des poissons s’affichent sur la carte et chaque station rappelle les règles de base.</p>${intChips()}
+    <h3>Ce qui t’intéresse</h3><p class="hint">Les fiches des spots n’affichent que ces groupes.</p>${intChips()}<ul class="law small"><li><b>Poissons et rivières</b> : ajoute à chaque fiche de spot la section « Poissons des rivières et des lacs proches » (pêches scientifiques à moins de 5 km et poissons signalés dans les plans d’eau). Rien ne change sur la carte.</li><li><b>Je pêche</b> : affiche en plus sur la carte les stations de pêche scientifique (points bleu-vert le long des rivières), ouvre d’office la section poissons et ajoute les règles de base pour pêcher.</li></ul>
     <h3>Mon niveau</h3><p class="small">${S.lvl?`Ton niveau : <b>${esc(S.lvl.t)}</b> · <button class="lnk" data-a="quiz">refaire le quiz</button>`:`<button class="lnk" data-a="quiz">Tester mon niveau en 10 photos</button>`}</p>
     <h3>Affichage</h3>
     <label class="opt"><input type="checkbox" data-pref="en"${S.en?' checked':''}><span>Afficher aussi le nom anglais des espèces<small>Pratique pour suivre un guide ou une appli en anglais, comme eBird ou Merlin.</small></span></label>
@@ -1705,7 +1709,7 @@ function drawerHTML(){
     <h3>À visiter</h3>${lst(v=>v.st==='todo','Marque des spots « À visiter » pour préparer tes sorties.')}
     <h3>Favoris</h3>${lst(v=>v.fav,'Rien pour l’instant.')}
     <h3>Visités</h3>${lst(v=>v.st==='vu','Rien pour l’instant.')}
-    ${lifeListHTML(lifeArr,'<p class="hint">Ouvre la fiche d’une espèce et touche « Je l’ai vue » pour commencer ta liste.</p>')}
+    ${lifeListHTML(lifeArr,'<p class="hint">Importe ta liste eBird ou synchronise iNaturalist dans « Mes comptes naturalistes » : les espèces que tu as déjà vues seront signalées dans les fiches. Pour noter une nouvelle observation, chaque fiche espèce renvoie vers eBird, iNaturalist ou Bubo.</p>')}
     <h3>Mes spots</h3>${B.mine.length?`<ul class="list">${B.mine.map(m=>`<li><button data-open="${esc(m.id)}">${esc(m.name)}<small>${esc(m.kind||'')}</small></button></li>`).join('')}</ul>`:'<p class="hint">Ajoute tes propres affûts et coins à observer : ils restent sur cet appareil.</p>'}
     <h3>Sauvegarde et partage</h3><p class="hint">Le carnet vit dans ce navigateur. Exporte-le pour le sauvegarder ou l’envoyer à quelqu’un, qui l’importe de son côté.</p>
     <div class="row"><button class="btn" data-a="export">Exporter mon carnet</button><button class="btn" data-a="import">Importer un carnet</button></div>
