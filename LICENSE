@@ -1,0 +1,27 @@
+Affût
+Copyright (c) 2026 Bastien Zanette. Tous droits réservés.
+
+Le code et les contenus originaux de ce dépôt sont protégés par le droit
+d'auteur : le code de l'application (index.html, sw.js), les textes, les
+fiches, les plans et modèles de plantation (jardin.json), les textes des
+espèces (especes.json), les sélections de lieux, de sorties et de contacts
+(guide.json, agenda.json), l'icône et les éléments graphiques.
+
+Aucune licence n'est accordée. Sauf accord écrit préalable de l'auteur, il
+est interdit de reproduire, modifier, diffuser, vendre ou réutiliser tout ou
+partie de ces éléments, y compris dans une autre application ou un autre
+site.
+
+Le dépôt est public parce que GitHub Pages l'exige pour publier le site.
+Les conditions d'utilisation de GitHub permettent aux autres utilisateurs de
+GitHub de consulter ce dépôt et d'en faire une copie (« fork ») sur GitHub ;
+cela ne donne aucun autre droit.
+
+Les données de tiers affichées par l'application restent soumises à leurs
+propres licences : OpenStreetMap (ODbL), GBIF (CC0 et CC BY 4.0),
+Wikipédia (CC BY-SA), Wikimedia Commons (licences indiquées pour chaque
+photo), TAXREF et données PatriNat, Hub'Eau (Licence Ouverte), OFEV et
+swisstopo, Biodiv'Sports, Open-Meteo, IGN, OpenTopoMap, Esri. Les crédits
+sont donnés dans l'application et dans le fichier README.
+
+Contact pour toute demande d'autorisation : via le profil GitHub Disc0d0g.

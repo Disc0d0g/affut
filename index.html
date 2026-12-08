@@ -18,7 +18,7 @@
    PICTURE: des affûts posés sur le relief ; dans la fiche, la liste des espèces du moment et leur calendrier
    COLOUR: vert pin (en-tête, affûts), bleu martin-pêcheur (actions, tours), orange « en ce moment » ; fond blanc
    TYPE: Archivo Narrow (signalétique des sentiers) + Source Sans 3 ; LAYOUT: carte plein écran, tiroir à gauche, fiche à droite ou feuille basse sur mobile */
-:root{--ink:#15231d;--ink2:#34453c;--mut:#617068;--bg:#fff;--bg2:#f0f4f1;--line:#d9e2dc;--hdr:#12322a;--acc:#0a72b5;--hot:#d95f14;--pine:#1f6b4a;--sh:0 10px 30px rgba(8,26,18,.24)}
+:root{--ink:#15231d;--ink2:#34453c;--mut:#617068;--bg:#fff;--bg2:#f0f4f1;--line:#d9e2dc;--hdr:#12322a;--acc:#0a72b5;--hot:#d95f14;--pine:#1f6b4a;--sh:0 10px 30px rgba(8,26,18,.24);--nb:0px}
 @media (prefers-color-scheme:dark){:root{--ink:#e6eee9;--ink2:#c3d0c8;--mut:#93a39a;--bg:#14201b;--bg2:#1c2b24;--line:#2a3c33;--hdr:#0b1a15;--acc:#4fb0f0;--hot:#f08a45}}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -50,7 +50,7 @@ button{cursor:pointer}
 .tool[aria-pressed=true]{background:#fff;color:var(--hdr);border-color:#fff}
 .tool b{font-weight:600;color:#ffc79c;margin-left:4px}
 .tool[aria-pressed=true] b{color:var(--hot)}
-#map{position:fixed;inset:56px 0 0 0;background:#e3e9e5}
+#map{position:fixed;inset:56px 0 var(--nb) 0;background:#e3e9e5}
 .leaflet-container{font:inherit}
 /* marqueurs */
 .om{background:none;border:0}
@@ -65,10 +65,10 @@ button{cursor:pointer}
 #map.picking,#map.picking .leaflet-interactive{cursor:crosshair}
 #here{position:fixed;left:50%;top:68px;transform:translateX(-50%);z-index:1000;min-height:40px;padding:6px 16px;border:0;border-radius:20px;background:var(--acc);color:#fff;font-weight:600;box-shadow:var(--sh)}
 /* tiroir et fiche */
-.drawer,.spot{position:fixed;top:56px;bottom:0;background:var(--bg);box-shadow:var(--sh);z-index:1050;display:flex;flex-direction:column}
+.drawer,.spot{position:fixed;top:56px;bottom:var(--nb);background:var(--bg);box-shadow:var(--sh);z-index:1050;display:flex;flex-direction:column}
 .drawer{left:0;width:350px}
 .spot{right:0;width:410px}
-.drawer.page{left:0;right:0;width:auto;top:56px;bottom:0;height:auto;border-radius:0;z-index:1070;box-shadow:none}
+.drawer.page{left:0;right:0;width:auto;top:56px;bottom:var(--nb);height:auto;border-radius:0;z-index:1070;box-shadow:none}
 .drawer.page .dh,.drawer.page .db{padding-left:max(16px,calc(50% - 390px));padding-right:max(16px,calc(50% - 390px))}
 .drawer.page .gpl{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));column-gap:28px}
 .dh,.sh{display:flex;align-items:flex-start;gap:10px;padding:14px 16px 10px;border-bottom:1px solid var(--line)}
@@ -160,9 +160,10 @@ textarea,.f input,.f select{width:100%;border:1px solid var(--line);border-radiu
 .load{color:var(--mut);font-size:14.5px}
 .load::before{content:"";display:inline-block;width:12px;height:12px;margin-right:7px;border:2px solid var(--line);border-top-color:var(--pine);border-radius:50%;vertical-align:-1px;animation:sp 0.8s linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
+@media (max-width:980px){.brand small{display:none}}
 @media (max-width:379px){.tool .mon{display:none}.tool span::first-letter{text-transform:uppercase}}
 .tool .mon{font-style:normal}
-#legend{position:fixed;left:10px;bottom:34px;z-index:900;background:var(--bg);border-radius:8px;box-shadow:var(--sh);font-size:13px;max-width:260px}
+#legend{position:fixed;left:10px;bottom:calc(34px + var(--nb));z-index:900;background:var(--bg);border-radius:8px;box-shadow:var(--sh);font-size:13px;max-width:260px}
 #legend summary{padding:6px 10px;font-weight:600;cursor:pointer}
 #legend div{padding:0 10px 8px;line-height:1.9}
 #legend svg{width:16px;height:16px;vertical-align:-3px;margin-right:3px}
@@ -170,7 +171,7 @@ body.drw #legend{left:360px}
 body.pg #legend{display:none}
 #pickbar{position:fixed;left:50%;top:68px;transform:translateX(-50%);z-index:1200;background:var(--ink);color:var(--bg);border-radius:12px;padding:8px 10px;display:flex;align-items:center;gap:10px;box-shadow:var(--sh);max-width:calc(100vw - 20px)}
 #pickbar button{min-height:38px;border-radius:8px;border:0;padding:4px 12px;background:#33463d;color:#fff;font-weight:600}
-#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:1300;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;box-shadow:var(--sh);max-width:calc(100vw - 24px);opacity:0;pointer-events:none;transition:opacity .2s}
+#toast{position:fixed;left:50%;bottom:calc(24px + var(--nb));transform:translateX(-50%);z-index:1300;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;box-shadow:var(--sh);max-width:calc(100vw - 24px);opacity:0;pointer-events:none;transition:opacity .2s}
 #toast.on{opacity:1}
 .leaflet-popup-content{font:14.5px/1.4 'Source Sans 3',sans-serif;max-height:280px;overflow:auto}
 .leaflet-popup-content b{display:block;font-size:15px}
@@ -311,26 +312,105 @@ body.pg #legend{display:none}
 .law{padding-left:18px;font-size:14.5px}.law li{margin:4px 0}
 [hidden]{display:none!important}
 .locb{display:grid!important;place-items:center;color:#15231d}
+/* accueil */
+.drawer.page.home .dh,.drawer.page.home .db{padding-left:max(16px,calc(50% - 320px));padding-right:max(16px,calc(50% - 320px))}
+.hdh{align-items:center}
+.hpl{flex:1;min-width:0}
+.hplb{display:flex;align-items:center;gap:10px;width:100%;min-height:50px;padding:6px 12px;border:0;border-radius:10px;background:var(--hdr);color:#fff;text-align:left}
+.hplb .ti{display:block}
+.hplb span{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.2}
+.hplb b{font:700 19px/1.15 'Archivo Narrow',sans-serif}
+.hplb small{color:#c9ddd3;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hplb[aria-expanded=true] .ti:last-child{transform:rotate(180deg)}
+.hpan{margin:12px 0 4px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.hrow{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line);padding-right:10px}
+.hrow .hopt{border-bottom:0}
+.hrow .lnk,.hrow .x{flex:none}
+.hopt{display:block;flex:1;width:100%;min-height:54px;padding:8px 14px;border:0;border-bottom:1px solid var(--line);background:var(--bg);text-align:left;font-weight:700}
+.hopt small{display:block;font-weight:400;color:var(--mut);font-size:14px}
+.hopt[aria-pressed=true]{background:var(--bg2);box-shadow:inset 4px 0 0 var(--pine)}
+.hpan>.hopt:last-child{border-bottom:0;color:var(--acc)}
+.hform{margin:12px 0;padding:12px 14px;border:1px solid var(--line);border-radius:12px}
+.hform h3{margin-top:0}
+.hform label{display:block;font-weight:600;font-size:15px;margin-top:6px}
+.hform input[type=search],.hform input[type=date]{width:100%;min-height:44px;margin-top:4px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-size:16px}
+.hdates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:8px}
+.hgeo button[aria-pressed=true]{background:var(--bg2);box-shadow:inset 4px 0 0 var(--pine);padding-left:10px}
+.hcard{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:14px 0;background:var(--bg)}
+.hb{padding:12px 14px}
+.hk{display:block;font:700 12.5px 'Source Sans 3',sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#b4490a}
+.hk.g{color:var(--pine)}
+.hesp img{display:block;width:100%;height:190px;object-fit:cover;background:var(--bg2)}
+.hesp h3{margin:2px 0 0;font:700 24px/1.15 'Archivo Narrow',sans-serif}
+.hesp .hb>i{display:block;color:var(--mut);font-size:14px}
+.hesp p{margin:8px 0 0;font-size:15.5px}
+.hcred{color:var(--mut);font-size:12.5px!important}
+.sp.hone{margin:6px 0 0}.sp.hone>li{border:0}
+.sp.hone>li>button{display:inline-flex;width:auto;padding:6px 0;min-height:40px}
+.sp.hone>li>button .nm b{color:var(--acc);text-decoration:underline;font-size:15.5px}
+.hdefi{border-color:var(--pine);box-shadow:inset 4px 0 0 var(--pine)}
+.hdefi p{margin:6px 0 0}
+.hblk{margin:18px 0}
+.hblk h3{margin:0 0 6px}
+.hblk h4{margin:10px 0 0;font:700 15px 'Archivo Narrow',sans-serif;color:var(--ink2)}
+.hsp{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.hsp button{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);text-align:left}
+.hsp i{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--pine);color:#fff;font:700 13px 'Source Sans 3',sans-serif;font-style:normal;text-align:center;line-height:1.1}
+.hsp span{display:flex;flex-direction:column;line-height:1.25}
+.hsp b{font-weight:600;font-size:15.5px}.hsp small{color:var(--mut);font-size:14px}
+.hmapr .btn{display:inline-flex;align-items:center;gap:8px}
+.hmapr .ti{display:block}
+.hq{margin:14px 0 10px;font:700 24px/1.15 'Archivo Narrow',sans-serif}
+.htiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.htile{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-height:124px;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--bg);text-align:left}
+.htile b{font:700 18px/1.15 'Archivo Narrow',sans-serif}
+.htile small{color:var(--mut);font-size:14px;line-height:1.3}
+.htile.wide{width:100%;min-height:64px;margin-top:12px;flex-direction:row;align-items:center;flex-wrap:wrap;column-gap:12px;row-gap:0;background:var(--hdr);border-color:var(--hdr);color:#fff;padding:10px 16px}
+.htile.wide .ti{display:block}.htile.wide small{color:#c9ddd3;flex-basis:100%;padding-left:32px}
+.hti{display:grid;place-items:center;width:42px;height:42px;border-radius:50%}
+.hti .ti{display:block}
+.hti.o{background:#fbe9dc;color:#b4490a}.hti.g{background:#e3f1ea;color:var(--pine)}.hti.b{background:#e1eef8;color:#0a72b5}.hti.v{background:#efe6f5;color:#6b3f8f}
+.hback{display:inline-block;margin-top:8px;font-weight:700;text-decoration:none}
+.hsch{margin:12px 0;padding:12px 14px;border:2px solid var(--pine);border-radius:14px}
+.hsch h3{margin:0}
+.hsopts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.hsopts button{display:flex;flex-direction:column;gap:2px;padding:8px;border:1px solid var(--line);border-radius:12px;background:var(--bg);text-align:left}
+.hsopts button[aria-pressed=true]{border-color:var(--pine);box-shadow:0 0 0 2px var(--pine)}
+.hsopts b{font:700 15px/1.15 'Archivo Narrow',sans-serif}.hsopts small{color:var(--mut);font-size:12.5px;line-height:1.25}
+.hsth{position:relative;display:block;height:62px;margin-bottom:4px;border-radius:8px;background:var(--bg2);overflow:hidden}
+.hsth i{position:absolute;border-radius:3px;background:#c9d6ce}
+.hs-a i:nth-child(1){left:6px;right:6px;top:6px;height:20px;background:var(--pine)}
+.hs-a i:nth-child(2){left:6px;right:6px;top:30px;height:8px}.hs-a i:nth-child(3){left:6px;right:18px;top:42px;height:8px}.hs-a i:nth-child(4){left:6px;right:30px;top:54px;height:8px}
+.hs-b{background:#cfe0d6}.hs-b i:nth-child(1){left:0;right:0;bottom:0;height:24px;border-radius:6px 6px 0 0;background:var(--bg)}
+.hs-b i:nth-child(2){left:18px;top:10px;width:8px;height:8px;border-radius:50%;background:var(--pine)}.hs-b i:nth-child(3){left:46px;top:20px;width:8px;height:8px;border-radius:50%;background:var(--pine)}.hs-b i:nth-child(4){right:14px;top:8px;width:30px;height:14px;border-radius:50%;background:#a9cbe0}
+.hs-c i{width:calc(50% - 9px);height:22px;background:var(--bg);border:1px solid var(--line)}
+.hs-c i:nth-child(1){left:6px;top:6px}.hs-c i:nth-child(2){right:6px;top:6px}.hs-c i:nth-child(3){left:6px;top:33px}.hs-c i:nth-child(4){right:6px;top:33px}
+.hcomp .hesp img{height:130px}
+@media (min-width:700px){.drawer.page .htiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (prefers-color-scheme:dark){.hk{color:var(--hot)}.hti.o{background:#4a2a14;color:#f6b27f}.hti.g{background:#173a2b;color:#8fd3ad}.hti.b{background:#13324a;color:#8cc8f2}.hti.v{background:#33244a;color:#cdb2ea}.hs-b{background:#25392f}}
 @media (max-width:720px){
   .brand small{display:none}
   .tool{padding:0 9px;font-size:15px}
   #top{gap:6px;padding:0 6px}
-  .drawer,.spot{top:auto;left:0;right:0;width:auto;height:60vh;border-radius:16px 16px 0 0}
-  .spot.full,.drawer.full{height:calc(100vh - 64px)}
+  .drawer,.spot{top:auto;left:0;right:0;width:auto;height:min(60vh,calc(100vh - 120px - var(--nb)));border-radius:16px 16px 0 0}
+  .spot.full,.drawer.full{height:calc(100vh - 64px - var(--nb))}
   .drawer.page{top:56px;height:auto;border-radius:0}
   .drawer{z-index:1060}
   .sh{cursor:ns-resize}
-  #legend{bottom:28px;left:6px}
+  #legend{bottom:calc(28px + var(--nb));left:6px}
   body.drw #legend,body.sht #legend{left:6px;top:64px;bottom:auto}
 }
 @media (max-width:680px){
-  .brand{display:none}
-  #qopen{display:grid}
+  :root{--nb:calc(58px + env(safe-area-inset-bottom,0px))}
+  #qopen,#aideTop{display:grid}
+  #qopen{margin-left:auto}
+  #top.srch .brand,#top.srch #aideTop{display:none}
   .search{display:none}
   #top.srch .search{display:flex;align-items:center;gap:4px;flex:1;max-width:none}
-  #top.srch .tools,#top.srch #qopen{display:none}
+  #top.srch #qopen{display:none}
   #top.srch #qclose{display:grid}
-  .tools{flex:1;min-width:0;justify-content:space-between;gap:2px;margin-left:0}
+  .tools{position:fixed;left:0;right:0;bottom:0;height:var(--nb);margin:0;padding:3px 4px env(safe-area-inset-bottom,0px);display:flex;justify-content:space-between;gap:2px;background:var(--hdr);box-shadow:0 -1px 6px rgba(0,0,0,.22)}
+  .tool[data-tab=aide]{display:none}
   .tool{flex:1 1 0;min-width:0;height:50px;padding:3px 1px;border:0;border-radius:8px;flex-direction:column;justify-content:center;gap:3px;font:600 12.5px/1.1 'Source Sans 3',sans-serif}
   .tool .ti{display:block}
   .tool span{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis}
@@ -343,12 +423,14 @@ body.pg #legend{display:none}
 <header id="top">
   <div class="brand"><img src="icon-192.png" alt="" width="28" height="28"><span>Affût</span> <small>où observer la faune</small></div>
   <button id="qopen" class="qbtn" aria-label="Rechercher un spot ou un lieu"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.2-4.2"/></svg></button>
+  <button id="aideTop" class="qbtn" aria-label="Aide et contacts"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.8"/><path d="M5.6 5.6l3.7 3.7M14.7 14.7l3.7 3.7M18.4 5.6l-3.7 3.7M9.3 14.7l-3.7 3.7"/></svg></button>
   <div class="search">
     <input id="q" type="search" placeholder="Rechercher un spot ou un lieu" autocomplete="off" aria-label="Rechercher un spot ou un lieu">
     <button id="qclose" class="qbtn" aria-label="Fermer la recherche"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <div id="qres" class="qres" hidden></div>
   </div>
   <nav class="tools" aria-label="Outils">
+    <button class="tool" data-tab="home" aria-pressed="false"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg><span>Accueil</span></button>
     <button class="tool" data-tab="filt" aria-pressed="false"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg><span>Carte</span><b id="nShown"></b></button>
     <button class="tool" data-tab="season" aria-pressed="false"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Saison</span></button>
     <button class="tool" data-tab="jardin" aria-pressed="false" aria-label="Mon jardin : plan pour accueillir la faune"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-9"/><path d="M12 12c0-4.5 3-7.5 8-7.5 0 5-3 8-8 7.5z"/><path d="M12 14.5c0-3.5-2.5-6-7-6 0 4 2.5 6.5 7 6z"/></svg><span><i class="mon">Mon </i>jardin</span></button>
@@ -439,15 +521,16 @@ function buildAll(){
   ALL=out;ALL.forEach(s=>s.key=nrm(title(s)+' '+(s.t.operator||'')+' '+(s.t.description||'')));byId=new Map(ALL.map(s=>[s.id,s]));
 }
 async function loadExtras(){
-  const [i,a,g,jd]=await Promise.all([getJSON('especes.json',{},15000).catch(()=>null),getJSON('agenda.json',{},15000).catch(()=>null),getJSON('guide.json',{},15000).catch(()=>null),getJSON('jardin.json',{},15000).catch(()=>null)]);
+  const [i,a,g,jd,jr]=await Promise.all([getJSON('especes.json',{},15000).catch(()=>null),getJSON('agenda.json',{},15000).catch(()=>null),getJSON('guide.json',{},15000).catch(()=>null),getJSON('jardin.json',{},15000).catch(()=>null),getJSON('jour.json',{},15000).catch(()=>null)]);if(jr&&Array.isArray(jr.items))JOUR=jr;
   if(i)INFO=i;if(a)AG=a;if(g){GD=g;indexInv()}if(jd)JD=jd;buildAll();renderMarkers();if(tab)renderDrawer();
   if(!selId)openFromHash();
+  if(!selId&&!tab&&!/^#s=/.test(HASH0)&&hStartHome())openDrawer('home');
   if(g&&!S.lvl&&!S.qskip&&!/^#s=/.test(HASH0))openQuiz(true);
   if(selId&&!zoneView){const ab=$('#agirBox'),s=byId.get(selId);if(ab&&s)ab.innerHTML=agirHTML(s.lat,s.lng)}
 }
 async function loadBundle(){
   try{BUNDLE=await getJSON('spots-leman.json',{},15000)}catch(e){toast('Spots de la zone test indisponibles hors ligne. Tes spots perso restent là.',5000)}
-  dataReady=true;buildAll();renderMarkers();openFromHash();updHere();
+  dataReady=true;buildAll();renderMarkers();openFromHash();updHere();if(tab==='home')renderDrawer();
 }
 function rowFromEl(e){
   const g=e.tags||{},t={};KEEP.forEach(k=>{if(g[k])t[k]=String(g[k]).slice(0,400)});if(!t.name&&g['name:fr'])t.name=g['name:fr'];
@@ -456,19 +539,26 @@ function rowFromEl(e){
   return[e.type[0]+e.id,cat,+lat.toFixed(5),+lng.toFixed(5),t];
 }
 const covered=b=>ZONE.contains(b)||LIVE.areas.some(a=>L.latLngBounds(a).contains(b));
-async function liveSearch(){
-  if(map.getZoom()<10){toast('Zoome davantage pour chercher dans la zone');return}
-  const b=map.getBounds().pad(.05),bb=[b.getSouth(),b.getWest(),b.getNorth(),b.getEast()].map(x=>x.toFixed(4)).join(',');
+async function liveFetch(b){
+  const bb=[b.getSouth(),b.getWest(),b.getNorth(),b.getEast()].map(x=>x.toFixed(4)).join(',');
   const q=`[out:json][timeout:25];(nwr["leisure"="bird_hide"](${bb});nwr["man_made"="tower"]["tower:type"="observation"](${bb});nwr["tourism"="information"]["board_type"~"nature|wildlife"](${bb}););out center tags;`;
-  const btn=$('#here');btn.disabled=true;btn.textContent='Recherche dans OpenStreetMap…';let j=null;
+  let j=null;
   for(const u of OVERPASS){try{j=await getJSON(u,{method:'POST',body:'data='+encodeURIComponent(q),headers:{'Content-Type':'application/x-www-form-urlencoded'}},28000);if(j&&j.elements)break}catch(e){j=null}}
-  btn.disabled=false;btn.textContent='Chercher les spots dans cette zone';
-  if(!j){toast('Les serveurs OpenStreetMap sont saturés. Réessaie dans une minute.',5000);return}
+  if(!j)return null;
   const rows=j.elements.map(rowFromEl).filter(Boolean),have=new Set(LIVE.rows.map(r=>r[0]));let n=0;
   rows.forEach(r=>{if(!have.has(r[0])){LIVE.rows.push(r);n++}});
   LIVE.areas.push([[b.getSouth(),b.getWest()],[b.getNorth(),b.getEast()]]);
   if(LIVE.rows.length>4000)LIVE.rows=LIVE.rows.slice(-4000);if(LIVE.areas.length>60)LIVE.areas=LIVE.areas.slice(-60);
   store.set(K.live,LIVE);buildAll();renderMarkers();updHere();
+  return{rows,n};
+}
+async function liveSearch(){
+  if(map.getZoom()<10){toast('Zoome davantage pour chercher dans la zone');return}
+  const btn=$('#here');btn.disabled=true;btn.textContent='Recherche dans OpenStreetMap…';
+  const r=await liveFetch(map.getBounds().pad(.05));
+  btn.disabled=false;btn.textContent='Chercher les spots dans cette zone';
+  if(!r){toast('Les serveurs OpenStreetMap sont saturés. Réessaie dans une minute.',5000);return}
+  const rows=r.rows,n=r.n;
   toast(rows.length?`${rows.length} spots trouvés dans la zone${n<rows.length?' ('+n+' nouveaux)':''}`:'Aucun observatoire ni panneau nature recensé ici dans OpenStreetMap');
 }
 function openFromHash(){const m=location.hash.match(/^#s=(.+)$/);if(m){const id=decodeURIComponent(m[1]);if(!byId.get(id))return;try{history.replaceState(history.state,'',location.pathname+location.search)}catch(e){}openSpot(id)}}
@@ -1671,6 +1761,7 @@ const chip=(v,t,on,extra='')=>`<button class="chip" data-type="${v}" aria-presse
 let zoneRes=null,zoneKey='';
 function drawerHTML(){
   const head=(t,p)=>`<div class="dh"><div><h2>${t}</h2>${p?`<p${t==='Carte'?' id="fCount"':''}>${p}</p>`:''}</div><button class="x" data-a="closeDrawer" aria-label="Fermer">×</button></div>`;
+  if(tab==='home')return homeHTML();
   if(tab==='filt'){const cnt=c=>ALL.filter(s=>s.cat===c).length;return head('Carte',' ')+`<div class="db">
   <h3>Types de spots</h3><div class="chips">${Object.entries(TYPES).map(([k,[t]])=>chip(k,t,S.types.includes(k),`<small>${cnt(k)}</small>`)).join('')}</div>
   <h3>Fond de carte</h3>${Object.entries(BASES).map(([k,[t,z]])=>`<label class="opt"><input type="radio" name="base" data-base="${k}" ${S.base===k?'checked':''}><span>${t}<small>${z}</small></span></label>`).join('')}
@@ -1701,6 +1792,8 @@ function drawerHTML(){
     <h3>Affichage</h3>
     <label class="opt"><input type="checkbox" data-pref="en"${S.en?' checked':''}><span>Afficher aussi le nom anglais des espèces<small>Pratique pour suivre un guide ou une appli en anglais, comme eBird ou Merlin.</small></span></label>
     <label class="opt"><input type="checkbox" data-pref="noZoom"${S.noZoom?' checked':''}><span>Ne pas zoomer sur un spot quand je le touche<small>La carte garde son échelle : elle se décale seulement si le spot passe sous la fiche.</small></span></label>
+    <p class="small"><b>Style de l’accueil</b></p>${['a','b','c'].map(v=>`<label class="opt"><input type="radio" name="hs" data-hs="${v}"${(S.hs||'a')===v?' checked':''}><span>${HSN[v]}<small>${HSD[v]}</small></span></label>`).join('')}
+    <p class="small"><b>À l’ouverture de l’appli</b></p>${[['home','Accueil','Le résumé autour de toi'],['map','Carte','Directement la carte des spots']].map(([v,t,d])=>`<label class="opt"><input type="radio" name="hstart" data-hstart="${v}"${(hStartHome()?'home':'map')===v?' checked':''}><span>${t}<small>${d}</small></span></label>`).join('')}
     ${accHTML()}
     <h3 class="h2s">Mon carnet</h3>
     <div class="stat"><div><b>${cnt(v=>v.st==='vu')}</b><span>spots visités</span></div><div><b>${all.length}</b><span>sorties notées</span></div><div><b>${lifeArr.length}</b><span>espèces dans ta liste de vie</span></div></div>
@@ -1740,13 +1833,252 @@ function agendaHTML(){
   <p class="hint">Les stations de baguage accueillent souvent des bénévoles : c’est la meilleure façon d’apprendre à identifier les oiseaux en main. Pour devenir bagueur ou trouver une station :</p>
   <ul class="net">${(AG.network||[]).map(n=>`<li><a href="${esc(n.url)}" target="_blank" rel="noopener">${esc(n.t)}</a><small>${esc(n.d)}</small></li>`).join('')}</ul>`;
 }
-function renderDrawer(){const d=$('#drawer'),db=d.querySelector('.db'),top=db?db.scrollTop:0;d.innerHTML=drawerHTML();const n=d.querySelector('.db');if(n)n.scrollTop=top;renderMarkers();if(tab==='season')loadZoneSpecies();if(tab==='book')loadInatObs()}
-function openDrawer(t){pushSheet();tab=t;$('#drawer').hidden=false;$('#drawer').classList.toggle('page',t==='jardin');if(t==='jardin')$('#drawer').classList.remove('full');renderDrawer();document.querySelectorAll('.tool').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===t));if(innerWidth<=720&&(selId||editing))$('#spot').hidden=true}
-function closeDrawer(){tab=null;$('#drawer').hidden=true;$('#drawer').classList.remove('full','page');document.querySelectorAll('.tool').forEach(b=>b.setAttribute('aria-pressed','false'));if(innerWidth<=720&&(selId||editing))$('#spot').hidden=false}
+function renderDrawer(){const d=$('#drawer'),db=d.querySelector('.db'),top=db?db.scrollTop:0;d.innerHTML=drawerHTML();const n=d.querySelector('.db');if(n)n.scrollTop=top;renderMarkers();if(tab==='season')loadZoneSpecies();if(tab==='book')loadInatObs();if(tab==='home')loadHome()}
+function openDrawer(t){pushSheet();const was=tab;tab=t;$('#drawer').hidden=false;const pg=t==='jardin'||(t==='home'&&(S.hs||'a')!=='b');if(t==='home'&&was!=='home'){hSub=null;hPanel=false;hForm=null}$('#drawer').classList.toggle('page',pg);$('#drawer').classList.toggle('home',t==='home');if(pg)$('#drawer').classList.remove('full');renderDrawer();document.querySelectorAll('.tool').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===t));if(innerWidth<=720&&(selId||editing))$('#spot').hidden=true}
+function closeDrawer(){tab=null;$('#drawer').hidden=true;$('#drawer').classList.remove('full','page','home');document.querySelectorAll('.tool').forEach(b=>b.setAttribute('aria-pressed','false'));if(innerWidth<=720&&(selId||editing))$('#spot').hidden=false}
 function legend(){
   const ic=k=>`<svg viewBox="-14 -14 28 28" aria-hidden="true"><rect x="-11.5" y="-11.5" width="23" height="23" rx="${k==='p'?11.5:6.5}" fill="${TYPES[k][1]}"/>${GLYPH[k].replace(/COL/g,TYPES[k][1])}</svg>`;
   $('#legendBody').innerHTML=`<span>${ic('h')}Observatoire</span><br><span>${ic('t')}Tour d’observation</span><br><span><svg viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" fill="#fff" stroke="#8a6d2f" stroke-width="2.4"/></svg>Panneau ou sentier nature</span><br><span>${ic('p')}Mon spot</span><br><span>${ic('s')}Baguage ou suivi de migration</span><br><span>${ic('f')}Balade en famille</span><br><span class="mut">✓ visité · ★ favori · contour orange : à visiter</span>`;
 }
+
+/* ---------- accueil « Autour de moi » ---------- */
+let JOUR={items:[]},GPS=null,hPanel=false,hForm=null,HGEO=[],hPick=-1,hSub=null,hSeq=0,hRare=false,hGpsAsked=false,hFlyK='';
+const hLive=new Set();
+const HSN={a:'Fil du jour',b:'Carte et volet',c:'Tuiles'};
+const HSD={a:'Tout l’essentiel, à lire de haut en bas',b:'La carte reste visible, le résumé glisse dessus',c:'Une grande tuile par envie, pour aller droit au but'};
+/* France métropolitaine (contour simplifié) : l'accueil couvre la France et la Suisse */
+const FR_POLY=[[-1.79,43.37],[-0.6,42.8],[0.7,42.83],[1.7,42.5],[3.18,42.43],[3.3,43.2],[4.6,43.35],[5.9,43.05],[6.9,43.4],[7.53,43.78],[7.65,44.15],[6.95,44.4],[6.85,45.13],[7.1,45.25],[6.8,45.85],[7.05,45.95],[6.8,46.45],[6.1,46.6],[6.95,47.45],[7.6,47.58],[8.23,48.97],[6.4,49.47],[5.8,49.55],[4.85,50.15],[4.15,50.0],[2.55,51.1],[1.55,50.9],[1.4,50.1],[0.1,49.7],[-1.25,49.7],[-1.95,49.72],[-1.6,48.65],[-3.0,48.85],[-4.8,48.6],[-4.6,47.9],[-2.5,47.2],[-1.25,46.15],[-1.25,45.5],[-1.3,44.6],[-1.79,43.37]];
+const inCover=(lat,lng)=>inPoly(lng,lat,FR_POLY)||inPoly(lng,lat,CH_POLY)||(lat>41.3&&lat<43.1&&lng>8.5&&lng<9.6);
+const hTrips=()=>(B.trips=B.trips||[]);
+const dayMonth=d=>{try{return new Date(d+'T12:00').toLocaleDateString('fr-FR',{day:'numeric',month:'long'})}catch(e){return d}};
+const addDays=(d,n)=>{const x=new Date(d+'T12:00');x.setDate(x.getDate()+n);return x.toISOString().slice(0,10)};
+const cut=(s,n)=>{s=String(s||'');return s.length>n?s.slice(0,n).replace(/\s+\S*$/,'')+'…':s};
+function tripDates(tr){
+  const past=tr.d2&&tr.d2<today()?' (passé)':'';
+  if(tr.d1&&tr.d2&&tr.d1!==tr.d2)return 'Séjour du '+dayMonth(tr.d1)+' au '+dayMonth(tr.d2)+past;
+  if(tr.d1)return 'Le '+dayMonth(tr.d1)+past;
+  return 'Lieu enregistré';
+}
+function placeCur(){
+  const mk=(k,lat,lng,title,sub,x)=>Object.assign({k,lat,lng,title,sub},x||{});
+  const tr=hTrips().find(t=>t.id===S.pl);
+  if(S.pl==='gps'&&GPS)return mk('gps',GPS.lat,GPS.lng,'Autour de moi','Position du téléphone');
+  if(tr)return mk(tr.id,tr.lat,tr.lng,'Autour '+de(tr.name),tripDates(tr),{trip:tr});
+  if(S.pl!=='map'&&B.home)return mk('home',B.home.lat,B.home.lng,'Autour de chez moi',B.home.name);
+  if(S.pl!=='map'&&GPS)return mk('gps',GPS.lat,GPS.lng,'Autour de moi','Position du téléphone');
+  const c=map.getCenter();return mk('map',c.lat,c.lng,'Autour du centre de la carte','Touche ici pour indiquer ta position ou ta commune');
+}
+const hFuture=P=>!!(P.trip&&P.trip.d1&&P.trip.d1>today());
+const placeMonth=P=>hFuture(P)?+P.trip.d1.slice(5,7)-1:new Date().getMonth();
+const whenTxt=P=>hFuture(P)?'pendant ton séjour':'ce mois-ci';
+function hGps(quiet){
+  if(!navigator.geolocation){if(!quiet)toast('Localisation indisponible ici');return}
+  if(!quiet)toast('Recherche de ta position…',2500);
+  navigator.geolocation.getCurrentPosition(p=>{GPS={lat:p.coords.latitude,lng:p.coords.longitude,t:Date.now()};S.pl='gps';saveS();hPanel=false;hForm=null;hRare=false;if(tab==='home')renderDrawer()},
+    e=>{if(!quiet)toast(e.code===1?'Localisation refusée : autorise-la dans les réglages du navigateur':'Position introuvable pour le moment')},{enableHighAccuracy:false,timeout:15000,maximumAge:300000});
+}
+const PIN='<svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
+const CHEV='<svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+function hHead(P){return `<div class="dh hdh"><div class="hpl"><button class="hplb" data-a="hplace" aria-expanded="${hPanel}">${PIN}<span><b>${esc(P.title)}</b><small>${esc(P.sub)}</small></span>${CHEV}</button></div><button class="x" data-a="closeDrawer" aria-label="Fermer l’accueil">×</button></div>`}
+function hPanelHTML(P){
+  if(hForm){const home=hForm==='home';return `<form class="hform" id="hForm" autocomplete="off"><h3>${home?'Chez moi':'Un séjour ou un lieu'}</h3>
+  <label for="hq">${home?'Ta commune':'La commune ou le lieu'}</label><input id="hq" type="search" placeholder="Nom de la commune" enterkeyhint="search">
+  <div id="hgeo"></div>
+  ${home?'':`<div class="hdates"><label>Arrivée<input type="date" id="hd1"></label><label>Départ<input type="date" id="hd2"></label></div><p class="hint">Avec les dates, l’accueil montre les espèces et les sorties de la période.</p>`}
+  <p class="hint">France et Suisse seulement. ${home?'La commune suffit : elle sert aussi pour Mon jardin et reste enregistrée sur cet appareil seulement.':''}</p>
+  <div class="row"><button class="btn pri" type="submit">Enregistrer</button><button class="btn ghost" type="button" data-a="hcancel">Annuler</button></div></form>`}
+  if(!hPanel)return '';
+  const opt=(attr,t,s,on)=>`<button class="hopt" ${attr} aria-pressed="${!!on}">${t}<small>${s}</small></button>`;
+  return `<div class="hpan">
+  ${opt('data-a="hgps"','Ma position',GPS?'Position du téléphone':'Pour regarder tout de suite autour de toi',P.k==='gps')}
+  ${B.home?`<div class="hrow">${opt('data-hpl="home"','Chez moi',esc(B.home.name),P.k==='home')}<button class="lnk" data-a="hsethome">Changer</button></div>`:opt('data-a="hsethome"','Chez moi','Indique ta commune',false)}
+  ${hTrips().map(tr=>`<div class="hrow">${opt(`data-hpl="${esc(tr.id)}"`,esc(tr.name),esc(tripDates(tr)),P.k===tr.id)}<button class="x" data-hdel="${esc(tr.id)}" aria-label="Supprimer ${esc(tr.name)}">×</button></div>`).join('')}
+  ${opt('data-a="haddtrip"','+ Ajouter un séjour ou un lieu','Vacances, déplacement : avec les dates de ta venue',false)}
+  </div>`;
+}
+let hgT,hgSeq=0;
+function hGeoSearch(v){
+  clearTimeout(hgT);const box=$('#hgeo');if(!box)return;
+  if(v.trim().length<2){box.innerHTML='';HGEO=[];hPick=-1;return}
+  hgT=setTimeout(async()=>{const seq=++hgSeq;
+    try{const j=await getJSON('https://geocoding-api.open-meteo.com/v1/search?count=10&language=fr&name='+encodeURIComponent(v.trim()));if(seq!==hgSeq)return;
+      HGEO=(j.results||[]).filter(p=>p.country_code==='FR'||p.country_code==='CH').slice(0,6);hPick=HGEO.length===1?0:-1;const b=$('#hgeo');if(!b)return;
+      b.innerHTML=HGEO.length?`<ul class="list hgeo">${HGEO.map((p,i)=>`<li><button type="button" data-hgeo="${i}" aria-pressed="${i===hPick}">${esc(p.name)}<small>${esc([p.postcodes&&p.postcodes[0],p.admin2||p.admin1,p.country_code==='CH'?'Suisse':'France'].filter(Boolean).join(', '))}</small></button></li>`).join('')}</ul>`:'<p class="hint">Aucun lieu trouvé en France ou en Suisse.</p>'}
+    catch(e){const b=$('#hgeo');if(b)b.innerHTML='<p class="hint">Recherche indisponible pour le moment. Réessaie une fois connecté.</p>'}},300);
+}
+function hSaveForm(){
+  const p=HGEO[hPick];if(!p){toast('Choisis un lieu dans la liste');return}
+  if(hForm==='home'){B.home={name:p.name,lat:+(+p.latitude).toFixed(3),lng:+(+p.longitude).toFixed(3)};S.pl='home';toast('Commune enregistrée')}
+  else{let d1=($('#hd1')||{}).value||'',d2=($('#hd2')||{}).value||'';if(d1&&d2&&d2<d1)[d1,d2]=[d2,d1];if(!d1&&d2)[d1,d2]=[d2,''];
+    const tr={id:'t-'+uid().slice(2),name:p.name,lat:+(+p.latitude).toFixed(4),lng:+(+p.longitude).toFixed(4),d1,d2};hTrips().push(tr);S.pl=tr.id;toast('Lieu ajouté')}
+  saveB();saveS();hForm=null;hPanel=false;HGEO=[];hPick=-1;hRare=false;hSub=null;renderDrawer();
+}
+/* espèces du moment autour du lieu (rayon 10 km, du mois d'avant au mois d'après) */
+async function hSpecies(P,m){
+  const out={},geo=geoSpot(P,10);
+  await Promise.all(['bird','mam'].filter(hasI).map(async cls=>{const k=['h',P.lat.toFixed(3),P.lng.toFixed(3),m,cls].join('|');let r=spCache.get(k);if(!r){r=await speciesList(geo,cls,m);spCache.set(k,r)}out[cls]=r}));
+  return out;
+}
+function hHash(s){let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0}
+function hPickSp(P,sp){
+  const cand=[].concat(sp.bird?sp.bird.list.slice(0,25):[],sp.mam?sp.mam.list.slice(0,8):[]);if(!cand.length)return null;
+  const t=today(),ed=(JOUR.items||[]).find(x=>x&&x.sci&&x.d1<=t&&(x.d2||x.d1)>=t&&cand.some(c=>c.nm.sci===x.sci));
+  if(ed)return Object.assign({},cand.find(c=>c.nm.sci===ed.sci),{ed});
+  return cand[hHash(t+'|'+P.k)%cand.length];
+}
+function nextSunday(){const d=new Date(),n=(7-d.getDay())%7||7;d.setDate(d.getDate()+n);return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)}
+const defiOn=()=>{if(B.defi&&B.defi.until<today()){B.defi=null;saveB()}return B.defi||null};
+function hEspHTML(c,w,geo,ref){
+  const nm=c.nm,ed=c.ed,txt=ed?ed.t:(w&&w.ex?w.ex.split(/(?<=\.)\s+/).slice(0,2).join(' '):''),df=defiOn();
+  return `${w&&w.img?`<img src="${esc(w.img)}" alt="${esc(nmTxt(nm))}" loading="lazy">`:''}<div class="hb"><span class="hk">Espèce du jour</span><h3>${esc(nmTxt(nm))}</h3>${sciLine(nm)}
+  ${txt?`<p>${esc(cut(txt,320))}</p>`:''}${ed?`<p class="small mut">Le mot de ${esc(ed.by||'Bastien Zanette, écologue')}</p>`:''}
+  ${w&&w.img&&w.by?`<p class="hcred">Photo : ${esc(w.by)}${w.lic?', '+esc(w.lic):''}, via Wikipédia</p>`:''}
+  <ul class="sp hone" data-geo="${esc(geo)}" data-ref="${esc(ref)}"><li><button data-sp="${esc(c.key)}" aria-expanded="false"><span class="nm"><b>Voir sa fiche</b></span></button><div class="ses" hidden></div></li></ul>
+  ${df?'':`<div class="row"><button class="btn pri" data-a="hdefi" data-k="${esc(c.key)}">Défi : la trouver d’ici dimanche</button></div>`}</div>`;
+}
+function hDefiHTML(){
+  const d=defiOn(),n=(B.defis||[]).length;if(!d)return '';
+  return `<section class="hcard hdefi"><div class="hb"><span class="hk">Ton défi de la semaine</span><p><b>${esc(d.name)}</b>, à trouver d’ici dimanche ${esc(dayMonth(d.until))}.</p><p class="small">Quand tu l’as vue, note-la dans eBird ou iNaturalist, puis valide ici.</p><div class="row"><button class="btn pri" data-a="hdefiok">Je l’ai trouvée</button><button class="btn ghost" data-a="hdefino">Abandonner</button></div>${n?`<p class="small mut">Défis réussis : ${n}</p>`:''}</div></section>`;
+}
+function hSpotsNear(P,n){
+  const pri=['h','t','f','s','p'],d=s=>hav([P.lat,P.lng],[s.lat,s.lng]);
+  let l=ALL.filter(s=>pri.includes(s.cat)).map(s=>({s,d:d(s)})).filter(x=>x.d<40000).sort((a,b)=>a.d-b.d).slice(0,n);
+  if(l.length<n)l=l.concat(ALL.filter(s=>s.cat==='b'&&s.name).map(s=>({s,d:d(s)})).filter(x=>x.d<15000).sort((a,b)=>a.d-b.d).slice(0,n-l.length));
+  return l;
+}
+const kmTxt=d=>d<950?'<1 km':fmt(d/1000)+' km';
+function hSpotsHTML(l,pending){
+  if(!l.length)return pending?'<p class="load">Recherche des spots dans OpenStreetMap…</p>':'<p class="hint">Aucun observatoire ni sentier nature recensé à moins de 40 km. Regarde la carte pour les espaces naturels proches.</p>';
+  return `<ul class="hsp">${l.map(x=>`<li><button data-open="${esc(x.s.id)}"><i>${kmTxt(x.d)}</i><span><b>${esc(title(x.s))}</b><small>${x.s.name?esc(TYPES[x.s.cat][0]):'Sans nom dans OpenStreetMap'}${x.s.tr&&x.s.tr.place?', '+esc(x.s.tr.place.split(',')[0]):''}</small></span></button></li>`).join('')}</ul>${pending?'<p class="load">Recherche d’autres spots dans OpenStreetMap…</p>':''}`;
+}
+async function hEnsureSpots(P){
+  const b=L.latLngBounds([P.lat-.12,P.lng-.17],[P.lat+.12,P.lng+.17]),k=P.lat.toFixed(2)+','+P.lng.toFixed(2);
+  if(covered(b)||hLive.has(k))return false;hLive.add(k);
+  return !!(await liveFetch(b));
+}
+function hEvents(P){
+  let ev=eventsNear(P.lat,P.lng,false).filter(e=>evStatus(e)!=='past');
+  if(P.trip&&P.trip.d1){const a=P.trip.d1,z=P.trip.d2||P.trip.d1;ev=ev.filter(e=>e.d1<=z&&(e.d2||e.d1)>=a)}
+  return ev;
+}
+function hEvHTML(P){
+  const ev=hEvents(P).slice(0,3);
+  return ev.length?`<ul class="ev">${ev.map(e=>evItem(e,P.lat,P.lng)).join('')}</ul><button class="lnk" data-a="hseason">Tout l’agenda</button>`:`<p class="hint">Aucune sortie connue ${P.trip&&P.trip.d1?'pendant ton séjour':'près d’ici'} pour l’instant.</p><button class="lnk" data-a="hseason">Voir l’agenda</button>`;
+}
+function hSpHTML(sp,geo,ref){
+  const parts=[];
+  if(sp.bird)parts.push('<h4>Oiseaux</h4>'+spListHTML({list:sp.bird.list.slice(0,6),hidden:0,total:sp.bird.total},geo,'Aucune observation d’oiseau partagée ici pour ces mois.',ref,false));
+  if(sp.mam)parts.push('<h4>Mammifères</h4>'+spListHTML({list:sp.mam.list.slice(0,3),hidden:0,total:sp.mam.total},geo,'Aucune observation de mammifère partagée ici pour ces mois.',ref,false));
+  if(!parts.length)return '<p class="hint">Choisis les oiseaux ou les mammifères dans ton profil pour voir les espèces du moment.</p>';
+  return parts.join('').replace(/<p class="hint">[^<]*observations sur 10 ans[^<]*<\/p>/g,'')+'<p class="hint">Les plus signalées dans un rayon de 10 km, du mois d’avant au mois d’après, sur 10 ans (GBIF). Touche une espèce pour sa fiche.</p>';
+}
+async function hWx(P){
+  if(P.trip&&P.trip.d1&&P.trip.d1>addDays(today(),2))return null;
+  const id='h'+P.lat.toFixed(2)+','+P.lng.toFixed(2);let w=wxCache.get(id);
+  if(!w||Date.now()-w.t>36e5){const j=await getJSON(`https://api.open-meteo.com/v1/forecast?latitude=${P.lat.toFixed(3)}&longitude=${P.lng.toFixed(3)}&daily=sunrise,sunset,weather_code,precipitation_sum,wind_speed_10m_max,temperature_2m_min,temperature_2m_max&forecast_days=3&timezone=auto`);w={t:Date.now(),d:j.daily};wxCache.set(id,w)}
+  return w.d;
+}
+function hWxHTML(d){
+  const hm=x=>x?x.slice(11,16).replace(':',' h ').replace(/^0/,''):'?',lab=i=>i===0?'Aujourd’hui':i===1?'Demain':new Date(d.time[i]+'T12:00').toLocaleDateString('fr-FR',{weekday:'long'}).replace(/^./,c=>c.toUpperCase());
+  return `<ul class="wx">${d.time.slice(0,2).map((t,i)=>`<li><b>${lab(i)}</b><span>${esc(WMO(d.weather_code[i]))}, ${fmt(d.temperature_2m_min[i])} à ${fmt(d.temperature_2m_max[i])} °C${d.precipitation_sum[i]>=.5?', '+fmt(d.precipitation_sum[i],1)+' mm':''}</span><small>☀ ${hm(d.sunrise[i])} → ${hm(d.sunset[i])}</small></li>`).join('')}</ul><p class="hint">Les oiseaux sont les plus actifs dans les deux heures qui suivent le lever du soleil. Prévisions Open-Meteo.</p>`;
+}
+function hJardinHTML(){
+  const g=gp(),m=new Date().getMonth()+1;
+  if(g&&g.goals&&g.goals.length){const acts=gActions(g),a=acts.find(a=>!a.once&&a.m.includes(m)&&!isDone(g,a))||acts.find(a=>a.once&&!isDone(g,a));
+    return `<section class="hcard"><div class="hb"><span class="hk g">Mon jardin en ${MOF[m-1]}</span>${a?`<b>${esc(a.t)}</b><p class="small">${esc(cut(a.how,170))}</p>`:'<p>Tout est fait pour ce mois-ci : profites-en pour observer.</p>'}<button class="lnk" data-a="hjardin">Voir mon plan</button></div></section>`}
+  return `<section class="hcard"><div class="hb"><span class="hk g">Mon jardin</span><b>Accueille la faune chez toi</b><p class="small">Un plan selon tes envies et ton terrain, avec les gestes du mois et des rappels dans ton agenda.</p><button class="lnk" data-a="hjardin">Créer mon plan</button></div></section>`;
+}
+function hChooser(){
+  if(S.hsAsk)return '';const cur=S.hs||'a';
+  return `<section class="hsch"><h3>Choisis ton accueil</h3><p class="hint">Touche un style pour l’essayer. Tu pourras en changer dans Profil, rubrique Affichage.</p>
+  <div class="hsopts">${['a','b','c'].map(v=>`<button data-a="hs" data-v="${v}" aria-pressed="${cur===v}"><span class="hsth hs-${v}" aria-hidden="true"><i></i><i></i><i></i><i></i></span><b>${HSN[v]}</b><small>${HSD[v]}</small></button>`).join('')}</div>
+  <div class="row"><button class="btn pri" data-a="hsok">Garder « ${HSN[cur]} »</button></div></section>`;
+}
+const HTI={esp:'<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z"/>',spots:'<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',sp:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',ev:'<circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20a6 6 0 0 1 12 0M15 20a4 4 0 0 1 6-3.5"/>',jardin:'<path d="M12 21v-9"/><path d="M12 12c0-4.5 3-7.5 8-7.5 0 5-3 8-8 7.5z"/><path d="M12 14.5c0-3.5-2.5-6-7-6 0 4 2.5 6.5 7 6z"/>',quiz:'<rect x="6" y="3" width="12" height="18" rx="2"/><path d="M10 9.5a2 2 0 1 1 2.6 1.9c-.4.2-.6.5-.6 1V13M12 16.5v.01"/>',map:'<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>'};
+const hIcon=k=>`<svg class="ti" viewBox="0 0 24 24" aria-hidden="true">${HTI[k]}</svg>`;
+function homeHTML(){
+  const P=placeCur(),st=S.hs||'a';
+  const top=hPanelHTML(P);
+  if(!inCover(P.lat,P.lng))return hHead(P)+`<div class="db">${top}<p class="hint">Affût couvre pour l’instant la France et la Suisse : pas de résumé ici. Indique ta commune ou un séjour en France ou en Suisse.</p>${hPanel||hForm?'':'<div class="row"><button class="btn pri" data-a="hplace">Choisir un lieu</button></div>'}</div>`;
+  const bl={
+    esp:`<section class="hcard hesp" id="hEsp"><div class="hb"><span class="hk">Espèce du jour</span><p class="load">Recherche parmi les espèces signalées autour…</p></div></section>`,
+    spots:`<section class="hblk"><h3>Où aller ${P.k==='gps'?'près de toi':'autour'}</h3><div id="hSpots"><p class="load">Recherche des spots…</p></div></section>`,
+    sp:`<section class="hblk"><h3>À chercher ${esc(whenTxt(P))}</h3><div id="hSp"><p class="load">Recherche des observations GBIF…</p></div></section>`,
+    ev:`<section class="hblk"><h3>Sorties et comptages</h3>${hEvHTML(P)}</section>`,
+    wx:`<section class="hblk"><h3>Météo</h3><div id="hWx"><p class="load">Prévisions…</p></div></section>`,
+    jardin:hJardinHTML(),
+    rare:`<section class="hblk"><h3>Raretés</h3><div id="hRare">${hRare?'<p class="load">Recherche des raretés (comparaison avec la région)…</p>':'<p class="hint">Les espèces signalées ici mais rares dans la région. La recherche prend quelques secondes.</p><button class="btn" data-a="hrare">Chercher les raretés autour</button>'}</div></section>`,
+    map:'<div class="row hmapr"><button class="btn" data-a="hmap">'+hIcon('map')+'Voir sur la carte</button></div>'
+  };
+  const head=hHead(P),chooser=hChooser();
+  if(st==='c'){
+    if(hSub&&bl[hSub])return head+`<div class="db">${top}<button class="lnk hback" data-a="hback">← Accueil</button>${hSub==='esp'?hDefiHTML():''}${bl[hSub]}</div>`;
+    const nEv=hEvents(P).length;
+    const tiles=[['esp','Espèce du jour','<span id="hTesp">…</span>','o'],['spots','Où aller ?','<span id="hTspots">…</span>','g'],['sp','À chercher',esc(cap(whenTxt(P))),'b'],['ev','Sorties',nEv?`${nEv} prévue${nEv>1?'s':''}`:'Rien de prévu pour l’instant','g'],['jardin','Mon jardin','Le plan pour accueillir la faune','g'],['quiz','Tester mon niveau','Le quiz en 10 photos','v']];
+    return head+`<div class="db">${top}${chooser}${hDefiHTML()}<h3 class="hq">Que veux-tu faire aujourd’hui ?</h3><div class="htiles">${tiles.map(([k,t,s,c])=>`<button class="htile" data-a="hsub" data-v="${k}"><span class="hti ${c}">${hIcon(k)}</span><b>${t}</b><small>${s}</small></button>`).join('')}</div>
+    <button class="htile wide" data-a="hmap">${hIcon('map')}<b>Carte complète</b><small>Tous les spots, les filtres et la légende</small></button>${bl.wx}</div>`;
+  }
+  const order=st==='b'?['spots','esp','sp','ev','wx','jardin','rare']:['esp','spots','sp','ev','wx','jardin','rare','map'];
+  return head+`<div class="db${st==='b'?' hcomp':''}">${top}${chooser}${hDefiHTML()}${order.map(k=>bl[k]).join('')}</div>`;
+}
+async function hLoadRare(){
+  const P=placeCur(),geo=geoSpot(P,10),ref=refOf(P.lat,P.lng),k=['hr',P.lat.toFixed(3),P.lng.toFixed(3)].join('|');
+  const box=$('#hRare');if(box)box.innerHTML='<p class="load">Recherche des raretés (comparaison avec la région)…</p>';
+  let r=spCache.get(k);if(!r){try{r=await rareList(geo,P.lat,P.lng);spCache.set(k,r)}catch(e){const b=$('#hRare');if(b)b.innerHTML='<p class="hint">GBIF ne répond pas pour le moment. Réessaie plus tard.</p>';return}}
+  const b=$('#hRare');if(b&&tab==='home'){b.innerHTML=rareHTML(r,geo,ref);fillLast(b,geo,r.list)}
+}
+async function loadHome(){
+  if(tab!=='home')return;const seq=++hSeq,ok=()=>seq===hSeq&&tab==='home';
+  if(S.pl==='gps'&&!GPS&&!hGpsAsked){hGpsAsked=true;try{const p=await navigator.permissions.query({name:'geolocation'});if(p.state==='granted')hGps(true)}catch(e){}}
+  const P=placeCur();if(!inCover(P.lat,P.lng)||!ok())return;
+  if((S.hs||'a')==='b'&&hFlyK!==P.k+P.lat){hFlyK=P.k+P.lat;if(map.getCenter().distanceTo([P.lat,P.lng])>2500)map.setView([P.lat,P.lng],Math.max(map.getZoom(),11))}
+  const fillSpots=pending=>{const l=hSpotsNear(P,3),el=$('#hSpots');if(el)el.innerHTML=hSpotsHTML(l,pending);const t=$('#hTspots');if(t)t.textContent=l.length?`${l.length} spot${l.length>1?'s':''} à moins de ${kmTxt(l[l.length-1].d)}`:'Voir la carte'};
+  const b=L.latLngBounds([P.lat-.12,P.lng-.17],[P.lat+.12,P.lng+.17]),need=!covered(b)&&!hLive.has(P.lat.toFixed(2)+','+P.lng.toFixed(2));
+  fillSpots(need);
+  if(need)hEnsureSpots(P).then(()=>{if(ok())fillSpots(false)}).catch(()=>{if(ok())fillSpots(false)});
+  hWx(P).then(d=>{if(!ok())return;const el=$('#hWx');if(el)el.innerHTML=d?hWxHTML(d):'<p class="hint">Les prévisions s’afficheront deux jours avant ton arrivée.</p>'}).catch(()=>{const el=$('#hWx');if(el&&ok())el.innerHTML='<p class="hint">Prévisions indisponibles pour le moment.</p>'});
+  if(hRare&&$('#hRare'))hLoadRare();
+  let sp;try{sp=await hSpecies(P,placeMonth(P))}catch(e){if(!ok())return;const a=$('#hSp');if(a)a.innerHTML='<p class="hint">GBIF ne répond pas pour le moment. Réessaie plus tard.</p>';const c=$('#hEsp .load');if(c)c.outerHTML='<p class="hint">Indisponible pour le moment.</p>';const t=$('#hTesp');if(t)t.textContent='Indisponible';return}
+  if(!ok())return;
+  const geo=geoSpot(P,10),ref=refOf(P.lat,P.lng),a=$('#hSp');if(a)a.innerHTML=hSpHTML(sp,geo,ref);
+  const c=hPickSp(P,sp),t=$('#hTesp');if(t)t.textContent=c?nmTxt(c.nm):'Pas assez de données';
+  const e=$('#hEsp');if(!e)return;
+  if(!c){e.innerHTML='<div class="hb"><span class="hk">Espèce du jour</span><p class="hint">Pas assez d’observations partagées autour de ce lieu pour ce mois.</p></div>';return}
+  let w=null;try{w=await wikiOf(c.nm.sci)}catch(x){}
+  const e2=$('#hEsp');if(e2&&ok())e2.innerHTML=hEspHTML(c,w,geo,ref);
+}
+function hClick(t){
+  const a=t.dataset.a;
+  if(t.dataset.open){if($('#drawer').classList.contains('page'))closeDrawer();openSpot(t.dataset.open);return true}
+  if(t.dataset.hpl){S.pl=t.dataset.hpl;saveS();hPanel=false;hSub=null;hRare=false;renderDrawer();return true}
+  if(t.dataset.hdel){const id=t.dataset.hdel;B.trips=hTrips().filter(x=>x.id!==id);if(S.pl===id)S.pl=B.home?'home':'map';saveB();saveS();renderDrawer();return true}
+  if(t.dataset.hgeo!=null){hPick=+t.dataset.hgeo;document.querySelectorAll('#hgeo [data-hgeo]').forEach(b=>b.setAttribute('aria-pressed',b===t));return true}
+  switch(a){
+    case 'hplace':hPanel=!hPanel;hForm=null;renderDrawer();return true;
+    case 'hgps':hGps(false);return true;
+    case 'hsethome':case 'haddtrip':hForm=a==='hsethome'?'home':'trip';HGEO=[];hPick=-1;renderDrawer();setTimeout(()=>{const q=$('#hq');if(q)q.focus()},60);return true;
+    case 'hcancel':hForm=null;renderDrawer();return true;
+    case 'hdefi':{const k=t.dataset.k,nm=NAMES[k]||{};B.defi={key:k,sci:nm.sci||'',name:nmTxt(nm),d:today(),until:nextSunday()};saveB();renderDrawer();toast('Défi lancé : bonne observation !');return true}
+    case 'hdefiok':{const d=defiOn();if(d){B.defis=B.defis||[];B.defis.push({sci:d.sci,name:d.name,d:today()})}B.defi=null;saveB();renderDrawer();toast('Bravo, défi réussi !');return true}
+    case 'hdefino':B.defi=null;saveB();renderDrawer();return true;
+    case 'hjardin':openDrawer('jardin');return true;
+    case 'hseason':openDrawer('season');return true;
+    case 'hmap':{const P=placeCur();closeDrawer();syncBack();map.setView([P.lat,P.lng],Math.max(map.getZoom(),12));return true}
+    case 'hrare':hRare=true;hLoadRare();return true;
+    case 'hsub':{const v=t.dataset.v;if(v==='quiz'){openQuiz(false);return true}if(v==='jardin'){openDrawer('jardin');return true}hSub=v;renderDrawer();const db=$('#drawer .db');if(db)db.scrollTop=0;return true}
+    case 'hback':hSub=null;renderDrawer();return true;
+    case 'hs':S.hs=t.dataset.v;saveS();hSub=null;openDrawer('home');return true;
+    case 'hsok':S.hsAsk=1;saveS();renderDrawer();toast('Accueil « '+HSN[S.hs||'a']+' » choisi. Tu peux en changer dans ton profil.');return true;
+  }
+  return false;
+}
+const hStartHome=()=>(S.start||(S.lvl&&(S.lvl.k==='conf'||S.lvl.k==='exp')?'map':'home'))==='home';
+$('#drawer').addEventListener('input',e=>{if(e.target.id==='hq')hGeoSearch(e.target.value)});
+$('#drawer').addEventListener('submit',e=>{if(e.target.id!=='hForm')return;e.preventDefault();hSaveForm()});
+$('#drawer').addEventListener('change',e=>{const t=e.target;
+  if(t.dataset.hs){S.hs=t.dataset.hs;S.hsAsk=1;saveS();toast('Accueil « '+HSN[S.hs]+' » choisi')}
+  else if(t.dataset.hstart){S.start=t.dataset.hstart;saveS();toast(S.start==='home'?'L’appli s’ouvrira sur l’accueil':'L’appli s’ouvrira sur la carte')}});
+$('#aideTop').addEventListener('click',()=>{if(tab==='aide'){closeDrawer();syncBack()}else openDrawer('aide')});
 
 /* ---------- export / import ---------- */
 function download(name,text,type){try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},800)}catch(e){toast('Téléchargement impossible dans ce navigateur')}}
@@ -1789,6 +2121,8 @@ function importBook(file){
     if(nb.garden&&typeof nb.garden==='object'&&Array.isArray(nb.garden.goals)&&!(B.garden&&B.garden.goals&&B.garden.goals.length))B.garden={goals:nb.garden.goals.map(String),ans:Object.assign({},nb.garden.ans),done:Object.assign({},nb.garden.done),d:String(nb.garden.d||today()),pl:Object.fromEntries(Object.entries(nb.garden.pl||{}).filter(([,v])=>v&&Number.isInteger(v.y)).map(([k,v])=>[k,{y:v.y}])),mq:Object.fromEntries(Object.entries(nb.garden.mq||{}).filter(([,v])=>Number.isFinite(v)&&v>0)),lpo:Object.fromEntries(Object.entries(nb.garden.lpo||{}).filter(([k])=>/^\d+$/.test(k)).map(([k])=>[k,1])),log:(Array.isArray(nb.garden.log)?nb.garden.log:[]).filter(x=>x&&typeof x.d==='string'&&typeof x.sp==='string').slice(0,2000).map(x=>({id:String(x.id||uid()),d:x.d.slice(0,10),sp:x.sp.slice(0,80)}))};
     if(nb.life&&typeof nb.life==='object')for(const[k,v]of Object.entries(nb.life)){if(!B.life[k]&&v&&typeof v==='object')B.life[k]={fr:String(v.fr||''),sci:String(v.sci||''),d:String(v.d||(v.src?'':today())),...(v.src==='inat'||v.src==='ebird'?{src:v.src}:{}),...(Array.isArray(v.c)?{c:v.c.filter(x=>/^[A-Z]{2}$/.test(x))}:{})}}
     if(nb.acc&&typeof nb.acc==='object'){B.acc=B.acc||{};for(const k of ['inat','ebird','bubo','linkedin','web','other'])if(!B.acc[k]&&typeof nb.acc[k]==='string')B.acc[k]=nb.acc[k].slice(0,300)}
+    if(nb.home&&typeof nb.home==='object'&&!B.home&&typeof nb.home.lat==='number'&&typeof nb.home.lng==='number')B.home={name:String(nb.home.name||'Chez moi').slice(0,80),lat:nb.home.lat,lng:nb.home.lng};
+    if(Array.isArray(nb.trips)){const ids=new Set(hTrips().map(x=>x.id)),dd=v=>/^\d{4}-\d\d-\d\d$/.test(v)?v:'';nb.trips.forEach(x=>{if(x&&x.id&&!ids.has(String(x.id))&&typeof x.lat==='number'&&typeof x.lng==='number')hTrips().push({id:String(x.id),name:String(x.name||'Lieu').slice(0,80),lat:x.lat,lng:x.lng,d1:dd(x.d1),d2:dd(x.d2)})})}
     saveB();buildAll();renderMarkers();if(tab)renderDrawer();toast(`Carnet importé (${n} spots)`);
   }).catch(()=>toast('Fichier de carnet illisible'));
 }
@@ -1832,6 +2166,7 @@ function setMonth(i){const now=new Date().getMonth();S.month=i===now?null:i;save
 $('#drawer').addEventListener('click',e=>{
   const t=e.target.closest('button');if(!t)return;
   if(tab==='jardin'&&gClick(t))return;
+  if(tab==='home'&&hClick(t))return;
   if(t.dataset.sp){toggleSpecies(t);return}
   if(t.dataset.inv){toggleInv(t);return}
   if(t.dataset.life){toggleLife(t.dataset.life,t);return}

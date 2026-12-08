@@ -5,6 +5,7 @@ Prototype de carte « où observer la faune », installable sur Android.
 Adresse : https://disc0d0g.github.io/affut/
 
 ## Ce qu'elle fait
+- Accueil « Autour de moi » : l'espèce du jour (choisie parmi les espèces signalées autour ce mois-ci, ou dans le calendrier de Bastien, fichier `jour.json`) avec un défi de la semaine, les spots les plus proches, les espèces à chercher, les sorties, la météo, la tâche du mois de Mon jardin et les raretés. Autour de sa position (GPS), de sa commune (« chez moi ») ou d'un séjour enregistré avec ses dates ; France et Suisse. Trois styles au choix (Fil du jour, Carte et volet, Tuiles), proposés au premier lancement et modifiables dans Profil. Sur téléphone, la navigation est en bas de l'écran.
 - Observatoires ornithologiques, tours d'observation et panneaux ou sentiers nature (OpenStreetMap). Zone test incluse : Léman, Genevois et Haute-Savoie. Ailleurs, bouton « Chercher les spots dans cette zone ».
 - Stations de baguage, sites de suivi de la migration et balades faciles à faire en famille.
 - Pour chaque spot : les oiseaux et mammifères les plus signalés autour (1, 3 ou 5 km) pour le mois choisi, les espèces rares de la région, les espèces sensibles du secteur (sans position) et les espèces exotiques envahissantes. Données GBIF sous licences CC0 et CC BY 4.0 uniquement.
@@ -33,6 +34,9 @@ Ouvre l'adresse dans Chrome, puis menu ⋮ et « Installer l'application ».
 - Agenda, balades et contacts : sélection Affût, sources citées dans chaque fiche.
 
 Le carnet reste dans le navigateur de chaque appareil : rien n'est stocké ici.
+
+## Licence
+© 2026 Bastien Zanette, tous droits réservés : voir le fichier `LICENSE`. Le code et les contenus ne sont pas réutilisables sans accord écrit ; les données de tiers gardent leurs propres licences.
 
 ## Mettre à jour
 Remplacer les fichiers de la branche `gh-pages`.
