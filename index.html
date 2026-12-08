@@ -1223,7 +1223,7 @@ async function loadWx(s){
   const box=$('#wxBox');if(selId!==s.id||!box)return;const d=w.d,hm=x=>x?x.slice(11,16).replace(':',' h '):'?';
   {const c=$('#cntWx');if(c)c.textContent='lever '+hm(d.sunrise[0]).replace(/^0/,'')+', coucher '+hm(d.sunset[0]).replace(/^0/,'')}
   const lab=i=>i===0?'Aujourd’hui':i===1?'Demain':new Date(d.time[i]+'T12:00').toLocaleDateString('fr-FR',{weekday:'long'}).replace(/^./,c=>c.toUpperCase());
-  box.innerHTML=`<ul class="wx">${d.time.map((t,i)=>`<li><b>${lab(i)}</b><span>${esc(WMO(d.weather_code[i]))}, ${fmt(d.temperature_2m_min[i])} à ${fmt(d.temperature_2m_max[i])} °C${d.precipitation_sum[i]>=.5?', '+fmt(d.precipitation_sum[i],1)+' mm':''}, vent ${fmt(d.wind_speed_10m_max[i])} km/h</span><small>☀ ${hm(d.sunrise[i])} → ${hm(d.sunset[i])}</small></li>`).join('')}</ul><p class="hint">Les oiseaux sont les plus actifs dans les deux heures qui suivent le lever du soleil. Prévisions Open-Meteo.</p>`;
+  box.innerHTML=`<ul class="wx">${d.time.map((t,i)=>`<li><b>${lab(i)}</b><span>${esc(WMO(d.weather_code[i]))}, ${fmt(Math.round(d.temperature_2m_min[i])+0)} à ${fmt(Math.round(d.temperature_2m_max[i])+0)} °C${d.precipitation_sum[i]>=.5?', '+fmt(d.precipitation_sum[i],1)+' mm':''}, vent ${fmt(d.wind_speed_10m_max[i])} km/h</span><small>☀ ${hm(d.sunrise[i])} → ${hm(d.sunset[i])}</small></li>`).join('')}</ul><p class="hint">Les oiseaux sont les plus actifs dans les deux heures qui suivent le lever du soleil. Prévisions Open-Meteo.</p>`;
 }
 
 /* ---------- fiche spot ---------- */
@@ -1980,7 +1980,7 @@ async function hWx(P){
 }
 function hWxHTML(d){
   const hm=x=>x?x.slice(11,16).replace(':',' h ').replace(/^0/,''):'?',lab=i=>i===0?'Aujourd’hui':i===1?'Demain':new Date(d.time[i]+'T12:00').toLocaleDateString('fr-FR',{weekday:'long'}).replace(/^./,c=>c.toUpperCase());
-  return `<ul class="wx">${d.time.slice(0,2).map((t,i)=>`<li><b>${lab(i)}</b><span>${esc(WMO(d.weather_code[i]))}, ${fmt(d.temperature_2m_min[i])} à ${fmt(d.temperature_2m_max[i])} °C${d.precipitation_sum[i]>=.5?', '+fmt(d.precipitation_sum[i],1)+' mm':''}</span><small>☀ ${hm(d.sunrise[i])} → ${hm(d.sunset[i])}</small></li>`).join('')}</ul><p class="hint">Les oiseaux sont les plus actifs dans les deux heures qui suivent le lever du soleil. Prévisions Open-Meteo.</p>`;
+  return `<ul class="wx">${d.time.slice(0,2).map((t,i)=>`<li><b>${lab(i)}</b><span>${esc(WMO(d.weather_code[i]))}, ${fmt(Math.round(d.temperature_2m_min[i])+0)} à ${fmt(Math.round(d.temperature_2m_max[i])+0)} °C${d.precipitation_sum[i]>=.5?', '+fmt(d.precipitation_sum[i],1)+' mm':''}</span><small>☀ ${hm(d.sunrise[i])} → ${hm(d.sunset[i])}</small></li>`).join('')}</ul><p class="hint">Les oiseaux sont les plus actifs dans les deux heures qui suivent le lever du soleil. Prévisions Open-Meteo.</p>`;
 }
 function hJardinHTML(){
   const g=gp(),m=new Date().getMonth()+1;
