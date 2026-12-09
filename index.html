@@ -286,6 +286,7 @@ body.pg #legend{display:none}
 .gl.lpo .ga.done b{text-decoration:none;color:var(--ink)}.gl.lpo .ga.done{opacity:1}.gcare li .tg{display:inline-block;margin-right:5px;padding:0 6px;border-radius:8px;font:600 11.5px/18px 'Source Sans 3',sans-serif;background:var(--pine);color:#fff}
 .etude,.gpoll{margin:16px 0;padding:12px 14px;border-radius:10px;background:color-mix(in srgb,var(--pine) 9%,var(--bg));border:1px solid color-mix(in srgb,var(--pine) 35%,var(--bg))}
 .etude b,.gpoll b{display:block;font:700 17px/1.2 'Archivo Narrow',sans-serif}.etude p,.gpoll p{margin:6px 0}
+.avis{margin:12px 0;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg2)}.avis b{display:block;font:700 17px/1.2 'Archivo Narrow',sans-serif}.avis p{margin:6px 0 10px}.avis a.btn{display:inline-flex;align-items:center;text-decoration:none;color:var(--ink)}.avis a.btn.pri{color:#fff}
 .gpoll .seg{flex-wrap:wrap}
 .gpl{list-style:none;margin:0;padding:0}.gpl li{padding:8px 0;border-bottom:1px solid var(--line);font-size:14.5px}
 .gpl i{color:var(--mut)}.gpl small{display:block;color:var(--mut);font-size:13px}.gpl span{display:block;margin-top:2px}.gpl em{display:block;font-style:normal;color:#a3261b;font-size:13px}
@@ -1659,7 +1660,16 @@ function gPlan(){
   ${gAuthor()}${gEtude()}
   <p class="hint">Contenu relu et enrichi au fil des versions. <a href="https://www.lpo.fr/gestes-refuges" target="_blank" rel="noopener">Les gestes des Refuges LPO</a></p>`;
 }
-/* Sondage d'intérêt pour l'option payante. POLL_URL : adresse d'un formulaire (par exemple Google Forms) pour recevoir les réponses ; vide, elles restent sur l'appareil. */
+/* Avis des testeurs : formulaire Google « Affût · Mon jardin : ton avis de testeur » (créé le 09/12/2026 avec affut-formulaire.gs).
+   Le bouton « Donner mon avis » l'ouvre avec les réponses du sondage de l'appli déjà cochées (questions 10 et 11).
+   Les libellés de AVIS_A et AVIS_P doivent rester identiques aux choix du formulaire. */
+const AVIS_URL='https://docs.google.com/forms/d/e/1FAIpQLSfdPlcJ2jvm6UcP-W_knnIMrfaZTVqFbVSYS_nazuwoIm7Qlw/viewform';
+const AVIS_E={a:'entry.1581363403',p:'entry.380756303'};
+const AVIS_A={oui:'Oui, sûrement',peut:'Peut-être',non:'Non, pas pour moi'};
+const AVIS_P={'2':'2 €','5':'5 €','10':'10 €',plus:'Plus, si c’est très complet'};
+function avisUrl(){const g=B.gpoll||{},q=new URLSearchParams({usp:'pp_url'});if(AVIS_A[g.a])q.set(AVIS_E.a,AVIS_A[g.a]);if(AVIS_P[g.p])q.set(AVIS_E.p,AVIS_P[g.p]);return AVIS_URL+'?'+q.toString()}
+function avisHTML(){const done=!!(B.gpoll&&B.gpoll.avis);return `<div class="avis"><b>${done?'Merci pour ton avis !':'Tu testes Mon jardin ?'}</b><p>${done?'Tu peux le compléter ou le redonner quand tu veux.':'Donne ton avis en 4 minutes : ce qui t’a servi, ce qui t’a bloqué, ce qui manque. Tes réponses partent dans le formulaire Google de Bastien, ta réponse sur l’option payante est déjà cochée.'}</p><a class="btn${done?'':' pri'}" href="${esc(avisUrl())}" target="_blank" rel="noopener" data-avis="1">${done?'Redonner mon avis':'Donner mon avis'}</a></div>`}
+/* Ancien envoi direct, non utilisé : les réponses passent par le formulaire ci-dessus. */
 const POLL_URL='';
 function sendPoll(){if(!POLL_URL||!B.gpoll)return;try{fetch(POLL_URL,{method:'POST',mode:'no-cors',body:new URLSearchParams({a:B.gpoll.a||'',p:B.gpoll.p||'',etude:B.gpoll.etude?'1':'',d:B.gpoll.d||''})}).catch(()=>{})}catch(e){}}
 function pollHTML(){
@@ -1670,8 +1680,10 @@ function pollHTML(){
 function jardinHTML(){
   if(!JD)return '<p class="load">Chargement…</p>';
   if(!B.gpoll||(B.gpoll.a!=='non'&&B.gpoll.p===undefined))return pollHTML();
-  return gEdit||!gp()||!gp().goals.length?gForm():gPlan();
+  const body=gEdit||!gp()||!gp().goals.length?gForm():gPlan(),done=!!B.gpoll.avis;
+  return (done?'':avisHTML())+body+(done?avisHTML():'');
 }
+$('#drawer').addEventListener('click',e=>{const a=e.target.closest('a[data-avis]');if(!a)return;B.gpoll=B.gpoll||{a:'',d:today()};B.gpoll.avis=today();saveB();setTimeout(()=>{if(tab==='jardin')renderDrawer()},600)});
 /* modèles de plantation : fiches de chantier, quantités selon la taille */
 function gAlloc(sp,c){
   if(c<=0)return [];const tot=sp.reduce((a,x)=>a+(x[2]||1),0);
