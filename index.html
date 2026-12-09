@@ -183,7 +183,7 @@ body.drw #legend{left:360px}
 body.pg #legend{display:none}
 #pickbar{position:fixed;left:50%;top:68px;transform:translateX(-50%);z-index:1200;background:var(--ink);color:var(--bg);border-radius:12px;padding:8px 10px;display:flex;align-items:center;gap:10px;box-shadow:var(--sh);max-width:calc(100vw - 20px)}
 #pickbar button{min-height:38px;border-radius:8px;border:0;padding:4px 12px;background:#33463d;color:#fff;font-weight:600}
-#toast{position:fixed;left:50%;bottom:calc(24px + var(--nb));transform:translateX(-50%);z-index:1300;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;box-shadow:var(--sh);max-width:calc(100vw - 24px);opacity:0;pointer-events:none;transition:opacity .2s}
+#toast{position:fixed;left:50%;bottom:calc(24px + var(--nb));transform:translateX(-50%);z-index:1300;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;box-shadow:var(--sh);width:max-content;max-width:min(560px,calc(100vw - 24px));text-align:center;opacity:0;pointer-events:none;transition:opacity .2s}
 #toast.on{opacity:1}
 .leaflet-popup-content{font:14.5px/1.4 'Source Sans 3',sans-serif;max-height:280px;overflow:auto}
 .leaflet-popup-content b{display:block;font-size:15px}
@@ -326,8 +326,15 @@ body.pg #legend{display:none}
 .locb{display:grid!important;place-items:center;color:#15231d}
 /* accueil */
 .drawer.page.home .dh,.drawer.page.home .db{padding-left:max(16px,calc(50% - 320px));padding-right:max(16px,calc(50% - 320px))}
-.hdh{align-items:center}
-.hpl{flex:1;min-width:0}
+.hdh{align-items:center;position:relative;z-index:3}
+.hpl{flex:1;min-width:0;position:relative}
+.hdrop{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:2;max-height:min(70vh,520px);overflow:auto;overscroll-behavior:contain;background:var(--bg);border:1px solid var(--line);border-radius:12px;box-shadow:var(--sh)}
+.hdrop .hpan,.hdrop .hform{margin:0;border:0;border-radius:0}
+.hbk{position:absolute;left:0;right:0;top:100%;height:100vh;z-index:1;border:0;padding:0;margin:0;background:rgba(8,26,18,.32);cursor:default}
+.btn[aria-disabled=true]{opacity:.5}
+#toast.err{background:#b4490a;color:#fff}#toast.ok{background:#1f6b4a;color:#fff}
+.sorties .tg.s-inat{background:#1f6b4a}.sorties .tg.s-ebird{background:#0a72b5}.sorties .tg.s-me{background:#617068}
+.chip.s-inat::before,.chip.s-ebird::before,.chip.s-me::before{content:'';display:inline-block;width:9px;height:9px;margin-right:6px;border-radius:50%;background:#617068;vertical-align:1px}.chip.s-inat::before{background:#1f6b4a}.chip.s-ebird::before{background:#0a72b5}
 .hplb{display:flex;align-items:center;gap:10px;width:100%;min-height:50px;padding:6px 12px;border:0;border-radius:10px;background:var(--hdr);color:#fff;text-align:left}
 .hplb .ti{display:block}
 .hplb span{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.2}
@@ -406,6 +413,8 @@ body.pg #legend{display:none}
   #top{gap:6px;padding:0 6px}
   .drawer,.spot{top:auto;left:0;right:0;width:auto;height:min(60vh,calc(100vh - 120px - var(--nb)));border-radius:16px 16px 0 0}
   .spot.full,.drawer.full{height:calc(100vh - 64px - var(--nb))}
+  .drawer:not(.page) .hdrop{max-height:calc(min(60vh,100vh - 120px - var(--nb)) - 96px)}
+  .drawer.full:not(.page) .hdrop{max-height:calc(100vh - 170px - var(--nb))}
   .drawer.page{top:56px;height:auto;border-radius:0}
   .drawer{z-index:1060}
   .sh{cursor:ns-resize}
@@ -475,7 +484,7 @@ const cap=s=>s?s.charAt(0).toUpperCase()+s.slice(1):s;
 const NBSP='\u00a0';
 const safeUrl=u=>{u=String(u||'').trim();return /^https?:\/\//i.test(u)?u:''};
 const toText=h=>{try{return new DOMParser().parseFromString(String(h||''),'text/html').body.textContent.replace(/\s+\n/g,'\n').trim()}catch(e){return ''}};
-let toastT;function toast(m,ms=3400){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),ms)}
+let toastT;function toast(m,ms=3400,k){const t=$('#toast');t.textContent=m;t.classList.toggle('err',k==='err');t.classList.toggle('ok',k==='ok');t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),ms)}
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
 async function getJSON(url,opt={},ms=20000){const ac=new AbortController(),t=setTimeout(()=>ac.abort(),ms);try{const r=await fetch(url,{...opt,signal:ac.signal});if(!r.ok)throw new Error('HTTP '+r.status);return await r.json()}finally{clearTimeout(t)}}
 async function pool(items,n,fn){const out=new Array(items.length);let i=0;await Promise.all(Array.from({length:Math.min(n,items.length)},async()=>{while(i<items.length){const k=i++;try{out[k]=await fn(items[k])}catch(e){out[k]=null}}}));return out}
@@ -590,7 +599,7 @@ function locate(){
     L.circle(ll,{radius:p.coords.accuracy,color:'#0a72b5',weight:1,fillOpacity:.1,interactive:false}).addTo(meLayer);
     L.circleMarker(ll,{radius:7,color:'#fff',weight:3,fillColor:'#0a72b5',fillOpacity:1,interactive:false}).addTo(meLayer);
     map.setView(ll,Math.max(map.getZoom(),12))},
-    e=>toast(e.code===1?'Localisation refusée : autorise-la dans les réglages du navigateur':'Position introuvable pour le moment'),{enableHighAccuracy:true,timeout:15000,maximumAge:60000});
+    e=>toast(e.code===1?'Localisation refusée : autorise-la dans les réglages du navigateur':'Position introuvable pour le moment',5000,'err'),{enableHighAccuracy:true,timeout:15000,maximumAge:60000});
 }
 const wmts=(layer,f)=>`https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=${layer}&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}&FORMAT=${f}`;
 const tl=(u,o)=>L.tileLayer(u,Object.assign({maxZoom:18,keepBuffer:4,updateWhenZooming:false},o));
@@ -833,7 +842,7 @@ function lifeAdd(sci,fr,d,src,extra){
 }
 async function inatSync(user){
   user=String(user||'').trim().replace(/^@/,'');
-  if(!/^[\w.-]{2,40}$/.test(user)){toast('Indique ton pseudo iNaturalist');return}
+  if(!/^[\w.-]{2,40}$/.test(user)){toast('Indique ton pseudo iNaturalist',3400,'err');return}
   toast('Synchronisation avec iNaturalist…',3000);
   let n=0,tot=0;
   try{
@@ -843,7 +852,7 @@ async function inatSync(user){
       if(page*500>=tot)break;
     }
     ACC().inat=user;ACC().inatD=today();LIFESCI=null;saveB();inatObs=null;
-    toast(tot?`${tot} espèce${tot>1?'s':''} sur iNaturalist, ${n} nouvelle${n>1?'s':''} dans ta liste de vie`:'Aucune observation publique d’animal trouvée pour ce pseudo',5000);
+    toast(tot?`${tot} espèce${tot>1?'s':''} sur iNaturalist, ${n} ajoutée${n>1?'s':''} à tes espèces déjà vues`:'Aucune observation publique d’animal trouvée pour ce pseudo',tot?8000:6000,tot?'ok':'err');
   }catch(e){toast('iNaturalist ne répond pas pour le moment')}
   if(tab==='book')renderDrawer();
 }
@@ -872,13 +881,13 @@ async function unzipCsv(buf){
 }
 function parseCSV(t){const rows=[];let row=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"')q=true;else if(c===','){row.push(f);f=''}else if(c==='\n'){row.push(f);rows.push(row);row=[];f=''}else if(c!=='\r')f+=c}if(f||row.length){row.push(f);rows.push(row)}return rows}
 async function readEbird(file){
-  if(!file)return;toast('Lecture du fichier eBird…',3000);
+  if(!file)return;toast('Lecture du fichier eBird…',60000);
   try{
     const buf=await file.arrayBuffer(),h0=new Uint8Array(buf.slice(0,2));
     const txt=h0[0]===0x50&&h0[1]===0x4b?await unzipCsv(buf):new TextDecoder().decode(buf);
     const rows=parseCSV(txt.replace(/^﻿/,'')),h=(rows.shift()||[]).map(x=>x.trim().toLowerCase());
     const iS=h.indexOf('scientific name'),iC=h.indexOf('common name'),iD=h.indexOf('date'),iP=h.indexOf('state/province');
-    if(iS<0||iD<0){toast('Ce fichier ne ressemble pas à un export eBird (MyEBirdData)',5000);return}
+    if(iS<0||iD<0){toast('Ce fichier ne ressemble pas à un export eBird (MyEBirdData)',5000,'err');return}
     const sp=new Map();
     rows.forEach(r=>{const sci=(r[iS]||'').trim(),com=(iC>=0?r[iC]||'':'').trim(),d=(r[iD]||'').trim().slice(0,10);
       if(!sci||/ sp\.|\/| x |hybrid|domestic/i.test(sci+' '+com))return;
@@ -887,9 +896,10 @@ async function readEbird(file){
       const e=sp.get(s)||{fr:com,d:'',c:new Set()};if(/^\d{4}-\d{2}-\d{2}$/.test(d)&&(!e.d||d<e.d))e.d=d;if(/^[A-Z]{2}$/.test(c))e.c.add(c);sp.set(s,e)});
     let n=0;sp.forEach((e,s)=>{n+=lifeAdd(s,'',e.d,'ebird',{c:[...e.c],en:e.fr})});
     ACC().ebirdD=today();LIFESCI=null;saveB();frFill();
-    toast(`${sp.size} espèce${sp.size>1?'s':''} dans le fichier eBird, ${n} nouvelle${n>1?'s':''} dans ta liste de vie`,5000);
+    ACC().ebirdN={tot:sp.size,n};saveB();
+    toast((`Import eBird terminé : ${sp.size} espèce${sp.size>1?'s':''} dans le fichier, ${n} ajoutée${n>1?'s':''} à tes espèces déjà vues.`),8000,'ok');
     if(tab==='book')renderDrawer();
-  }catch(e){toast('Impossible de lire ce fichier : choisis le fichier MyEBirdData reçu d’eBird',5000)}
+  }catch(e){toast('Impossible de lire ce fichier : choisis le fichier MyEBirdData reçu d’eBird',5000,'err')}
 }
 async function frFill(){
   const todo=Object.values(B.life||{}).filter(v=>!v.fr&&v.sci&&v.sci.includes(' '));if(!todo.length)return;
@@ -901,13 +911,13 @@ function accHTML(){
   const a=B.acc||{},u=x=>x&&safeUrl(x)?x:'';
   const prof=[[a.inat?'https://www.inaturalist.org/people/'+encodeURIComponent(a.inat):'','iNaturalist'],[u(a.ebird),'eBird'],[u(a.bubo),'Bubo'],[u(a.linkedin),'LinkedIn'],[u(a.web),'Site web'],[u(a.other),'Autre lien']].filter(x=>x[0]);
   const fld=(k,lab,ph,sub)=>`<label class="fld">${lab}${sub?` <small>${sub}</small>`:''}<input data-acc="${k}" value="${esc(a[k]||'')}" placeholder="${esc(ph)}" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false"></label>`;
-  return `<h3>Mes comptes naturalistes</h3><p class="hint">Pour remplir ta liste de vie avec ce que tu as déjà vu ailleurs. Tout reste sur cet appareil.</p>
+  return `<h3>Mes comptes naturalistes</h3><p class="hint">Pour remplir tes espèces déjà vues avec ce que tu as noté ailleurs. Tout reste sur cet appareil.</p>
   <label class="fld">Pseudo iNaturalist<span class="frow"><input id="accInat" data-acc="inat" value="${esc(a.inat||'')}" placeholder="ton pseudo" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn sm" data-a="inatsync">${a.inat?'Mettre à jour':'Synchroniser'}</button></span></label>
   <p class="hint">Ajoute les espèces animales de tes observations publiques.${a.inatD?' Dernière synchronisation le '+esc(dateFR(a.inatD))+'.':''}</p>
   ${a.inat?'<h4>Mes dernières observations iNaturalist</h4><div id="inatObs"><p class="load">Chargement…</p></div>':''}
   ${fld('ebird','Mon profil eBird','https://ebird.org/profile/…','adresse de ta page de profil')}
   <div class="row"><button class="btn sm" data-a="ebimport">Importer mes données eBird</button></div>
-  <p class="hint">eBird ne permet pas de synchronisation automatique. Dans eBird, ouvre « My eBird » puis « Download My Data » : tu reçois un fichier par e-mail, choisis-le ici (zip ou csv). La liste de vie de Merlin suit celle d’eBird : cet import la couvre aussi.${a.ebirdD?' Dernier import le '+esc(dateFR(a.ebirdD))+'.':''}</p>
+  <p class="hint">eBird ne permet pas de synchronisation automatique. Dans eBird, ouvre « My eBird » puis « Download My Data » : tu reçois un fichier par e-mail, choisis-le ici (zip ou csv). La liste de vie de Merlin suit celle d’eBird : cet import la couvre aussi.</p>${a.ebirdD?`<p class="hint"><b>Dernier import le ${esc(dateFR(a.ebirdD))}</b>${a.ebirdN?(` : ${a.ebirdN.tot} espèce${a.ebirdN.tot>1?'s':''} dans le fichier, ${a.ebirdN.n} ajoutée${a.ebirdN.n>1?'s':''}.`):'.'}</p>`:''}
   ${fld('bubo','Mon profil Bubo','https://…')}
   <h3>Mes liens</h3><p class="hint">LinkedIn, site pro, réseaux : ils restent sur cet appareil pour l’instant et serviront à ton profil public quand les comptes arriveront.</p>
   ${fld('linkedin','LinkedIn','https://www.linkedin.com/in/…')}${fld('web','Site web','https://…')}${fld('other','Autre réseau','https://…')}
@@ -916,7 +926,7 @@ function accHTML(){
 function accChange(t){
   const k=t.dataset.acc,v=t.value.trim();
   if(k==='inat'){ACC().inat=v.replace(/^@/,'');saveB();return}
-  if(v&&!/^https?:\/\/\S+$/i.test(v)){toast('Colle l’adresse complète, qui commence par https://');return}
+  if(v&&!/^https?:\/\/\S+$/i.test(v)){toast('Colle l’adresse complète, qui commence par https://',3400,'err');return}
   ACC()[k]=v;saveB();toast(v?'Lien enregistré':'Lien retiré');renderDrawer();
 }
 function lifeListHTML(arr,empty){
@@ -925,10 +935,10 @@ function lifeListHTML(arr,empty){
   const cs=[...new Set(arr.flatMap(([,v])=>Array.isArray(v.c)?v.c:[]))].sort();
   const sn=s=>arr.filter(([,v])=>v.src===s).length;
   const flt=arr.filter(([,v])=>!f||(f[0]==='y'?(v.d||'').startsWith(f.slice(2)):f[0]==='c'?(v.c||[]).includes(f.slice(2)):f==='s:me'?!v.src:v.src===f.slice(2)));
-  const chip=(v,t)=>`<button class="chip" data-a="lifef" data-v="${esc(v)}" aria-pressed="${f===v}">${esc(t)}</button>`;
-  const chips=[chip('','Toutes'),...(sn('inat')||sn('ebird')?[chip('s:me','Notées ici'),sn('inat')?chip('s:inat','iNaturalist'):'',sn('ebird')?chip('s:ebird','eBird'):'']:[]),...yrs.slice(0,8).map(y=>chip('y:'+y,y)),...cs.map(c=>chip('c:'+c,CNAME(c)))].filter(Boolean);
+  const chip=(v,t,c)=>`<button class="chip${c?' '+c:''}" data-a="lifef" data-v="${esc(v)}" aria-pressed="${f===v}">${esc(t)}</button>`;
+  const chips=[chip('','Toutes'),...(sn('inat')||sn('ebird')?[arr.some(([,v])=>!v.src)?chip('s:me','Notées ici','s-me'):'',sn('inat')?chip('s:inat','iNaturalist','s-inat'):'',sn('ebird')?chip('s:ebird','eBird','s-ebird'):'']:[]),...yrs.slice(0,8).map(y=>chip('y:'+y,y)),...cs.map(c=>chip('c:'+c,CNAME(c)))].filter(Boolean);
   const show=lifeAll?flt:flt.slice(0,150);
-  const src=v=>v.src==='inat'?' <span class="tg intro">iNat</span>':v.src==='ebird'?' <span class="tg intro">eBird</span>':'';
+  const imp=sn('inat')||sn('ebird'),src=v=>v.src==='inat'?' <span class="tg s-inat">iNat</span>':v.src==='ebird'?' <span class="tg s-ebird">eBird</span>':imp?' <span class="tg s-me">ici</span>':'';
   return `<h3>Mes espèces déjà vues <small>${n} espèce${n>1?'s':''}${f?' · '+flt.length+' affichée'+(flt.length>1?'s':''):''}</small></h3>${n?`${chips.length>1?`<div class="chips lfc">${chips.join('')}</div>`:''}<ul class="sorties">${show.map(([k,v])=>`<li><span><b>${esc(v.fr||v.en||v.sci)}</b>${src(v)} <i class="mut">${esc(v.sci||'')}</i>${v.d?' · '+esc(dateFR(v.d)):''}</span><button data-unlife="${esc(k)}" aria-label="Retirer de ma liste">×</button></li>`).join('')}</ul>${flt.length>show.length?`<div class="row"><button class="btn sm" data-a="lifeall">Afficher les ${flt.length} espèces</button></div>`:''}`:empty}`;
 }
 
@@ -1620,7 +1630,7 @@ function gForm(){
   return `<p>Choisis ce que tu veux pour ton jardin, ton balcon ou ta cour : l’appli te propose un plan saison par saison, avec des rappels dans ton agenda.</p>
   <h3>1. Tes objectifs <small>plusieurs choix possibles</small></h3><div class="gch">${(JD.goals||[]).map(o=>`<button data-ggoal="${o.id}" aria-pressed="${g.goals.includes(o.id)}"><b>${esc(o.t)}</b><small>${esc(o.d)}</small></button>`).join('')}</div>
   <h3>2. Ton terrain</h3>${(JD.q||[]).map(q=>`<div class="gq" data-qid="${q.id}"${qHidden(q,ans)?' hidden':''}><p>${esc(q.t)}</p><div class="seg">${q.o.map(([v,t])=>`<button data-gq="${q.id}" data-v="${v}" aria-pressed="${ans[q.id]===v}">${esc(t)}</button>`).join('')}</div></div>`).join('')}
-  <div class="row"><button class="btn pri" data-a="gsave"${g.goals.length?'':' disabled'}>Voir mon plan</button>${gp()&&gp().goals.length?'<button class="btn ghost" data-a="gcancel">Annuler</button>':''}</div>
+  <div class="row"><button class="btn pri" data-a="gsave"${g.goals.length?'':' aria-disabled="true"'}>Voir mon plan</button>${gp()&&gp().goals.length?'<button class="btn ghost" data-a="gcancel">Annuler</button>':''}</div>
   <p class="hint">Tes réponses restent sur cet appareil, avec ton carnet.</p>`;
 }
 function gItem(g,a){
@@ -1744,7 +1754,7 @@ function gElsewhere(){const E=JD.elsewhere;if(!E)return '';
 function gEtude(){const E=JD.etude;if(!E)return '';const on=B.gpoll&&B.gpoll.etude;
   return `<div class="etude"><b>${esc(E.t)}</b><p>${esc(E.p)}</p>${on?`<p class="small">✓ ${esc(E.ok)}</p>`:`<button class="btn" data-a="etude">${esc(E.b)}</button>`}</div>`}
 function gClick(t){
-  if(t.dataset.ggoal){const on=t.getAttribute('aria-pressed')!=='true';t.setAttribute('aria-pressed',on);const sv=$('#drawer [data-a=gsave]');if(sv)sv.disabled=!document.querySelector('#drawer [data-ggoal][aria-pressed=true]');return true}
+  if(t.dataset.ggoal){const on=t.getAttribute('aria-pressed')!=='true';t.setAttribute('aria-pressed',on);const sv=$('#drawer [data-a=gsave]');if(sv)sv.setAttribute('aria-disabled',!document.querySelector('#drawer [data-ggoal][aria-pressed=true]'));return true}
   if(t.dataset.gq){document.querySelectorAll(`#drawer [data-gq="${t.dataset.gq}"]`).forEach(x=>x.setAttribute('aria-pressed',x===t));
     const ans={};document.querySelectorAll('#drawer [data-gq][aria-pressed=true]').forEach(x=>ans[x.dataset.gq]=x.dataset.v);
     (JD.q||[]).forEach(q=>{const el=document.querySelector(`#drawer .gq[data-qid="${q.id}"]`);if(el)el.hidden=qHidden(q,ans)});return true}
@@ -1756,7 +1766,7 @@ function gClick(t){
   if(t.dataset.mics){const m=(JD.models||[]).find(x=>x.id===t.dataset.mics),pl=gp()&&(gp().pl||{})[t.dataset.mics];if(m&&pl)download(`affut-entretien-${m.id}.ics`,gCareIcs(m,pl),'text/calendar');return true}
   if(t.dataset.gics){const a=JD.actions.find(x=>x.id===t.dataset.gics);if(a)download(`affut-${a.id}.ics`,icsFor([a]),'text/calendar');return true}
   const a=t.dataset.a;
-  if(a==='gsave'){const goals=[...document.querySelectorAll('#drawer [data-ggoal][aria-pressed=true]')].map(x=>x.dataset.ggoal);if(!goals.length)return true;
+  if(a==='gsave'){const goals=[...document.querySelectorAll('#drawer [data-ggoal][aria-pressed=true]')].map(x=>x.dataset.ggoal);if(!goals.length){toast(('Choisis d’abord au moins un objectif, juste au-dessus : le plan se construit à partir de lui.'),5000,'err');const g1=$('#drawer [data-ggoal]');if(g1)g1.scrollIntoView({block:'center',behavior:'smooth'});return true}
     const ans={};document.querySelectorAll('#drawer [data-gq][aria-pressed=true]').forEach(x=>ans[x.dataset.gq]=x.dataset.v);
     B.garden=Object.assign({done:{},d:today()},B.garden||{},{goals,ans});saveB();gEdit=false;renderDrawer();const db=$('#drawer .db');if(db)db.scrollTop=0;toast('Ton plan est prêt');return true}
   if(a==='gedit'){gEdit=true;renderDrawer();const db=$('#drawer .db');if(db)db.scrollTop=0;return true}
@@ -1887,11 +1897,11 @@ function hGps(quiet){
   if(!navigator.geolocation){if(!quiet)toast('Localisation indisponible ici');return}
   if(!quiet)toast('Recherche de ta position…',2500);
   navigator.geolocation.getCurrentPosition(p=>{GPS={lat:p.coords.latitude,lng:p.coords.longitude,t:Date.now()};S.pl='gps';saveS();hPanel=false;hForm=null;hRare=false;if(tab==='home')renderDrawer()},
-    e=>{if(!quiet)toast(e.code===1?'Localisation refusée : autorise-la dans les réglages du navigateur':'Position introuvable pour le moment')},{enableHighAccuracy:false,timeout:15000,maximumAge:300000});
+    e=>{if(!quiet)toast(e.code===1?'Localisation refusée : autorise-la dans les réglages du navigateur':'Position introuvable pour le moment',5000,'err')},{enableHighAccuracy:false,timeout:15000,maximumAge:300000});
 }
 const PIN='<svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
 const CHEV='<svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
-function hHead(P){return `<div class="dh hdh"><div class="hpl"><button class="hplb" data-a="hplace" aria-expanded="${hPanel}">${PIN}<span><b>${esc(P.title)}</b><small>${esc(P.sub)}</small></span>${CHEV}</button></div><button class="x" data-a="closeDrawer" aria-label="Fermer l’accueil">×</button></div>`}
+function hHead(P){const open=hPanel||!!hForm;return `<div class="dh hdh"><div class="hpl"><button class="hplb" data-a="hplace" aria-expanded="${open}" aria-controls="hdrop">${PIN}<span><b>${esc(P.title)}</b><small>${esc(P.sub)}</small></span>${CHEV}</button>${open?`<div class="hdrop" id="hdrop">${hPanelHTML(P)}</div>`:''}</div><button class="x" data-a="closeDrawer" aria-label="Fermer l’accueil">×</button>${open?'<button class="hbk" data-a="hclose" tabindex="-1" aria-label="Fermer le choix du lieu"></button>':''}</div>`}
 function hPanelHTML(P){
   if(hForm){const home=hForm==='home';return `<form class="hform" id="hForm" autocomplete="off"><h3>${home?'Chez moi':'Un séjour ou un lieu'}</h3>
   <label for="hq">${home?'Ta commune':'La commune ou le lieu'}</label><input id="hq" type="search" placeholder="Nom de la commune" enterkeyhint="search">
@@ -1919,7 +1929,7 @@ function hGeoSearch(v){
     catch(e){const b=$('#hgeo');if(b)b.innerHTML='<p class="hint">Recherche indisponible pour le moment. Réessaie une fois connecté.</p>'}},300);
 }
 function hSaveForm(){
-  const p=HGEO[hPick];if(!p){toast('Choisis un lieu dans la liste');return}
+  const p=HGEO[hPick];if(!p){toast('Choisis un lieu dans la liste',3400,'err');return}
   if(hForm==='home'){B.home={name:p.name,lat:+(+p.latitude).toFixed(3),lng:+(+p.longitude).toFixed(3)};S.pl='home';toast('Commune enregistrée')}
   else{let d1=($('#hd1')||{}).value||'',d2=($('#hd2')||{}).value||'';if(d1&&d2&&d2<d1)[d1,d2]=[d2,d1];if(!d1&&d2)[d1,d2]=[d2,''];
     const tr={id:'t-'+uid().slice(2),name:p.name,lat:+(+p.latitude).toFixed(4),lng:+(+p.longitude).toFixed(4),d1,d2};hTrips().push(tr);S.pl=tr.id;toast('Lieu ajouté')}
@@ -2010,7 +2020,7 @@ const HTI={esp:'<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 
 const hIcon=k=>`<svg class="ti" viewBox="0 0 24 24" aria-hidden="true">${HTI[k]}</svg>`;
 function homeHTML(){
   const P=placeCur(),st=S.hs||'a';
-  const top=hPanelHTML(P);
+  const top='';
   if(!inCover(P.lat,P.lng))return hHead(P)+`<div class="db">${top}<p class="hint">Affût couvre pour l’instant la France et la Suisse : pas de résumé ici. Indique ta commune ou un séjour en France ou en Suisse.</p>${hPanel||hForm?'':'<div class="row"><button class="btn pri" data-a="hplace">Choisir un lieu</button></div>'}</div>`;
   const bl={
     esp:`<section class="hcard hesp" id="hEsp"><div class="hb"><span class="hk">Espèce du jour</span><p class="load">Recherche parmi les espèces signalées autour…</p></div></section>`,
@@ -2066,10 +2076,11 @@ function hClick(t){
   if(t.dataset.hdel){const id=t.dataset.hdel;B.trips=hTrips().filter(x=>x.id!==id);if(S.pl===id)S.pl=B.home?'home':'map';saveB();saveS();renderDrawer();return true}
   if(t.dataset.hgeo!=null){hPick=+t.dataset.hgeo;document.querySelectorAll('#hgeo [data-hgeo]').forEach(b=>b.setAttribute('aria-pressed',b===t));return true}
   switch(a){
-    case 'hplace':hPanel=!hPanel;hForm=null;renderDrawer();return true;
+    case 'hplace':hPanel=!hPanel;hForm=null;renderDrawer();{const b=$('#drawer .hplb');if(b)b.focus({preventScroll:true})}return true;
     case 'hgps':hGps(false);return true;
     case 'hsethome':case 'haddtrip':hForm=a==='hsethome'?'home':'trip';HGEO=[];hPick=-1;renderDrawer();setTimeout(()=>{const q=$('#hq');if(q)q.focus()},60);return true;
     case 'hcancel':hForm=null;renderDrawer();return true;
+    case 'hclose':hPanel=false;hForm=null;renderDrawer();return true;
     case 'hdefi':{const k=t.dataset.k,nm=NAMES[k]||{};B.defi={key:k,sci:nm.sci||'',name:nmTxt(nm),d:today(),until:nextSunday()};saveB();renderDrawer();toast('Défi lancé : bonne observation !');return true}
     case 'hdefiok':{const d=defiOn();if(d){B.defis=B.defis||[];B.defis.push({sci:d.sci,name:d.name,d:today()})}B.defi=null;saveB();renderDrawer();toast('Bravo, défi réussi !');return true}
     case 'hdefino':B.defi=null;saveB();renderDrawer();return true;
@@ -2086,6 +2097,7 @@ function hClick(t){
 }
 const hStartHome=()=>(S.start||(S.lvl&&(S.lvl.k==='conf'||S.lvl.k==='exp')?'map':'home'))==='home';
 $('#drawer').addEventListener('input',e=>{if(e.target.id==='hq')hGeoSearch(e.target.value)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&tab==='home'&&(hPanel||hForm)){e.preventDefault();e.stopImmediatePropagation();hPanel=false;hForm=null;renderDrawer();const b=$('#drawer .hplb');if(b)b.focus()}},true);
 $('#drawer').addEventListener('submit',e=>{if(e.target.id!=='hForm')return;e.preventDefault();hSaveForm()});
 $('#drawer').addEventListener('change',e=>{const t=e.target;
   if(t.dataset.hs){S.hs=t.dataset.hs;S.hsAsk=1;saveS();toast('Accueil « '+HSN[S.hs]+' » choisi')}

@@ -1996,11 +1996,10 @@
       "Coquelicot",
       "Pâquerette vivace",
       "Marguerite commune",
-      "Souci officinal",
       "Myosotis des champs",
       "Réséda jaune",
       "Lin bisannuel",
-      "Vipérine faux-plantain",
+      "Vipérine commune",
       "Petit rhinanthe",
       "Origan commun",
       "Petite pimprenelle",
@@ -2010,19 +2009,25 @@
       "Nielle des blés",
       "Lamier pourpre",
       "Sauge des prés",
-      "Bourrache officinale",
+      "Buglosse des champs",
       "Cardère",
       "Brunelle commune",
       "Bétoine",
-      "Liondent"
+      "Liondent",
+      "Bleuet des montagnes",
+      "Campanules de montagne",
+      "Lavande vraie",
+      "Chrysanthème des moissons",
+      "Consoude officinale"
      ]
     },
     {
      "t": "Légumineuses (20 %)",
      "sp": [
-      "Sainfoin",
+      "Sainfoin cultivé",
       "Lotier corniculé",
-      "Trèfle incarnat",
+      "Trèfle des prés",
+      "Trèfle rougeâtre",
       "Mélilot officinal",
       "Anthyllide vulnéraire",
       "Vesce commune"
@@ -2032,8 +2037,9 @@
      "t": "Graminées (10 %)",
      "sp": [
       "Houlque laineuse",
-      "Fétuque",
-      "Folle avoine"
+      "Fétuque ovine",
+      "Brize moyenne (amourette)",
+      "Brome dressé"
      ]
     }
    ],
