@@ -1,5 +1,20 @@
 {
  "_info": "Espèce du jour : le calendrier de l'auteur. Une entrée s'affiche du jour d1 au jour d2 (compris) à la place du choix automatique, si l'espèce a été signalée près du lieu choisi ce mois-ci. sci : nom scientifique exact, comme dans GBIF (par exemple Mergus merganser). t : ton texte (anecdote, conseil d'observation), sur une seule ligne. by : signature, facultative (sans signature, l'appli affiche « Le mot de l'écologue »). Recopie le modèle de _exemple dans la liste items, entre les crochets, en séparant les entrées par une virgule.",
  "_exemple": {"d1": "2026-12-14", "d2": "2026-12-20", "sci": "Mergus merganser", "t": "Ton texte ici.", "by": "l'écologue"},
+ "_mois": "« Le saviez-vous ? » de l'onglet Saison, un par mois de janvier à décembre : q est la question, a la réponse. Modifie le texte entre les guillemets, sur une seule ligne.",
+ "mois": [
+  {"q": "Pourquoi les mésanges chantent-elles déjà en janvier ?", "a": "Dès que les jours rallongent, les mâles chantent pour défendre leur territoire : la saison des nids se prépare en plein hiver."},
+  {"q": "Quel oiseau peut nicher en plein hiver ?", "a": "Le bec-croisé des sapins : il niche parfois dès janvier ou février, quand les graines d'épicéa sont abondantes."},
+  {"q": "Quand reviennent les premiers migrateurs ?", "a": "Dès mars : le rougequeue noir, le pouillot véloce et les premières hirondelles rustiques rentrent du sud de l'Europe ou d'Afrique."},
+  {"q": "Pourquoi entend-on le coucou en avril ?", "a": "Le coucou gris rentre d'Afrique en avril. La femelle pond dans le nid d'autres oiseaux, qui élèveront son petit."},
+  {"q": "Quel oiseau passe presque toute sa vie en vol ?", "a": "Le martinet noir, revenu fin avril ou début mai. Il mange, boit et dort en vol, et repart dès la fin juillet."},
+  {"q": "Pourquoi voit-on des jeunes oiseaux au sol ?", "a": "Beaucoup quittent le nid avant de bien voler, et leurs parents les nourrissent encore. S'il n'est pas blessé, laisse-le où il est."},
+  {"q": "Où sont passés les oiseaux en juillet ?", "a": "Beaucoup muent après la nidification : ils changent leurs plumes et se font discrets."},
+  {"q": "Quand commence la migration d'automne ?", "a": "Dès fin juillet pour les martinets, puis en août pour les milans noirs, les bondrées et les cigognes : cols et crêtes en voient passer des milliers."},
+  {"q": "Pourquoi le cerf brame-t-il ?", "a": "De mi-septembre à mi-octobre, c'est le rut : les mâles brament pour impressionner les femelles et écarter leurs rivaux."},
+  {"q": "Quel est le grand mois de la migration ?", "a": "Octobre : pinsons, pigeons ramiers et grives passent par centaines de milliers sur certains cols du Jura et des Alpes."},
+  {"q": "Pourquoi tant de grives dans les haies ?", "a": "Grives litornes et mauvis arrivent du nord en novembre pour profiter des baies des haies et des pommes tombées."},
+  {"q": "D'où viennent les canards des lacs en hiver ?", "a": "Des milliers de canards plongeurs viennent du nord et de l'est de l'Europe passer l'hiver sur les grands lacs, qui ne gèlent pas."}
+ ],
  "items": []
 }

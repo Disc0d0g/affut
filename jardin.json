@@ -1,39 +1,46 @@
 {
- "_info": "Module « Mon jardin » d'Affût : objectifs, questions sur le terrain, actions par saison, plantes locales, modèles de plantation (fiches de chantier de l'auteur, Savoie 2020), budget, carnet du jardin, parcours Refuge LPO. Mise à jour du 02/12/2026.",
+ "_info": "Module « Mon jardin » d'Affût : objectifs, questions sur le terrain, actions par saison, plantes locales, modèles de plantation (fiches de chantier de l'auteur, Savoie 2020), budget, carnet du jardin, parcours Refuge LPO. Mise à jour du 02/12/2026. Actions : short est la phrase courte sous le titre ; fun, facultatif, est le « Le saviez-vous ? » [question, réponse] ; les étapes de « Comment faire » viennent des phrases de how. Modèles : sh est la ligne courte de la liste, fun le « Le saviez-vous ? ». Objectifs : s est le nom court affiché en haut de Mon jardin.",
  "goals": [
   {
    "id": "oiseaux",
    "t": "Attirer plus d'oiseaux",
+   "s": "Oiseaux",
    "d": "Nourriture naturelle, nichoirs, eau, sécurité."
   },
   {
    "id": "pollin",
    "t": "Des pollinisateurs pour le potager",
+   "s": "Pollinisateurs",
    "d": "Abeilles sauvages, bourdons, papillons et syrphes."
   },
   {
    "id": "herisson",
    "t": "Un jardin pour le hérisson",
+   "s": "Hérisson",
    "d": "Passages, abris et zéro piège."
   },
   {
    "id": "chauves",
    "t": "Accueillir les chauves-souris",
+   "s": "Chauves-souris",
    "d": "Gîtes, insectes de nuit, obscurité."
   },
   {
    "id": "haie",
    "t": "Une haie qui cache et qui abrite",
+   "s": "Haie",
    "d": "Brise-vue d'essences locales, plein de vie."
   },
   {
    "id": "poules",
    "t": "Protéger mes poules",
+   "s": "Poules",
    "d": "Contre le renard et la fouine, sans leur nuire."
   },
   {
    "id": "moustiques",
    "t": "Moins de moustiques, sans insecticide",
+   "s": "Moustiques",
    "d": "Supprimer leurs lieux de ponte, laisser faire les prédateurs."
   }
  ],
@@ -199,6 +206,11 @@
    ],
    "once": true,
    "t": "Passe au zéro pesticide",
+   "short": "Les insectes nourrissent oiseaux, hérissons et chauves-souris.",
+   "fun": [
+    "Et qui mange les limaces ?",
+    "Les hérissons, les crapauds et les orvets : laisse-les faire le travail."
+   ],
    "how": "Pas d'insecticide, d'herbicide ni d'anti-limaces chimiques : ils tuent les insectes qui nourrissent oiseaux, hérissons et chauves-souris. En France, les pesticides de synthèse sont interdits aux particuliers depuis 2019. Contre les limaces : pièges à bière, cendre, et les hérissons, crapauds et orvets feront le reste.",
    "m": [
     1,
@@ -221,6 +233,7 @@
     "base"
    ],
    "t": "Tonds moins, et à plusieurs hauteurs",
+   "short": "Un coin d'herbe haute, ce sont des fleurs, des insectes et des graines.",
    "how": "Garde une bande ou un coin sans tondre jusqu'à fin juin ou juillet, puis fauche-le et laisse sécher l'herbe sur place quelques jours pour que les graines tombent. Ailleurs, tonds haut et moins souvent. Avant de tondre ou de débroussailler, fais le tour à pied : hérissons, crapauds et oisillons se cachent dans l'herbe haute.",
    "m": [
     4,
@@ -248,6 +261,7 @@
     "base"
    ],
    "t": "Laisse un coin sauvage",
+   "short": "Bois mort, pierres et orties : le gîte et le couvert pour la petite faune.",
    "how": "Un tas de bois mort, de pierres ou de feuilles, un massif d'orties au fond du jardin : abris pour les insectes, les hérissons et les reptiles, et nourriture pour les chenilles de papillons comme le paon du jour ou le vulcain.",
    "m": [
     10,
@@ -268,6 +282,7 @@
     "base"
    ],
    "t": "Offre un point d'eau peu profond",
+   "short": "Un peu d'eau propre pour boire et se baigner.",
    "how": "Une soucoupe ou un bain d'oiseaux de 2 à 5 cm de profondeur, avec une pierre pour se poser, à l'abri des chats. Change l'eau et brosse-le chaque semaine : c'est aussi ce qui empêche les moustiques de s'y installer. Sur un grand terrain, une petite mare naturelle à berges en pente douce, sans poissons, attire libellules, tritons et grenouilles.",
    "m": [
     1,
@@ -292,6 +307,7 @@
    ],
    "once": true,
    "t": "Éteins dehors la nuit",
+   "short": "La nuit noire, c'est la vie des insectes et des chauves-souris.",
    "how": "L'éclairage nocturne désoriente insectes, chauves-souris et oiseaux migrateurs. Éteins les lumières extérieures, ou passe à un détecteur de présence avec une lumière chaude dirigée vers le sol.",
    "m": [
     1,
@@ -315,6 +331,11 @@
    ],
    "once": true,
    "t": "Rends tes baies vitrées visibles",
+   "short": "Les oiseaux ne voient pas le verre : aide-les à l'éviter.",
+   "fun": [
+    "Une silhouette de rapace suffit-elle ?",
+    "Non : les oiseaux ne la prennent pas pour un prédateur. Seuls des motifs serrés sur toute la vitre les arrêtent."
+   ],
    "how": "Les oiseaux ne voient pas le verre. Colle à l'extérieur des motifs serrés (bandes ou points espacés d'une largeur de main au plus) : une silhouette de rapace isolée ne suffit pas.",
    "m": [
     1,
@@ -337,6 +358,7 @@
     "base"
    ],
    "t": "Limite la chasse de ton chat",
+   "short": "Moins de jeunes oiseaux pris quand ils quittent le nid.",
    "how": "De mai à juillet, quand les jeunes oiseaux quittent le nid, garde ton chat à l'intérieur tôt le matin et en soirée. Un collier coloré le rend plus visible. Faire stériliser son chat protège aussi le chat forestier de l'hybridation.",
    "m": [
     5,
@@ -357,6 +379,7 @@
    ],
    "once": true,
    "t": "Agis aussi hors de chez toi, avec accord",
+   "short": "Un nichoir ou une haie ailleurs, toujours avec l'accord du propriétaire.",
    "how": "Un nichoir dans le parc voisin, un abri à hérisson au bord d'un chemin, une haie sur le terrain de ta copropriété : c'est utile, mais demande toujours l'accord du propriétaire ou de la commune avant. Beaucoup acceptent volontiers, surtout si tu proposes de t'en occuper.",
    "m": [
     1,
@@ -380,7 +403,12 @@
     "haie"
    ],
    "t": "Plante des arbustes à baies",
-   "how": "Aubépine, sureau noir, cornouiller sanguin, viornes, églantier, houx, lierre : des baies de l'été à la fin de l'hiver. Choisis des plants d'origine locale (voir les plantes conseillées plus bas).",
+   "short": "Des baies de l'été à la fin de l'hiver.",
+   "fun": [
+    "Quelles baies restent le plus tard ?",
+    "Celles de la viorne obier et de l'églantier tiennent jusqu'en février : un garde-manger pour la fin de l'hiver."
+   ],
+   "how": "Aubépine, sureau noir, cornouiller sanguin, viornes, églantier, houx, lierre : des baies de l'été à la fin de l'hiver. Choisis des plants d'origine locale (voir la tuile « Plantes locales »).",
    "m": [
     11,
     12,
@@ -404,6 +432,7 @@
     "pollin"
    ],
    "t": "Des jardinières utiles",
+   "short": "Des herbes en fleur pour les insectes, et donc pour les oiseaux.",
    "how": "Thym, sauge, lavande, ciboulette en fleur, origan, sédum : du nectar pour les insectes, qui attirent à leur tour mésanges et rougequeues. Ajoute une petite soucoupe d'eau.",
    "m": [
     3,
@@ -423,6 +452,11 @@
     "oiseaux"
    ],
    "t": "Pose des nichoirs",
+   "short": "Un abri pour l'hiver, puis un nid au printemps.",
+   "fun": [
+    "Pourquoi pas de perchoir sous le trou ?",
+    "Il aide surtout les prédateurs à atteindre la nichée. Les mésanges s'en passent très bien."
+   ],
    "how": "Trou de 28 mm pour la mésange bleue, 32 mm pour la charbonnière, 35 mm environ pour le moineau. Pose-les à 2 à 5 m de haut, dès l'automne pour qu'ils servent d'abri en hiver, trou à l'abri des vents dominants et du plein soleil, hors de portée des chats. Pas de perchoir sous le trou, il aide les prédateurs. Bois brut, jamais traité.",
    "m": [
     10,
@@ -453,6 +487,7 @@
     "oiseaux"
    ],
    "t": "Nettoie les nichoirs",
+   "short": "Un nichoir propre pour la prochaine nichée.",
    "how": "Retire le vieux nid et brosse l'intérieur à l'eau bouillante, sans produit. En septembre et octobre, tu risques peu de déranger une chauve-souris, un loir ou un nid de guêpes.",
    "m": [
     9,
@@ -466,6 +501,11 @@
     "oiseaux"
    ],
    "t": "Nourrissage d'hiver, si tu peux être régulier",
+   "short": "Seulement si tu peux être régulier jusqu'à fin mars.",
+   "fun": [
+    "Pourquoi nettoyer la mangeoire chaque semaine ?",
+    "Une mangeoire sale fait passer les maladies d'un oiseau à l'autre."
+   ],
    "how": "De mi-novembre à fin mars, quand le froid s'installe : graines de tournesol, mélanges sans blé, boules de graisse sans filet. Jamais de pain ni de lait. Mangeoire en hauteur, près d'un buisson mais hors de portée des chats, nettoyée chaque semaine pour éviter les maladies.",
    "m": [
     11,
@@ -482,6 +522,7 @@
     "oiseaux"
    ],
    "t": "Arrête le nourrissage",
+   "short": "Au printemps, les oisillons ont besoin d'insectes, pas de graines.",
    "how": "Diminue progressivement fin mars : au printemps, les oisillons ont besoin d'insectes, pas de graines, et les adultes doivent rester sur leur territoire.",
    "m": [
     3,
@@ -496,6 +537,11 @@
     "haie"
    ],
    "t": "Ne taille pas les haies pendant les nids",
+   "short": "Pas de taille pendant les nids, de mi-mars à fin juillet.",
+   "fun": [
+    "Que risque-t-on à tailler au printemps ?",
+    "De détruire un nid. C'est interdit pour les espèces protégées, c'est-à-dire la plupart des oiseaux des jardins."
+   ],
    "how": "Évite de tailler de mi-mars à fin juillet : c'est la période de nidification, et détruire un nid d'espèce protégée est interdit. Taille plutôt en fin d'automne ou en hiver, hors gel, et pas tous les ans partout.",
    "m": [
     3,
@@ -520,6 +566,7 @@
     "moustiques"
    ],
    "t": "Garde des places sous le toit",
+   "short": "Martinets et hirondelles ont besoin de nos toits pour nicher.",
    "how": "Martinets et hirondelles reviennent en avril et mai. Garde les accès sous les tuiles lors des rénovations, pose des nichoirs à martinets sous l'avant-toit ou des nids artificiels d'hirondelles avec une planchette 30 cm sous le nid pour les fientes. La destruction de leurs nids est interdite.",
    "m": [
     1,
@@ -539,6 +586,7 @@
     "pollin"
    ],
    "t": "Des fleurs de février à octobre",
+   "short": "Des fleurs à butiner de la fin de l'hiver à l'automne.",
    "how": "Plante en automne (ou sème au printemps) : les pollinisateurs ont besoin de fleurs toute la saison : saule marsault et noisetier en fin d'hiver, fruitiers et aubépine au printemps, sauge, thym, origan, bourrache, phacélie l'été, lierre en automne, dernière grande source de nectar de l'année.",
    "m": [
     9,
@@ -554,6 +602,7 @@
     "oiseaux"
    ],
    "t": "Sème un coin de prairie fleurie locale",
+   "short": "Un bout de pelouse rendu aux fleurs sauvages.",
    "how": "Sur un sol plutôt pauvre, sème en automne (ou au printemps) un mélange de fleurs sauvages d'origine locale (label Végétal local en France, semences indigènes en Suisse). Fauche une ou deux fois par an, tard, en exportant l'herbe.",
    "m": [
     9,
@@ -583,6 +632,11 @@
     "pollin"
    ],
    "t": "Laisse fleurir quelques légumes",
+   "short": "Des fleurs au potager, et des syrphes contre les pucerons.",
+   "fun": [
+    "Qui sont les syrphes ?",
+    "Des mouches déguisées en guêpes, sans dard. Leurs larves dévorent les pucerons."
+   ],
    "how": "Laisse monter en fleur un peu de radis, roquette, choux, poireaux, persil ou carottes, et sème entre les rangs soucis, bourrache ou phacélie. Les syrphes qui viennent butiner ont des larves grandes mangeuses de pucerons.",
    "m": [
     4,
@@ -604,6 +658,11 @@
     "pollin"
    ],
    "t": "Offre des abris aux abeilles sauvages",
+   "short": "De la terre nue et des tiges creuses pour nicher.",
+   "fun": [
+    "Où nichent la plupart des abeilles sauvages ?",
+    "Dans le sol. Un coin de terre nue au soleil leur sert autant qu'un hôtel à insectes."
+   ],
    "how": "La plupart des abeilles sauvages nichent dans le sol : garde quelques coins de terre nue et ensoleillée. Pour les autres, des fagots de tiges creuses (bambou, sureau, ronce) et des bûches de feuillus percées de trous de 3 à 10 mm, à l'abri de la pluie, face au sud-est. Ces petits abris servent plus qu'un grand hôtel à insectes décoratif.",
    "m": [
     2,
@@ -619,6 +678,7 @@
     "oiseaux"
    ],
    "t": "Ne coupe pas tout à l'automne",
+   "short": "Des tiges sèches pour passer l'hiver, des graines pour les oiseaux.",
    "how": "Laisse les tiges sèches, les graines et quelques feuilles mortes jusqu'au printemps : des insectes y passent l'hiver et les oiseaux y trouvent des graines. Tu couperas en mars.",
    "m": [
     10,
@@ -640,6 +700,11 @@
    ],
    "once": true,
    "t": "Ouvre des passages de 13 cm",
+   "short": "Le hérisson doit pouvoir passer d'un jardin à l'autre.",
+   "fun": [
+    "Pourquoi 13 cm ?",
+    "C'est assez grand pour un hérisson, et trop petit pour la plupart des chiens."
+   ],
    "how": "Un trou de 13 × 13 cm au bas des clôtures et des murets, et propose à tes voisins d'en faire autant : un hérisson parcourt plusieurs centaines de mètres à quelques kilomètres par nuit pour se nourrir.",
    "m": [
     1,
@@ -669,6 +734,7 @@
     "herisson"
    ],
    "t": "Prépare un abri pour l'hiver",
+   "short": "Un coin calme pour hiberner jusqu'en mars.",
    "how": "Un tas de feuilles et de branches dans un coin calme, ou un abri en bois sous une haie. Ensuite, ne le dérange plus de novembre à mars : il hiberne.",
    "m": [
     9,
@@ -690,6 +756,7 @@
    ],
    "once": true,
    "t": "Supprime les pièges",
+   "short": "Bassins, filets et robots-tondeuses sont des pièges pour lui.",
    "how": "Une planche ou une rampe dans les bassins et piscines pour qu'il puisse ressortir, les filets relevés, pas de robot-tondeuse la nuit, et regarde sous les tas de branches avant de les déplacer.",
    "m": [
     1,
@@ -719,6 +786,11 @@
     "herisson"
    ],
    "t": "En été sec, une soucoupe d'eau",
+   "short": "De l'eau au ras du sol, jamais de lait.",
+   "fun": [
+    "Pourquoi jamais de lait ?",
+    "Le hérisson ne le digère pas : il lui donne la diarrhée, ce qui peut le tuer."
+   ],
    "how": "Une soucoupe d'eau au ras du sol. Jamais de lait, qu'il ne digère pas. Un hérisson dehors en plein jour est souvent en difficulté : appelle un centre de soins (onglet Aide).",
    "m": [
     6,
@@ -741,6 +813,7 @@
    ],
    "once": true,
    "t": "Parle-en autour de toi",
+   "short": "Sans jardin, aide ta copropriété ou ta commune à agir.",
    "how": "Le hérisson a besoin de jardins au sol reliés entre eux. Sans jardin, tu peux aider ta copropriété ou ta commune à ouvrir des passages et laisser des coins sauvages.",
    "m": [
     1,
@@ -768,6 +841,11 @@
     "chauves"
    ],
    "t": "Pose un gîte à chauves-souris",
+   "short": "Un abri en bois au soleil pour une colonie.",
+   "fun": [
+    "Combien de temps avant qu'un gîte soit occupé ?",
+    "Parfois plusieurs années : les chauves-souris changent souvent de gîte et prennent leur temps."
+   ],
    "how": "Un gîte plat en bois brut non traité, à 3 m de haut au moins, sur une façade ou un arbre bien ensoleillé, sans obstacle devant l'entrée. Sois patient : une installation peut prendre plusieurs années.",
    "m": [
     2,
@@ -783,6 +861,7 @@
    ],
    "once": true,
    "t": "Laisse un accès aux combles",
+   "short": "Combles et granges sont leurs gîtes préférés.",
    "how": "Une petite ouverture dans un comble, une grange ou un abri de jardin peut accueillir une colonie. Si des chauves-souris sont déjà là, évite les travaux de toiture de mai à août et demande conseil à un réseau chauves-souris (onglet Aide).",
    "m": [
     1,
@@ -810,6 +889,7 @@
     "chauves"
    ],
    "t": "Des fleurs qui attirent les papillons de nuit",
+   "short": "Des fleurs parfumées le soir pour les papillons de nuit.",
    "how": "Chèvrefeuille des bois, silène blanc, saponaire : leurs fleurs parfumées le soir attirent les papillons de nuit que les chauves-souris viendront chasser. Garde le jardin dans le noir.",
    "m": [
     3,
@@ -823,7 +903,8 @@
     "haie"
    ],
    "t": "Prépare ta haie",
-   "how": "Choisis 5 à 8 essences locales, en mélangeant persistants ou marcescents (houx, troène, charme) et arbustes à fleurs et à baies. Vérifie les distances avec la limite (voir Bon voisinage). Les modèles de plantation plus bas donnent les essences, les quantités et l'espacement selon le type de haie.",
+   "short": "Choisis les essences et vérifie les distances avant de planter.",
+   "how": "Choisis 5 à 8 essences locales, en mélangeant persistants ou marcescents (houx, troène, charme) et arbustes à fleurs et à baies. Vérifie les distances avec la limite (voir Bon voisinage). La tuile « Planter » donne les essences, les quantités et l'espacement selon le type de haie.",
    "m": [
     9,
     10
@@ -843,6 +924,7 @@
     "haie"
    ],
    "t": "Plante pendant le repos de la végétation",
+   "short": "De novembre à mars, hors gel, de jeunes plants.",
    "how": "De novembre à mars, hors gel : des jeunes plants de 60 à 90 cm reprennent mieux que de grands sujets. Paille avec des feuilles ou du broyat et arrose la première année en cas de sécheresse.",
    "m": [
     11,
@@ -867,6 +949,7 @@
     "oiseaux"
    ],
    "t": "Remplace peu à peu thuyas et lauriers",
+   "short": "Tronçon par tronçon, une haie variée à la place.",
    "how": "Thuyas et lauriers-cerises nourrissent très peu la faune, et le laurier-cerise est envahissant. En Suisse, sa vente est interdite depuis le 1er septembre 2024, mais les plants déjà en place n'ont pas à être arrachés. Remplace la haie par tronçons, en plantant les essences locales avant d'enlever les anciennes pour garder ton intimité.",
    "m": [
     11,
@@ -893,6 +976,7 @@
     "poules"
    ],
    "t": "Ferme le poulailler chaque soir",
+   "short": "Renard et fouine chassent surtout la nuit.",
    "how": "Renard et fouine chassent surtout la nuit. Une porte automatique qui se ferme au crépuscule évite les oublis. Ramasse aussi les œufs chaque jour.",
    "m": [
     1,
@@ -922,6 +1006,7 @@
    ],
    "once": true,
    "t": "Grillage solide, petites mailles et enterré",
+   "short": "Des mailles fines et un grillage enterré.",
    "how": "Sur le poulailler, des mailles de 13 mm au plus : belette et fouine passent par de petites ouvertures. Autour du parcours, enterre le grillage de 30 à 40 cm ou retourne-le vers l'extérieur au sol, contre le renard qui creuse.",
    "m": [
     1,
@@ -950,6 +1035,7 @@
    ],
    "once": true,
    "t": "Rien à manger dehors la nuit",
+   "short": "Rien qui attire rats, fouines et renards la nuit.",
    "how": "Rentre la nourriture des poules le soir : elle attire rats, fouines et renards.",
    "m": [
     1,
@@ -978,6 +1064,7 @@
    ],
    "once": true,
    "t": "Protéger plutôt que piéger",
+   "short": "Renards et fouines mangent aussi beaucoup de rongeurs.",
    "how": "Renards et fouines mangent aussi beaucoup de rongeurs. Mieux vaut protéger le poulailler : le piégeage et la destruction de ces animaux sont strictement encadrés par la loi.",
    "m": [
     1,
@@ -1005,6 +1092,7 @@
     "moustiques"
    ],
    "t": "Vide les eaux stagnantes chaque semaine",
+   "short": "Plus d'eau stagnante, plus de moustique tigre.",
    "how": "Soucoupes de pots, seaux, jouets, bâches, gouttières bouchées : le moustique tigre pond dans de toutes petites quantités d'eau, et quand il fait chaud une larve devient adulte en une semaine environ. Couvre les récupérateurs d'eau de pluie d'une moustiquaire.",
    "m": [
     4,
@@ -1023,6 +1111,7 @@
     "moustiques"
    ],
    "t": "Laisse travailler les prédateurs",
+   "short": "Libellules, tritons et chauves-souris mangent des moustiques.",
    "how": "Une mare équilibrée, avec des plantes et sans poissons rouges, accueille libellules, tritons et autres insectes d'eau qui mangent les larves. Hirondelles, martinets et chauves-souris chassent aussi des moustiques, sans les faire disparaître à eux seuls.",
    "m": [
     3,
@@ -1038,6 +1127,11 @@
    ],
    "once": true,
    "t": "Oublie les insecticides et les pièges lumineux",
+   "short": "Les pièges tuent surtout des insectes utiles.",
+   "fun": [
+    "Pourquoi un ventilateur ?",
+    "Les moustiques volent mal dans le vent : un simple ventilateur sur la terrasse les tient à distance."
+   ],
    "how": "Les pièges électriques tuent surtout des papillons de nuit et d'autres insectes utiles. Contre les piqûres : moustiquaires, vêtements longs le soir et un ventilateur sur la terrasse, car les moustiques volent mal dans le vent.",
    "m": [
     1,
@@ -1060,6 +1154,7 @@
     "oiseaux"
    ],
    "t": "Compte les oiseaux de ton jardin (janvier)",
+   "short": "Une heure d'observation, utile à la science.",
    "how": "Le dernier week-end de janvier, observe ton jardin pendant une heure, note le plus grand nombre d'oiseaux de chaque espèce vus en même temps, puis saisis tes données sur le site de l'Observatoire des oiseaux des jardins.",
    "m": [
     1
@@ -1078,6 +1173,7 @@
     "oiseaux"
    ],
    "t": "Compte les oiseaux de ton jardin (mai)",
+   "short": "Une heure d'observation, utile à la science.",
    "how": "Le dernier week-end de mai, même principe qu'en janvier : une heure d'observation, puis la saisie sur le site de l'Observatoire des oiseaux des jardins.",
    "m": [
     5
@@ -1505,6 +1601,11 @@
   {
    "id": "haie-champetre",
    "t": "Haie champêtre à trois étages",
+   "sh": "Le modèle le plus riche",
+   "fun": [
+    "Pourquoi couper les arbustes juste après les avoir plantés ?",
+    "Coupés près du sol, ils repartent en touffe : la haie devient dense dès le bas et fait un bien meilleur abri."
+   ],
    "for": [
     "haie",
     "oiseaux",
@@ -1735,6 +1836,11 @@
   {
    "id": "haie-arbustive",
    "t": "Haie libre d'arbustes",
+   "sh": "Reste à hauteur d'homme",
+   "fun": [
+    "Pourquoi tant d'épineux ?",
+    "Prunellier, aubépine et églantier protègent les nids : les prédateurs ont du mal à s'y glisser."
+   ],
    "for": [
     "haie",
     "oiseaux",
@@ -1890,6 +1996,7 @@
   {
    "id": "bosquet",
    "t": "Bosquet ou verger sauvage",
+   "sh": "Quelques arbres groupés",
    "for": [
     "oiseaux",
     "chauves",
@@ -1961,6 +2068,11 @@
   {
    "id": "prairie",
    "t": "Prairie fleurie",
+   "sh": "Un bout de pelouse rendu aux fleurs",
+   "fun": [
+    "Pourquoi faucher si tard ?",
+    "Pour laisser les fleurs monter en graines et les insectes finir leur cycle avant la coupe."
+   ],
    "for": [
     "pollin",
     "oiseaux",
@@ -2069,6 +2181,11 @@
   {
    "id": "grimpantes",
    "t": "Plantes grimpantes",
+   "sh": "Pour un grillage, une pergola, un mur",
+   "fun": [
+    "Pourquoi le lierre est-il si précieux ?",
+    "Il fleurit à l'automne, quand presque plus rien ne fleurit, et ses baies mûrissent à la fin de l'hiver."
+   ],
    "for": [
     "oiseaux",
     "pollin",
