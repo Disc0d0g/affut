@@ -1,5 +1,5 @@
 {
- "_info": "Module « Mon jardin » d'Affût : objectifs, questions sur le terrain, actions par saison, plantes locales, modèles de plantation (fiches de chantier de Bastien Zanette, Savoie 2020), budget, carnet du jardin, parcours Refuge LPO. Mise à jour du 02/12/2026.",
+ "_info": "Module « Mon jardin » d'Affût : objectifs, questions sur le terrain, actions par saison, plantes locales, modèles de plantation (fiches de chantier de l'auteur, Savoie 2020), budget, carnet du jardin, parcours Refuge LPO. Mise à jour du 02/12/2026.",
  "goals": [
   {
    "id": "oiseaux",
@@ -2081,7 +2081,7 @@
    "def": 3,
    "max": 200,
    "why": "Pour habiller un grillage, une pergola ou un mur sans prendre de place : nids, baies en hiver, fleurs du soir pour les papillons de nuit.",
-   "layout": "Un pied tous les 1 à 2 m le long du support. Le lierre s'accroche seul ; le chèvrefeuille, le houblon et la clématite ont besoin d'un grillage ou de câbles.",
+   "layout": "Un pied tous les 1 à 2 m le long du support. Le lierre s'accroche seul ; les autres ont besoin d'un grillage ou de câbles. La clématite et le houblon poussent très vite : réserve-les aux grands supports. Les espèces sont classées de la plus utile à la faune à la plus spécialisée : avec peu de pieds, l'appli prend le haut de la liste. Les baies du lierre et de la morelle sont toxiques : évite-les là où jouent de jeunes enfants.",
    "ex": "Sur la fiche de chantier, une structure métallique à végétaliser : essences à choisir selon l'exposition.",
    "strata": [
     {
@@ -2090,7 +2090,7 @@
      "r": 1,
      "sp": [
       [
-       "Lierre",
+       "Lierre grimpant",
        "Hedera helix",
        2
       ],
@@ -2100,13 +2100,28 @@
        2
       ],
       [
+       "Rosier des champs",
+       "Rosa arvensis",
+       2
+      ],
+      [
+       "Clématite des haies",
+       "Clematis vitalba",
+       1
+      ],
+      [
        "Houblon",
        "Humulus lupulus",
        1
       ],
       [
-       "Clématite des haies",
-       "Clematis vitalba",
+       "Morelle douce-amère",
+       "Solanum dulcamara",
+       1
+      ],
+      [
+       "Gesse des bois",
+       "Lathyrus sylvestris",
        1
       ]
      ],
@@ -2177,7 +2192,7 @@
   ]
  },
  "careNote": "Toujours sur des plants vigoureux : sinon, reporte l'opération à l'année suivante ou remplace le plant.",
- "modelsSrc": "Modèles conçus par Bastien Zanette, écologue, à partir de ses fiches de chantier en Savoie (2020) : ils valent pour les Alpes du Nord et une bonne partie de l'Auvergne-Rhône-Alpes.",
+ "modelsSrc": "Modèles conçus par un écologue de terrain, à partir de ses fiches de chantier en Savoie (2020) : ils valent pour les Alpes du Nord et une bonne partie de l'Auvergne-Rhône-Alpes.",
  "elsewhere": {
   "t": "Ailleurs en France et en Suisse",
   "p": "Les essences changent avec le climat et le sol. Pour adapter ces modèles à ta région :",
@@ -2256,7 +2271,7 @@
  ],
  "author": {
   "t": "À propos de l'auteur",
-  "p": "Bastien est écologue, spécialiste des oiseaux et des mammifères : suivis naturalistes en France et à l'étranger, animation nature, conseil."
+  "p": "Bastien Zanette est écologue, spécialiste des oiseaux et des mammifères : suivis naturalistes en France et à l'étranger, animation nature, conseil."
  },
  "log": {
   "t": "Carnet de mon jardin",

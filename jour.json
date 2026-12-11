@@ -1,5 +1,5 @@
 {
- "_info": "Espèce du jour : le calendrier de Bastien. Une entrée s'affiche du jour d1 au jour d2 (compris) à la place du choix automatique, si l'espèce a été signalée près du lieu choisi ce mois-ci. sci : nom scientifique exact, comme dans GBIF (par exemple Mergus merganser). t : ton texte (anecdote, conseil d'observation), sur une seule ligne. by : signature, facultative. Recopie le modèle de _exemple dans la liste items, entre les crochets, en séparant les entrées par une virgule.",
- "_exemple": {"d1": "2026-12-14", "d2": "2026-12-20", "sci": "Mergus merganser", "t": "Ton texte ici.", "by": "Bastien Zanette, écologue"},
+ "_info": "Espèce du jour : le calendrier de l'auteur. Une entrée s'affiche du jour d1 au jour d2 (compris) à la place du choix automatique, si l'espèce a été signalée près du lieu choisi ce mois-ci. sci : nom scientifique exact, comme dans GBIF (par exemple Mergus merganser). t : ton texte (anecdote, conseil d'observation), sur une seule ligne. by : signature, facultative (sans signature, l'appli affiche « Le mot de l'écologue »). Recopie le modèle de _exemple dans la liste items, entre les crochets, en séparant les entrées par une virgule.",
+ "_exemple": {"d1": "2026-12-14", "d2": "2026-12-20", "sci": "Mergus merganser", "t": "Ton texte ici.", "by": "l'écologue"},
  "items": []
 }

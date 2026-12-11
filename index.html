@@ -1657,7 +1657,7 @@ function gPlan(){
   ${plants.length?`<h3>Plantes conseillées <small>${plants.length} essences locales</small></h3><p class="hint">${esc(JD.buy||'')}</p><ul class="gpl">${plants.map(p=>`<li><b>${esc(p.fr)}</b> <i>${esc(p.sci)}</i><small>${esc([p.type,p.leaf,p.h].filter(Boolean).join(' · '))}</small><small>${p.fl?'Fleurs '+esc(monthsTxtF(p.fl)):''}${p.fruit?(p.fl?' · ':'')+'Fruits '+esc(monthsTxtF(p.fruit)):''}</small><span>${esc(p.note)}</span>${p.tox?`<em>${esc(p.tox)}</em>`:''}</li>`).join('')}</ul>`:''}
   ${gModels(g)}${gElsewhere()}${gLpo(g)}${gLog(g)}
   <h3>${esc((JD.neighbours||{}).t||'Bon voisinage')}</h3><ul class="steps">${((JD.neighbours||{}).p||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
-  ${gAuthor()}${gEtude()}
+  ${gEtude()}
   <p class="hint">Contenu relu et enrichi au fil des versions. <a href="https://www.lpo.fr/gestes-refuges" target="_blank" rel="noopener">Les gestes des Refuges LPO</a></p>`;
 }
 /* Avis des testeurs : formulaire Google « Affût · Mon jardin : ton avis de testeur » (créé le 09/12/2026 avec affut-formulaire.gs).
@@ -1668,7 +1668,7 @@ const AVIS_E={a:'entry.1581363403',p:'entry.380756303'};
 const AVIS_A={oui:'Oui, sûrement',peut:'Peut-être',non:'Non, pas pour moi'};
 const AVIS_P={'2':'2 €','5':'5 €','10':'10 €',plus:'Plus, si c’est très complet'};
 function avisUrl(){const g=B.gpoll||{},q=new URLSearchParams({usp:'pp_url'});if(AVIS_A[g.a])q.set(AVIS_E.a,AVIS_A[g.a]);if(AVIS_P[g.p])q.set(AVIS_E.p,AVIS_P[g.p]);return AVIS_URL+'?'+q.toString()}
-function avisHTML(){const done=!!(B.gpoll&&B.gpoll.avis);return `<div class="avis"><b>${done?'Merci pour ton avis !':'Tu testes Mon jardin ?'}</b><p>${done?'Tu peux le compléter ou le redonner quand tu veux.':'Donne ton avis en 4 minutes : ce qui t’a servi, ce qui t’a bloqué, ce qui manque. Tes réponses partent dans le formulaire Google de Bastien, ta réponse sur l’option payante est déjà cochée.'}</p><a class="btn${done?'':' pri'}" href="${esc(avisUrl())}" target="_blank" rel="noopener" data-avis="1">${done?'Redonner mon avis':'Donner mon avis'}</a></div>`}
+function avisHTML(){const done=!!(B.gpoll&&B.gpoll.avis);return `<div class="avis"><b>${done?'Merci pour ton avis !':'Tu testes Mon jardin ?'}</b><p>${done?'Tu peux le compléter ou le redonner quand tu veux.':'Donne ton avis en 4 minutes : ce qui t’a servi, ce qui t’a bloqué, ce qui manque. Tes réponses partent dans un formulaire Google, ta réponse sur l’option payante est déjà cochée.'}</p><a class="btn${done?'':' pri'}" href="${esc(avisUrl())}" target="_blank" rel="noopener" data-avis="1">${done?'Redonner mon avis':'Donner mon avis'}</a></div>`}
 /* Ancien envoi direct, non utilisé : les réponses passent par le formulaire ci-dessus. */
 const POLL_URL='';
 function sendPoll(){if(!POLL_URL||!B.gpoll)return;try{fetch(POLL_URL,{method:'POST',mode:'no-cors',body:new URLSearchParams({a:B.gpoll.a||'',p:B.gpoll.p||'',etude:B.gpoll.etude?'1':'',d:B.gpoll.d||''})}).catch(()=>{})}catch(e){}}
@@ -1709,7 +1709,8 @@ function gListTxt(m,n){
 function gQty(m,n){
   if(m.mix)return gBudget(m,n);
   return (m.strata||[]).map(st=>{const c=m.unit==='m'?Math.max(1,Math.round(n*st.r)):Math.round(n*st.r);const al=gAlloc(st.sp,c);
-    return `<div><b>${esc(st.t)}</b> · ${c} plant${c>1?'s':''}${st.f?` <small>(force ${esc(st.f)})</small>`:''}<ul>${al.map(([x,k])=>`<li>${esc(x[0])} <i>${esc(x[1])}</i> : ${k}</li>`).join('')}</ul></div>`}).join('')+gBudget(m,n);
+    const more=st.sp.filter(x=>!al.some(([y])=>y===x));
+    return `<div><b>${esc(st.t)}</b> · ${c} plant${c>1?'s':''}${st.f?` <small>(force ${esc(st.f)})</small>`:''}<ul>${al.map(([x,k])=>`<li>${esc(x[0])} <i>${esc(x[1])}</i> : ${k}</li>`).join('')}</ul>${more.length?`<p class="small mut">Aussi possibles, à mettre à la place : ${more.map(x=>esc(x[0])).join(', ')}.</p>`:''}</div>`}).join('')+gBudget(m,n);
 }
 const autYear=()=>{const d=new Date();return d.getMonth()>=8?d.getFullYear():d.getFullYear()-1};
 function gCare(m,pl){
@@ -1764,7 +1765,7 @@ function gAuthor(){const A=JD.author;return A?`<div class="rules"><b>${esc(A.t)}
 function gElsewhere(){const E=JD.elsewhere;if(!E)return '';
   return `<h3>${esc(E.t)}</h3><p class="small">${esc(E.p)}</p><ul class="law">${E.l.map(([t,d,u])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a> : ${esc(d)}</li>`).join('')}</ul><p class="small">${esc(E.cbn||'')}</p>`}
 function gEtude(){const E=JD.etude;if(!E)return '';const on=B.gpoll&&B.gpoll.etude;
-  return `<div class="etude"><b>${esc(E.t)}</b><p>${esc(E.p)}</p>${on?`<p class="small">✓ ${esc(E.ok)}</p>`:`<button class="btn" data-a="etude">${esc(E.b)}</button>`}</div>`}
+  return `<div class="etude"><b>${esc(E.t)}</b><p>${esc(E.p)}</p>${on?`<p class="small">✓ ${esc(E.ok)}</p>${gAuthor()}`:`<button class="btn" data-a="etude">${esc(E.b)}</button>`}</div>`}
 function gClick(t){
   if(t.dataset.ggoal){const on=t.getAttribute('aria-pressed')!=='true';t.setAttribute('aria-pressed',on);const sv=$('#drawer [data-a=gsave]');if(sv)sv.setAttribute('aria-disabled',!document.querySelector('#drawer [data-ggoal][aria-pressed=true]'));return true}
   if(t.dataset.gq){document.querySelectorAll(`#drawer [data-gq="${t.dataset.gq}"]`).forEach(x=>x.setAttribute('aria-pressed',x===t));
@@ -1965,7 +1966,7 @@ const defiOn=()=>{if(B.defi&&B.defi.until<today()){B.defi=null;saveB()}return B.
 function hEspHTML(c,w,geo,ref){
   const nm=c.nm,ed=c.ed,txt=ed?ed.t:(w&&w.ex?w.ex.split(/(?<=\.)\s+/).slice(0,2).join(' '):''),df=defiOn();
   return `${w&&w.img?`<img src="${esc(w.img)}" alt="${esc(nmTxt(nm))}" loading="lazy">`:''}<div class="hb"><span class="hk">Espèce du jour</span><h3>${esc(nmTxt(nm))}</h3>${sciLine(nm)}
-  ${txt?`<p>${esc(cut(txt,320))}</p>`:''}${ed?`<p class="small mut">Le mot de ${esc(ed.by||'Bastien Zanette, écologue')}</p>`:''}
+  ${txt?`<p>${esc(cut(txt,320))}</p>`:''}${ed?`<p class="small mut">Le mot de ${esc(ed.by||'l’écologue')}</p>`:''}
   ${w&&w.img&&w.by?`<p class="hcred">Photo : ${esc(w.by)}${w.lic?', '+esc(w.lic):''}, via Wikipédia</p>`:''}
   <ul class="sp hone" data-geo="${esc(geo)}" data-ref="${esc(ref)}"><li><button data-sp="${esc(c.key)}" aria-expanded="false"><span class="nm"><b>Voir sa fiche</b></span></button><div class="ses" hidden></div></li></ul>
   ${df?'':`<div class="row"><button class="btn pri" data-a="hdefi" data-k="${esc(c.key)}">Défi : la trouver d’ici dimanche</button></div>`}</div>`;
