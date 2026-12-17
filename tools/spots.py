@@ -7,6 +7,19 @@ et spots/index.json (date du relevé et nombre de spots par carreau, y compris l
 Données © les contributeurs d'OpenStreetMap, licence ODbL.
 """
 import datetime, json, os, re, sys, time, urllib.error, urllib.parse, urllib.request
+import socket
+
+# Certains passages GitHub n'ont pas de réseau IPv6 (« Network is unreachable ») : on garde l'IPv4 quand il existe.
+_gai = socket.getaddrinfo
+
+
+def _gai4(host, *a, **k):
+    r = _gai(host, *a, **k)
+    v4 = [x for x in r if x[0] == socket.AF_INET]
+    return v4 or r
+
+
+socket.getaddrinfo = _gai4
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'spots')
