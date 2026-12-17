@@ -1,0 +1,36 @@
+# Affût : index des espèces de France et de Suisse (oiseaux, mammifères, poissons) pour la recherche de l'appli.
+# Refait le 1er de chaque mois, ou à la main (onglet Actions, « Run workflow »).
+name: Index des espèces
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '41 4 1 * *'
+  push:
+    branches: [gh-pages]
+    paths: ['tools/especes.py', '.github/workflows/especes.yml']
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: especes
+  cancel-in-progress: ${{ github.event_name == 'push' }}
+jobs:
+  especes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Construire l'index
+        run: python3 tools/especes.py
+      - name: Enregistrer dans le dépôt
+        run: |
+          git config user.name "affut-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index-especes.json
+          if git diff --cached --quiet; then echo "Rien de nouveau"; exit 0; fi
+          git commit -m "Index des espèces : relevé du $(date +%d/%m/%Y)"
+          for i in 1 2 3; do git pull --rebase origin gh-pages && git push origin HEAD:gh-pages && break; sleep 10; done
+      - name: Republier le site
+        run: |
+          curl -s -X POST -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" -H "Accept: application/vnd.github+json" \
+            https://api.github.com/repos/${{ github.repository }}/pages/builds || true

@@ -582,6 +582,12 @@ body.pg #legend{display:none}
 #spot details.spopen{border:0;padding:0;margin:0}
 @media (prefers-color-scheme:dark){.spinf.q{background:#3a2a12}.spinf.q .ic{color:#f0b45a}.spinf.w{background:#13324a}.spinf.w .ic{color:#8cc8f2}
 .spact button[data-v=todo][aria-pressed=true]{background:#13324a;color:#8cc8f2}.spact button[data-v=fav][aria-pressed=true]{background:#3a2a12;color:#f0b45a}.spact button[data-v=vu][aria-pressed=true]{background:#173a2b;color:#8fd3ad}#spot .scd small.inv{color:#f29b8f}.sph.b{background:#13324a;color:#8cc8f2}.sph.v{background:#33244a;color:#cdb2ea}}
+
+/* recherche d'espèces (17/12/2026) */
+.qres .qload{margin:0;padding:9px 12px;color:var(--mut);font-size:14px}
+.spxw{margin-top:6px}
+.spxl{margin-top:8px}
+.spx>li>.ses{margin-top:14px}
 </style>
 </head>
 <body>
@@ -590,7 +596,7 @@ body.pg #legend{display:none}
   <button id="qopen" class="qbtn" aria-label="Rechercher un spot ou un lieu"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.2-4.2"/></svg></button>
   <button id="aideTop" class="qbtn" aria-label="Aide et contacts"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.8"/><path d="M5.6 5.6l3.7 3.7M14.7 14.7l3.7 3.7M18.4 5.6l-3.7 3.7M9.3 14.7l-3.7 3.7"/></svg></button>
   <div class="search">
-    <input id="q" type="search" placeholder="Rechercher un spot ou un lieu" autocomplete="off" aria-label="Rechercher un spot ou un lieu">
+    <input id="q" type="search" placeholder="Rechercher un spot, un lieu ou une espèce" autocomplete="off" aria-label="Rechercher un spot, un lieu ou une espèce">
     <button id="qclose" class="qbtn" aria-label="Fermer la recherche"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <div id="qres" class="qres" hidden></div>
   </div>
@@ -1537,7 +1543,7 @@ let spLast='';
 function openSpot(id){
   const s=byId.get(id);if(!s)return;
   if(innerWidth<=720)closeDrawer();
-  zoneView=null;spV=null;spFocus=null;const prev=selId;selId=id;editing=null;
+  zoneView=null;spxView=null;spV=null;spFocus=null;const prev=selId;selId=id;editing=null;
   if(prev&&prev!==id)updMarker(byId.get(prev));updMarker(s);
   pushSheet();try{history.replaceState(history.state,'','#s='+encodeURIComponent(id))}catch(e){}
   $('#spot').hidden=false;renderSpot(s);focusOn([s.lat,s.lng],14);
@@ -1545,7 +1551,7 @@ function openSpot(id){
 }
 function refreshSpot(id){const s=byId.get(id);if(!s)return;updMarker(s);if(selId===id&&!zoneView){renderSpot(s);loadSpecies(s);loadZones(s);loadQuiet(s);loadWx(s)}renderMarkers();if(tab==='book')renderDrawer()}
 function closeSpot(){
-  zoneView=null;
+  zoneView=null;if(spxView){closeSpx();return}
   if(!selId&&!editing){$('#spot').hidden=true;return}
   const id=selId;selId=null;editing=null;nearLayer.clearLayers();pickLayer.clearLayers();
   $('#spot').hidden=true;$('#spot').classList.remove('full');$('#spot').innerHTML='';
@@ -2642,38 +2648,102 @@ function importBook(file){
 }
 
 /* ---------- recherche ---------- */
-let qT,geoSeq=0;
+/* Espèces : index-especes.json (robot GitHub, oiseaux, mammifères et poissons de France et de Suisse, classés par nombre d'observations) ;
+   en secours, recherche GBIF par nom vernaculaire ou scientifique, gardée si l'espèce est signalée en France métropolitaine ou en Suisse. */
+let qT,geoSeq=0,ESPX=null,espxP=null;
+const SPG={o:'Oiseau',m:'Mammifère',p:'Poisson'},GCLS={Aves:'o',Mammalia:'m',Actinopterygii:'p'};
+function espIndex(){if(!espxP)espxP=getJSON('index-especes.json',{},15000).then(j=>{ESPX=(j&&j.s||[]).map(r=>({key:String(r[0]),fr:r[1],sci:r[2],en:r[3],g:r[4],n:r[5],k:nrm([r[1],r[2],r[3]].join(' '))}));return ESPX}).catch(()=>{ESPX=[];return ESPX});return espxP}
+function espLocal(k){
+  const words=k.split(' ').filter(Boolean),hit=x=>words.every(w=>x.k.includes(w));
+  const src=ESPX&&ESPX.length?ESPX:Object.entries(NAMES).filter(([,v])=>v&&v.sci&&/\s/.test(v.sci)&&(!v.cls||GCLS[v.cls])).map(([key,v])=>({key,fr:v.fr,sci:v.sci,en:v.en,g:GCLS[v.cls]||'',n:0,k:nrm([v.fr,v.sci,v.en].join(' '))}));
+  const st=x=>{const f=nrm(x.fr||''),c=nrm(x.sci||''),e=nrm(x.en||'');return f.startsWith(k)||c.startsWith(k)||e.startsWith(k)?0:(' '+f).includes(' '+words[0])||(' '+e).includes(' '+words[0])?1:2};
+  return src.filter(hit).sort((a,b)=>st(a)-st(b)||b.n-a.n).slice(0,6);
+}
+const espFind=new Map();
+function espRemote(v){
+  const k=nrm(v);if(espFind.has(k))return espFind.get(k);
+  const base=`species/search?q=${encodeURIComponent(v)}&rank=SPECIES&status=ACCEPTED&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&highertaxonKey=212&highertaxonKey=359&highertaxonKey=204`;
+  const p=Promise.all([getJSON(GBIF+base+'&limit=100&qField=VERNACULAR',{},15000).catch(()=>({results:[]})),getJSON(GBIF+base+'&limit=20&qField=SCIENTIFIC',{},15000).catch(()=>({results:[]}))]).then(async([a,b])=>{
+    const all=[...(b.results||[]),...(a.results||[])],keys=[...new Set(all.map(x=>x.key))].slice(0,110);if(!keys.length)return[];
+    const c=await getJSON(GBIF+'occurrence/search?country=FR&country=CH&decimalLatitude=41,51.5&decimalLongitude=-5.5,10.6&limit=0&facet=speciesKey&facetLimit=6&'+keys.map(x=>'taxonKey='+x).join('&'),{},15000);
+    const top=((c.facets&&c.facets[0]&&c.facets[0].counts)||[]).filter(x=>keys.includes(+x.name));
+    const nms=await pool(top.map(x=>x.name),6,nameOf);
+    return top.map((x,i)=>{const nm=nms[i]||{},r=all.find(y=>String(y.key)===x.name)||{};return{key:x.name,fr:nm.fr,sci:nm.sci||r.canonicalName,en:nm.en,g:GCLS[nm.cls||r.class]||'',n:x.count}}).filter(x=>x.sci);
+  }).catch(()=>{espFind.delete(k);return[]});
+  espFind.set(k,p);return p;
+}
+const espBtn=x=>`<button data-spx="${esc(x.key)}">${esc(x.fr||x.sci)}<small>${esc([x.fr?x.sci:'',SPG[x.g]||''].filter(Boolean).join(' · '))}</small></button>`;
 function runSearch(){
   const v=$('#q').value.trim(),box=$('#qres'),k=nrm(v);
   if(k.length<2){box.hidden=true;box.innerHTML='';return}
-  const hits=ALL.filter(s=>s.key.includes(k)).sort((a,b)=>(a.cat==='b')-(b.cat==='b')||(nrm(title(a)).startsWith(k)?0:1)-(nrm(title(b)).startsWith(k)?0:1)).slice(0,8);
+  const hits=ALL.filter(s=>s.key.includes(k)).sort((a,b)=>(a.cat==='b')-(b.cat==='b')||(nrm(title(a)).startsWith(k)?0:1)-(nrm(title(b)).startsWith(k)?0:1)).slice(0,6);
   const spotsH=hits.length?'<h6>Spots</h6>'+hits.map(s=>`<button data-open="${esc(s.id)}">${esc(title(s))}<small>${esc(TYPES[s.cat][0])}</small></button>`).join(''):'';
-  box.innerHTML=spotsH+'<div id="geoRes"></div>';box.hidden=false;
-  if(k.length>=3){const seq=++geoSeq;clearTimeout(qT);qT=setTimeout(async()=>{try{const j=await getJSON('https://geocoding-api.open-meteo.com/v1/search?count=5&language=fr&name='+encodeURIComponent(v));if(seq!==geoSeq)return;const g=$('#geoRes');if(g&&j.results&&j.results.length)g.innerHTML='<h6>Lieux</h6>'+j.results.map(p=>`<button data-go="${+p.latitude},${+p.longitude}">${esc(p.name)}<small>${esc([p.admin2||p.admin1,p.country].filter(Boolean).join(', '))}</small></button>`).join('');else if(g&&!spotsH)g.innerHTML='<h6>Aucun résultat</h6>'}catch(e){}},300)}
+  const loc=espLocal(k);
+  box.innerHTML=spotsH+`<div id="espRes">${loc.length?'<h6>Espèces</h6>'+loc.map(espBtn).join(''):''}</div><div id="geoRes"></div>`;box.hidden=false;
+  const seq=++geoSeq;
+  if(!ESPX)espIndex().then(()=>{if(seq===geoSeq&&$('#q').value.trim()===v){const l=espLocal(k),e=$('#espRes');if(e&&l.length)e.innerHTML='<h6>Espèces</h6>'+l.map(espBtn).join('')}});
+  if(k.length>=3){clearTimeout(qT);qT=setTimeout(async()=>{
+    const geo=getJSON('https://geocoding-api.open-meteo.com/v1/search?count=5&language=fr&name='+encodeURIComponent(v)).catch(()=>null);
+    let sp=espLocal(k);if(sp.length<3){const e=$('#espRes');if(e&&!sp.length)e.innerHTML='<h6>Espèces</h6><p class="qload">Recherche des espèces…</p>';const r=await espRemote(v);if(seq!==geoSeq)return;const seen=new Set(sp.map(x=>x.key));sp=sp.concat(r.filter(x=>!seen.has(x.key))).slice(0,6);const e2=$('#espRes');if(e2)e2.innerHTML=sp.length?'<h6>Espèces</h6>'+sp.map(espBtn).join(''):''}
+    const j=await geo;if(seq!==geoSeq)return;const g=$('#geoRes');
+    if(g&&j&&j.results&&j.results.length)g.innerHTML='<h6>Lieux</h6>'+j.results.map(p=>`<button data-go="${+p.latitude},${+p.longitude}">${esc(p.name)}<small>${esc([p.admin2||p.admin1,p.country].filter(Boolean).join(', '))}</small></button>`).join('');
+    else if(g&&!spotsH&&!sp.length)g.innerHTML='<h6>Aucun résultat</h6>'},300)}
 }
+
+/* ---------- vue d'une espèce : où la voir près de toi, meilleurs mois, fiche ---------- */
+let spxView=null;
+async function openSpx(key){
+  pushSheet();if(innerWidth<=720)closeDrawer();
+  if(selId){const id=selId;selId=null;updMarker(byId.get(id))}zoneView=null;spV=null;editing=null;nearLayer.clearLayers();
+  const P=placeCur(),v=spxView={key,P};
+  const el=$('#spot');el.hidden=false;el.classList.remove('full');
+  el.innerHTML=`<div class="sh" data-a="sheet"><div class="st"><h2>Espèce</h2></div><button class="x" data-a="spxclose" aria-label="Fermer">×</button></div><div class="sb"><p class="load">Chargement de l’espèce…</p></div>`;
+  let nm=null;try{nm=await nameOf(key)}catch(e){}
+  if(spxView!==v)return;
+  if(!nm){el.querySelector('.sb').innerHTML='<p class="hint">GBIF ne répond pas pour le moment. Réessaie plus tard.</p>';return}
+  const g=GCLS[nm.cls]||'',sens=isSens(nm),geo=`geoDistance=${P.lat.toFixed(4)},${P.lng.toFixed(4)},25km`;
+  el.innerHTML=`<div class="sh" data-a="sheet"><div class="st"><h2>${esc(nmTxt(nm))}</h2><p><i>${esc(nm.sci)}</i>${S.en&&nm.en?' · '+esc(nm.en):''}${g?' · '+SPG[g]:''}</p></div><button class="x" data-a="spxclose" aria-label="Fermer">×</button></div>
+  <div class="sb">
+    <section class="spsec spxw"><h3>Où la voir près de toi</h3><p class="small">${esc(P.title)}${P.sub&&P.k!=='map'?' · '+esc(P.sub):''}</p><div id="spxW">${sens?'<p class="hint">Espèce sensible : pour ne pas guider vers ses nids, tanières ou gîtes, l’appli ne montre pas où la voir. Sa fiche dit comment te comporter si tu la croises.</p>':'<p class="load">Recherche des spots où elle est signalée…</p>'}</div></section>
+    <ul class="sp spx" data-geo="${esc(geo)}" data-ref="${P.lat.toFixed(4)},${P.lng.toFixed(4)}"${sens?' data-sens="1"':''}><li><button data-sp="${esc(key)}" aria-expanded="false" hidden>${esc(nmTxt(nm))}</button><div class="ses" hidden></div></li></ul>
+  </div>`;
+  const b=el.querySelector('.spx [data-sp]');if(b)toggleSpecies(b);
+  if(!sens)spxWhere(v,key);
+}
+async function spxWhere(v,key){
+  const P=v.P,near=ALL.filter(s=>s.cat!=='b'&&s.cat!=='p').map(s=>({s,d:hav([P.lat,P.lng],[s.lat,s.lng])})).filter(x=>x.d<40000).sort((a,b)=>a.d-b.d).slice(0,20);
+  const box=()=>spxView===v?$('#spxW'):null;
+  if(!near.length){const b=box();if(b)b.innerHTML='<p class="hint">Aucun observatoire, tour ou sentier recensé à moins de 40 km. Déplace la carte ou choisis un lieu dans l’accueil.</p>';return}
+  let cnt;try{cnt=await pool(near,6,x=>getJSON(gbifQ(geoSpot(x.s,2),key,null),{},20000).then(j=>j.count||0))}catch(e){cnt=[]}
+  const b=box();if(!b)return;
+  const l=near.map((x,i)=>({...x,n:cnt[i]||0})).filter(x=>x.n>0).sort((a,b)=>b.n-a.n).slice(0,5);
+  b.innerHTML=l.length?`<ul class="list spxl">${l.map(x=>`<li><button data-open="${esc(x.s.id)}">${esc(title(x.s))}<small>${esc(TYPES[x.s.cat][0])} · ${kmTxt(x.d)} · ${fmt(x.n)} obs. à moins de 2 km</small></button></li>`).join('')}</ul><p class="hint">Observations des 10 dernières années partagées sur GBIF autour des ${near.length} spots les plus proches. Le nombre dépend aussi du passage des observateurs.</p>`
+    :`<p class="hint">Pas d’observation partagée autour des ${near.length} spots les plus proches ces 10 dernières années. Les meilleurs mois ci-dessous portent sur 25 km autour.</p>`;
+}
+function closeSpx(){spxView=null;$('#spot').hidden=true;$('#spot').classList.remove('full');$('#spot').innerHTML=''}
 
 /* ---------- événements ---------- */
 const TOP=$('#top');
-function fitPlaceholder(){const w=$('#q').offsetWidth;$('#q').placeholder=w&&w<290?'Rechercher':'Rechercher un spot ou un lieu'}
+function fitPlaceholder(){const w=$('#q').offsetWidth;$('#q').placeholder=w&&w<240?'Rechercher':w<330?'Spot, lieu ou espèce':'Rechercher un spot, un lieu ou une espèce'}
 addEventListener('resize',fitPlaceholder);
 function closeSearch(){$('#q').value='';runSearch();TOP.classList.remove('srch')}
 $('#qopen').addEventListener('click',()=>{TOP.classList.add('srch');fitPlaceholder();$('#q').focus()});
 $('#qclose').addEventListener('click',closeSearch);
 $('#q').addEventListener('input',runSearch);
 $('#q').addEventListener('keydown',e=>{if(e.key==='Enter'){const f=$('#qres button');if(f)f.click()}if(e.key==='Escape')closeSearch()});
-$('#q').addEventListener('focus',runSearch);
+$('#q').addEventListener('focus',()=>{espIndex();runSearch()});
 document.addEventListener('click',e=>{if(e.target.closest('.search,#qopen'))return;$('#qres').hidden=true;if(!$('#q').value)TOP.classList.remove('srch')});
 $('#qres').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('#qres').hidden=true;$('#q').blur();TOP.classList.remove('srch');
-  if(b.dataset.open)openSpot(b.dataset.open);else if(b.dataset.go){const[a,c]=b.dataset.go.split(',').map(Number);map.setView([a,c],13)}});
+  if(b.dataset.spx)openSpx(b.dataset.spx);else if(b.dataset.open)openSpot(b.dataset.open);else if(b.dataset.go){const[a,c]=b.dataset.go.split(',').map(Number);map.setView([a,c],13)}});
 let sheetPushed=false,ignorePop=false;
 function pushSheet(){if(innerWidth<=720&&!sheetPushed){try{history.pushState({sheet:1},'',location.href);sheetPushed=true}catch(e){}}}
-function syncBack(){if(sheetPushed&&!tab&&!selId&&!editing&&!picking&&!zoneView){sheetPushed=false;ignorePop=true;history.back()}}
+function syncBack(){if(sheetPushed&&!tab&&!selId&&!editing&&!picking&&!zoneView&&!spxView){sheetPushed=false;ignorePop=true;history.back()}}
 addEventListener('popstate',()=>{
   if(ignorePop){ignorePop=false;return}
   if(/^#s=/.test(location.hash)){openFromHash();return}
   if(!sheetPushed)return;sheetPushed=false;
-  if(picking)cancelPick();else if(tab)closeDrawer();else if(editing){editing=null;pickLayer.clearLayers();$('#spot').hidden=true;$('#spot').innerHTML=''}else if(zoneView)closeZone(true);else if(selId)closeSpot();
-  if(tab||selId||editing||zoneView)pushSheet();
+  if(picking)cancelPick();else if(tab)closeDrawer();else if(editing){editing=null;pickLayer.clearLayers();$('#spot').hidden=true;$('#spot').innerHTML=''}else if(zoneView)closeZone(true);else if(spxView)closeSpx();else if(selId)closeSpot();
+  if(tab||selId||editing||zoneView||spxView)pushSheet();
 });
 document.querySelectorAll('.tool').forEach(b=>b.addEventListener('click',()=>{if(tab===b.dataset.tab){closeDrawer();syncBack()}else openDrawer(b.dataset.tab)}));
 function setMonth(i){const now=new Date().getMonth();S.month=i===now?null:i;saveS();zoneRes=null;if(tab)renderDrawer();if(selId){const s=byId.get(selId);renderSpot(s);loadSpecies(s);loadZones(s);loadQuiet(s);loadWx(s)}}
@@ -2726,6 +2796,7 @@ $('#spot').addEventListener('click',e=>{
   const a=t.dataset.a,s=byId.get(selId);
   if(a==='sheet'){if(innerWidth<=720&&(e.target===t||e.target.closest('.st'))&&!e.target.closest('button'))$('#spot').classList.toggle('full');return}
   if(a==='zclose'){closeZone(false);syncBack();return}
+  if(a==='spxclose'){closeSpx();syncBack();return}
   if(a==='zback'){closeZone(true);return}
   if(a==='friv'){fishRiver(t.dataset.c);return}
   if(a==='zcls'){S.cls=t.dataset.v;saveS();document.querySelectorAll('#spot [data-a=zcls]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===S.cls));loadZoneSp();return}
@@ -2780,7 +2851,7 @@ $('#quiz').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(
   else if(a==='next'&&QZ){if(QZ.i+1<GD.quiz.q.length){QZ.i++;renderQ()}else endQuiz()}});
 let vT,zT;map.on('moveend',()=>{clearTimeout(vT);vT=setTimeout(()=>{const c=map.getCenter();store.set(K.view,{c:[+c.lat.toFixed(5),+c.lng.toFixed(5)],z:map.getZoom()})},400);updHere();clearTimeout(bioT);bioT=setTimeout(()=>{loadBio();loadFish();if(map.getZoom()>=9)loadTiles(map.getBounds().pad(.15))},350);if(tab==='season'||tab==='aide'||tab==='filt'){clearTimeout(zT);zT=setTimeout(()=>renderDrawer(),700)}});
 map.on('zoomend',()=>{$('#map').classList.toggle('lbl',map.getZoom()>=13);for(const s of ALL)if(s.cat==='b')updMarker(s)});
-document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('#quiz').hidden){S.qskip=1;saveS();closeQuiz();return}if(e.target.matches('input,textarea,select'))return;setTimeout(syncBack,0);if(picking)cancelPick();else if(tab)closeDrawer();else if(editing){editing=null;pickLayer.clearLayers();$('#spot').hidden=true}else if(zoneView)closeZone(true);else if(selId)closeSpot()});
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('#quiz').hidden){S.qskip=1;saveS();closeQuiz();return}if(e.target.matches('input,textarea,select'))return;setTimeout(syncBack,0);if(picking)cancelPick();else if(tab)closeDrawer();else if(editing){editing=null;pickLayer.clearLayers();$('#spot').hidden=true}else if(zoneView)closeZone(true);else if(spxView)closeSpx();else if(selId)closeSpot()});
 addEventListener('hashchange',()=>{if(ignorePop)return;const m=location.hash.match(/^#s=(.+)$/);if(m&&decodeURIComponent(m[1])!==selId)openFromHash()});
 
 /* ---------- démarrage ---------- */
