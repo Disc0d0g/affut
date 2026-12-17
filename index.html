@@ -2048,9 +2048,9 @@ function gLog(g){const P=JD.log;if(!P)return '';const L=(g.log||[]).slice().sort
 function gElsewhere(){const E=JD.elsewhere;if(!E)return '';
   return `<h3>${esc(E.t)}</h3><p class="small">${esc(E.p)}</p><ul class="law">${E.l.map(([t,d,u])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a> : ${esc(d)}</li>`).join('')}</ul><p class="small">${esc(E.cbn||'')}</p>`}
 /* Demande d'étude sur place : formulaire Google (anonyme pour l'auteur), réponses de Mon jardin préremplies.
-   ETUDE_URL et ETUDE_E se remplissent quand le formulaire existe ; d'ici là, le bouton note seulement l'intérêt sur l'appareil. */
-const ETUDE_URL='';
-const ETUDE_E={goals:'',espace:'',commune:''};
+   Formulaire « Affût · Demande d'étude sur place » créé le 17/12/2026 avec le script affut-demande-etude.gs. Sans ETUDE_URL, le bouton note seulement l'intérêt sur l'appareil. */
+const ETUDE_URL='https://docs.google.com/forms/d/e/1FAIpQLSdn9stl6zB3IikwmVGcf0WY6b0koJ4oVuRIPLPJ8vJAiJdc_A/viewform';
+const ETUDE_E={goals:'entry.1397887635',espace:'entry.723485547',commune:'entry.452460774'};
 function etudeUrl(){if(!ETUDE_URL)return '';const g=gp()||{},q=new URLSearchParams({usp:'pp_url'});
   if(ETUDE_E.goals)(g.goals||[]).forEach(id=>{const o=(JD.goals||[]).find(x=>x.id===id);if(o)q.append(ETUDE_E.goals,o.t)});
   if(ETUDE_E.espace&&g.ans){const o=((JD.q||[]).find(x=>x.id==='espace')||{o:[]}).o.find(([v])=>v===g.ans.espace);if(o)q.set(ETUDE_E.espace,o[1])}
