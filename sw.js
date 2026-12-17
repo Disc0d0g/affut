@@ -1,5 +1,5 @@
 /* Affût : cache de l'appli, des spots de la zone test et des fonds de carte déjà vus */
-const APP = 'affut-app-v23';
+const APP = 'affut-app-v24';
 const TILES = 'affut-tiles-v1';
 const MAX_TILES = 3000;
 const SHELL = ['./', './index.html', './manifest.webmanifest', './spots-leman.json', './especes.json', './agenda.json', './guide.json', './jardin.json', './jour.json', './icon-192.png', './icon-512.png',
@@ -41,6 +41,17 @@ self.addEventListener('fetch', e => {
   if (['./spots-leman.json', './especes.json', './agenda.json', './guide.json', './jardin.json'].some(f => u.href === new URL(f, self.location).href)) {
     e.respondWith(fetch(req.url, { cache: 'no-cache' }).then(r => { if (r.ok) { const cp = r.clone(); caches.open(APP).then(c => c.put(req, cp)); } return r; })
       .catch(() => caches.match(req)));
+    return;
+  }
+
+  // Spots préparés par carreaux (dossier spots/) : cache d'abord, mise à jour en arrière-plan
+  if (u.href.startsWith(SCOPE + 'spots/') && u.pathname.endsWith('.json')) {
+    e.respondWith(caches.open(APP).then(async c => {
+      const key = u.origin + u.pathname, hit = await c.match(key);
+      const net = fetch(u.pathname.endsWith('/index.json') ? req.url : key, { cache: 'no-cache' }).then(r => { if (r.ok) c.put(key, r.clone()); return r; }).catch(() => hit || new Response('[]', { status: 504 }));
+      if (u.pathname.endsWith('/index.json')) return net.then(r => r.ok ? r : (hit || r)).catch(() => hit);
+      return hit || net;
+    }));
     return;
   }
 

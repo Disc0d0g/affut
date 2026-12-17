@@ -546,6 +546,7 @@ body.pg #legend{display:none}
 .ssh{margin-top:6px}
 .ev li.hl{box-shadow:inset 4px 0 0 var(--hot)}
 .drawer:not(.page) .grs{margin-left:-16px;margin-right:-16px}
+.etude a.btn{text-decoration:none;margin-top:4px}.etude a.btn.pri{color:#fff}
 </style>
 </head>
 <body>
@@ -604,7 +605,7 @@ const MO=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','o
 const MOL=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
 const MOI='JFMAMJJASOND'.split('');
 const ZONE=L.latLngBounds([45.65,5.75],[46.55,7.10]);
-const OVERPASS=['https://overpass-api.de/api/interpreter','https://maps.mail.ru/osm/tools/overpass/api/interpreter','https://overpass.kumi.systems/api/interpreter'];
+const OVERPASS=['https://overpass-api.de/api/interpreter','https://overpass.private.coffee/api/interpreter','https://overpass.kumi.systems/api/interpreter'];
 const GBIF='https://api.gbif.org/v1/';
 const CLS={bird:[212,'Oiseaux',30],mam:[359,'Mammifères',15]};
 const BIO='https://biodiv-sports.fr/api/v2/sensitivearea/?format=geojson&practices=1&language=fr&period=ignore&limit=500';
@@ -625,11 +626,15 @@ const S=Object.assign({},DEF,store.get(K.set,{}));S.month=null;if(!S.v2){if(!S.t
 const HASH0=location.hash;
 const saveS=()=>store.set(K.set,S);
 const B=store.get(K.book,{});B.spots=B.spots||{};B.mine=B.mine||[];B.life=B.life||{};
-const saveB=()=>{LIFESCI=null;if(!store.set(K.book,B))toast('Carnet non enregistré : le stockage du navigateur est plein ou désactivé')};
+const saveB=()=>{LIFESCI=null;if(typeof tKeep==='function')try{tKeep()}catch(e){}if(!store.set(K.book,B))toast('Carnet non enregistré : le stockage du navigateur est plein ou désactivé')};
 const bkr=id=>B.spots[id]||{};
 const bk=id=>B.spots[id]||(B.spots[id]={});
 const NAMES=store.get(K.names,{});let namesDirty=0;
 const LIVE=store.get(K.live,{rows:[],areas:[]});
+/* Carreaux de spots préparés à l'avance (spots/<lat>_<lon>.json, index dans spots/index.json) */
+const TL={idx:null,rows:new Map(),load:new Map(),err:new Set(),ready:null,keep:store.get('affut.tkeep.v1',{})};
+/* Les spots du carnet venus des carreaux restent connus même quand leur carreau n'est plus chargé */
+function tKeep(){let ch=false;for(const rs of TL.rows.values())for(const r of rs)if(B.spots[r[0]]&&JSON.stringify(TL.keep[r[0]])!==JSON.stringify(r)){TL.keep[r[0]]=r;ch=true}if(ch)store.set('affut.tkeep.v1',TL.keep)}
 let INFO={groups:{},species:{},sensitive:{}},AG={events:[],stations:[],network:[]},GD={quiz:null,trails:[],contacts:[],tools:{},invasive:{},help:{}};
 let BUNDLE=[],ALL=[],byId=new Map(),selId=null,tab=null,picking=false,editing=null,dataReady=false;
 const spCache=new Map(),zoneCache=new Map(),quietCache=new Map(),wxCache=new Map(),seasonCache=new Map();
@@ -643,7 +648,7 @@ function fromRow([id,cat,lat,lng,t]){t=t||{};const name=t.name||t['board:title']
 function title(s){return s.name||TYPES[s.cat][0]}
 function buildAll(){
   const seen=new Set(),out=[];
-  for(const r of BUNDLE.concat(LIVE.rows)){if(seen.has(r[0]))continue;seen.add(r[0]);out.push(fromRow(r))}
+  for(const r of BUNDLE.concat(LIVE.rows,...TL.rows.values(),Object.values(TL.keep))){if(seen.has(r[0]))continue;seen.add(r[0]);out.push(fromRow(r))}
   (GD.trails||[]).forEach(tr=>out.push({id:tr.id,cat:'f',lat:tr.lat,lng:tr.lng,t:{},name:tr.t,src:'trail',tr}));
   (AG.stations||[]).forEach(st=>out.push({id:st.id,cat:'s',lat:st.lat,lng:st.lng,t:{},name:st.t,src:'station',st}));
   B.mine.forEach(m=>out.push({id:m.id,cat:'p',lat:m.lat,lng:m.lng,t:{description:m.desc||'',kind:m.kind||''},name:m.name||'Mon spot',src:'perso'}));
@@ -667,12 +672,27 @@ function rowFromEl(e){
   if(lat==null)return null;if(cat==='b'&&!t.name&&!t.description&&!t['board:title'])return null;
   return[e.type[0]+e.id,cat,+lat.toFixed(5),+lng.toFixed(5),t];
 }
-const covered=b=>ZONE.contains(b)||LIVE.areas.some(a=>L.latLngBounds(a).contains(b));
+const tKey=(la,lo)=>la+'_'+lo;
+function tilesIn(b){const o=[];for(let la=Math.floor(b.getSouth());la<=Math.floor(b.getNorth());la++)for(let lo=Math.floor(b.getWest());lo<=Math.floor(b.getEast());lo++)o.push(tKey(la,lo));return o}
+const tileKnown=k=>!!(TL.idx&&TL.idx.t&&Object.prototype.hasOwnProperty.call(TL.idx.t,k));
+const tilesCover=b=>!!TL.idx&&tilesIn(b).every(tileKnown);
+const tilesNeed=b=>!!TL.idx&&tilesIn(b).some(k=>tileKnown(k)&&TL.idx.t[k]>0&&!TL.rows.has(k)&&!TL.err.has(k));
+async function loadTileIdx(){try{const j=await getJSON('spots/index.json',{},12000);if(j&&j.t)TL.idx=j}catch(e){}updHere();if(TL.idx&&map.getZoom()>=9)loadTiles(map.getBounds().pad(.15))}
+async function loadTiles(b){
+  if(!TL.idx||tilesIn(b).length>12)return false;
+  const ks=tilesIn(b).filter(k=>tileKnown(k)&&TL.idx.t[k]>0),ps=[];
+  ks.forEach(k=>{if(TL.rows.has(k)){const r=TL.rows.get(k);TL.rows.delete(k);TL.rows.set(k,r)}});
+  for(const k of ks){if(TL.rows.has(k))continue;
+    if(!TL.load.has(k))TL.load.set(k,getJSON('spots/'+k+'.json?v='+encodeURIComponent(TL.idx.d||''),{},20000).then(r=>{if(!Array.isArray(r))throw new Error('format');TL.rows.set(k,r);TL.err.delete(k);tKeep();while(TL.rows.size>16)TL.rows.delete(TL.rows.keys().next().value)}).catch(()=>{TL.err.add(k)}).finally(()=>{TL.load.delete(k);buildAll();renderMarkers();updHere()}));
+    ps.push(TL.load.get(k))}
+  if(!ps.length)return false;await Promise.all(ps);return true;
+}
+const covered=b=>ZONE.contains(b)||LIVE.areas.some(a=>L.latLngBounds(a).contains(b))||(tilesCover(b)&&!tilesIn(b).some(k=>TL.err.has(k)));
 async function liveFetch(b){
   const bb=[b.getSouth(),b.getWest(),b.getNorth(),b.getEast()].map(x=>x.toFixed(4)).join(',');
-  const q=`[out:json][timeout:25];(nwr["leisure"="bird_hide"](${bb});nwr["man_made"="tower"]["tower:type"="observation"](${bb});nwr["tourism"="information"]["board_type"~"nature|wildlife"](${bb}););out center tags;`;
-  let j=null;
-  for(const u of OVERPASS){try{j=await getJSON(u,{method:'POST',body:'data='+encodeURIComponent(q),headers:{'Content-Type':'application/x-www-form-urlencoded'}},28000);if(j&&j.elements)break}catch(e){j=null}}
+  const q=`[out:json][timeout:15];(nwr["leisure"="bird_hide"](${bb});nwr["man_made"="tower"]["tower:type"="observation"](${bb});nwr["tourism"="information"]["board_type"~"nature|wildlife"](${bb}););out center tags;`;
+  const post=(u,ms)=>getJSON(u,{method:'POST',body:'data='+encodeURIComponent(q),headers:{'Content-Type':'application/x-www-form-urlencoded'}},ms).then(j=>{if(!j||!j.elements)throw new Error('vide');return j});
+  let j=null;try{j=await post(OVERPASS[0],12000)}catch(e){try{j=await Promise.any(OVERPASS.slice(1).map(u=>post(u,16000)))}catch(e2){j=null}}
   if(!j)return null;
   const rows=j.elements.map(rowFromEl).filter(Boolean),have=new Set(LIVE.rows.map(r=>r[0]));let n=0;
   rows.forEach(r=>{if(!have.has(r[0])){LIVE.rows.push(r);n++}});
@@ -1962,7 +1982,7 @@ function pollHTML(){
   if(!g)return `<div class="gpoll"><b>Une question avant d’entrer</b><p>${esc(P.q||'')}</p><div class="seg">${(P.o||[]).map(([v,t])=>`<button data-gpoll="${v}">${esc(t)}</button>`).join('')}</div><p class="hint">Ta réponse reste sur cet appareil et nous aide à décider de la suite.</p></div>`;
   return `<div class="gpoll"><b>Merci !</b><p>${esc(P.pq||'')}</p><div class="seg">${(P.po||[]).map(([v,t])=>`<button data-gprix="${v}">${esc(t)}</button>`).join('')}</div><p><button class="lnk" data-gprix="">Passer</button></p></div>`;
 }
-$('#drawer').addEventListener('click',e=>{const a=e.target.closest('a[data-avis]');if(!a)return;B.gpoll=B.gpoll||{a:'',d:today()};B.gpoll.avis=today();saveB();setTimeout(()=>{if(tab==='jardin')renderDrawer()},600)});
+$('#drawer').addEventListener('click',e=>{const a=e.target.closest('a[data-avis],a[data-etude]');if(!a)return;B.gpoll=B.gpoll||{a:'',d:today()};if(a.dataset.etude)B.gpoll.etude=today();else B.gpoll.avis=today();saveB();setTimeout(()=>{if(tab==='jardin')renderDrawer()},600)});
 /* modèles de plantation : fiches de chantier, quantités selon la taille */
 function gAlloc(sp,c){
   if(c<=0)return [];const tot=sp.reduce((a,x)=>a+(x[2]||1),0);
@@ -2025,11 +2045,19 @@ function gLog(g){const P=JD.log;if(!P)return '';const L=(g.log||[]).slice().sort
   <form id="glogF" class="f gcalc"><input id="glogD" type="date" value="${today()}" aria-label="Date"><input id="glogS" placeholder="Espèce vue, par exemple Rouge-gorge" aria-label="Espèce vue" style="flex:1;min-width:160px;width:auto"><button class="btn sm">Ajouter</button></form>
   ${cmp}${L.length?`<ul class="sorties">${L.slice(0,40).map(x=>`<li><span><b>${esc(dateFR(x.d))}</b> ${esc(x.sp)}</span><button data-glogdel="${esc(x.id)}" aria-label="Supprimer">×</button></li>`).join('')}</ul>`:''}
   ${P.odj?`<p class="small">${esc(P.odj[0])} <a href="${esc(P.odj[1])}" target="_blank" rel="noopener">oiseauxdesjardins.fr</a></p>`:''}`}
-function gAuthor(){const A=JD.author;return A?`<div class="rules"><b>${esc(A.t)}</b><p>${esc(A.p)}</p></div>`:''}
 function gElsewhere(){const E=JD.elsewhere;if(!E)return '';
   return `<h3>${esc(E.t)}</h3><p class="small">${esc(E.p)}</p><ul class="law">${E.l.map(([t,d,u])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a> : ${esc(d)}</li>`).join('')}</ul><p class="small">${esc(E.cbn||'')}</p>`}
-function gEtude(){const E=JD.etude;if(!E)return '';const on=B.gpoll&&B.gpoll.etude;
-  return `<div class="etude"><b>${esc(E.t)}</b><p>${esc(E.p)}</p>${on?`<p class="small">✓ ${esc(E.ok)}</p>${gAuthor()}`:`<button class="btn" data-a="etude">${esc(E.b)}</button>`}</div>`}
+/* Demande d'étude sur place : formulaire Google (anonyme pour l'auteur), réponses de Mon jardin préremplies.
+   ETUDE_URL et ETUDE_E se remplissent quand le formulaire existe ; d'ici là, le bouton note seulement l'intérêt sur l'appareil. */
+const ETUDE_URL='';
+const ETUDE_E={goals:'',espace:'',commune:''};
+function etudeUrl(){if(!ETUDE_URL)return '';const g=gp()||{},q=new URLSearchParams({usp:'pp_url'});
+  if(ETUDE_E.goals)(g.goals||[]).forEach(id=>{const o=(JD.goals||[]).find(x=>x.id===id);if(o)q.append(ETUDE_E.goals,o.t)});
+  if(ETUDE_E.espace&&g.ans){const o=((JD.q||[]).find(x=>x.id==='espace')||{o:[]}).o.find(([v])=>v===g.ans.espace);if(o)q.set(ETUDE_E.espace,o[1])}
+  if(ETUDE_E.commune&&B.home&&B.home.name)q.set(ETUDE_E.commune,B.home.name);
+  return ETUDE_URL+'?'+q.toString()}
+function gEtude(){const E=JD.etude;if(!E)return '';const on=B.gpoll&&B.gpoll.etude,u=etudeUrl();
+  return `<div class="etude"><b>${esc(E.t)}</b><p>${esc(E.p)}</p>${u?`<p class="small">${esc(E.how||'')}</p>${on?`<p class="small">✓ ${esc(E.sent||'')}</p>`:''}<a class="btn${on?'':' pri'}" href="${esc(u)}" target="_blank" rel="noopener" data-etude="1">${esc(on?(E.again||E.b):E.b)}</a>`:on?`<p class="small">✓ ${esc(E.ok)}</p>`:`<button class="btn" data-a="etude">${esc(E.b0||E.b)}</button>`}</div>`}
 function gClick(t){
   if(gClick2(t))return true;
   if(t.dataset.ggoal){const on=t.getAttribute('aria-pressed')!=='true';t.setAttribute('aria-pressed',on);const sv=$('#drawer [data-a=gsave]');if(sv)sv.setAttribute('aria-disabled',!document.querySelector('#drawer [data-ggoal][aria-pressed=true]'));return true}
@@ -2050,7 +2078,7 @@ function gClick(t){
   if(a==='gedit'){gEdit=true;gW=null;gSheet=null;gView=null;renderDrawer();const db=$('#drawer .db');if(db)db.scrollTop=0;return true}
   if(a==='gcancel'){gEdit=false;renderDrawer();return true}
   if(a==='gicsall'){download('affut-rappels-jardin.ics',icsFor(gActions(gp())),'text/calendar');return true}
-  if(a==='etude'){B.gpoll=B.gpoll||{a:'',p:'',d:today()};B.gpoll.etude=1;saveB();sendPoll();const db=$('#drawer .db'),top=db?db.scrollTop:0;renderDrawer();const n=$('#drawer .db');if(n)n.scrollTop=top;toast((JD.etude||{}).ok||'C’est noté');return true}
+  if(a==='etude'){B.gpoll=B.gpoll||{a:'',p:'',d:today()};B.gpoll.etude=1;saveB();const db=$('#drawer .db'),top=db?db.scrollTop:0;renderDrawer();const n=$('#drawer .db');if(n)n.scrollTop=top;toast((JD.etude||{}).ok||'C’est noté');return true}
   return false;
 }
 function gToggleDone(id,on){const g=gp();if(!g)return;g.done=g.done||{};const a=JD.actions.find(x=>x.id===id);if(!a)return;if(on)g.done[id]=a.once?1:yr();else delete g.done[id];saveB();
@@ -2319,8 +2347,10 @@ function hSpotsHTML(l,pending){
 }
 async function hEnsureSpots(P){
   const b=L.latLngBounds([P.lat-.12,P.lng-.17],[P.lat+.12,P.lng+.17]),k=P.lat.toFixed(2)+','+P.lng.toFixed(2);
+  await TL.ready;
+  if(tilesCover(b)){await loadTiles(b);return true}
   if(covered(b)||hLive.has(k))return false;hLive.add(k);
-  return !!(await liveFetch(b));
+  return !!(await liveFetch(b));
 }
 function hEvents(P){
   let ev=eventsNear(P.lat,P.lng,false).filter(e=>evStatus(e)!=='past');
@@ -2399,7 +2429,7 @@ async function loadHome(){
   const P=placeCur();if(!inCover(P.lat,P.lng)||!ok())return;
   if((S.hs||'a')==='b'&&hFlyK!==P.k+P.lat){hFlyK=P.k+P.lat;if(map.getCenter().distanceTo([P.lat,P.lng])>2500)map.setView([P.lat,P.lng],Math.max(map.getZoom(),11))}
   const fillSpots=pending=>{const l=hSpotsNear(P,3),el=$('#hSpots');if(el)el.innerHTML=hSpotsHTML(l,pending);const t=$('#hTspots');if(t)t.textContent=l.length?`${l.length} spot${l.length>1?'s':''} à moins de ${kmTxt(l[l.length-1].d)}`:'Voir la carte'};
-  const b=L.latLngBounds([P.lat-.12,P.lng-.17],[P.lat+.12,P.lng+.17]),need=!covered(b)&&!hLive.has(P.lat.toFixed(2)+','+P.lng.toFixed(2));
+  const b=L.latLngBounds([P.lat-.12,P.lng-.17],[P.lat+.12,P.lng+.17]),need=!TL.idx||tilesNeed(b)||(!covered(b)&&!hLive.has(P.lat.toFixed(2)+','+P.lng.toFixed(2)));
   fillSpots(need);
   if(need)hEnsureSpots(P).then(()=>{if(ok())fillSpots(false)}).catch(()=>{if(ok())fillSpots(false)});
   hWx(P).then(d=>{if(!ok())return;const el=$('#hWx');if(el)el.innerHTML=d?hWxHTML(d):'<p class="hint">Les prévisions s’afficheront deux jours avant ton arrivée.</p>'}).catch(()=>{const el=$('#hWx');if(el&&ok())el.innerHTML='<p class="hint">Prévisions indisponibles pour le moment.</p>'});
@@ -2638,7 +2668,7 @@ $('#quiz').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(
   else if(a==='later'||a==='close'){S.qskip=1;saveS();closeQuiz()}
   else if(a==='a'&&QZ&&!QZ.ans[QZ.i]){const j=+b.dataset.j,o=QZ.order[QZ.i][j];QZ.ans[QZ.i]={j,ok:o.ok};if(o.ok)QZ.score++;renderQ()}
   else if(a==='next'&&QZ){if(QZ.i+1<GD.quiz.q.length){QZ.i++;renderQ()}else endQuiz()}});
-let vT,zT;map.on('moveend',()=>{clearTimeout(vT);vT=setTimeout(()=>{const c=map.getCenter();store.set(K.view,{c:[+c.lat.toFixed(5),+c.lng.toFixed(5)],z:map.getZoom()})},400);updHere();clearTimeout(bioT);bioT=setTimeout(()=>{loadBio();loadFish()},350);if(tab==='season'||tab==='aide'||tab==='filt'){clearTimeout(zT);zT=setTimeout(()=>renderDrawer(),700)}});
+let vT,zT;map.on('moveend',()=>{clearTimeout(vT);vT=setTimeout(()=>{const c=map.getCenter();store.set(K.view,{c:[+c.lat.toFixed(5),+c.lng.toFixed(5)],z:map.getZoom()})},400);updHere();clearTimeout(bioT);bioT=setTimeout(()=>{loadBio();loadFish();if(map.getZoom()>=9)loadTiles(map.getBounds().pad(.15))},350);if(tab==='season'||tab==='aide'||tab==='filt'){clearTimeout(zT);zT=setTimeout(()=>renderDrawer(),700)}});
 map.on('zoomend',()=>{$('#map').classList.toggle('lbl',map.getZoom()>=13);for(const s of ALL)if(s.cat==='b')updMarker(s)});
 document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('#quiz').hidden){S.qskip=1;saveS();closeQuiz();return}if(e.target.matches('input,textarea,select'))return;setTimeout(syncBack,0);if(picking)cancelPick();else if(tab)closeDrawer();else if(editing){editing=null;pickLayer.clearLayers();$('#spot').hidden=true}else if(zoneView)closeZone(true);else if(selId)closeSpot()});
 addEventListener('hashchange',()=>{if(ignorePop)return;const m=location.hash.match(/^#s=(.+)$/);if(m&&decodeURIComponent(m[1])!==selId)openFromHash()});
@@ -2652,7 +2682,7 @@ function lgSync(){const d=$('#drawer'),sp=$('#spot'),dOn=!d.hidden,pg=dOn&&d.cla
   document.body.classList.toggle('drw',dOn&&!pg);document.body.classList.toggle('pg',pg);document.body.classList.toggle('sht',!sp.hidden)}
 {const mo=new MutationObserver(lgSync);['#drawer','#spot'].forEach(q=>mo.observe($(q),{attributes:true,attributeFilter:['hidden','class']}));lgSync()}
 let installEvt=null;
-legend();buildAll();renderMarkers();loadExtras();loadBundle();fitPlaceholder();
+legend();buildAll();renderMarkers();TL.ready=loadTileIdx();loadExtras();loadBundle();fitPlaceholder();
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e;if(tab==='book')renderDrawer()});
 addEventListener('offline',()=>toast('Hors ligne : spots, carnet et fonds de carte déjà vus restent disponibles. Les espèces et la météo reviendront avec le réseau.',5000));
 if('serviceWorker'in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});

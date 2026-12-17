@@ -2376,9 +2376,13 @@
  },
  "etude": {
   "t": "Étude personnalisée sur place",
-  "p": "Un expert vient chez toi, en Auvergne-Rhône-Alpes : diagnostic du terrain et de la faune présente, plan détaillé (haies, prairie, mare, abris, nichoirs), liste de courses chiffrée, compte rendu écrit et suivi. Tarif sur devis. Service en préparation.",
-  "b": "Ça m'intéresse",
-  "ok": "C'est noté ! Ton intérêt est enregistré sur cet appareil."
+  "p": "Un écologue, professionnel spécialisé en étude de la faune, viendra chez toi, en Auvergne-Rhône-Alpes : diagnostic du terrain et de la faune présente, plan détaillé (haies, prairie, mare, abris, nichoirs), liste de courses chiffrée, compte rendu écrit et suivi. Tarif sur devis. Service en préparation.",
+  "how": "Ta demande lui est transmise : il te recontacte pour se présenter et te proposer un rendez-vous. Tes réponses de Mon jardin sont déjà cochées dans le formulaire.",
+  "b": "Faire une demande",
+  "b0": "Ça m'intéresse",
+  "ok": "C'est noté sur cet appareil. Le formulaire de demande arrive bientôt.",
+  "sent": "Ta demande est partie ? L'écologue te recontactera pour se présenter.",
+  "again": "Refaire une demande"
  },
  "buyNote": "Budget indicatif des plants jeunes en racines nues, d'après des catalogues de pépinières et de programmes de plantation 2025-2026 : hors livraison, tuteurs, protections et paillage. En conteneur, compte souvent trois à quatre fois plus.",
  "seedNote": "Semis à 3 à 5 g/m² à l'automne. En petits sachets du commerce, compte environ 2,30 €/m² (exemple relevé : 6,99 € pour 3 m²). Pour une grande surface, achète en boîte ou auprès d'un producteur de semences locales : le prix au m² baisse nettement.",
@@ -2386,10 +2390,6 @@
   "Producteurs Végétal local",
   "https://www.vegetal-local.fr/"
  ],
- "author": {
-  "t": "À propos de l'auteur",
-  "p": "Bastien Zanette est écologue, spécialiste des oiseaux et des mammifères : suivis naturalistes en France et à l'étranger, animation nature, conseil."
- },
  "log": {
   "t": "Carnet de mon jardin",
   "p": "Note les espèces que tu vois chez toi : année après année, tu verras l'effet de tes aménagements.",
