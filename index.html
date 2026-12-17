@@ -607,6 +607,33 @@ button.lex:hover,button.lex:focus{color:var(--acc)}
 .gtile.glex{flex-direction:row;align-items:center;gap:12px;width:100%;min-height:72px;margin:14px 0}
 .gtile.glex>span:last-child{display:flex;flex-direction:column;gap:2px}
 @media (prefers-color-scheme:dark){.tg.bv{background:#173a2b;color:#8fd3ad}}
+
+/* quiz par groupes et mini-jeu (17/12/2026) */
+.qlv{list-style:none;margin:10px 0 4px;padding:0;display:grid;gap:6px}
+.qlv li{display:flex;align-items:baseline;gap:8px;padding:8px 10px;border-radius:10px;background:var(--bg2)}
+.qlv span{flex:1;color:var(--mut)}
+.qlv small{color:var(--mut)}
+.qpick{border:0;margin:12px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.qpick legend{font:700 17px 'Archivo Narrow',sans-serif;margin-bottom:6px;padding:0}
+.qpick button{min-height:46px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:6px 8px;font:600 15px 'Source Sans 3',sans-serif}
+.qpick button[aria-pressed=true]{background:var(--pine);border-color:var(--pine);color:#fff}
+.qzc.game{touch-action:pan-y}
+.gcard{position:relative;border-radius:14px;border:2px solid var(--line);background:var(--bg);overflow:hidden;transition:transform .2s,border-color .2s;user-select:none;-webkit-user-select:none;touch-action:pan-y;cursor:grab}
+.gcard figure{margin:0}
+.gcard img{display:block;width:100%;height:min(46vh,340px);object-fit:cover;background:var(--bg2);pointer-events:none}
+.gcard figcaption{padding:4px 10px;color:var(--mut);font-size:12px}
+.gcard.to-yes{border-color:var(--pine)}.gcard.to-no{border-color:#a3261b}
+.gcard.good{border-color:var(--pine)}.gcard.bad{border-color:#a3261b}
+.gname{margin:6px 12px 0;font:700 26px/1.15 'Archivo Narrow',sans-serif;text-align:center}
+.gcard>p.small{text-align:center;margin:4px 12px 12px}
+.gres{padding:8px 12px 12px}
+.gres i{display:block;color:var(--mut)}
+.gres p{margin:6px 0 0;font-size:15px;line-height:1.4}
+.gcard.good .gres>b{color:var(--pine)}.gcard.bad .gres>b{color:#a3261b}
+.gbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.gbtns button{min-height:58px;border-radius:14px;border:0;font:700 26px/1 'Source Sans 3',sans-serif;color:#fff;display:flex;align-items:center;justify-content:center;gap:8px}
+.gbtns button span{font-size:17px}
+.gbtns .gno{background:#a3261b}.gbtns .gyes{background:var(--pine)}
 </style>
 </head>
 <body>
@@ -982,7 +1009,7 @@ function ficheHTML(key,nm,inf,w,evs,ref){
   ${inf.a?`<div class="blk"><b>L’accueillir chez toi</b>${esc(inf.a)}${inf.ag?gen:''}<i> Ailleurs que chez toi, demande toujours l’accord du propriétaire ou de la commune avant d’installer un abri ou un nichoir.</i></div>`:''}
   ${inf.x?`<div class="blk"><b>Signaler une observation</b>${esc(inf.x)}</div>`:''}
   ${evs.length?`<div class="blk"><b>Agir pour elle</b><ul class="ev">${evs.map(e=>evItem(e,ref[0],ref[1])).join('')}</ul></div>`:''}
-  ${inf.w?'':idHelp()}
+  ${inf.w?'':idHelp(grpOf(nm))}
   ${moreHTML(nm.sci,key)}
   ${key&&!inf.noLife?obsLinks(nm,key):''}<div class="row">${key&&/^\d+$/.test(key)&&key!=='734'?`<a class="btn sm ghost" href="https://www.gbif.org/species/${encodeURIComponent(key)}" target="_blank" rel="noopener">Fiche GBIF</a>`:''}</div></div>`;
 }
@@ -1600,15 +1627,16 @@ function saveEdit(){
 }
 
 /* ---------- guide : niveau, balades, contacts, espèces envahissantes ---------- */
-const lvlK=()=>S.lvl&&S.lvl.k;
+const lvlK=g=>(g&&S.lvls&&S.lvls[g]&&S.lvls[g].k)||(S.lvl&&S.lvl.k);
+const grpOf=nm=>nm&&nm.cls==='Aves'?'bird':nm&&nm.cls==='Mammalia'?'mam':nm&&nm.cls?'':'fish';
 const INVK=new Map();
 function indexInv(){INVK.clear();Object.entries(GD.invasive||{}).forEach(([sci,v])=>(v.k||[]).forEach(k=>INVK.set(String(k),sci)))}
 const invOf=nm=>nm&&GD.invasive?GD.invasive[nm.sci]:null;
 const invTag=nm=>invOf(nm)?'<span class="tg inv">Exotique envahissante</span>':'';
 const linkA=t=>safeUrl(t.url)?`<a href="${esc(t.url)}" target="_blank" rel="noopener">${esc(t.t)}</a>`:esc(t.t);
 function reportLinks(lat,lng,filter){const c=lat!=null&&!isNaN(lat)?countryOf(lat,lng):null;return((GD.tools&&GD.tools.report)||[]).filter(t=>(!c||!t.country||t.country===c)&&(!filter||filter(t)))}
-function idHelp(){
-  const ids=(GD.tools&&GD.tools.identify)||[];if(!ids.length)return '';const k=lvlK();
+function idHelp(g){
+  const ids=(GD.tools&&GD.tools.identify)||[];if(!ids.length)return '';const k=lvlK(g);
   if(k==='conf'||k==='exp')return `<p class="small">Un doute ? ${ids.slice(0,2).map(linkA).join(' · ')}</p>`;
   return `<div class="blk idb"><b>Pas sûr de l’identification ?</b>Compare avec ${ids.slice(0,3).map(linkA).join(', ')}.${ids[3]?' Pour apprendre sur le terrain, les '+linkA(ids[3])+' sont une bonne base.':''}</div>`;
 }
@@ -1679,7 +1707,7 @@ function aideHTML(){
   <h3>Ce que dit la loi</h3><ul class="law"><li>${RULES.fr}</li><li>${RULES.ch}</li><li>Un animal protégé blessé ne peut être gardé que par un centre de soins autorisé : appelle-le plutôt que de le soigner toi-même.</li><li>Hors de chez toi, demande l’accord du propriétaire ou de la commune avant d’installer un nichoir ou un abri.</li></ul>
   <h3>Identifier une espèce</h3><ul class="net">${(t.identify||[]).map(x=>`<li>${linkA(x)}<small>${esc(x.d)}</small></li>`).join('')}</ul>
   <h3>Signaler</h3><ul class="net">${reportLinks(c.lat,c.lng).map(x=>`<li>${linkA(x)}<small>${esc(x.d)}</small></li>`).join('')}</ul>
-  <h3>Mon niveau</h3>${lv?`<p><b>${esc(lv.t)}</b> · ${esc(String(lv.s))}/10, le ${esc(dateFR(lv.d))}</p>`:'<p class="hint">Pas encore testé : 10 photos, deux minutes.</p>'}<div class="row"><button class="btn" data-a="quiz">${lv?'Refaire le quiz':'Tester mon niveau'}</button></div>
+  <h3>Mon niveau</h3>${lv?`<p>${lvlLine()}</p>`:'<p class="hint">Pas encore testé : 10 photos, deux minutes.</p>'}<div class="row"><button class="btn" data-a="quiz">${lv?'Refaire le quiz':'Tester mon niveau'}</button><button class="btn ghost" data-a="lvpick">Choisir mon niveau</button><button class="btn ghost" data-a="game">Vrai ou faux ?</button></div>
   <p class="hint">Première sélection, à compléter. <a href="${esc(PROPOSE_C)}" target="_blank" rel="noopener">Proposer un contact ou une balade</a></p>`;
 }
 
@@ -1690,31 +1718,120 @@ function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random
 async function openQuiz(welcome){
   if(welcome&&!Array.isArray(S.int)){S.int=['bird','mam'];fixCls();saveS()}
   const el=$('#quiz'),qz=GD.quiz;if(!qz)return;el.hidden=false;
-  if(welcome){el.innerHTML=`<div class="qzc"><h2>Bienvenue sur Affût</h2><p>Qu’est-ce qui t’intéresse ? Les fiches n’afficheront que ces groupes. Avec « Poissons et rivières », la carte montre aussi les stations de suivi des poissons, avec les règles de base pour pêcher.</p>${intChips(true)}<p>Et avant de partir, un petit test : ${esc(qz.intro)}</p><div class="row"><button class="btn pri" data-q="start">Tester mon niveau</button><button class="btn ghost" data-q="later">Plus tard</button></div><p class="small mut">Tu retrouveras le quiz et ces choix dans ton profil.</p></div>`;el.querySelector('[data-q=start]').focus();return}
-  QZ={i:0,score:0,ans:[],imgs:{},order:qz.q.map(q=>shuffle(q.o.map((t,j)=>({t,ok:j===0}))))};
+  if(welcome){el.innerHTML=`<div class="qzc"><h2>Bienvenue sur Affût</h2><p>Qu’est-ce qui t’intéresse ? Les fiches n’afficheront que ces groupes. Avec « Poissons et rivières », la carte montre aussi les stations de suivi des poissons, avec les règles de base pour pêcher.</p>${intChips(true)}<p>Et avant de partir, un petit test : ${esc(qz.intro)}</p><div class="row"><button class="btn pri" data-q="start">Tester mon niveau</button><button class="btn ghost" data-q="pick">Choisir mon niveau</button><button class="btn ghost" data-q="later">Plus tard</button></div><p class="small mut">Tu retrouveras le quiz et ces choix dans ton profil.</p></div>`;el.querySelector('[data-q=start]').focus();return}
+  const qs=qzPick();QZ={i:0,score:0,ans:[],imgs:{},qs,order:qs.map(q=>shuffle(q.o.map((t,j)=>({t,ok:j===0}))))};
   el.innerHTML='<div class="qzc"><p class="load">Chargement des photos…</p></div>';
   try{
-    const titles=qz.q.map(q=>'File:'+q.file).join('|');
+    const titles=QZ.qs.map(q=>'File:'+q.file).join('|');
     const j=await getJSON(`https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=640&titles=${encodeURIComponent(titles)}`,{},20000);
     Object.values((j.query&&j.query.pages)||{}).forEach(p=>{const ii=p.imageinfo&&p.imageinfo[0];if(!ii)return;const m=ii.extmetadata||{};QZ.imgs[qkey(p.title)]={src:ii.thumburl||ii.url,by:toText(m.Artist&&m.Artist.value).slice(0,80),lic:(m.LicenseShortName&&m.LicenseShortName.value)||''}});
   }catch(e){if(!QZ)return;el.innerHTML='<div class="qzc"><p>Le quiz a besoin du réseau pour charger les photos. Réessaie une fois connecté.</p><div class="row"><button class="btn" data-q="close">Fermer</button></div></div>';return}
   if(QZ)renderQ();
 }
 function renderQ(){
-  const qz=GD.quiz,q=qz.q[QZ.i],im=QZ.imgs[qkey(q.file)]||{},n=qz.q.length,opts=QZ.order[QZ.i],done=QZ.ans[QZ.i];
+  const qz=GD.quiz,q=QZ.qs[QZ.i],im=QZ.imgs[qkey(q.file)]||{},n=QZ.qs.length,opts=QZ.order[QZ.i],done=QZ.ans[QZ.i];
   $('#quiz').innerHTML=`<div class="qzc"><div class="qtop"><span>Question ${QZ.i+1} sur ${n}</span><button class="x" data-q="close" aria-label="Fermer le quiz">×</button></div><div class="qbar"><i style="width:${Math.round((QZ.i+(done?1:0))/n*100)}%"></i></div>
   <figure>${im.src?`<img src="${esc(im.src)}" alt="Photo à identifier">`:'<div class="noimg">Photo indisponible</div>'}<figcaption>${im.by?'Photo : '+esc(im.by)+(im.lic?', '+esc(im.lic):'')+', via Wikimedia Commons':''}</figcaption></figure>
   <h2>Qui est-ce ?</h2><div class="qopts">${opts.map((o,j)=>`<button data-q="a" data-j="${j}"${done?' disabled':''} class="${done?(o.ok?'good':done.j===j?'bad':''):''}">${esc(o.t)}</button>`).join('')}</div>
   ${done?`<p class="qfb ${done.ok?'good':'bad'}" role="status">${esc(done.ok?q.ok:q.ko)}</p><div class="row"><button class="btn pri" data-q="next">${QZ.i+1<n?'Question suivante':'Voir mon niveau'}</button></div>`:''}</div>`;
   const f=$('#quiz [data-q=next]')||$('#quiz [data-q=a]');if(f)f.focus({preventScroll:true});
 }
+const QG={bird:'Oiseaux',mam:'Mammifères',fish:'Poissons'};
+const qzGroups=()=>{const g=['bird','mam','fish'].filter(x=>hasI(x));return g.length?g:['bird','mam']};
+/* 10 questions des groupes cochés, chacun son tour, puis des plus faciles aux plus dures */
+function qzPick(){
+  const use=qzGroups(),by={};use.forEach(g=>by[g]=GD.quiz.q.filter(q=>(q.g||'bird')===g).sort((a,b)=>(a.d||2)-(b.d||2)));
+  const out=[];for(let i=0;out.length<10&&use.some(g=>by[g].length);i++){const q=by[use[i%use.length]].shift();if(q)out.push(q)}
+  return out.map((q,i)=>[q,i]).sort((a,b)=>(a[0].d||2)-(b[0].d||2)||a[1]-b[1]).map(x=>x[0]);
+}
+const lvOf=r=>{const L=GD.quiz.levels;return[...L].reverse().find(l=>r*10>=l.min)||L[0]};
 function endQuiz(){
-  const qz=GD.quiz,s=QZ.score,lv=[...qz.levels].reverse().find(l=>s>=l.min)||qz.levels[0];
-  S.lvl={k:lv.k,t:lv.t,s,d:today()};S.qskip=1;saveS();
-  $('#quiz').innerHTML=`<div class="qzc end"><p class="score">${s}<small>/${qz.q.length}</small></p><h2>${esc(lv.t)}</h2><p>${esc(lv.d)}</p><div class="row"><button class="btn pri" data-q="close">C’est parti</button></div><p class="small mut">Tu retrouveras ton niveau dans Aide et dans ton profil.</p></div>`;
+  const n=QZ.qs.length,per={};QZ.qs.forEach((q,i)=>{const g=q.g||'bird';per[g]=per[g]||{n:0,ok:0};per[g].n++;if(QZ.ans[i]&&QZ.ans[i].ok)per[g].ok++});
+  S.lvls=S.lvls||{};Object.entries(per).forEach(([g,v])=>{const l=lvOf(v.ok/v.n);S.lvls[g]={k:l.k,t:l.t,s:v.ok,n:v.n,d:today()}});
+  const lv=lvOf(QZ.score/n);S.lvl={k:lv.k,t:lv.t,s:QZ.score,n,d:today()};S.qskip=1;saveS();
+  const gs=Object.keys(per);
+  $('#quiz').innerHTML=`<div class="qzc end"><p class="score">${QZ.score}<small>/${n}</small></p><h2>${esc(lv.t)}</h2><p>${esc(lv.d)}</p>
+  ${gs.length>1?`<ul class="qlv">${gs.map(g=>`<li><span>${QG[g]}</span><b>${esc(S.lvls[g].t)}</b><small>${per[g].ok}/${per[g].n}</small></li>`).join('')}</ul><p class="small mut">Un niveau par groupe : les fiches s’adaptent à chacun.</p>`:''}
+  <div class="row"><button class="btn pri" data-q="close">C’est parti</button><button class="btn ghost" data-q="game">Jouer à « Vrai ou faux ? »</button></div><p class="small mut">Tu retrouveras ton niveau dans Aide et dans ton profil.</p></div>`;
   if(tab)renderDrawer();
 }
-function closeQuiz(){QZ=null;$('#quiz').hidden=true;$('#quiz').innerHTML=''}
+/* choisir son niveau sans passer le quiz */
+let QP=null;
+function qzPickLevel(){
+  const L=GD.quiz.levels,use=qzGroups();QP=QP||Object.fromEntries(use.map(g=>[g,(S.lvls&&S.lvls[g]&&S.lvls[g].k)||'']));
+  $('#quiz').hidden=false;
+  $('#quiz').innerHTML=`<div class="qzc"><div class="qtop"><span>Choisir mon niveau</span><button class="x" data-q="close" aria-label="Fermer">×</button></div>
+  <p>Pour chaque groupe, choisis ce qui te ressemble. Tu pourras passer le quiz plus tard.</p>
+  ${use.map(g=>`<fieldset class="qpick"><legend>${QG[g]}</legend>${L.map(l=>`<button data-q="lv" data-g="${g}" data-k="${l.k}" aria-pressed="${QP[g]===l.k}"><b>${esc(l.t)}</b></button>`).join('')}</fieldset>`).join('')}
+  <div class="row"><button class="btn pri" data-q="lvok"${use.every(g=>QP[g])?'':' aria-disabled="true"'}>Valider</button><button class="btn ghost" data-q="start">Plutôt le quiz</button></div></div>`;
+}
+function qzSaveLevels(){
+  const L=GD.quiz.levels,use=qzGroups();if(!QP||!use.every(g=>QP[g])){toast('Choisis un niveau pour chaque groupe',3400,'err');return}
+  S.lvls=S.lvls||{};use.forEach(g=>{const l=L.find(x=>x.k===QP[g]);S.lvls[g]={k:l.k,t:l.t,d:today(),choisi:1}});
+  const ks=L.map(l=>l.k),best=use.map(g=>ks.indexOf(QP[g])).sort((a,b)=>b-a)[0],main=L[QP.bird?ks.indexOf(QP.bird):best];
+  S.lvl={k:main.k,t:main.t,d:today(),choisi:1};S.qskip=1;saveS();QP=null;closeQuiz();if(tab)renderDrawer();toast('Niveau enregistré');
+}
+const lvlLine=()=>S.lvls&&Object.keys(S.lvls).length?Object.entries(S.lvls).filter(([g])=>QG[g]).map(([g,v])=>`${QG[g]}${NBSP}: <b>${esc(v.t)}</b>`).join(' · '):S.lvl?`<b>${esc(S.lvl.t)}</b>`:'';
+function closeQuiz(){QZ=null;GM=null;$('#quiz').hidden=true;$('#quiz').innerHTML=''}
+
+
+/* ---------- mini-jeu « Vrai ou faux ? » : une photo, un nom ; glisse à droite si c'est bien elle, à gauche sinon ---------- */
+let GM=null;
+async function gamePool(){
+  await espIndex();const gs=qzGroups().map(g=>({bird:'o',mam:'m',fish:'p'})[g]);
+  const sz={deb:40,int:80,conf:150,exp:250},pool={};
+  gs.forEach(x=>{const g={o:'bird',m:'mam',p:'fish'}[x];pool[x]=(ESPX||[]).filter(r=>r.g===x&&r.fr&&!isSens({sci:r.sci,ord:''})).slice(0,sz[lvlK(g)]||60)});
+  if(!gs.some(x=>pool[x]&&pool[x].length>3)){(GD.quiz.q||[]).forEach(q=>{const x=({bird:'o',mam:'m',fish:'p'})[q.g||'bird'];(pool[x]=pool[x]||[]).push({key:'',fr:q.o[0],sci:q.sci,g:x,n:1})})}
+  return pool;
+}
+async function openGame(){
+  const el=$('#quiz');el.hidden=false;QZ=null;
+  el.innerHTML='<div class="qzc"><p class="load">Préparation des photos…</p></div>';
+  const g=GM={i:0,score:0,cards:[],ans:[]};let pool;try{pool=await gamePool()}catch(e){pool={}}
+  const gs=Object.keys(pool).filter(x=>pool[x].length>3);
+  if(!gs.length){el.innerHTML='<div class="qzc"><p>Le jeu a besoin du réseau pour charger les photos. Réessaie une fois connecté.</p><div class="row"><button class="btn" data-q="close">Fermer</button></div></div>';return}
+  const pick=a=>a[Math.floor(Math.random()*Math.min(a.length,Math.max(8,a.length)))];
+  const cand=[];for(let i=0;i<24;i++){const p=pool[gs[i%gs.length]],t=pick(p);if(t&&!cand.some(c=>c.sci===t.sci))cand.push(t)}
+  let info={};
+  try{const titles=cand.map(c=>c.sci);
+    const j=await getJSON(`https://fr.wikipedia.org/w/api.php?action=query&format=json&origin=*&redirects=1&prop=pageimages|extracts&exintro=1&explaintext=1&exsentences=2&exlimit=20&piprop=thumbnail|name&pithumbsize=640&titles=${encodeURIComponent(titles.slice(0,20).join('|'))}`,{},20000);
+    const red={};((j.query&&j.query.redirects)||[]).forEach(x=>red[x.to]=x.from);((j.query&&j.query.normalized)||[]).forEach(x=>red[x.to]=red[x.to]||x.from);
+    Object.values((j.query&&j.query.pages)||{}).forEach(p=>{if(p.thumbnail&&p.pageimage)info[red[p.title]||p.title]={src:p.thumbnail.source,file:p.pageimage,ex:(p.extract||'').split('\n')[0].slice(0,260)}});
+    const files=Object.values(info).map(x=>'File:'+x.file);
+    if(files.length){const c=await getJSON(`https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&prop=imageinfo&iiprop=extmetadata&titles=${encodeURIComponent(files.join('|'))}`,{},20000);
+      const cr={};Object.values((c.query&&c.query.pages)||{}).forEach(p=>{const m=p.imageinfo&&p.imageinfo[0]&&p.imageinfo[0].extmetadata;if(m)cr[qkey(p.title)]={by:toText(m.Artist&&m.Artist.value).slice(0,80),lic:(m.LicenseShortName&&m.LicenseShortName.value)||''}});
+      Object.values(info).forEach(x=>Object.assign(x,cr[qkey(x.file)]||{}))}
+  }catch(e){}
+  if(GM!==g)return;
+  const ok=cand.filter(c=>info[c.sci]).slice(0,10);
+  if(ok.length<4){el.innerHTML='<div class="qzc"><p>Les photos ne se chargent pas pour le moment. Réessaie plus tard.</p><div class="row"><button class="btn" data-q="close">Fermer</button></div></div>';return}
+  g.cards=ok.map(t=>{const p=pool[t.g],rk=p.indexOf(t),gen=t.sci.split(' ')[0];
+    let decoy=null;if(Math.random()<.5){const same=p.filter(x=>x!==t&&x.sci.split(' ')[0]===gen),near=p.filter((x,i)=>x!==t&&Math.abs(i-rk)<=15);const l=same.length?same:near.length?near:p.filter(x=>x!==t);decoy=l[Math.floor(Math.random()*l.length)]||null}
+    return{t,show:decoy||t,ok:!decoy,img:info[t.sci]}});
+  gameRender();
+}
+function gameRender(){
+  const g=GM;if(!g)return;const c=g.cards[g.i],a=g.ans[g.i],n=g.cards.length,im=c.img;
+  $('#quiz').innerHTML=`<div class="qzc game"><div class="qtop"><span>Vrai ou faux ? · ${g.i+1} sur ${n}</span><button class="x" data-q="close" aria-label="Fermer le jeu">×</button></div><div class="qbar"><i style="width:${Math.round((g.i+(a?1:0))/n*100)}%"></i></div>
+  <div class="gcard${a?(a.good?' good':' bad'):''}" id="gcard"><figure><img src="${esc(im.src)}" alt="Photo à identifier" draggable="false"><figcaption>${im.by?'Photo : '+esc(im.by)+(im.lic?', '+esc(im.lic):'')+', via Wikimedia Commons':'Photo : Wikimedia Commons'}</figcaption></figure>
+  ${a?`<div class="gres" role="status"><b>${a.good?'Bien vu !':'Raté !'}</b> ${c.ok?`Le nom était juste : ${esc(c.t.fr)}.`:`Le nom était faux : c’est ${esc(c.t.fr)}, pas ${esc(c.show.fr)}.`}<i>${esc(c.t.sci)}</i>${im.ex?`<p>${esc(im.ex)}</p>`:''}</div>`:`<h2 class="gname">${esc(c.show.fr)}${NBSP}?</h2><p class="small mut">Glisse à droite si c’est bien elle, à gauche sinon.</p>`}</div>
+  ${a?`<div class="row">${c.t.key?`<button class="btn ghost" data-q="gsp" data-k="${esc(c.t.key)}">Voir sa fiche</button>`:''}<button class="btn pri" data-q="gnext">${g.i+1<n?'Photo suivante':'Mon score'}</button></div>`:`<div class="gbtns"><button class="gno" data-q="gno" aria-label="Non, ce n’est pas elle">✗<span>Non</span></button><button class="gyes" data-q="gyes" aria-label="Oui, c’est bien elle">✓<span>Oui</span></button></div>`}</div>`;
+  const f=$('#quiz [data-q=gnext]')||$('#quiz [data-q=gyes]');if(f)f.focus({preventScroll:true});
+  if(!a)gameSwipe($('#gcard'));
+}
+function gameAnswer(yes){const g=GM;if(!g||g.ans[g.i])return;const c=g.cards[g.i],good=yes===c.ok;g.ans[g.i]={yes,good};if(good)g.score++;gameRender()}
+function gameNext(){const g=GM;if(!g)return;if(g.i+1<g.cards.length){g.i++;gameRender();return}
+  const n=g.cards.length,best=Math.max(S.gameBest||0,g.score);S.gameBest=best;saveS();
+  $('#quiz').innerHTML=`<div class="qzc end"><p class="score">${g.score}<small>/${n}</small></p><h2>${g.score>=n-1?'Œil de lynx !':g.score>=n*.7?'Très bien vu':g.score>=n/2?'Pas mal du tout':'Ça viendra !'}</h2><p>${best>g.score?`Ton record : ${best}/${n}.`:'C’est ton record.'} Les photos et les noms changent à chaque partie, et la difficulté suit ton niveau.</p><div class="row"><button class="btn pri" data-q="gagain">Rejouer</button><button class="btn ghost" data-q="close">Fermer</button></div></div>`;
+  const b=$('#quiz [data-q=gagain]');if(b)b.focus()}
+function gameSwipe(el){
+  if(!el)return;let x0=null,dx=0,id=null;
+  el.addEventListener('pointerdown',e=>{if(e.button)return;x0=e.clientX;dx=0;id=e.pointerId;el.setPointerCapture(id);el.style.transition='none'});
+  el.addEventListener('pointermove',e=>{if(x0==null||e.pointerId!==id)return;dx=e.clientX-x0;el.style.transform=`translateX(${dx}px) rotate(${dx/18}deg)`;el.classList.toggle('to-yes',dx>40);el.classList.toggle('to-no',dx<-40)});
+  const end=()=>{if(x0==null)return;x0=null;el.style.transition='';el.style.transform='';el.classList.remove('to-yes','to-no');if(Math.abs(dx)>80)gameAnswer(dx>0)};
+  el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);
+}
+document.addEventListener('keydown',e=>{if(!GM||$('#quiz').hidden||GM.ans[GM.i]||e.target.matches('input,textarea,select'))return;if(e.key==='ArrowRight'){e.preventDefault();gameAnswer(true)}else if(e.key==='ArrowLeft'){e.preventDefault();gameAnswer(false)}});
 
 /* ---------- rivières et poissons (Hub'Eau, France) ---------- */
 const HUB='https://hubeau.eaufrance.fr/api/v1/etat_piscicole/';
@@ -2284,7 +2401,7 @@ function drawerHTML(){
     const rec=all.sort((a,b)=>b.d.localeCompare(a.d)).slice(0,8),lifeArr=Object.entries(B.life||{}).sort((a,b)=>(b[1].d||'').localeCompare(a[1].d||''));
     return head('Mon profil')+`<div class="db">
     <h3>Ce qui t’intéresse</h3><p class="hint">Les fiches des spots n’affichent que ces groupes.</p>${intChips()}<ul class="law small"><li><b>Poissons et rivières</b> : ajoute à chaque fiche de spot la section « Poissons des rivières et des lacs proches » (pêches scientifiques à moins de 5 km et poissons signalés dans les plans d’eau). Rien ne change sur la carte.</li><li><b>Je pêche</b> : affiche en plus sur la carte les stations de pêche scientifique (points bleu-vert le long des rivières), ouvre d’office la section poissons et ajoute les règles de base pour pêcher.</li></ul>
-    <h3>Mon niveau</h3><p class="small">${S.lvl?`Ton niveau : <b>${esc(S.lvl.t)}</b> · <button class="lnk" data-a="quiz">refaire le quiz</button>`:`<button class="lnk" data-a="quiz">Tester mon niveau en 10 photos</button>`}</p>
+    <h3>Mon niveau</h3><p class="small">${S.lvl?`${lvlLine()} · <button class="lnk" data-a="quiz">refaire le quiz</button> · <button class="lnk" data-a="lvpick">choisir</button>`:`<button class="lnk" data-a="quiz">Tester mon niveau en 10 photos</button> · <button class="lnk" data-a="lvpick">choisir mon niveau</button>`}</p><p class="small"><button class="btn sm" data-a="game">Jouer à « Vrai ou faux ? »</button></p>
     <h3>Affichage</h3>
     <label class="opt"><input type="checkbox" data-pref="en"${S.en?' checked':''}><span>Afficher aussi le nom anglais des espèces<small>Pratique pour suivre un guide ou une appli en anglais, comme eBird ou Merlin.</small></span></label>
     <label class="opt"><input type="checkbox" data-pref="noZoom"${S.noZoom?' checked':''}><span>Ne pas zoomer sur un spot quand je le touche<small>La carte garde son échelle : elle se décale seulement si le spot passe sous la fiche.</small></span></label>
@@ -2585,7 +2702,7 @@ function homeHTML(){
   if(st==='c'){
     if(hSub&&bl[hSub])return head+`<div class="db">${top}<button class="lnk hback" data-a="hback">← Accueil</button>${hSub==='esp'?hDefiHTML():''}${bl[hSub]}</div>`;
     const nEv=hEvents(P).length;
-    const tiles=[['esp','Espèce du jour','<span id="hTesp">…</span>','o'],['spots','Où aller ?','<span id="hTspots">…</span>','g'],['sp','À chercher',esc(cap(whenTxt(P))),'b'],['ev','Sorties',nEv?`${nEv} prévue${nEv>1?'s':''}`:'Rien de prévu pour l’instant','g'],['jardin','Mon jardin','Le plan pour accueillir la faune','g'],['quiz','Tester mon niveau','Le quiz en 10 photos','v']];
+    const tiles=[['esp','Espèce du jour','<span id="hTesp">…</span>','o'],['spots','Où aller ?','<span id="hTspots">…</span>','g'],['sp','À chercher',esc(cap(whenTxt(P))),'b'],['ev','Sorties',nEv?`${nEv} prévue${nEv>1?'s':''}`:'Rien de prévu pour l’instant','g'],['jardin','Mon jardin','Le plan pour accueillir la faune','g'],S.lvl?['game','Vrai ou faux ?','Le jeu des photos','v']:['quiz','Tester mon niveau','Le quiz en 10 photos','v']];
     return head+`<div class="db">${top}${chooser}${hDefiHTML()}<h3 class="hq">Que veux-tu faire aujourd’hui ?</h3><div class="htiles">${tiles.map(([k,t,s,c])=>`<button class="htile" data-a="hsub" data-v="${k}"><span class="hti ${c}">${hIcon(k)}</span><b>${t}</b><small>${s}</small></button>`).join('')}</div>
     <button class="htile wide" data-a="hmap">${hIcon('map')}<b>Carte complète</b><small>Tous les spots, les filtres et la légende</small></button>${bl.wx}</div>`;
   }
@@ -2637,7 +2754,7 @@ function hClick(t){
     case 'hseason':sNext='agenda';openDrawer('season');return true;
     case 'hmap':{const P=placeCur();closeDrawer();syncBack();map.setView([P.lat,P.lng],Math.max(map.getZoom(),12));return true}
     case 'hrare':hRare=true;hLoadRare();return true;
-    case 'hsub':{const v=t.dataset.v;if(v==='quiz'){openQuiz(false);return true}if(v==='jardin'){openDrawer('jardin');return true}hSub=v;renderDrawer();const db=$('#drawer .db');if(db)db.scrollTop=0;return true}
+    case 'hsub':{const v=t.dataset.v;if(v==='quiz'){openQuiz(false);return true}if(v==='game'){openGame();return true}if(v==='jardin'){openDrawer('jardin');return true}hSub=v;renderDrawer();const db=$('#drawer .db');if(db)db.scrollTop=0;return true}
     case 'hback':hSub=null;renderDrawer();return true;
     case 'hs':S.hs=t.dataset.v;saveS();hSub=null;openDrawer('home');return true;
     case 'hsok':S.hsAsk=1;saveS();renderDrawer();toast('Accueil « '+HSN[S.hs||'a']+' » choisi. Tu peux en changer dans ton profil.');return true;
@@ -2831,6 +2948,8 @@ $('#drawer').addEventListener('click',e=>{
   else if(a==='clearLive'){LIVE.rows=[];LIVE.areas=[];store.set(K.live,LIVE);buildAll();renderMarkers();renderDrawer();updHere()}
   else if(a==='newspot')startPick();
   else if(a==='quiz')openQuiz(false);
+  else if(a==='lvpick'){QP=null;qzPickLevel()}
+  else if(a==='game')openGame();
   else if(a==='inatsync')inatSync(($('#accInat')||{}).value);
   else if(a==='ebimport')pickEbird();
   else if(a==='lifef'){lifeF=t.dataset.v||'';lifeAll=false;renderDrawer()}
@@ -2865,6 +2984,8 @@ $('#spot').addEventListener('click',e=>{
   if(a==='zcls'){S.cls=t.dataset.v;saveS();document.querySelectorAll('#spot [data-a=zcls]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===S.cls));loadZoneSp();return}
   if(a==='aide'){openDrawer('aide');return}
   if(a==='quiz'){openQuiz(false);return}
+  if(a==='lvpick'){QP=null;qzPickLevel();return}
+  if(a==='game'){openGame();return}
   if(a==='agenda'){openDrawer('season');setTimeout(()=>{const h=$('#agendaH');if(h)h.scrollIntoView({block:'start'})},80);return}
   if(a==='close'){closeSpot();syncBack()}
   else if(a==='cancelEdit'){const was=editing&&!editing.isNew?editing.m.id:null;editing=null;pickLayer.clearLayers();$('#spot').hidden=true;$('#spot').innerHTML='';if(was)openSpot(was);else syncBack()}
@@ -2908,10 +3029,18 @@ document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.matches&&d.match
 document.addEventListener('click',e=>{const b=e.target.closest('[data-int]');if(!b)return;e.preventDefault();toggleInt(b.dataset.int)});
 document.addEventListener('toggle',e=>{const d=e.target;if(!d||!d.matches||!d.open)return;if(d.matches('details.more')){loadMore(d);return}if(d.matches('details.fish'))loadFishNear(d);else if(d.matches('details.sens'))loadSens(d);else if(d.matches('details.inv'))loadInv(d)},true);
 $('#quiz').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b){if(e.target.id==='quiz'&&!QZ){S.qskip=1;saveS();closeQuiz()}return}const a=b.dataset.q;
-  if(a==='start')openQuiz(false);
-  else if(a==='later'||a==='close'){S.qskip=1;saveS();closeQuiz()}
+  if(a==='start'){QP=null;openQuiz(false)}
+  else if(a==='pick')qzPickLevel();
+  else if(a==='lv'){QP=QP||{};QP[b.dataset.g]=b.dataset.k;qzPickLevel()}
+  else if(a==='lvok')qzSaveLevels();
+  else if(a==='game'){closeQuiz();openGame()}
+  else if(a==='gyes'||a==='gno')gameAnswer(a==='gyes');
+  else if(a==='gnext')gameNext();
+  else if(a==='gagain')openGame();
+  else if(a==='gsp'){const k=b.dataset.k;closeQuiz();GM=null;openSpx(k)}
+  else if(a==='later'||a==='close'){S.qskip=1;saveS();GM=null;QP=null;closeQuiz()}
   else if(a==='a'&&QZ&&!QZ.ans[QZ.i]){const j=+b.dataset.j,o=QZ.order[QZ.i][j];QZ.ans[QZ.i]={j,ok:o.ok};if(o.ok)QZ.score++;renderQ()}
-  else if(a==='next'&&QZ){if(QZ.i+1<GD.quiz.q.length){QZ.i++;renderQ()}else endQuiz()}});
+  else if(a==='next'&&QZ){if(QZ.i+1<QZ.qs.length){QZ.i++;renderQ()}else endQuiz()}});
 let vT,zT;map.on('moveend',()=>{clearTimeout(vT);vT=setTimeout(()=>{const c=map.getCenter();store.set(K.view,{c:[+c.lat.toFixed(5),+c.lng.toFixed(5)],z:map.getZoom()})},400);updHere();clearTimeout(bioT);bioT=setTimeout(()=>{loadBio();loadFish();if(map.getZoom()>=9)loadTiles(map.getBounds().pad(.15))},350);if(tab==='season'||tab==='aide'||tab==='filt'){clearTimeout(zT);zT=setTimeout(()=>renderDrawer(),700)}});
 map.on('zoomend',()=>{$('#map').classList.toggle('lbl',map.getZoom()>=13);for(const s of ALL)if(s.cat==='b')updMarker(s)});
 document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('#quiz').hidden){S.qskip=1;saveS();closeQuiz();return}if(e.target.matches('input,textarea,select'))return;setTimeout(syncBack,0);if(picking)cancelPick();else if(tab)closeDrawer();else if(editing){editing=null;pickLayer.clearLayers();$('#spot').hidden=true}else if(zoneView)closeZone(true);else if(spxView)closeSpx();else if(selId)closeSpot()});

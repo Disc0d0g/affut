@@ -1,7 +1,7 @@
 {
  "_info": "Contenu Affût : quiz de niveau, balades en famille, contacts utiles, outils, espèces exotiques envahissantes. Première sélection du 29/11/2026, sources citées par entrée.",
  "quiz": {
-  "intro": "10 photos, de la plus facile à la plus coriace. Pas de piège, enfin presque. Ton résultat sert à adapter les fiches à ton niveau.",
+  "intro": "Quelques photos, de la plus facile à la plus coriace, dans les groupes qui t'intéressent. Pas de piège, enfin presque. Ton résultat sert à adapter les fiches à ton niveau, groupe par groupe.",
   "q": [
    {
     "sci": "Vulpes vulpes",
@@ -13,7 +13,9 @@
      "Poisson rouge"
     ],
     "ok": "Bien vu ! Le cheval était tentant, on sait.",
-    "ko": "C'est un renard roux. On t'avait pourtant tendu la perche."
+    "ko": "C'est un renard roux. On t'avait pourtant tendu la perche.",
+    "g": "mam",
+    "d": 1
    },
    {
     "sci": "Sciurus vulgaris",
@@ -25,7 +27,9 @@
      "Pigeon"
     ],
     "ok": "Évidemment. L'ornithorynque était là pour la déco.",
-    "ko": "Écureuil roux ! Le dauphin grimpe rarement aux arbres."
+    "ko": "Écureuil roux ! Le dauphin grimpe rarement aux arbres.",
+    "g": "mam",
+    "d": 1
    },
    {
     "sci": "Erithacus rubecula",
@@ -37,7 +41,9 @@
      "Moustique"
     ],
     "ok": "Le rougegorge, le plus curieux des jardiniers.",
-    "ko": "Rougegorge familier, celui qui te suit quand tu bêches."
+    "ko": "Rougegorge familier, celui qui te suit quand tu bêches.",
+    "g": "bird",
+    "d": 1
    },
    {
     "sci": "Ardea cinerea",
@@ -49,7 +55,9 @@
      "Cygne tuberculé"
     ],
     "ok": "Héron cendré, la patience faite oiseau.",
-    "ko": "Héron cendré : gris, long cou, immobile au bord de l'eau. La cigogne est blanche et noire."
+    "ko": "Héron cendré : gris, long cou, immobile au bord de l'eau. La cigogne est blanche et noire.",
+    "g": "bird",
+    "d": 2
    },
    {
     "sci": "Capreolus capreolus",
@@ -61,7 +69,9 @@
      "Daim"
     ],
     "ok": "Chevreuil, un brocard même : bois courts, museau noir.",
-    "ko": "Chevreuil (un mâle, le brocard). Le cerf est bien plus grand et ses bois bien plus longs."
+    "ko": "Chevreuil (un mâle, le brocard). Le cerf est bien plus grand et ses bois bien plus longs.",
+    "g": "mam",
+    "d": 2
    },
    {
     "sci": "Buteo buteo",
@@ -73,7 +83,9 @@
      "Faucon crécerelle"
     ],
     "ok": "Buse variable, la reine des piquets de clôture.",
-    "ko": "Buse variable. Sur un piquet au bord de la route, c'est presque toujours elle, pas un aigle."
+    "ko": "Buse variable. Sur un piquet au bord de la route, c'est presque toujours elle, pas un aigle.",
+    "g": "bird",
+    "d": 3
    },
    {
     "sci": "Mergus merganser",
@@ -85,7 +97,9 @@
      "Canard colvert"
     ],
     "ok": "Harle bièvre femelle : la limite nette entre le cou roux et la poitrine blanche ne trompe pas.",
-    "ko": "Harle bièvre femelle. Le harle huppé a un roux qui se fond dans la poitrine, sans limite nette."
+    "ko": "Harle bièvre femelle. Le harle huppé a un roux qui se fond dans la poitrine, sans limite nette.",
+    "g": "bird",
+    "d": 3
    },
    {
     "sci": "Phylloscopus collybita",
@@ -97,7 +111,9 @@
      "Rousserolle effarvatte"
     ],
     "ok": "Pouillot véloce : pattes sombres, sourcil discret. Tu as l'œil.",
-    "ko": "Pouillot véloce. Le fitis a les pattes claires et un sourcil plus marqué. Au printemps, le chant tranche : « tchif tchaf »."
+    "ko": "Pouillot véloce. Le fitis a les pattes claires et un sourcil plus marqué. Au printemps, le chant tranche : « tchif tchaf ».",
+    "g": "bird",
+    "d": 4
    },
    {
     "sci": "Anthus pratensis",
@@ -109,7 +125,9 @@
      "Alouette des champs"
     ],
     "ok": "Pipit farlouse ! Peu de gens le sortent sur photo.",
-    "ko": "Pipit farlouse. Le pipit des arbres a une poitrine plus chaude et des flancs finement striés. Celle-là, on la rate tous."
+    "ko": "Pipit farlouse. Le pipit des arbres a une poitrine plus chaude et des flancs finement striés. Celle-là, on la rate tous.",
+    "g": "bird",
+    "d": 4
    },
    {
     "sci": "Larus michahellis",
@@ -121,7 +139,247 @@
      "Goéland pontique"
     ],
     "ok": "Goéland leucophée : pattes jaunes, manteau gris moyen. Respect.",
-    "ko": "Goéland leucophée : regarde les pattes, elles sont jaunes. L'argenté les a roses, le brun a le dos bien plus sombre."
+    "ko": "Goéland leucophée : regarde les pattes, elles sont jaunes. L'argenté les a roses, le brun a le dos bien plus sombre.",
+    "g": "bird",
+    "d": 4
+   },
+   {
+    "sci": "Erinaceus europaeus",
+    "file": "Erinaceus_europaeus_LC0119.jpg",
+    "o": [
+     "Hérisson d'Europe",
+     "Oursin",
+     "Porc-épic",
+     "Cactus"
+    ],
+    "ok": "Hérisson d'Europe, le meilleur ami du jardinier.",
+    "ko": "C'est un hérisson. L'oursin vit dans la mer, et le cactus ne court pas.",
+    "g": "mam",
+    "d": 1
+   },
+   {
+    "sci": "Meles meles",
+    "file": "'Honey'_the_badger_in_daylight.jpg",
+    "o": [
+     "Blaireau européen",
+     "Raton laveur",
+     "Putois d'Europe",
+     "Panda roux"
+    ],
+    "ok": "Blaireau, avec son masque noir et blanc.",
+    "ko": "Blaireau européen : tête blanche rayée de noir, corps trapu. Le raton laveur, introduit, a une queue annelée.",
+    "g": "mam",
+    "d": 2
+   },
+   {
+    "sci": "Capra ibex",
+    "file": "003_Wild_Alpine_Ibex_Sunset_Creux_du_Van_Mont_Racine_Photo_by_Giles_Laurent.jpg",
+    "o": [
+     "Bouquetin des Alpes",
+     "Chamois",
+     "Mouflon",
+     "Chèvre"
+    ],
+    "ok": "Bouquetin, aux grandes cornes annelées.",
+    "ko": "Bouquetin des Alpes : grandes cornes recourbées vers l'arrière, marquées de bourrelets. Le chamois a de petits crochets.",
+    "g": "mam",
+    "d": 2
+   },
+   {
+    "sci": "Rupicapra rupicapra",
+    "file": "064_Wild_Chamois_Parc_régional_Chasseral_Photo_by_Giles_Laurent.jpg",
+    "o": [
+     "Chamois",
+     "Bouquetin des Alpes",
+     "Chevreuil",
+     "Isard"
+    ],
+    "ok": "Chamois : petites cornes noires en crochet et masque sur la face.",
+    "ko": "Chamois : petites cornes noires en crochet, face claire barrée de noir. L'isard, son cousin des Pyrénées, est plus petit.",
+    "g": "mam",
+    "d": 3
+   },
+   {
+    "sci": "Lepus europaeus",
+    "file": "Lepus_europaeus_(Causse_Méjean,_Lozère)-cropped.jpg",
+    "o": [
+     "Lièvre d'Europe",
+     "Lapin de garenne",
+     "Lièvre variable",
+     "Marmotte"
+    ],
+    "ok": "Lièvre : longues oreilles à pointe noire, grandes pattes arrière.",
+    "ko": "Lièvre d'Europe : plus grand que le lapin, oreilles plus longues à pointe noire. Le lièvre variable blanchit l'hiver en montagne.",
+    "g": "mam",
+    "d": 3
+   },
+   {
+    "sci": "Castor fiber",
+    "file": "Beaver_pho34.jpg",
+    "o": [
+     "Castor d'Europe",
+     "Ragondin",
+     "Rat musqué",
+     "Loutre d'Europe"
+    ],
+    "ok": "Castor, le bâtisseur revenu sur nos rivières.",
+    "ko": "Castor d'Europe : queue plate et large. Le ragondin, exotique, a une queue ronde et des moustaches blanches.",
+    "g": "mam",
+    "d": 3
+   },
+   {
+    "sci": "Martes foina",
+    "file": "Martes_foina_1_(Bohuš_Číčel).jpg",
+    "o": [
+     "Fouine",
+     "Martre des pins",
+     "Belette d'Europe",
+     "Putois d'Europe"
+    ],
+    "ok": "Fouine : sa bavette blanche descend sur les pattes avant.",
+    "ko": "Fouine : bavette blanche fourchue. La martre l'a jaune orangé et vit plutôt en forêt.",
+    "g": "mam",
+    "d": 4
+   },
+   {
+    "sci": "Pica pica",
+    "file": "Eurasian_magpie_2024_03_03_02.jpg",
+    "o": [
+     "Pie bavarde",
+     "Toucan",
+     "Manchot",
+     "Perroquet"
+    ],
+    "ok": "Pie bavarde, un noir qui brille de bleu au soleil.",
+    "ko": "Pie bavarde ! Les manchots ne se promènent pas dans les jardins.",
+    "g": "bird",
+    "d": 1
+   },
+   {
+    "sci": "Accipiter nisus",
+    "file": "Ястреб-перепелятник_(Accipiter_nisus,_m),_Измайловский_парк.jpg",
+    "o": [
+     "Épervier d'Europe",
+     "Faucon crécerelle",
+     "Autour des palombes",
+     "Buse variable"
+    ],
+    "ok": "Épervier : œil jaune, poitrine barrée, longues pattes fines.",
+    "ko": "Épervier d'Europe : poitrine finement barrée, longue queue. L'autour lui ressemble, en bien plus gros.",
+    "g": "bird",
+    "d": 4
+   },
+   {
+    "sci": "Esox lucius",
+    "file": "Esox_lucius1.jpg",
+    "o": [
+     "Brochet",
+     "Requin blanc",
+     "Poisson-clown",
+     "Hippocampe"
+    ],
+    "ok": "Brochet, le loup des rivières.",
+    "ko": "Brochet ! Le requin blanc reste en mer, promis.",
+    "g": "fish",
+    "d": 1
+   },
+   {
+    "sci": "Cyprinus carpio",
+    "file": "Common_carp.jpg",
+    "o": [
+     "Carpe commune",
+     "Brème commune",
+     "Tanche",
+     "Barbeau fluviatile"
+    ],
+    "ok": "Carpe : bouche à barbillons et grandes écailles.",
+    "ko": "Carpe commune : quatre barbillons et grandes écailles. La tanche est vert olive, la brème toute plate.",
+    "g": "fish",
+    "d": 2
+   },
+   {
+    "sci": "Perca fluviatilis",
+    "file": "Egli_(Perca_fluviatilis).jpg",
+    "o": [
+     "Perche commune",
+     "Sandre",
+     "Grémille",
+     "Perche soleil"
+    ],
+    "ok": "Perche : bandes sombres et nageoires orangées.",
+    "ko": "Perche commune : rayures verticales sombres, nageoires orangées. Le sandre est plus allongé, sans rouge.",
+    "g": "fish",
+    "d": 2
+   },
+   {
+    "sci": "Silurus glanis",
+    "file": "Silurus_glanis_02.jpg",
+    "o": [
+     "Silure glane",
+     "Poisson-chat",
+     "Lotte de rivière",
+     "Anguille d'Europe"
+    ],
+    "ok": "Silure, le géant à moustaches.",
+    "ko": "Silure glane : grande tête plate, longs barbillons. Le poisson-chat, exotique, reste bien plus petit.",
+    "g": "fish",
+    "d": 2
+   },
+   {
+    "sci": "Salmo trutta",
+    "file": "Salmo_trutta_fario_-_Truite_fario_-_Brown_trout.jpg",
+    "o": [
+     "Truite fario",
+     "Saumon atlantique",
+     "Omble chevalier",
+     "Truite arc-en-ciel"
+    ],
+    "ok": "Truite fario : points noirs et rouges cerclés de clair.",
+    "ko": "Truite fario : points rouges et noirs cerclés de clair. L'arc-en-ciel, introduite, a une bande rose sur le flanc.",
+    "g": "fish",
+    "d": 3
+   },
+   {
+    "sci": "Thymallus thymallus",
+    "file": "Grayling_Thymallus_thymallus.JPG",
+    "o": [
+     "Ombre commun",
+     "Truite fario",
+     "Corégone",
+     "Chevesne"
+    ],
+    "ok": "Ombre : sa grande nageoire dorsale en drapeau.",
+    "ko": "Ombre commun : immense nageoire dorsale colorée. Un poisson des eaux fraîches et propres.",
+    "g": "fish",
+    "d": 3
+   },
+   {
+    "sci": "Rutilus rutilus",
+    "file": "Blausteinsee_Tierwelt_03.jpg",
+    "o": [
+     "Gardon",
+     "Rotengle",
+     "Chevesne",
+     "Ablette"
+    ],
+    "ok": "Gardon : l'œil rouge et les nageoires orangées.",
+    "ko": "Gardon : iris rouge. Le rotengle a la nageoire dorsale plus en arrière et des nageoires rouge vif.",
+    "g": "fish",
+    "d": 4
+   },
+   {
+    "sci": "Cottus gobio",
+    "file": "Cottus_gobio.jpg",
+    "o": [
+     "Chabot commun",
+     "Loche franche",
+     "Goujon",
+     "Gobie à taches noires"
+    ],
+    "ok": "Chabot : grosse tête plate, il se cache sous les pierres.",
+    "ko": "Chabot commun : grosse tête aplatie, sans barbillons. La loche franche est allongée, avec des barbillons.",
+    "g": "fish",
+    "d": 4
    }
   ],
   "levels": [
@@ -149,7 +407,8 @@
     "t": "Expert de terrain",
     "d": "Pattes jaunes, sourcil discret… rien ne t'échappe. Pense à partager tes observations : elles comptent pour les suivis."
    }
-  ]
+  ],
+  "_info": "q : sci, file (photo Wikimedia Commons), o (la bonne réponse en premier), ok et ko (messages), g (groupe : bird, mam ou fish), d (difficulté de 1 à 4). Le quiz prend 10 questions dans les groupes cochés, des plus faciles aux plus dures."
  },
  "trails": [
   {
