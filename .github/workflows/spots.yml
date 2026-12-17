@@ -4,6 +4,10 @@
 name: Spots OpenStreetMap
 on:
   workflow_dispatch:
+    inputs:
+      passe:
+        description: 'Numéro du passage (la suite est relancée jusqu au 4e)'
+        default: '1'
   schedule:
     - cron: '17 3 * * 1'
   push:
@@ -12,9 +16,10 @@ on:
 permissions:
   contents: write
   pages: write
+  actions: write
 concurrency:
   group: spots
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'push' }}
 jobs:
   spots:
     runs-on: ubuntu-latest
@@ -22,6 +27,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Relever les spots
+        id: releve
         run: python3 tools/spots.py
         env:
           SPOTS_BUDGET_MIN: '110'
@@ -38,3 +44,8 @@ jobs:
         run: |
           curl -s -X POST -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" -H "Accept: application/vnd.github+json" \
             https://api.github.com/repos/${{ github.repository }}/pages/builds || true
+      - name: Relancer la suite
+        if: steps.releve.outputs.suite == 'oui' && fromJSON(inputs.passe || '1') < 4
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run spots.yml --ref gh-pages -f passe=$(( ${{ inputs.passe || '1' }} + 1 ))

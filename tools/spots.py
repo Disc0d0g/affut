@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Affût : prépare les spots d'OpenStreetMap par carreaux de 1 degré pour la France et la Suisse.
 
-Lancé chaque semaine par GitHub Actions (chaque carreau est refait au bout de 25 jours ; un relevé s'arrête après 100 minutes et le suivant reprend) (.github/workflows/spots.yml), ou à la main : python3 tools/spots.py
+Lancé chaque semaine par GitHub Actions (chaque carreau est refait au bout de 25 jours ; un passage s'arrête après 100 minutes et relance la suite, 4 passages au plus) (.github/workflows/spots.yml), ou à la main : python3 tools/spots.py
 Sortie : spots/<lat>_<lon>.json (une ligne par spot, même format que la recherche en direct de l'appli)
 et spots/index.json (date du relevé et nombre de spots par carreau, y compris les carreaux vides).
 Données © les contributeurs d'OpenStreetMap, licence ODbL.
@@ -14,6 +14,7 @@ SERVERS = ['https://overpass-api.de/api/interpreter',
            'https://overpass.private.coffee/api/interpreter',
            'https://overpass.kumi.systems/api/interpreter']
 UA = 'Affut-spots/1.0 (+https://disc0d0g.github.io/affut/)'
+STATUS = 'https://overpass-api.de/api/status'
 BUDGET = float(os.environ.get('SPOTS_BUDGET_MIN', '100')) * 60  # au-delà, on s'arrête : le relevé suivant reprend
 FRESH_DAYS = 25  # un carreau relevé depuis moins longtemps n'est pas refait
 START = time.time()
@@ -60,34 +61,56 @@ def tile_wanted(la, lo, polys):
     return any(la <= y <= la + 1 and lo <= x <= lo + 1 for p in polys for x, y in p)
 
 
+def wait_slot():
+    """overpass-api.de donne 2 créneaux par adresse : on attend qu'un créneau soit libre au lieu de se faire refuser (502 ou 429)."""
+    for _ in range(8):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(STATUS, headers={'User-Agent': UA}), timeout=20) as r:
+                txt = r.read().decode('utf-8', 'replace')
+        except (urllib.error.URLError, TimeoutError, OSError):
+            return
+        waits = [int(x) for x in re.findall(r'in (\d+) seconds', txt)]
+        if 'available now' in txt or not waits:
+            return
+        time.sleep(min(max(min(waits), 1), 120) + 1)
+
+
+def ask(url, data, timeout):
+    req = urllib.request.Request(url, data=data, headers={'User-Agent': UA})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        raw = r.read().decode('utf-8', 'replace')
+    try:
+        j = json.loads(raw)
+    except ValueError:
+        raise ValueError('pas du JSON : ' + ' '.join(raw[:160].split()))
+    if 'elements' not in j or j.get('remark', '').startswith('runtime error'):
+        raise ValueError('réponse incomplète : ' + str(j.get('remark', ''))[:160])
+    return j['elements']
+
+
 def query(la, lo):
-    """Deux tours des trois serveurs au plus, puis le carreau est noté en échec (l'ancienne version est gardée)."""
+    """Le serveur principal jusqu'à 4 fois en respectant ses créneaux, puis les deux autres une fois.
+    En cas d'échec, le carreau garde son ancienne version et sera refait au prochain passage."""
     bb = f'{la},{lo},{la + 1},{lo + 1}'
-    q = (f'[out:json][timeout:90];('
+    q = (f'[out:json][timeout:120];('
          f'nwr["leisure"="bird_hide"]({bb});'
          f'nwr["man_made"="tower"]["tower:type"="observation"]({bb});'
          f'nwr["tourism"="information"]["board_type"~"nature|wildlife"]({bb});'
          f');out center tags;')
     data = urllib.parse.urlencode({'data': q}).encode()
-    for tour in range(2):
-        for url in SERVERS:
-            if over():
-                return None
-            try:
-                req = urllib.request.Request(url, data=data, headers={'User-Agent': UA})
-                with urllib.request.urlopen(req, timeout=100) as r:
-                    j = json.loads(r.read().decode('utf-8'))
-                if 'elements' in j and not j.get('remark', '').startswith('runtime error'):
-                    return j['elements']
-                print(f'  {url} : réponse incomplète', flush=True)
-            except urllib.error.HTTPError as e:
-                print(f'  {url} : HTTP {e.code}', flush=True)
-                time.sleep(60 if e.code == 429 else 5)
-                continue
-            except (urllib.error.URLError, TimeoutError, ValueError, OSError) as e:
-                print(f'  {url} : {e}', flush=True)
-            time.sleep(5)
-        time.sleep(20)
+    for url in [SERVERS[0]] * 4 + SERVERS[1:]:
+        if over():
+            return None
+        if url == SERVERS[0]:
+            wait_slot()
+        try:
+            return ask(url, data, 150)
+        except urllib.error.HTTPError as e:
+            print(f'  {url} : HTTP {e.code}', flush=True)
+            time.sleep(30)
+        except (urllib.error.URLError, TimeoutError, ValueError, OSError) as e:
+            print(f'  {url} : {e}', flush=True)
+            time.sleep(10)
     return None
 
 
@@ -158,6 +181,9 @@ def main():
     with open(os.path.join(OUT, 'index.json'), 'w', encoding='utf-8') as f:
         json.dump(idx, f, ensure_ascii=False, separators=(',', ':'))
     print(f'{done} carreaux relevés, {len(err)} en échec, {idx["reste"]} jamais relevés, {sum(idx["t"].values())} spots en tout', flush=True)
+    if os.environ.get('GITHUB_OUTPUT'):
+        with open(os.environ['GITHUB_OUTPUT'], 'a') as f:
+            f.write(f"suite={'oui' if err or idx['reste'] or over() else 'non'}\n")
 
 
 if __name__ == '__main__':
