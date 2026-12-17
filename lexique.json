@@ -1,0 +1,223 @@
+{
+ "_info": "Lexique de Mon jardin. Chaque mot : id (sans espace), t (le mot affiché), f (les formes à repérer dans les textes, en minuscules : la première trouvée devient cliquable), d (définition courte), w (titre d'une page Wikipédia pour l'image et le lien, facultatif), h et p (titre et paragraphes d'une fiche plus longue, facultatifs), l (liens : [titre, adresse]). Textes écrits par Claude, à relire par l'auteur.",
+ "mots": [
+  {
+   "id": "recepage",
+   "t": "Recéper",
+   "f": [
+    "recèpe",
+    "recéper",
+    "recépage",
+    "près du sol",
+    "à quelques centimètres du sol",
+    "rabats les buissons"
+   ],
+   "d": "Couper un jeune arbuste à quelques centimètres du sol. La souche repart avec plusieurs tiges : la haie devient dense dès le bas, au lieu d'une tige seule et dégarnie.",
+   "w": "Taillis",
+   "h": "Tailler les arbustes : les gestes",
+   "p": [
+    "Quand : en hiver, hors gel, à la plantation ou l'hiver suivant selon les guides. Jamais pendant les nids, de mi-mars à fin juillet.",
+    "Où couper : à 5 à 20 cm du sol, juste au-dessus d'un bourgeon, d'une coupe nette avec un sécateur bien affûté. Les nouvelles tiges partent de la souche.",
+    "Quelles plantes : les arbustes buissonnants (noisetier, cornouiller, viorne, troène, aubépine, prunellier) et les arbres que l'on veut en cépée (charme, érable champêtre). Pas les arbres que l'on veut voir monter sur un seul tronc : on les forme en supprimant les fourches.",
+    "Ensuite : si la touffe reste clairsemée, recèpe une deuxième fois l'hiver suivant. Les années suivantes, garde 4 à 5 brins vigoureux par souche et coupe les autres au ras.",
+    "Plus tard, une haie libre se taille peu : tous les 2 ou 3 ans, en hiver, en raccourcissant les branches qui débordent plutôt qu'en coupant tout au même niveau."
+   ],
+   "l": [
+    [
+     "De la plantation à la taille, l'essentiel pour le planteur (Chambre d'agriculture des Pays de la Loire)",
+     "https://rd-pays-de-la-loire.chambres-agriculture.fr/fileadmin/user_upload/National/FAL_commun/publications/Pays_de_la_Loire/2021/2021_De_la_plantation_a_la_taille_l_essentiel_pour_le_planteur.pdf"
+    ],
+    [
+     "Gérer durablement ses haies et en créer de nouvelles (OFB)",
+     "https://ofb.gouv.fr/gerer-durablement-ses-haies-et-en-creer-de-nouvelles"
+    ]
+   ]
+  },
+  {
+   "id": "cepee",
+   "t": "Cépée",
+   "f": [
+    "cépée",
+    "cépées"
+   ],
+   "d": "Arbre ou arbuste à plusieurs troncs qui partent de la même souche, souvent obtenu en le recépant jeune.",
+   "w": "Taillis"
+  },
+  {
+   "id": "fourche",
+   "t": "Fourche",
+   "f": [
+    "les fourches"
+   ],
+   "d": "Sur un jeune arbre, deux branches de même force qui partent du même point et se disputent la place du tronc. On en coupe une, en hiver, pour garder un seul tronc solide : c'est la taille de formation."
+  },
+  {
+   "id": "collet",
+   "t": "Collet",
+   "f": [
+    "collet"
+   ],
+   "d": "Zone de passage entre les racines et la tige, au niveau du sol. À la plantation, il reste au ras de la terre : trop enterré, il pourrit ; trop haut, les racines sèchent.",
+   "w": "Collet (botanique)"
+  },
+  {
+   "id": "racines-nues",
+   "t": "Racines nues",
+   "f": [
+    "racines nues"
+   ],
+   "d": "Jeune plant vendu sans terre autour des racines, seulement en hiver (de novembre à mars). Moins cher et plus léger qu'en pot, il reprend très bien s'il est planté vite, sans laisser sécher les racines."
+  },
+  {
+   "id": "pralinage",
+   "t": "Pralinage",
+   "f": [
+    "pralinage",
+    "praliner"
+   ],
+   "d": "Tremper les racines nues dans une boue de terre et d'eau juste avant de planter. La boue colle aux racines, les empêche de sécher et les met en contact avec la terre."
+  },
+  {
+   "id": "amender",
+   "t": "Amender",
+   "f": [
+    "amende le fond",
+    "amender"
+   ],
+   "d": "Améliorer la terre en y mélangeant du compost mûr ou du fumier bien décomposé, pour la rendre plus souple et plus riche.",
+   "w": "Amendement (agriculture)"
+  },
+  {
+   "id": "ameublir",
+   "t": "Ameublir",
+   "f": [
+    "ameublis",
+    "ameublir"
+   ],
+   "d": "Décompacter la terre à la bêche ou à la grelinette, sans la retourner, pour que les racines et l'eau y pénètrent."
+  },
+  {
+   "id": "paillage",
+   "t": "Pailler",
+   "f": [
+    "paillage",
+    "pailler",
+    "paillis",
+    "paille aussitôt",
+    "paille avec"
+   ],
+   "d": "Couvrir le sol au pied des plantations (feuilles mortes, broyat, paille, natte de jute) pour garder l'humidité, limiter les herbes et nourrir la vie du sol. Au pied d'une jeune haie, on le garde les trois premières années en le rechargeant chaque année.",
+   "w": "Paillis",
+   "l": [
+    [
+     "Comment bien pailler au jardin ? (ADEME)",
+     "https://librairie.ademe.fr/dechets-economie-circulaire/5486-comment-bien-pailler-au-jardin--9791029719349.html"
+    ]
+   ]
+  },
+  {
+   "id": "broyat",
+   "t": "Broyat",
+   "f": [
+    "broyat"
+   ],
+   "d": "Branches et tailles passées au broyeur, en petits copeaux. En couche de 5 à 10 cm au pied des plants, il garde l'humidité, freine les herbes et nourrit le sol en se décomposant. Certaines déchèteries et communes en proposent."
+  },
+  {
+   "id": "tuteur",
+   "t": "Tuteur",
+   "f": [
+    "tuteure",
+    "tuteurer",
+    "tuteurs",
+    "tuteur"
+   ],
+   "d": "Piquet planté à côté d'un jeune arbre pour le tenir droit le temps qu'il s'enracine, 2 à 3 ans. Le lien doit rester souple et ne pas serrer le tronc : on le vérifie chaque année."
+  },
+  {
+   "id": "quinconce",
+   "t": "Quinconce",
+   "f": [
+    "quinconce"
+   ],
+   "d": "Plantation sur deux rangs décalés : chaque plant du second rang est face à un vide du premier. La haie se ferme plus vite et paraît plus dense.",
+   "w": "Quinconce"
+  },
+  {
+   "id": "drageon",
+   "t": "Drageon",
+   "f": [
+    "drageonne",
+    "drageonnent",
+    "drageons",
+    "drageon"
+   ],
+   "d": "Nouvelle tige qui sort d'une racine, parfois loin du pied. Un arbuste qui drageonne (prunellier, cornouiller sanguin) s'étale et forme vite un fourré : parfait pour une haie libre, à surveiller près d'une pelouse ou d'un mur.",
+   "w": "Drageon"
+  },
+  {
+   "id": "houppier",
+   "t": "Houppier",
+   "f": [
+    "houppier"
+   ],
+   "d": "Ensemble des branches et du feuillage d'un arbre, au-dessus du tronc. Laisser à chaque arbre la place de son houppier adulte évite de devoir l'élaguer plus tard.",
+   "w": "Houppier"
+  },
+  {
+   "id": "fauche",
+   "t": "Fauche tardive",
+   "f": [
+    "fauche-le",
+    "fauche une ou deux fois par an",
+    "faucher si tard",
+    "fauche tardive"
+   ],
+   "d": "Couper l'herbe une ou deux fois par an seulement, en fin d'été ou à l'automne, quand les fleurs ont fait leurs graines et que les insectes ont fini leur cycle. On laisse sécher sur place quelques jours, puis on évacue l'herbe : le sol s'appauvrit et les fleurs sauvages prennent le dessus sur les graminées.",
+   "w": "Prairie fleurie"
+  },
+  {
+   "id": "vegetal-local",
+   "t": "Végétal local",
+   "f": [
+    "végétal local"
+   ],
+   "d": "Marque collective qui garantit que des plants ou des semences sauvages viennent de la même région, récoltés dans la nature sans sélection. Ils sont adaptés au climat, au sol et à la faune d'ici. En Suisse, on parle de plantes indigènes d'origine locale.",
+   "w": "Végétal local",
+   "l": [
+    [
+     "Le label Végétal local (OFB)",
+     "https://ofb.gouv.fr/vegetal-local"
+    ]
+   ]
+  },
+  {
+   "id": "compost",
+   "t": "Compost",
+   "f": [
+    "compost",
+    "composter"
+   ],
+   "d": "Terre fertile obtenue en laissant se décomposer les déchets de cuisine et de jardin. Mûr, il sent le sous-bois et l'on n'y reconnaît plus ce qu'on y a mis.",
+   "w": "Compostage (biologie)",
+   "h": "Faire et utiliser son compost",
+   "p": [
+    "Où : en tas ou en bac, posé sur la terre pour que les vers y montent, à l'ombre légère et près de la cuisine.",
+    "Quoi : alterne les déchets humides (épluchures, marc de café, tontes en couche fine) et les déchets secs (feuilles mortes, broyat, carton brun). Évite la viande, le poisson, les plantes malades et les graines d'herbes envahissantes.",
+    "Comment : mélange ou aère de temps en temps et garde-le humide comme une éponge essorée. Compte environ 6 à 12 mois avant un compost mûr.",
+    "Quand l'utiliser : mûr, au fond des trous de plantation mélangé à la terre, ou en couche fine au pied des plantes et au potager, au printemps ou à l'automne. Jamais de compost frais au contact des racines.",
+    "Côté faune : le tas abrite en hiver hérissons, orvets et insectes. Avant de le retourner à la fourche, sonde doucement, surtout de novembre à mars."
+   ],
+   "l": [
+    [
+     "Comment réussir son compost ? (ADEME)",
+     "https://librairie.ademe.fr/ged/6991/guide-reussir-compost.pdf"
+    ],
+    [
+     "Comment utiliser son compost au jardin (ADEME)",
+     "https://agirpourlatransition.ademe.fr/particuliers/maison/jardinage/comment-utiliser-compost-jardin"
+    ]
+   ]
+  }
+ ]
+}

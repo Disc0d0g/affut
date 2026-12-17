@@ -588,6 +588,25 @@ body.pg #legend{display:none}
 .spxw{margin-top:6px}
 .spxl{margin-top:8px}
 .spx>li>.ses{margin-top:14px}
+
+/* lexique (17/12/2026) */
+button.lex{display:inline;padding:0;margin:0;border:0;background:none;color:inherit;font:inherit;text-decoration:underline dotted;text-decoration-thickness:1.5px;text-underline-offset:3px;text-decoration-color:var(--acc);cursor:help}
+button.lex:hover,button.lex:focus{color:var(--acc)}
+.lexsh{position:fixed;inset:0 0 var(--nb) 0;z-index:1300;display:flex;flex-direction:column;justify-content:flex-end}
+.lexsh .gshbk{flex:1;border:0;background:rgba(18,50,42,.55)}
+.lexsh .gshp{max-height:82%;overflow:auto}
+@media (min-width:721px){.lexsh{inset:0;align-items:center;justify-content:center;background:rgba(18,50,42,.45)}.lexsh .gshbk{position:absolute;inset:0;background:none}.lexsh .gshp{position:relative;width:min(560px,94vw);max-height:86vh;border-radius:18px}}
+.lexw img{display:block;width:100%;max-height:240px;object-fit:cover;border-radius:12px;background:var(--bg2)}
+.lexw small{display:block;margin-top:4px;color:var(--mut);font-size:12.5px}
+.lexd{font-size:17px;line-height:1.5}
+.lexl{padding-left:18px}
+.lexl li{margin:6px 0}
+.gbv{margin:6px 0 12px;line-height:1.45}
+.tg.bv{display:inline-block;margin:6px 0 0;padding:1px 8px;border-radius:999px;background:#e3f1ea;color:var(--pine);font-size:13px;font-weight:700}
+.gml .tg.bv{display:table;margin-top:4px}
+.gtile.glex{flex-direction:row;align-items:center;gap:12px;width:100%;min-height:72px;margin:14px 0}
+.gtile.glex>span:last-child{display:flex;flex-direction:column;gap:2px}
+@media (prefers-color-scheme:dark){.tg.bv{background:#173a2b;color:#8fd3ad}}
 </style>
 </head>
 <body>
@@ -696,7 +715,7 @@ function buildAll(){
   ALL=out;ALL.forEach(s=>s.key=nrm(title(s)+' '+(s.t.operator||'')+' '+(s.t.description||'')));byId=new Map(ALL.map(s=>[s.id,s]));
 }
 async function loadExtras(){
-  const [i,a,g,jd,jr]=await Promise.all([getJSON('especes.json',{},15000).catch(()=>null),getJSON('agenda.json',{},15000).catch(()=>null),getJSON('guide.json',{},15000).catch(()=>null),getJSON('jardin.json',{},15000).catch(()=>null),getJSON('jour.json',{},15000).catch(()=>null)]);if(jr&&Array.isArray(jr.items))JOUR=jr;
+  const [i,a,g,jd,jr,lx0]=await Promise.all([getJSON('especes.json',{},15000).catch(()=>null),getJSON('agenda.json',{},15000).catch(()=>null),getJSON('guide.json',{},15000).catch(()=>null),getJSON('jardin.json',{},15000).catch(()=>null),getJSON('jour.json',{},15000).catch(()=>null),getJSON('lexique.json',{},15000).catch(()=>null)]);if(jr&&Array.isArray(jr.items))JOUR=jr;if(lx0&&Array.isArray(lx0.mots))lexSet(lx0.mots);
   if(i)INFO=i;if(a)AG=a;if(g){GD=g;indexInv()}if(jd)JD=jd;buildAll();renderMarkers();if(tab)renderDrawer();if(selId&&!spV&&!zoneView&&!editing&&byId.get(selId))renderSpot(byId.get(selId));
   if(!selId)openFromHash();
   if(!selId&&!tab&&!/^#s=/.test(HASH0)&&hStartHome())openDrawer('home');
@@ -1951,8 +1970,8 @@ function gSheetHTML(g){
   return `<div class="gsh" role="dialog" aria-modal="true" aria-labelledby="gshT"><button class="gshbk" data-a="gshut" tabindex="-1" aria-label="Fermer"></button><section class="gshp">
   <div class="gshh"><div><h2 id="gshT">${esc(a.t)}</h2>${a.short?`<p>${esc(a.short)}</p>`:''}</div><button class="x" data-a="gshut" aria-label="Fermer">×</button></div>
   <div class="gbdg lt"><span>${esc(gWhen(a))}</span>${gTags(a).map(t=>`<span class="o">${esc(t)}</span>`).join('')}${d?'<span class="b">✓ Fait</span>':''}</div>
-  <h3>${st.length>1?`Comment faire · ${st.length} étapes`:'Comment faire'}</h3><ol class="gst">${st.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>
-  ${a.fun?`<details class="gfun"><summary>Le saviez-vous ? ${esc(a.fun[0])}</summary><p>${esc(a.fun[1])}</p></details>`:''}
+  <h3>${st.length>1?`Comment faire · ${st.length} étapes`:'Comment faire'}</h3><ol class="gst">${st.map(s=>`<li>${lx(s)}</li>`).join('')}</ol>
+  ${a.fun?`<details class="gfun"><summary>Le saviez-vous ? ${esc(a.fun[0])}</summary><p>${lx(a.fun[1])}</p></details>`:''}
   ${(a.links||[]).some(([,u])=>safeUrl(u))?`<details class="gdet"><summary>Pour aller plus loin</summary><ul>${a.links.map(([t,u])=>safeUrl(u)?`<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a></li>`:'').join('')}</ul></details>`:''}
   <div class="ghb2"><button class="btn${d?'':' pri'}" data-gdo="${a.id}"${d?' data-undo="1"':''}>${d?'Pas encore fait':'C’est fait'}</button>${a.rem?`<button class="btn" data-a="grem" aria-expanded="${gRem}">Me le rappeler</button>`:''}</div>
   ${a.rem&&gRem?`<p class="small grem">Rappel chaque année le ${esc(dateFR(`2000-${a.rem}`).replace(/ 2000$/,''))} : <a href="${esc(gcalUrl(a))}" target="_blank" rel="noopener">Google Agenda</a> · <button class="lnk" data-gics="${a.id}">autre agenda (fichier)</button></p>`:''}
@@ -1975,10 +1994,11 @@ const GMI={'haie-champetre':'tree','haie-arbustive':'leaf',bosquet:'tree',prairi
 function gPlant(g){
   const ms=gModelsFor(g),N=JD.neighbours||{};
   return `<p class="small">Choisis ce que tu veux planter : l’appli calcule les plants, le budget et l’entretien.</p>
-  <ul class="gml">${ms.map((m,i)=>`<li>${i===0||prem()?`<button data-gmod="${m.id}"><span class="hti g">${ico(GMI[m.id]||'leaf')}</span><span><b>${esc(m.t)}</b><small>${esc(m.sh||m.why)}</small></span>${ico('next',18)}</button>`:gTeaser(m)}</li>`).join('')}</ul>
-  <details class="gdet"><summary>Bien planter · les gestes communs</summary><ul class="gcare">${(JD.plantHow||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>
+  <ul class="gml">${ms.map((m,i)=>`<li>${i===0||prem()?`<button data-gmod="${m.id}"><span class="hti g">${ico(GMI[m.id]||'leaf')}</span><span><b>${esc(m.t)}</b><small>${esc(m.sh||m.why)}</small>${m.bv?`<span class="tg bv">Brise-vue${NBSP}: ${esc(m.bv.n)}</span>`:''}</span>${ico('next',18)}</button>`:gTeaser(m)}</li>`).join('')}</ul>
+  <details class="gdet"><summary>Bien planter · les gestes communs</summary><ul class="gcare">${(JD.plantHow||[]).map(x=>`<li>${lx(x)}</li>`).join('')}</ul></details>
   ${N.p?`<details class="gdet"><summary>${esc(N.t||'Bon voisinage')}</summary><ul class="gcare">${N.p.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>`:''}
   ${JD.elsewhere?`<details class="gdet"><summary>${esc(JD.elsewhere.t)}</summary>${gElsewhere().replace(/^<h3>.*?<\/h3>/,'')}</details>`:''}
+  ${LEX.length?`<button class="gtile glex" data-gview="lex"><span class="hti b">${ico('book')}</span><span><b>Les mots du jardinier</b><small>Recéper, pailler, praliner, compost… expliqués simplement</small></span></button>`:''}
   <p class="hint">${esc(JD.modelsSrc||'')}</p>`;
 }
 const GBAN={
@@ -1999,15 +2019,15 @@ const gKeep=k=>gOpenMod.has(k)?' open':'';
 function gModelPage(m,g){
   const n=(g.mq||{})[m.id]||m.def,pl=(g.pl||{})[m.id],ay=autYear(),yrs=[];for(let y=ay;y>=ay-5;y--)yrs.push(y);
   const nSp=m.mix?m.mix.reduce((a,x)=>a+x.sp.length,0):(m.strata||[]).reduce((a,st)=>a+st.sp.length,0),C=(JD.care||{})[m.care]||[],sz=gStepSz(m);
-  return `${GBAN[m.id]?`<figure class="gban"><svg viewBox="0 0 390 110" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${GBAN[m.id]}</svg></figure>`:''}<p>${esc(m.why)}</p>
+  return `${GBAN[m.id]?`<figure class="gban"><svg viewBox="0 0 390 110" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${GBAN[m.id]}</svg></figure>`:''}<p>${lx(m.why)}</p>${m.bv?`<p class="gbv"><span class="tg bv">Brise-vue${NBSP}: ${esc(m.bv.n)}</span> ${lx(m.bv.t)}</p>`:''}
   <section class="gcalc2"><label for="mq-${m.id}">${esc(m.q)}</label>
   <div class="gstep"><button data-mstep="-${sz}" data-mid="${m.id}" aria-label="${sz} de moins">−</button><span><input id="mq-${m.id}" type="number" inputmode="numeric" min="1" max="${m.max}" value="${n}" data-mq="${m.id}"><em>${esc(m.unit)}</em></span><button data-mstep="${sz}" data-mid="${m.id}" aria-label="${sz} de plus">+</button></div>
   <div id="mres-${m.id}">${gRes(m,n)}</div>
   <button class="btn pri gwide" data-mcopy="${m.id}">Copier ma liste de courses</button></section>
   <details class="gdet" data-gkeep="sp-${m.id}"${gKeep('sp-'+m.id)}><summary>${m.mix?'Le mélange':'Les essences'} · ${nSp} espèces locales</summary>${m.mix?`<div class="gmix">${m.mix.map(x=>`<h4>${esc(x.t)}</h4><p class="small">${esc(x.sp.join(', '))}</p>`).join('')}</div><div class="gqty" id="mqo-${m.id}">${gBudget(m,n)}</div>`:`<div class="gqty" id="mqo-${m.id}">${gQty(m,n)}</div>`}</details>
-  <details class="gdet" data-gkeep="how-${m.id}"${gKeep('how-'+m.id)}><summary>Comment planter</summary><p>${esc(m.layout)}</p><p class="small">${esc(m.ex)}</p>${m.steps?`<h4>Semis et fauche</h4><ul class="gcare">${m.steps.map(([a,b])=>`<li><b>${esc(a)}${NBSP}:</b> ${esc(b)}</li>`).join('')}</ul>`:''}<h4>Les gestes communs</h4><ul class="gcare">${(JD.plantHow||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>
+  <details class="gdet" data-gkeep="how-${m.id}"${gKeep('how-'+m.id)}><summary>Comment planter</summary><p>${lx(m.layout)}</p><p class="small">${esc(m.ex)}</p>${m.steps?`<h4>Semis et fauche</h4><ul class="gcare">${m.steps.map(([a,b])=>`<li><b>${esc(a)}${NBSP}:</b> ${lx(b)}</li>`).join('')}</ul>`:''}<h4>Les gestes communs</h4><ul class="gcare">${(JD.plantHow||[]).map(x=>`<li>${lx(x)}</li>`).join('')}</ul></details>
   ${C.length?`<details class="gdet" data-gkeep="care-${m.id}"${gKeep('care-'+m.id)}><summary>Entretien des premières années</summary><div class="gcalc"><label for="mp-${m.id}">Planté</label><select id="mp-${m.id}" data-mpl="${m.id}"><option value="">pas encore</option>${yrs.map(y=>`<option value="${y}"${pl&&pl.y===y?' selected':''}>l’hiver ${y}-${y+1}</option>`).join('')}</select>${pl?`<button class="lnk" data-mics="${m.id}">Rappels d’entretien dans mon agenda</button>`:''}</div><div id="mc-${m.id}">${gCare(m,pl).replace(/^<h4>[^<]*<\/h4>/,'')}</div></details>`:''}
-  ${m.fun?`<details class="gfun"><summary>Le saviez-vous ? ${esc(m.fun[0])}</summary><p>${esc(m.fun[1])}</p></details>`:''}`;
+  ${m.fun?`<details class="gfun"><summary>Le saviez-vous ? ${esc(m.fun[0])}</summary><p>${lx(m.fun[1])}</p></details>`:''}`;
 }
 function gPlantsHTML(g){const pls=gPlants(g);
   return `<p class="hint">${esc(JD.buy||'')}</p><ul class="gpl">${pls.map(p=>`<li><b>${esc(p.fr)}</b> <i>${esc(p.sci)}</i><small>${esc([p.type,p.leaf,p.h].filter(Boolean).join(' · '))}</small><small>${p.fl?'Fleurs '+esc(monthsTxtF(p.fl)):''}${p.fruit?(p.fl?' · ':'')+'Fruits '+esc(monthsTxtF(p.fruit)):''}</small><span>${esc(p.note)}</span>${p.tox?`<em>${esc(p.tox)}</em>`:''}</li>`).join('')}</ul>
@@ -2033,9 +2053,50 @@ function gWzAdvance(){
 }
 function gRender(top){const db=$('#drawer .db'),t=db?db.scrollTop:0;renderDrawer();const n=$('#drawer .db');if(n)n.scrollTop=top?0:t}
 function gShut(){const f=gFocus;gSheet=null;gRem=false;gRender(false);const b=f&&document.querySelector(`#drawer [data-gopen="${CSS.escape(f)}"]`);if(b)b.focus()}
-function gBack(){gView=gView&&gView.startsWith('mod:')?'plant':null;gSheet=null;gRender(true);const b=$('#drawer .dh .gbk,#drawer .dh .x');if(b)b.focus()}
+function gBack(){gView=gView&&(gView.startsWith('mod:')||gView==='lex')?'plant':null;gSheet=null;gRender(true);const b=$('#drawer .dh .gbk,#drawer .dh .x');if(b)b.focus()}
 function gLpoPage(g){const n=gLpoSt(g).filter(x=>x.on).length;return gLpo(g).replace(/^<h3>[\s\S]*?<\/h3>/,`<p><b>${n} geste${n>1?'s':''} sur 15</b></p>`)}
 function gLogPage(g){return gLog(g).replace(/^<h3>[\s\S]*?<\/h3>/,'')}
+/* ---------- lexique de Mon jardin (lexique.json) : mots techniques cliquables, fenêtre avec définition, image et liens ---------- */
+let LEX=[],LEXRE=[],lexOpen=null;
+function lexSet(ms){LEX=ms.filter(m=>m&&m.id&&m.t&&m.d);LEXRE=LEX.map(m=>{const f=(m.f&&m.f.length?m.f:[m.t]).map(x=>String(x).replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/'/g,"(?:'|’|&#39;)"));return[m.id,new RegExp('(^|[^\\p{L}])('+f.join('|')+')(?![\\p{L}])','iu')]})}
+function lexify(h){
+  if(!LEXRE.length||!h)return h;const parts=h.split(/(<[^>]+>)/);
+  for(const[id,re]of LEXRE){let inBtn=0;
+    for(let k=0;k<parts.length;k++){const tk=parts[k];
+      if(tk.startsWith('<')){if(/^<button/i.test(tk))inBtn++;else if(/^<\/button/i.test(tk))inBtn=Math.max(0,inBtn-1);continue}
+      if(inBtn||!tk.trim())continue;const m=tk.match(re);if(!m)continue;const a=m.index+m[1].length;
+      parts.splice(k,1,tk.slice(0,a),'<button class="lex" data-lex="'+id+'">',m[2],'</button>',tk.slice(a+m[2].length));break}}
+  return parts.join('');
+}
+const lx=t=>lexify(esc(t));
+function lexHTML(m){
+  return `<div class="lexsh" role="dialog" aria-modal="true" aria-labelledby="lexT"><button class="gshbk" data-a="lexclose" tabindex="-1" aria-label="Fermer"></button><section class="gshp">
+  <div class="gshh"><div><h2 id="lexT">${esc(m.t)}</h2><p>Les mots du jardinier</p></div><button class="x" data-a="lexclose" aria-label="Fermer">×</button></div>
+  <div class="lexw" id="lexW">${m.w?'<p class="load">Image…</p>':''}</div>
+  <p class="lexd">${esc(m.d)}</p>
+  ${m.p&&m.p.length?`<h3>${esc(m.h||'En détail')}</h3><ul class="gcare">${m.p.map(x=>{const k=x.indexOf(NBSP+':');return `<li>${k>0&&k<30?`<b>${esc(x.slice(0,k))}</b>${esc(x.slice(k))}`:esc(x)}</li>`}).join('')}</ul>`:''}
+  ${(m.l||[]).some(([,u])=>safeUrl(u))||m.w?`<h3>Pour aller plus loin</h3><ul class="lexl">${(m.l||[]).map(([t,u])=>safeUrl(u)?`<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a></li>`:'').join('')}<li id="lexWk"></li></ul>`:''}
+  <button class="lnk" data-a="lexall">Tous les mots du jardinier</button>
+  </section></div>`;
+}
+async function openLex(id){
+  const m=LEX.find(x=>x.id===id);if(!m)return;lexOpen=id;let el=$('#lexBox');if(!el){el=document.createElement('div');el.id='lexBox';document.body.appendChild(el)}
+  el.innerHTML=lexHTML(m);const c=el.querySelector('.x');if(c)c.focus({preventScroll:true});
+  if(!m.w)return;let w=null;try{w=await wikiOf(m.w)}catch(e){}
+  if(lexOpen!==id)return;const b=$('#lexW'),k=$('#lexWk');
+  if(b)b.innerHTML=w&&w.img?`<img src="${esc(w.img)}" alt="" loading="lazy"><small>${esc(['Image : '+(w.by||'Wikimedia Commons'),w.lic].filter(Boolean).join(', '))}, via Wikipédia</small>`:'';
+  if(k&&w&&safeUrl(w.url))k.innerHTML=`<a href="${esc(w.url)}" target="_blank" rel="noopener">${esc(w.title)} sur Wikipédia</a>`;
+}
+function closeLex(){lexOpen=null;const el=$('#lexBox');if(el)el.innerHTML=''}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-lex],#lexBox [data-a]');if(!t)return;
+  if(t.dataset.lex){e.preventDefault();e.stopPropagation();openLex(t.dataset.lex);return}
+  const a=t.dataset.a;if(a==='lexclose'){closeLex();return}
+  if(a==='lexall'){closeLex();if(tab!=='jardin')openDrawer('jardin');gSheet=null;gView='lex';gRender(true)}},true);
+function gLexPage(){
+  const ms=[...LEX].sort((a,b)=>a.t.localeCompare(b.t,'fr'));
+  return `<p class="small">Les mots techniques de Mon jardin, expliqués simplement. Dans les textes, ils sont soulignés : touche-les pour les ouvrir.</p>
+  <ul class="gml lexall">${ms.map(m=>`<li><button data-lex="${esc(m.id)}"><span><b>${esc(m.t)}</b><small>${esc(cut(m.d,90))}</small></span>${ico('next',18)}</button></li>`).join('')}</ul>`;
+}
 function jardinPage(){
   const g=gp(),pollOk=B.gpoll&&!(B.gpoll.a!=='non'&&B.gpoll.p===undefined),wiz=!!JD&&pollOk&&((gW&&gW.end)||gEdit||!g||!g.goals||!g.goals.length);
   let title='Mon jardin',sub='Plan pour accueillir la faune chez toi',back=false,edit=false,body='';
@@ -2048,6 +2109,7 @@ function jardinPage(){
     else if(v==='plant'){title='Planter';body=gPlant(g)}
     else if(m){title=m.t;body=gModelPage(m,g)}
     else if(v==='plants'){title='Plantes locales';body=gPlantsHTML(g)}
+    else if(v==='lex'){title='Les mots du jardinier';body=gLexPage()}
     else if(v==='lpo'&&JD.lpo){title='Refuge LPO';body=gLpoPage(g)}
     else if(v==='log'&&JD.log){title=JD.log.t||'Carnet du jardin';body=gLogPage(g)}
     else if(v==='etude'&&JD.etude){title='Étude sur place';body=gEtude()}
@@ -2127,7 +2189,7 @@ function gQty(m,n){
 const autYear=()=>{const d=new Date();return d.getMonth()>=8?d.getFullYear():d.getFullYear()-1};
 function gCare(m,pl){
   const C=(JD.care||{})[m.care]||[];if(!C.length)return '';const k=pl?autYear()-pl.y:null;
-  return `<h4>Entretien des premières années</h4><ul class="gcare">${C.map(([n,t])=>{const now=pl&&n>0&&n===k;const when=pl&&n>0?`<span class="tg">${now?'cet hiver':'fin d’hiver '+(pl.y+1+n)}</span>`:'';return `<li${now?' class="now"':''}>${when}${esc(t)}</li>`}).join('')}</ul>
+  return `<h4>Entretien des premières années</h4><ul class="gcare">${C.map(([n,t])=>{const now=pl&&n>0&&n===k;const when=pl&&n>0?`<span class="tg">${now?'cet hiver':'fin d’hiver '+(pl.y+1+n)}</span>`:'';return `<li${now?' class="now"':''}>${when}${lx(t)}</li>`}).join('')}</ul>
   ${pl&&k>3?'<p class="small">Ta plantation a passé ses trois premières années : place à l’entretien courant.</p>':''}<p class="hint">${esc(JD.careNote||'')}</p>`;
 }
 const gOpenMod=new Set();
@@ -2586,6 +2648,7 @@ const hStartHome=()=>(S.start||(S.lvl&&(S.lvl.k==='conf'||S.lvl.k==='exp')?'map'
 $('#drawer').addEventListener('input',e=>{if(e.target.id==='hq')hGeoSearch(e.target.value)});
 document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;
   const stop=()=>{e.preventDefault();e.stopImmediatePropagation()};
+  if(lexOpen){stop();closeLex();return}
   if(tab==='jardin'&&gSheet){stop();gShut();return}
   if(tab==='season'&&sSheet){stop();sShut();return}
   if(e.target.matches('input,textarea,select'))return;
@@ -2662,17 +2725,17 @@ function espLocal(k){
 const espFind=new Map();
 function espRemote(v){
   const k=nrm(v);if(espFind.has(k))return espFind.get(k);
-  const base=`species/search?q=${encodeURIComponent(v)}&rank=SPECIES&status=ACCEPTED&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&highertaxonKey=212&highertaxonKey=359&highertaxonKey=204`;
+  const base=`species/search?q=${encodeURIComponent(v)}&rank=SPECIES&status=ACCEPTED&datasetKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&highertaxonKey=212&highertaxonKey=359&highertaxonKey=${FISH_ORD.join('&highertaxonKey=')}`;
   const p=Promise.all([getJSON(GBIF+base+'&limit=100&qField=VERNACULAR',{},15000).catch(()=>({results:[]})),getJSON(GBIF+base+'&limit=20&qField=SCIENTIFIC',{},15000).catch(()=>({results:[]}))]).then(async([a,b])=>{
     const all=[...(b.results||[]),...(a.results||[])],keys=[...new Set(all.map(x=>x.key))].slice(0,110);if(!keys.length)return[];
     const c=await getJSON(GBIF+'occurrence/search?country=FR&country=CH&decimalLatitude=41,51.5&decimalLongitude=-5.5,10.6&limit=0&facet=speciesKey&facetLimit=6&'+keys.map(x=>'taxonKey='+x).join('&'),{},15000);
     const top=((c.facets&&c.facets[0]&&c.facets[0].counts)||[]).filter(x=>keys.includes(+x.name));
     const nms=await pool(top.map(x=>x.name),6,nameOf);
-    return top.map((x,i)=>{const nm=nms[i]||{},r=all.find(y=>String(y.key)===x.name)||{};return{key:x.name,fr:nm.fr,sci:nm.sci||r.canonicalName,en:nm.en,g:GCLS[nm.cls||r.class]||'',n:x.count}}).filter(x=>x.sci);
+    return top.map((x,i)=>{const nm=nms[i]||{},r=all.find(y=>String(y.key)===x.name)||{};return{key:x.name,fr:nm.fr||FRFIX[nm.sci]||'',sci:nm.sci||r.canonicalName,en:nm.en,g:GCLS[nm.cls||r.class]||(nm.cls||r.class?'':'p'),n:x.count}}).filter(x=>x.sci);
   }).catch(()=>{espFind.delete(k);return[]});
   espFind.set(k,p);return p;
 }
-const espBtn=x=>`<button data-spx="${esc(x.key)}">${esc(x.fr||x.sci)}<small>${esc([x.fr?x.sci:'',SPG[x.g]||''].filter(Boolean).join(' · '))}</small></button>`;
+const espBtn=x=>{const f=x.fr||FRFIX[x.sci]||'';return `<button data-spx="${esc(x.key)}">${esc(f||x.sci)}<small>${esc([f?x.sci:'',SPG[x.g]||''].filter(Boolean).join(' · '))}</small></button>`};
 function runSearch(){
   const v=$('#q').value.trim(),box=$('#qres'),k=nrm(v);
   if(k.length<2){box.hidden=true;box.innerHTML='';return}
@@ -2701,7 +2764,7 @@ async function openSpx(key){
   let nm=null;try{nm=await nameOf(key)}catch(e){}
   if(spxView!==v)return;
   if(!nm){el.querySelector('.sb').innerHTML='<p class="hint">GBIF ne répond pas pour le moment. Réessaie plus tard.</p>';return}
-  const g=GCLS[nm.cls]||'',sens=isSens(nm),geo=`geoDistance=${P.lat.toFixed(4)},${P.lng.toFixed(4)},25km`;
+  const g=GCLS[nm.cls]||(nm.cls?'':'p'),sens=isSens(nm),geo=`geoDistance=${P.lat.toFixed(4)},${P.lng.toFixed(4)},25km`;
   el.innerHTML=`<div class="sh" data-a="sheet"><div class="st"><h2>${esc(nmTxt(nm))}</h2><p><i>${esc(nm.sci)}</i>${S.en&&nm.en?' · '+esc(nm.en):''}${g?' · '+SPG[g]:''}</p></div><button class="x" data-a="spxclose" aria-label="Fermer">×</button></div>
   <div class="sb">
     <section class="spsec spxw"><h3>Où la voir près de toi</h3><p class="small">${esc(P.title)}${P.sub&&P.k!=='map'?' · '+esc(P.sub):''}</p><div id="spxW">${sens?'<p class="hint">Espèce sensible : pour ne pas guider vers ses nids, tanières ou gîtes, l’appli ne montre pas où la voir. Sa fiche dit comment te comporter si tu la croises.</p>':'<p class="load">Recherche des spots où elle est signalée…</p>'}</div></section>

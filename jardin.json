@@ -1,5 +1,5 @@
 {
- "_info": "Module « Mon jardin » d'Affût : objectifs, questions sur le terrain, actions par saison, plantes locales, modèles de plantation (fiches de chantier de l'auteur, Savoie 2020), budget, carnet du jardin, parcours Refuge LPO. Mise à jour du 02/12/2026. Actions : short est la phrase courte sous le titre ; fun, facultatif, est le « Le saviez-vous ? » [question, réponse] ; les étapes de « Comment faire » viennent des phrases de how. Modèles : sh est la ligne courte de la liste, fun le « Le saviez-vous ? ». Objectifs : s est le nom court affiché en haut de Mon jardin.",
+ "_info": "Module « Mon jardin » d'Affût : objectifs, questions sur le terrain, actions par saison, plantes locales, modèles de plantation (fiches de chantier de l'auteur, Savoie 2020), budget, carnet du jardin, parcours Refuge LPO. Mise à jour du 02/12/2026. Actions : short est la phrase courte sous le titre ; fun, facultatif, est le « Le saviez-vous ? » [question, réponse] ; les étapes de « Comment faire » viennent des phrases de how. Modèles : sh est la ligne courte de la liste, fun le « Le saviez-vous ? ». Objectifs : s est le nom court affiché en haut de Mon jardin. Modèles : bv = capacité à cacher la vue (n : fort, moyen…) et temps de pousse indicatif (t), à relire.",
  "goals": [
   {
    "id": "oiseaux",
@@ -1831,7 +1831,11 @@
      ]
     }
    ],
-   "care": "haie"
+   "care": "haie",
+   "bv": {
+    "n": "fort",
+    "t": "Environ 2 m en 3 à 4 ans grâce aux arbustes, puis 8 à 15 m avec les arbres. Plus transparent en hiver, sauf avec quelques persistants (houx, troène)."
+   }
   },
   {
    "id": "haie-arbustive",
@@ -1991,7 +1995,11 @@
      ]
     }
    ],
-   "care": "haie"
+   "care": "haie",
+   "bv": {
+    "n": "moyen à fort",
+    "t": "1,5 à 2 m en 3 à 4 ans ; plus vite en double rang en quinconce. Ajoute du houx ou du troène pour cacher aussi l'hiver."
+   }
   },
   {
    "id": "bosquet",
@@ -2063,7 +2071,11 @@
      ]
     }
    ],
-   "care": "arbres"
+   "care": "arbres",
+   "bv": {
+    "n": "fort, en massif",
+    "t": "3 à 5 m de haut en 5 à 8 ans : il cache un angle ou une vue, pas une limite entière."
+   }
   },
   {
    "id": "prairie",
@@ -2248,7 +2260,11 @@
      ]
     }
    ],
-   "care": "grimpantes"
+   "care": "grimpantes",
+   "bv": {
+    "n": "moyen",
+    "t": "Un grillage de 1,5 à 2 m couvert en 2 à 3 ans. Fort et toute l'année avec le lierre, qui est persistant."
+   }
   }
  ],
  "plantHow": [

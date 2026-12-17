@@ -12,7 +12,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GBIF = 'https://api.gbif.org/v1/'
 TXR = 'https://taxref.mnhn.fr/api/'
 UA = 'Affut-especes/1.0 (+https://disc0d0g.github.io/affut/)'
-GROUPS = [('o', 212, 1000), ('m', 359, 300), ('p', 204, 300)]
+# Poissons : pas de classe Actinopterygii dans le référentiel GBIF, on prend les ordres de poissons d'eau douce suivis par l'appli (FISH_ORD dans index.html)
+FISH_ORD = [1153, 587, 548, 708, 495, 549, 590, 771, 550, 1313, 538, 1103, 547, 588, 1067]
+GROUPS = [('o', [212], 1000), ('m', [359], 300), ('p', FISH_ORD, 250)]
 AREA = 'country=FR&country=CH&decimalLatitude=41,51.5&decimalLongitude=-5.5,10.6'
 
 
@@ -84,7 +86,8 @@ def one(item):
 def main():
     y = datetime.date.today().year
     items = []
-    for g, taxon, lim in GROUPS:
+    for g, taxa, lim in GROUPS:
+        taxon = '&taxonKey='.join(map(str, taxa))
         j = get(GBIF + f'occurrence/search?{AREA}&taxonKey={taxon}&year={y - 20},{y}&occurrenceStatus=PRESENT&hasGeospatialIssue=false&limit=0&facet=speciesKey&facetLimit={lim}')
         counts = ((j or {}).get('facets') or [{}])[0].get('counts') or []
         got = [(c['name'], g, c['count']) for c in counts if c['count'] >= 3]
