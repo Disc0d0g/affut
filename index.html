@@ -634,6 +634,14 @@ button.lex:hover,button.lex:focus{color:var(--acc)}
 .gbtns button{min-height:58px;border-radius:14px;border:0;font:700 26px/1 'Source Sans 3',sans-serif;color:#fff;display:flex;align-items:center;justify-content:center;gap:8px}
 .gbtns button span{font-size:17px}
 .gbtns .gno{background:#a3261b}.gbtns .gyes{background:var(--pine)}
+
+/* niveaux (18/12/2026) */
+.qpick button small{display:block;font-weight:400;font-size:12px;opacity:.85}
+.qpick legend small{font:400 13px 'Source Sans 3',sans-serif;color:var(--mut)}
+.qzc.end .qpick{text-align:left}
+.scd .csci{display:block;margin-top:-2px;color:var(--mut);font-size:13px;line-height:1.2}
+.scd small.rare{color:#8a5200;font-weight:700}
+@media (prefers-color-scheme:dark){.scd small.rare{color:#f0b45a}}
 </style>
 </head>
 <body>
@@ -933,7 +941,7 @@ const life=k=>!!(B.life&&B.life[k])||!!(NAMES[k]&&NAMES[k].sci&&lifeIdx().has(nr
 const FRFIX={'Pipistrellus kuhlii':'Pipistrelle de Kuhl','Rhinolophus hipposideros':'Petit rhinolophe','Rhinolophus ferrumequinum':'Grand rhinolophe','Myotis mystacinus':'Murin à moustaches','Hypsugo savii':'Vespère de Savi','Tadarida teniotis':'Molosse de Cestoni'};
 const nmTxt=nm=>(nm&&FRFIX[nm.sci])||((nm&&nm.fr)||'').split(',')[0]||(nm&&nm.sci)||'';
 const enTxt=nm=>S.en&&nm&&nm.en&&nm.en.toLowerCase()!==String(nm.fr||'').toLowerCase()?' · '+nm.en:'';
-const sciLine=nm=>nm&&(nm.fr||FRFIX[nm.sci])?`<i>${esc(nm.sci)}${esc(enTxt(nm))}</i>`:(S.en&&nm&&nm.en?`<i>${esc(nm.en)}</i>`:'');
+const sciLine=nm=>nm&&(nm.fr||FRFIX[nm.sci])&&lvN(grpOf(nm))===0?(S.en&&nm.en?`<i>${esc(nm.en)}</i>`:''):nm&&(nm.fr||FRFIX[nm.sci])?`<i>${esc(nm.sci)}${esc(enTxt(nm))}</i>`:(S.en&&nm&&nm.en?`<i>${esc(nm.en)}</i>`:'');
 const lifeTag=k=>life(k)?'<span class="tg vu">Déjà vue</span>':'';
 const sensNote=n=>n?`<p class="hint">${n} espèce${n>1?'s':''} sensible${n>1?'s':''} masquée${n>1?'s':''} dans cette liste : retrouve-les avec leurs consignes dans « Espèces sensibles du secteur ».</p>`:'';
 function spListHTML(r,geo,emptyMsg,ref,allYear){
@@ -1032,6 +1040,7 @@ async function toggleSpecies(btn){
   const ok=ref.length===2&&!isNaN(ref[0]),evs=ok?eventsFor(ref[0],ref[1],nm).slice(0,3):[];
   const fb=box.querySelector('.fbox');if(fb)fb.innerHTML=ficheHTML(key,nm,inf,w,evs,ok?ref:[null,null]);
   const rb=fb&&fb.querySelector('.regbox');if(rb)loadReg(rb,nm.sci,ok?ref:null);
+  const md=fb&&fb.querySelector('details.more');if(md&&lvN(grpOf(nm))===3){md.open=true;loadMore(md)}
 }
 function toggleLife(key,btn){
   B.life=B.life||{};const nm=NAMES[key]||{},sn=nrmSci(nm.sci);
@@ -1560,10 +1569,10 @@ async function loadSpRow(s){
   catch(e){const b=$('#spRow');if(b&&selId===s.id&&!spV)b.innerHTML='<p class="hint">GBIF ne répond pas pour le moment. Réessaie plus tard.</p>';return}
   const box=$('#spRow');if(selId!==s.id||!box||spV)return;
   const n=res.reduce((a,[,x])=>a+x.list.length,0),N=$('#spN');if(N)N.textContent=n?' · '+n:'';
-  const many=grp.length>1,lists=res.map(([c,x])=>[many&&c==='bird'?2:1,x.list.slice(0,many?(c==='bird'?6:3):10).map(y=>[c,y])]),tot=lists.reduce((a,[,l])=>a+l.length,0),cards=[];
+  const many=grp.length>1,lists=res.map(([c,x])=>[many&&c==='bird'?2:1,lvCards(x.list,c,many?(c==='bird'?6:3):10).map(([y,tg])=>[c,y,tg])]),tot=lists.reduce((a,[,l])=>a+l.length,0),cards=[];
   for(let i=0;cards.length<tot;i++)lists.forEach(([k,l])=>{for(let j=0;j<k;j++){const it=l[i*k+j];if(it)cards.push(it)}});
-  box.innerHTML=cards.length?`<div class="grs">${cards.map(([c,x])=>{const iv=invOf(x.nm),lv=life(x.key);
-    return `<button class="scd sp1" data-spcard="${c}|${esc(x.key)}"><span class="sph ${c==='bird'?'b':'v'}">${ico(c==='bird'?'bird':'paw',34)}</span><b>${esc(nmTxt(x.nm))}</b><small${iv?' class="inv"':''}>${iv?'Envahissante':lv?'✓ Déjà vue':fmt(x.n)+' obs.'}</small></button>`}).join('')}</div>`
+  box.innerHTML=cards.length?`<div class="grs">${cards.map(([c,x,tg])=>{const iv=invOf(x.nm),lv=life(x.key);
+    return `<button class="scd sp1" data-spcard="${c}|${esc(x.key)}"><span class="sph ${c==='bird'?'b':'v'}">${ico(c==='bird'?'bird':'paw',34)}</span><b>${esc(nmTxt(x.nm))}</b>${cardSci(x.nm,c)}<small${iv?' class="inv"':tg?' class="rare"':''}>${iv?'Envahissante':tg?tg+' · '+fmt(x.n)+' obs.':lv?'✓ Déjà vue':fmt(x.n)+' obs.'}</small></button>`}).join('')}</div>`
     :'<p class="hint">Aucune observation partagée sous licence libre à moins de '+r+' km pour ces mois. « Tout voir » permet d’élargir le rayon.</p>';
 }
 /* « Bon à savoir » et compteurs des tuiles, à partir des données déjà chargées */
@@ -1628,7 +1637,9 @@ function saveEdit(){
 
 /* ---------- guide : niveau, balades, contacts, espèces envahissantes ---------- */
 const lvlK=g=>(g&&S.lvls&&S.lvls[g]&&S.lvls[g].k)||(S.lvl&&S.lvl.k);
-const grpOf=nm=>nm&&nm.cls==='Aves'?'bird':nm&&nm.cls==='Mammalia'?'mam':nm&&nm.cls?'':'fish';
+const grpOf=nm=>!nm?'':nm.cls==='Aves'?'bird':nm.cls==='Mammalia'?'mam':nm.cls===''?'fish':'';
+/* rang du niveau : 0 Promeneur curieux, 1 Œil attentif, 2 Naturaliste, 3 Expert de terrain (1 si inconnu) */
+const lvN=g=>({deb:0,int:1,conf:2,exp:3})[lvlK(g)]??1;
 const INVK=new Map();
 function indexInv(){INVK.clear();Object.entries(GD.invasive||{}).forEach(([sci,v])=>(v.k||[]).forEach(k=>INVK.set(String(k),sci)))}
 const invOf=nm=>nm&&GD.invasive?GD.invasive[nm.sci]:null;
@@ -1744,14 +1755,21 @@ function qzPick(){
   const out=[];for(let i=0;out.length<10&&use.some(g=>by[g].length);i++){const q=by[use[i%use.length]].shift();if(q)out.push(q)}
   return out.map((q,i)=>[q,i]).sort((a,b)=>(a[0].d||2)-(b[0].d||2)||a[1]-b[1]).map(x=>x[0]);
 }
+/* fin du quiz : le niveau proposé par groupe, avec les 4 niveaux pour le changer */
+function qzEndLevels(per){
+  const L=GD.quiz.levels,gs=Object.keys(per);
+  return `<p class="small">${gs.length>1?'Niveau proposé pour chaque groupe d’après tes réponses.':'Niveau proposé d’après tes réponses.'} Tu te connais mieux ? Choisis un autre niveau.</p>
+  ${gs.map(g=>`<fieldset class="qpick"><legend>${QG[g]} <small>${per[g].ok}/${per[g].n}</small></legend>${L.map(l=>`<button data-q="lvend" data-g="${g}" data-k="${l.k}" aria-pressed="${S.lvls[g].k===l.k}"><b>${esc(l.t)}</b>${S.lvls[g].q===l.k?'<small>proposé</small>':''}</button>`).join('')}</fieldset>`).join('')}`;
+}
+let QPER=null;
 const lvOf=r=>{const L=GD.quiz.levels;return[...L].reverse().find(l=>r*10>=l.min)||L[0]};
 function endQuiz(){
   const n=QZ.qs.length,per={};QZ.qs.forEach((q,i)=>{const g=q.g||'bird';per[g]=per[g]||{n:0,ok:0};per[g].n++;if(QZ.ans[i]&&QZ.ans[i].ok)per[g].ok++});
-  S.lvls=S.lvls||{};Object.entries(per).forEach(([g,v])=>{const l=lvOf(v.ok/v.n);S.lvls[g]={k:l.k,t:l.t,s:v.ok,n:v.n,d:today()}});
+  S.lvls=S.lvls||{};Object.entries(per).forEach(([g,v])=>{const l=lvOf(v.ok/v.n);S.lvls[g]={k:l.k,t:l.t,s:v.ok,n:v.n,d:today(),q:l.k}});QPER=per;
   const lv=lvOf(QZ.score/n);S.lvl={k:lv.k,t:lv.t,s:QZ.score,n,d:today()};S.qskip=1;saveS();
   const gs=Object.keys(per);
   $('#quiz').innerHTML=`<div class="qzc end"><p class="score">${QZ.score}<small>/${n}</small></p><h2>${esc(lv.t)}</h2><p>${esc(lv.d)}</p>
-  ${gs.length>1?`<ul class="qlv">${gs.map(g=>`<li><span>${QG[g]}</span><b>${esc(S.lvls[g].t)}</b><small>${per[g].ok}/${per[g].n}</small></li>`).join('')}</ul><p class="small mut">Un niveau par groupe : les fiches s’adaptent à chacun.</p>`:''}
+  <div id="qlvEnd">${qzEndLevels(per)}</div>
   <div class="row"><button class="btn pri" data-q="close">C’est parti</button><button class="btn ghost" data-q="game">Jouer à « Vrai ou faux ? »</button></div><p class="small mut">Tu retrouveras ton niveau dans Aide et dans ton profil.</p></div>`;
   if(tab)renderDrawer();
 }
@@ -2444,10 +2462,17 @@ const sCls=()=>S.cls==='rare'?((tabsF().find(([k])=>k!=='rare')||['bird'])[0]):S
 const evShort=d=>{const p=String(d||'').split('-').map(Number);return p.length===3?p[2]+NBSP+MO[p[1]-1]:''};
 const S_TITLES=m=>({sp:'À voir '+(S.month==null?'ce mois-ci':'en '+MOL[m]),rare:'Raretés du moment',agenda:'Sorties et comptages',stations:'Stations de baguage',sens:'Espèces sensibles',inv:'Espèces envahissantes'});
 const evKindOk=e=>{const k=(e.kind||'').toLowerCase();return sKind==='sortie'?/sortie/.test(k):sKind==='part'?/particip|comptage|suivi/.test(k):sKind==='fete'?/f[êe]te/.test(k):true};
+/* ordre et légende des cartes d'espèces selon le niveau : experts = 3 plus rares d'abord et nom latin */
+function lvCards(list,g,n){
+  const L=lvN(g);if(L<3)return list.slice(0,n).map(x=>[x,'']);
+  const rare=list.filter(x=>x.n>=2).slice(-3).reverse(),keys=new Set(rare.map(x=>x.key));
+  return rare.map(x=>[x,'Plus rare']).concat(list.filter(x=>!keys.has(x.key)).slice(0,n-rare.length).map(x=>[x,'']));
+}
+const cardSci=(nm,g)=>lvN(g)===3&&nm&&nm.sci?`<i class="csci">${esc(nm.sci)}</i>`:'';
 function sRowHTML(r,geo,ref){
   if(!r.list.length)return '<p class="hint">Aucune observation partagée sous licence libre ici pour ces mois.</p>';
   const bird=sCls()==='bird';
-  return `<div class="grs" data-geo="${esc(geo)}" data-ref="${esc(ref)}">${r.list.slice(0,10).map(x=>`<button class="scd sp1" data-ssp="${esc(x.key)}"><span class="sph ${bird?'b':'v'}">${ico(bird?'bird':'paw',34)}</span><b>${esc(nmTxt(x.nm))}</b><small>${life(x.key)?'✓ Déjà vue':fmt(x.n)+' obs.'}</small></button>`).join('')}</div>`;
+  return `<div class="grs" data-geo="${esc(geo)}" data-ref="${esc(ref)}">${lvCards(r.list,sCls(),10).map(([x,tg])=>`<button class="scd sp1" data-ssp="${esc(x.key)}"><span class="sph ${bird?'b':'v'}">${ico(bird?'bird':'paw',34)}</span><b>${esc(nmTxt(x.nm))}</b>${cardSci(x.nm,sCls())}<small${tg?' class="rare"':''}>${tg?tg+' · '+fmt(x.n)+' obs.':life(x.key)?'✓ Déjà vue':fmt(x.n)+' obs.'}</small></button>`).join('')}</div>`;
 }
 function sEvCard(e,c){const dist=e.scope==='local'&&e.lat!=null?' · '+Math.round(hav([c.lat,c.lng],[e.lat,e.lng])/1000)+NBSP+'km':'';
   return `<button class="scd" data-sev="${(AG.events||[]).indexOf(e)}"><span class="scdt"><em>${esc(evShort(e.d1))}</em><small>${esc(e.kind||'')}</small></span><b>${esc(e.t)}</b><small>${esc(cut(e.place||'',60))}${dist}</small></button>`}
@@ -2606,10 +2631,14 @@ async function hSpecies(P,m){
   return out;
 }
 function hHash(s){let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0}
+/* espèce du jour : rangs parmi les plus signalées à 10 km, selon le niveau du groupe (débutant : les plus communes ; expert : plus discrètes, au moins 3 obs.) */
+const DAYW={bird:[[0,15],[0,25],[8,60],[20,120]],mam:[[0,5],[0,8],[3,15],[6,30]]};
+function hWin(l,g){const[a,b]=DAYW[g][lvN(g)],x=l.filter(c=>c.n>=3).slice(a,b);return x.length>=4?x:l.slice(0,b)}
 function hPickSp(P,sp){
-  const cand=[].concat(sp.bird?sp.bird.list.slice(0,25):[],sp.mam?sp.mam.list.slice(0,8):[]);if(!cand.length)return null;
-  const t=today(),ed=(JOUR.items||[]).find(x=>x&&x.sci&&x.d1<=t&&(x.d2||x.d1)>=t&&cand.some(c=>c.nm.sci===x.sci));
-  if(ed)return Object.assign({},cand.find(c=>c.nm.sci===ed.sci),{ed});
+  const cand=[].concat(sp.bird?hWin(sp.bird.list,'bird'):[],sp.mam?hWin(sp.mam.list,'mam'):[]);if(!cand.length)return null;
+  const all=[].concat(sp.bird?sp.bird.list:[],sp.mam?sp.mam.list:[]);
+  const t=today(),ed=(JOUR.items||[]).find(x=>x&&x.sci&&x.d1<=t&&(x.d2||x.d1)>=t&&all.some(c=>c.nm.sci===x.sci));
+  if(ed)return Object.assign({},all.find(c=>c.nm.sci===ed.sci),{ed});
   return cand[hHash(t+'|'+P.k)%cand.length];
 }
 function nextSunday(){const d=new Date(),n=(7-d.getDay())%7||7;d.setDate(d.getDate()+n);return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)}
@@ -2852,7 +2881,7 @@ function espRemote(v){
   }).catch(()=>{espFind.delete(k);return[]});
   espFind.set(k,p);return p;
 }
-const espBtn=x=>{const f=x.fr||FRFIX[x.sci]||'';return `<button data-spx="${esc(x.key)}">${esc(f||x.sci)}<small>${esc([f?x.sci:'',SPG[x.g]||''].filter(Boolean).join(' · '))}</small></button>`};
+const espBtn=x=>{const f=x.fr||FRFIX[x.sci]||'',deb=lvN({o:'bird',m:'mam',p:'fish'}[x.g])===0;return `<button data-spx="${esc(x.key)}">${esc(f||x.sci)}<small>${esc([f&&!deb?x.sci:'',SPG[x.g]||''].filter(Boolean).join(' · '))}</small></button>`};
 function runSearch(){
   const v=$('#q').value.trim(),box=$('#qres'),k=nrm(v);
   if(k.length<2){box.hidden=true;box.innerHTML='';return}
@@ -2882,7 +2911,7 @@ async function openSpx(key){
   if(spxView!==v)return;
   if(!nm){el.querySelector('.sb').innerHTML='<p class="hint">GBIF ne répond pas pour le moment. Réessaie plus tard.</p>';return}
   const g=GCLS[nm.cls]||(nm.cls?'':'p'),sens=isSens(nm),geo=`geoDistance=${P.lat.toFixed(4)},${P.lng.toFixed(4)},25km`;
-  el.innerHTML=`<div class="sh" data-a="sheet"><div class="st"><h2>${esc(nmTxt(nm))}</h2><p><i>${esc(nm.sci)}</i>${S.en&&nm.en?' · '+esc(nm.en):''}${g?' · '+SPG[g]:''}</p></div><button class="x" data-a="spxclose" aria-label="Fermer">×</button></div>
+  el.innerHTML=`<div class="sh" data-a="sheet"><div class="st"><h2>${esc(nmTxt(nm))}</h2><p>${lvN(grpOf(nm))===0&&nmTxt(nm)!==nm.sci?'':`<i>${esc(nm.sci)}</i>`}${S.en&&nm.en?' · '+esc(nm.en):''}${g?' · '+SPG[g]:''}</p></div><button class="x" data-a="spxclose" aria-label="Fermer">×</button></div>
   <div class="sb">
     <section class="spsec spxw"><h3>Où la voir près de toi</h3><p class="small">${esc(P.title)}${P.sub&&P.k!=='map'?' · '+esc(P.sub):''}</p><div id="spxW">${sens?'<p class="hint">Espèce sensible : pour ne pas guider vers ses nids, tanières ou gîtes, l’appli ne montre pas où la voir. Sa fiche dit comment te comporter si tu la croises.</p>':'<p class="load">Recherche des spots où elle est signalée…</p>'}</div></section>
     <ul class="sp spx" data-geo="${esc(geo)}" data-ref="${P.lat.toFixed(4)},${P.lng.toFixed(4)}"${sens?' data-sens="1"':''}><li><button data-sp="${esc(key)}" aria-expanded="false" hidden>${esc(nmTxt(nm))}</button><div class="ses" hidden></div></li></ul>
@@ -3033,6 +3062,7 @@ $('#quiz').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(
   else if(a==='pick')qzPickLevel();
   else if(a==='lv'){QP=QP||{};QP[b.dataset.g]=b.dataset.k;qzPickLevel()}
   else if(a==='lvok')qzSaveLevels();
+  else if(a==='lvend'&&QPER){const L=GD.quiz.levels,l=L.find(x=>x.k===b.dataset.k),g=b.dataset.g;if(l&&S.lvls&&S.lvls[g]){Object.assign(S.lvls[g],{k:l.k,t:l.t,choisi:l.k!==S.lvls[g].q?1:0});const ks=L.map(x=>x.k),m=S.lvls.bird||Object.values(S.lvls).sort((x,y)=>ks.indexOf(y.k)-ks.indexOf(x.k))[0];S.lvl=Object.assign({},S.lvl,{k:m.k,t:m.t});saveS();const box=$('#qlvEnd');if(box)box.innerHTML=qzEndLevels(QPER);const h=$('#quiz .end h2');if(h&&Object.keys(QPER).length===1)h.textContent=l.t;if(tab)renderDrawer();const f=$('#quiz [data-q=lvend][aria-pressed=true][data-g="'+g+'"]');if(f)f.focus()}}
   else if(a==='game'){closeQuiz();openGame()}
   else if(a==='gyes'||a==='gno')gameAnswer(a==='gyes');
   else if(a==='gnext')gameNext();
