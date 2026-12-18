@@ -548,6 +548,15 @@ body.pg #legend{display:none}
 .ev li.hl{box-shadow:inset 4px 0 0 var(--hot)}
 .drawer:not(.page) .grs{margin-left:-16px;margin-right:-16px}
 .etude a.btn{text-decoration:none;margin-top:4px}.etude a.btn.pri{color:#fff}
+/* conseil d'un écologue (18/12/2026) */
+.eto{margin:10px 0;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.eto.sent{border-color:color-mix(in srgb,var(--pine) 55%,var(--bg))}
+.etoh{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.etoh b{display:block;font:700 18px/1.2 'Archivo Narrow',sans-serif}.etoh small{display:block;color:var(--mut);font-size:14px}
+.etoh em{flex:none;font:700 18px/1.2 'Archivo Narrow',sans-serif;font-style:normal;color:var(--pine);white-space:nowrap}
+@media (prefers-color-scheme:dark){.etoh em{color:#7fd0a6}}
+.eto p{margin:6px 0}.eto a.btn{display:inline-flex;align-items:center;text-decoration:none;color:var(--ink);margin-top:4px}.eto a.btn.pri{color:#fff}
+.etst{margin:6px 0 0;padding-left:20px}.etst li{margin:4px 0}
 
 /* fiche d'un spot simplifiée (17/12/2026) */
 .spact{display:flex;gap:8px;margin-top:14px}
@@ -2093,7 +2102,7 @@ function gTiles(g){
     pls.length?['plants','leaf','g','Plantes locales',pls.length+' essences pour la faune']:null,
     JD.lpo?['lpo','badge','o','Refuge LPO',lpoN+' geste'+(lpoN>1?'s':'')+' sur 15',lpoN]:null,
     JD.log?['log','book','b','Carnet du jardin',logN?logN+' espèce'+(logN>1?'s':'')+' notée'+(logN>1?'s':''):'Les espèces vues chez toi']:null,
-    JD.etude?['etude','user','v','Étude sur place','Un écologue chez toi']:null].filter(Boolean);
+    JD.etude?['etude','user','v',JD.etude.t||'Conseil d’un écologue',JD.etude.s||'À distance ou chez toi']:null].filter(Boolean);
   return `<section class="gtiles">${T.map(([v,i,c,t,s,n])=>`<button class="gtile" data-gview="${v}"><span class="hti ${c}">${ico(i)}</span><b>${t}</b><small>${s}</small>${n!=null?`<span class="gmini"><i style="width:${Math.round(n/15*100)}%"></i></span>`:''}</button>`).join('')}</section>`;
 }
 function avisMini(){const done=!!(B.gpoll&&B.gpoll.avis);
@@ -2247,7 +2256,7 @@ function jardinPage(){
     else if(v==='lex'){title='Les mots du jardinier';body=gLexPage()}
     else if(v==='lpo'&&JD.lpo){title='Refuge LPO';body=gLpoPage(g)}
     else if(v==='log'&&JD.log){title=JD.log.t||'Carnet du jardin';body=gLogPage(g)}
-    else if(v==='etude'&&JD.etude){title='Étude sur place';body=gEtude()}
+    else if(v==='etude'&&JD.etude){title=JD.etude.t||'Conseil d’un écologue';body=gEtude()}
     if(body){back=true;sub=''}
     else{gView=null;edit=true;const sp=(JD.q.find(q=>q.id==='espace')||{o:[]}).o.find(([x])=>x===g.ans.espace);sub=g.goals.map(gGoalS).concat(sp?[sp[1]]:[]).join(' · ');body=gHome(g)}
   }
@@ -2292,7 +2301,7 @@ function pollHTML(){
   if(!g)return `<div class="gpoll"><b>Une question avant d’entrer</b><p>${esc(P.q||'')}</p><div class="seg">${(P.o||[]).map(([v,t])=>`<button data-gpoll="${v}">${esc(t)}</button>`).join('')}</div><p class="hint">Ta réponse reste sur cet appareil et nous aide à décider de la suite.</p></div>`;
   return `<div class="gpoll"><b>Merci !</b><p>${esc(P.pq||'')}</p><div class="seg">${(P.po||[]).map(([v,t])=>`<button data-gprix="${v}">${esc(t)}</button>`).join('')}</div><p><button class="lnk" data-gprix="">Passer</button></p></div>`;
 }
-$('#drawer').addEventListener('click',e=>{const a=e.target.closest('a[data-avis],a[data-etude]');if(!a)return;B.gpoll=B.gpoll||{a:'',d:today()};if(a.dataset.etude)B.gpoll.etude=today();else B.gpoll.avis=today();saveB();setTimeout(()=>{if(tab==='jardin')renderDrawer()},600)});
+$('#drawer').addEventListener('click',e=>{const a=e.target.closest('a[data-avis],a[data-etude]');if(!a)return;B.gpoll=B.gpoll||{a:'',d:today()};if(a.dataset.etude){B.gpoll.etude=today();if(a.dataset.etude!=='1')B.gpoll.etudeF=a.dataset.etude}else B.gpoll.avis=today();saveB();setTimeout(()=>{if(tab==='jardin')renderDrawer()},600)});
 /* modèles de plantation : fiches de chantier, quantités selon la taille */
 function gAlloc(sp,c){
   if(c<=0)return [];const tot=sp.reduce((a,x)=>a+(x[2]||1),0);
@@ -2357,17 +2366,28 @@ function gLog(g){const P=JD.log;if(!P)return '';const L=(g.log||[]).slice().sort
   ${P.odj?`<p class="small">${esc(P.odj[0])} <a href="${esc(P.odj[1])}" target="_blank" rel="noopener">oiseauxdesjardins.fr</a></p>`:''}`}
 function gElsewhere(){const E=JD.elsewhere;if(!E)return '';
   return `<h3>${esc(E.t)}</h3><p class="small">${esc(E.p)}</p><ul class="law">${E.l.map(([t,d,u])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a> : ${esc(d)}</li>`).join('')}</ul><p class="small">${esc(E.cbn||'')}</p>`}
-/* Demande d'étude sur place : formulaire Google (anonyme pour l'auteur), réponses de Mon jardin préremplies.
-   Formulaire « Affût · Demande d'étude sur place » créé le 17/12/2026 avec le script affut-demande-etude.gs. Sans ETUDE_URL, le bouton note seulement l'intérêt sur l'appareil. */
+/* Conseil d'un écologue (18/12/2026) : trois formules (avis express et conseil complet à distance, visite sur place),
+   demande par le formulaire Google (anonyme pour l'auteur), réponses de Mon jardin et formule préremplies.
+   Formulaire créé le 17/12/2026 (affut-demande-etude.gs), formules mises à jour par affut-conseil-formules.gs.
+   ETUDE_F : texte exact des choix de la question « Quelle formule t'intéresse ? » (entry.879879614). Si un choix est
+   renommé dans le formulaire, le changer ici aussi, sinon la formule n'est plus cochée. Sans ETUDE_URL, le bouton note
+   seulement l'intérêt sur l'appareil. */
 const ETUDE_URL='https://docs.google.com/forms/d/e/1FAIpQLSdn9stl6zB3IikwmVGcf0WY6b0koJ4oVuRIPLPJ8vJAiJdc_A/viewform';
-const ETUDE_E={goals:'entry.1397887635',espace:'entry.723485547',commune:'entry.452460774'};
-function etudeUrl(){if(!ETUDE_URL)return '';const g=gp()||{},q=new URLSearchParams({usp:'pp_url'});
+const ETUDE_E={goals:'entry.1397887635',espace:'entry.723485547',commune:'entry.452460774',formule:'entry.879879614'};
+const ETUDE_F={express:'Avis express à distance, sur photos (69 €)',complet:'Conseil complet à distance, sur photos et en visio (129 €)',place:'Visite conseil sur place en Auvergne-Rhône-Alpes (dès 150 €)'};
+function etudeUrl(f){if(!ETUDE_URL)return '';const g=gp()||{},q=new URLSearchParams({usp:'pp_url'});
+  if(ETUDE_E.formule&&ETUDE_F[f])q.set(ETUDE_E.formule,ETUDE_F[f]);
   if(ETUDE_E.goals)(g.goals||[]).forEach(id=>{const o=(JD.goals||[]).find(x=>x.id===id);if(o)q.append(ETUDE_E.goals,o.t)});
   if(ETUDE_E.espace&&g.ans){const o=((JD.q||[]).find(x=>x.id==='espace')||{o:[]}).o.find(([v])=>v===g.ans.espace);if(o)q.set(ETUDE_E.espace,o[1])}
   if(ETUDE_E.commune&&B.home&&B.home.name)q.set(ETUDE_E.commune,B.home.name);
   return ETUDE_URL+'?'+q.toString()}
-function gEtude(){const E=JD.etude;if(!E)return '';const on=B.gpoll&&B.gpoll.etude,u=etudeUrl();
-  return `<div class="etude"><b>${esc(E.t)}</b><p>${esc(E.p)}</p>${u?`<p class="small">${esc(E.how||'')}</p>${on?`<p class="small">✓ ${esc(E.sent||'')}</p>`:''}<a class="btn${on?'':' pri'}" href="${esc(u)}" target="_blank" rel="noopener" data-etude="1">${esc(on?(E.again||E.b):E.b)}</a>`:on?`<p class="small">✓ ${esc(E.ok)}</p>`:`<button class="btn" data-a="etude">${esc(E.b0||E.b)}</button>`}</div>`}
+function gEtude(){const E=JD.etude;if(!E)return '';const P=B.gpoll||{},on=P.etude,u=!!ETUDE_URL;
+  const O=E.o||[{id:'place',t:E.t,w:'',px:'',d:E.p}];
+  const offer=o=>{const sent=on&&P.etudeF===o.id;return `<div class="eto${sent?' sent':''}"><div class="etoh"><span><b>${esc(o.t)}</b>${o.w?`<small>${esc(o.w)}</small>`:''}</span>${o.px?`<em>${esc(o.px)}</em>`:''}</div><p>${lx(o.d||'')}</p>${u?`${sent?`<p class="small">✓ ${esc(E.sent||'')}</p>`:''}<a class="btn${sent?'':' pri'}" href="${esc(etudeUrl(o.id))}" target="_blank" rel="noopener" data-etude="${esc(o.id)}">${esc(sent?(E.again||E.b):E.b)}</a>`:''}</div>`};
+  return `<div class="etude">${E.o?'':`<b>${esc(E.t)}</b>`}<p>${esc(E.p)}</p>${u?`<p class="small">${esc(E.how||'')}</p>`:''}</div>${O.map(offer).join('')}
+  ${!u?(on?`<p class="small">✓ ${esc(E.ok)}</p>`:`<button class="btn" data-a="etude">${esc(E.b0||E.b)}</button>`):''}
+  ${(E.steps||[]).length?`<details class="gdet" open><summary>Comment ça se passe</summary><ol class="etst">${E.steps.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></details>`:''}
+  ${(E.cond||[]).length?`<details class="gdet"><summary>Bon à savoir</summary><ul class="gcare">${E.cond.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>`:''}`}
 function gClick(t){
   if(gClick2(t))return true;
   if(t.dataset.ggoal){const on=t.getAttribute('aria-pressed')!=='true';t.setAttribute('aria-pressed',on);const sv=$('#drawer [data-a=gsave]');if(sv)sv.setAttribute('aria-disabled',!document.querySelector('#drawer [data-ggoal][aria-pressed=true]'));return true}

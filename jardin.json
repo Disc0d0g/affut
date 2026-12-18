@@ -1,5 +1,5 @@
 {
- "_info": "Module « Mon jardin » d'Affût : objectifs, questions sur le terrain, actions par saison, plantes locales, modèles de plantation (fiches de chantier de l'auteur, Savoie 2020), budget, carnet du jardin, parcours Refuge LPO. Mise à jour du 02/12/2026. Actions : short est la phrase courte sous le titre ; fun, facultatif, est le « Le saviez-vous ? » [question, réponse] ; les étapes de « Comment faire » viennent des phrases de how. Modèles : sh est la ligne courte de la liste, fun le « Le saviez-vous ? ». Objectifs : s est le nom court affiché en haut de Mon jardin. Modèles : bv = capacité à cacher la vue (n : fort, moyen…) et temps de pousse indicatif (t), à relire.",
+ "_info": "Module « Mon jardin » d'Affût : objectifs, questions sur le terrain, actions par saison, plantes locales, modèles de plantation (fiches de chantier de l'auteur, Savoie 2020), budget, carnet du jardin, parcours Refuge LPO. Mise à jour du 02/12/2026. Actions : short est la phrase courte sous le titre ; fun, facultatif, est le « Le saviez-vous ? » [question, réponse] ; les étapes de « Comment faire » viennent des phrases de how. Modèles : sh est la ligne courte de la liste, fun le « Le saviez-vous ? ». Objectifs : s est le nom court affiché en haut de Mon jardin. Modèles : bv = capacité à cacher la vue (n : fort, moyen…) et temps de pousse indicatif (t), à relire. Conseil d'un écologue (etude) : o liste les formules (t titre, w où et comment, px prix, d contenu) ; garder les id express, complet et place, qui cochent la bonne formule dans le formulaire de demande ; steps = « Comment ça se passe », cond = « Bon à savoir ».",
  "goals": [
   {
    "id": "oiseaux",
@@ -2391,9 +2391,47 @@
   "thanks": "Merci pour ta réponse ! Pendant la phase de test, Mon jardin reste ouvert à tous."
  },
  "etude": {
-  "t": "Étude personnalisée sur place",
-  "p": "Un écologue, professionnel spécialisé en étude de la faune, viendra chez toi, en Auvergne-Rhône-Alpes : diagnostic du terrain et de la faune présente, plan détaillé (haies, prairie, mare, abris, nichoirs), liste de courses chiffrée, compte rendu écrit et suivi. Tarif sur devis. Service en préparation.",
-  "how": "Ta demande lui est transmise : il te recontacte pour se présenter et te proposer un rendez-vous. Tes réponses de Mon jardin sont déjà cochées dans le formulaire.",
+  "t": "Conseil d'un écologue",
+  "s": "À distance ou chez toi",
+  "p": "Un écologue, professionnel spécialisé en étude de la faune, regarde ton jardin et te dit quoi faire en priorité pour accueillir la faune. Deux formules à distance, partout en France métropolitaine, et une visite chez toi en Auvergne-Rhône-Alpes.",
+  "o": [
+   {
+    "id": "express",
+    "t": "Avis express",
+    "w": "À distance, sur photos",
+    "px": "69 €",
+    "d": "Tu envoies 8 à 15 photos de ton jardin. Tu reçois un compte rendu de 2 pages : tes 5 actions prioritaires, un modèle de plantation adapté (essences locales et quantités) et les espèces que tu peux attendre. Une question de suivi par écrit dans les 30 jours."
+   },
+   {
+    "id": "complet",
+    "t": "Conseil complet",
+    "w": "À distance, sur photos et en visio",
+    "px": "129 €",
+    "d": "Tout l'avis express, plus une visio de 45 minutes, une photo annotée ou un croquis de ton jardin, un calendrier sur 12 mois et la liste de courses chiffrée. Deux questions de suivi dans les 3 mois."
+   },
+   {
+    "id": "place",
+    "t": "Sur place",
+    "w": "En Auvergne-Rhône-Alpes",
+    "px": "dès 150 €",
+    "d": "Une visite conseil d'environ 2 heures chez toi, avec un compte rendu et la liste de courses, plus les frais de déplacement. Pour une étude complète (inventaire, plan détaillé, calendrier sur 3 ans) : sur devis. Le prix d'un conseil à distance est déduit d'une visite commandée dans les 6 mois."
+   }
+  ],
+  "steps": [
+   "Tu fais ta demande : tes réponses de Mon jardin sont déjà cochées. Ça ne t'engage à rien.",
+   "L'écologue te recontacte sous 3 jours ouvrés pour se présenter. Pour un conseil à distance, il t'envoie la liste des photos à prendre ; pour une visite, il convient d'un rendez-vous avec toi.",
+   "Tu envoies tes photos. Il vérifie qu'elles suffisent, puis il t'envoie le lien de paiement et les conditions.",
+   "Tu reçois ton compte rendu en PDF sous 10 jours ouvrés. Pour le conseil complet, la visio a lieu dans ce délai et le compte rendu suit sous 5 jours ouvrés."
+  ],
+  "cond": [
+   "Rien à payer avant que l'écologue ait vu tes photos et confirmé ce qu'il peut faire.",
+   "Conseil à distance : France métropolitaine, jardins jusqu'à 2 000 m². Au-delà, et pour les communes et les entreprises : sur devis.",
+   "Tu as 14 jours pour te rétracter après la commande. Si tu veux recevoir ton conseil avant, tu le demandes au moment du paiement ; une fois le compte rendu livré, la rétractation n'est plus possible.",
+   "Visio : report gratuit jusqu'à 24 h avant. Si tu ne viens pas sans prévenir, tu reçois quand même le compte rendu écrit.",
+   "Le conseil se fonde sur tes photos et ce que tu en dis. Il ne remplace pas un arboriste pour un arbre qui menace de tomber, ni une étude réglementaire (espèces protégées, autorisations). Personne ne peut garantir qu'une espèce viendra.",
+   "Tes photos servent seulement à ton conseil : jamais publiées sans ton accord, supprimées au bout de 12 mois."
+  ],
+  "how": "Ta demande lui est transmise : il te recontacte pour se présenter.",
   "b": "Faire une demande",
   "b0": "Ça m'intéresse",
   "ok": "C'est noté sur cet appareil. Le formulaire de demande arrive bientôt.",
