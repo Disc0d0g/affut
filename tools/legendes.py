@@ -71,6 +71,25 @@ def main():
                 print(f'{k} : {len(data)} octets ({u})')
                 break
             print(f'{k} : pas une image ({ct}) : {data[:200]!r}')
+    # Sans légende du serveur : un extrait de carte sur une zone connue, pour lire la couleur affichée.
+    SAMPLE = {'pn': '45.2,6.5,45.7,7.1'}  # Vanoise : cœur et aire d'adhésion
+    for k, bb in SAMPLE.items():
+        if k in done:
+            continue
+        srv, layer = LAYERS[k]
+        q = {'SERVICE': 'WMS', 'VERSION': '1.3.0', 'REQUEST': 'GetMap', 'FORMAT': 'image/png', 'TRANSPARENT': 'true',
+             'LAYERS': layer, 'STYLES': '', 'CRS': 'EPSG:4326', 'BBOX': bb, 'WIDTH': '512', 'HEIGHT': '512'}
+        u = srv + '?' + urllib.parse.urlencode(q)
+        try:
+            ct, data = get(u)
+            if data[:4] == b'\x89PNG':
+                open(os.path.join(OUT, k + '-carte.png'), 'wb').write(data)
+                done[k + '-carte'] = u
+                print(f'{k} : extrait de carte, {len(data)} octets')
+            else:
+                print(f'{k} : extrait de carte refusé ({ct}) : {data[:600]!r}')
+        except Exception as e:
+            print(f'{k} : extrait de carte : {e}')
     json.dump(done, open(os.path.join(OUT, 'index.json'), 'w'), ensure_ascii=False, indent=1)
     print(f'{len(done)} légendes sur {len(LAYERS)}')
 
