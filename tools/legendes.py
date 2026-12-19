@@ -35,6 +35,8 @@ def capabilities_legends():
         print('GetCapabilities :', e)
         return {}
     txt = xml.decode('utf-8', 'replace')
+    noms = sorted(set(re.findall(r'<Name>([^<]*(?:Patrinat|PATRINAT|parc|PARC|Parc|PNR|PN_)[^<]*)</Name>', txt)))
+    print(f'Couches PatriNat ou parcs dans le GetCapabilities ({len(noms)}) :', ', '.join(noms))
     out = {}
     for name in [l for s, l in LAYERS.values() if s == GEOPF]:
         i = txt.find(f'<Name>{name}</Name>')
