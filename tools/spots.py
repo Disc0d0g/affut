@@ -101,15 +101,33 @@ def ask(url, data, timeout):
     return j['elements']
 
 
+# Règles de tri (version FILTER_V). v2 (19/12/2026, demande de Bastien) : les tours d'observation situées dans
+# un aérodrome ou un terrain militaire, ou marquées d'accès interdit ou privé, ne sont pas des spots
+# (exemple : les tours autour des pistes de l'aéroport de Genève).
+FILTER_V = 2
+TOWER = 'nwr["man_made"="tower"]["tower:type"="observation"]'
+
+
+def off_limits(bb):
+    """Zones où une tour n'est pas un spot : aérodromes et terrains militaires."""
+    return (f'(way["aeroway"="aerodrome"]({bb});relation["aeroway"="aerodrome"]({bb});'
+            f'way["landuse"="military"]({bb});relation["landuse"="military"]({bb}););map_to_area->.x;')
+
+
 def query(la, lo):
+    bb = f'{la},{lo},{la + 1},{lo + 1}'
+    q = (f'[out:json][timeout:120];' + off_limits(bb) +
+         f'{TOWER}(area.x)->.bad;'
+         f'{TOWER}["access"!~"^(no|private)$"]({bb})->.tw;'
+         f'(.tw; - .bad;)->.tw;'
+         f'(nwr["leisure"="bird_hide"]({bb});.tw;'
+         f'nwr["tourism"="information"]["board_type"~"nature|wildlife"]({bb}););out center tags;')
+    return run(q, 150)
+
+
+def run(q, timeout):
     """Le serveur principal jusqu'à 4 fois en respectant ses créneaux, puis les deux autres une fois.
     En cas d'échec, le carreau garde son ancienne version et sera refait au prochain passage."""
-    bb = f'{la},{lo},{la + 1},{lo + 1}'
-    q = (f'[out:json][timeout:120];('
-         f'nwr["leisure"="bird_hide"]({bb});'
-         f'nwr["man_made"="tower"]["tower:type"="observation"]({bb});'
-         f'nwr["tourism"="information"]["board_type"~"nature|wildlife"]({bb});'
-         f');out center tags;')
     data = urllib.parse.urlencode({'data': q}).encode()
     for url in [SERVERS[0]] * 4 + SERVERS[1:]:
         if over():
@@ -117,7 +135,7 @@ def query(la, lo):
         if url == SERVERS[0]:
             wait_slot()
         try:
-            return ask(url, data, 150)
+            return ask(url, data, timeout)
         except urllib.error.HTTPError as e:
             print(f'  {url} : HTTP {e.code}', flush=True)
             time.sleep(30)
@@ -125,6 +143,43 @@ def query(la, lo):
             print(f'  {url} : {e}', flush=True)
             time.sleep(10)
     return None
+
+
+def purge(counts):
+    """Applique de nouvelles règles de tri aux carreaux déjà relevés sans tout relever : une requête par quart
+    de la zone donne les tours à retirer. Renvoie la liste des identifiants retirés, ou None en cas d'échec."""
+    bad = set()
+    for la0, lo0, la1, lo1 in [(41, -6, 46.5, 2.5), (41, 2.5, 46.5, 11), (46.5, -6, 52, 2.5), (46.5, 2.5, 52, 11)]:
+        if over():
+            return None
+        bb = f'{la0},{lo0},{la1},{lo1}'
+        els = run(f'[out:json][timeout:280];' + off_limits(bb) +
+                  f'({TOWER}(area.x);{TOWER}["access"~"^(no|private)$"]({bb}););out ids;', 300)
+        if els is None:
+            print(f'Tri {bb} : échec, à refaire au prochain relevé', flush=True)
+            return None
+        bad |= {e['type'][0] + str(e['id']) for e in els}
+        print(f'Tri {bb} : {len(els)} tours hors spots', flush=True)
+    gone = []
+    for k in list(counts):
+        path = os.path.join(OUT, k + '.json')
+        if not os.path.exists(path):
+            continue
+        rows = json.load(open(path, encoding='utf-8'))
+        keep = [r for r in rows if r[0] not in bad]
+        if len(keep) == len(rows):
+            continue
+        gone += [f'{r[0]} {r[2]},{r[3]} {(r[4] or {}).get("name", "")}'.strip() for r in rows if r[0] in bad]
+        if keep:
+            with open(path, 'w', encoding='utf-8') as f:
+                json.dump(keep, f, ensure_ascii=False, separators=(',', ':'))
+        else:
+            os.remove(path)
+        counts[k] = len(keep)
+    print(f'Tri v{FILTER_V} : {len(gone)} spots retirés des carreaux', flush=True)
+    for g in gone:
+        print('  -', g, flush=True)
+    return sorted(g.split()[0] for g in gone)
 
 
 def row(e):
@@ -153,6 +208,11 @@ def main():
     counts, dates = dict(old.get('t', {})), dict(old.get('u', {}))
     for k in counts:
         dates.setdefault(k, old.get('d', '2000-01-01'))
+    fv, gone = old.get('f', 1), old.get('x', [])
+    if fv < FILTER_V:
+        res = purge(counts)
+        if res is not None:
+            fv, gone = FILTER_V, res
     today = datetime.date.today()
     tiles = [(la, lo) for la in range(41, 52) for lo in range(-6, 11) if tile_wanted(la, lo, polys)]
     fresh = lambda k: k in dates and (today - datetime.date.fromisoformat(dates[k])).days < FRESH_DAYS
@@ -190,7 +250,7 @@ def main():
     idx = {'d': today.isoformat(), 'src': 'OpenStreetMap (ODbL)',
            't': {k: v for k, v in sorted(counts.items()) if k in keep},
            'u': {k: v for k, v in sorted(dates.items()) if k in keep},
-           'err': err, 'reste': len(keep - set(counts))}
+           'err': err, 'reste': len(keep - set(counts)), 'f': fv, 'x': gone}
     with open(os.path.join(OUT, 'index.json'), 'w', encoding='utf-8') as f:
         json.dump(idx, f, ensure_ascii=False, separators=(',', ':'))
     print(f'{done} carreaux relevés, {len(err)} en échec, {idx["reste"]} jamais relevés, {sum(idx["t"].values())} spots en tout', flush=True)

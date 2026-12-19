@@ -752,7 +752,8 @@ function fromRow([id,cat,lat,lng,t]){t=t||{};const name=t.name||t['board:title']
 function title(s){return s.name||TYPES[s.cat][0]}
 function buildAll(){
   const seen=new Set(),out=[];
-  for(const r of BUNDLE.concat(LIVE.rows,...TL.rows.values(),Object.values(TL.keep))){if(seen.has(r[0]))continue;seen.add(r[0]);out.push(fromRow(r))}
+  const xo=new Set((TL.idx&&TL.idx.x)||[]),off=r=>!B.spots[r[0]]&&(xo.has(r[0])||r[1]==='t'&&/^(no|private)$/.test((r[4]||{}).access||''));
+  for(const r of BUNDLE.concat(LIVE.rows,...TL.rows.values(),Object.values(TL.keep))){if(seen.has(r[0])||off(r))continue;seen.add(r[0]);out.push(fromRow(r))}
   (GD.trails||[]).forEach(tr=>out.push({id:tr.id,cat:'f',lat:tr.lat,lng:tr.lng,t:{},name:tr.t,src:'trail',tr}));
   (AG.stations||[]).forEach(st=>out.push({id:st.id,cat:'s',lat:st.lat,lng:st.lng,t:{},name:st.t,src:'station',st}));
   B.mine.forEach(m=>out.push({id:m.id,cat:'p',lat:m.lat,lng:m.lng,t:{description:m.desc||'',kind:m.kind||''},name:m.name||'Mon spot',src:'perso'}));
@@ -794,7 +795,9 @@ async function loadTiles(b){
 const covered=b=>ZONE.contains(b)||LIVE.areas.some(a=>L.latLngBounds(a).contains(b))||(tilesCover(b)&&!tilesIn(b).some(k=>TL.err.has(k)));
 async function liveFetch(b){
   const bb=[b.getSouth(),b.getWest(),b.getNorth(),b.getEast()].map(x=>x.toFixed(4)).join(',');
-  const q=`[out:json][timeout:15];(nwr["leisure"="bird_hide"](${bb});nwr["man_made"="tower"]["tower:type"="observation"](${bb});nwr["tourism"="information"]["board_type"~"nature|wildlife"](${bb}););out center tags;`;
+  // Tours d'observation exclues (19/12/2026) : dans un aérodrome ou un terrain militaire, ou d'accès interdit ou privé (même règle que tools/spots.py)
+  const TW='nwr["man_made"="tower"]["tower:type"="observation"]';
+  const q=`[out:json][timeout:15];(way["aeroway"="aerodrome"](${bb});relation["aeroway"="aerodrome"](${bb});way["landuse"="military"](${bb});relation["landuse"="military"](${bb}););map_to_area->.x;${TW}(area.x)->.bad;${TW}["access"!~"^(no|private)$"](${bb})->.tw;(.tw; - .bad;)->.tw;(nwr["leisure"="bird_hide"](${bb});.tw;nwr["tourism"="information"]["board_type"~"nature|wildlife"](${bb}););out center tags;`;
   const post=(u,ms)=>getJSON(u,{method:'POST',body:'data='+encodeURIComponent(q),headers:{'Content-Type':'application/x-www-form-urlencoded'}},ms).then(j=>{if(!j||!j.elements)throw new Error('vide');return j});
   let j=null;try{j=await post(OVERPASS[0],12000)}catch(e){try{j=await Promise.any(OVERPASS.slice(1).map(u=>post(u,16000)))}catch(e2){j=null}}
   if(!j)return null;
