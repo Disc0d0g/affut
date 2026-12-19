@@ -179,6 +179,8 @@ textarea,.f input,.f select{width:100%;border:1px solid var(--line);border-radiu
 #legend summary{padding:6px 10px;font-weight:600;cursor:pointer}
 #legend div{padding:0 10px 8px;line-height:1.9}
 #legend svg{width:16px;height:16px;vertical-align:-3px;margin-right:3px}
+#legend .lgh{display:block;margin-top:6px;padding-top:6px;border-top:1px solid var(--line);font-size:12px;color:var(--mut);font-weight:600;line-height:1.4}
+#legend div{max-height:calc(100vh - 220px);overflow-y:auto}
 body.drw #legend{left:360px}
 body.pg #legend{display:none}
 #pickbar{position:fixed;left:50%;top:68px;transform:translateX(-50%);z-index:1200;background:var(--ink);color:var(--bg);border-radius:12px;padding:8px 10px;display:flex;align-items:center;gap:10px;box-shadow:var(--sh);max-width:calc(100vw - 20px)}
@@ -851,12 +853,12 @@ const wms=(url,layers,attr)=>L.tileLayer.wms(url,{layers,format:'image/png',tran
 const bioSeen=new Set();
 const bioLayer=L.geoJSON(null,{bubblingMouseEvents:false,style:f=>bioStyle(f.properties),onEachFeature:(f,l)=>l.on('click',e=>{if(!picking)L.popup({maxWidth:320}).setLatLng(e.latlng).setContent(bioPopup(f.properties,f.id)).openOn(map)})});
 const OV={
-  rn:['Réserves naturelles','France, nationales et régionales',()=>wms(GEOPF_WMS,'Patrinat_RNN_France,Patrinat_RNR_France','PatriNat / IGN')],
+  rn:['Réserves naturelles','France, nationales, régionales et de Corse',()=>wms(GEOPF_WMS,'Patrinat_RNN_France,Patrinat_RNR_France,Patrinat_RNC_France','PatriNat / IGN')],
   zps:['Natura 2000 Oiseaux (ZPS)','France',()=>wms(GEOPF_WMS,'Patrinat_ZPS_France','PatriNat / IGN')],
   apb:['Arrêtés de protection de biotope','France',()=>wms(GEOPF_WMS,'Patrinat_APB_France','PatriNat / IGN')],
   cen:['Sites des Conservatoires d’espaces naturels','France',()=>wms(GEOPF_WMS,'Patrinat_CEN_France','PatriNat / IGN')],
   z1:['ZNIEFF de type 1','France, zones d’intérêt écologique',()=>wms(GEOPF_WMS,'Patrinat_ZNIEFF1_France','PatriNat / IGN')],
-  pn:['Parcs nationaux','France',()=>wms(GEOPF_WMS,'Patrinat_Parc_national','PatriNat / IGN')],
+  pn:['Parcs nationaux','France, cœur et aire d’adhésion',()=>wms(GEOPF_WMS,'Patrinat_PN2_France','PatriNat / IGN')],
   vog:["Réserves d'oiseaux d'eau et migrateurs",'Suisse',()=>wms(CH_WMS,'ch.bafu.bundesinventare-vogelreservate','OFEV / swisstopo')],
   jbg:['Districts francs fédéraux','Suisse',()=>wms(CH_WMS,'ch.bafu.bundesinventare-jagdbanngebiete','OFEV / swisstopo')],
   wrz:['Zones de tranquillité de la faune','Suisse',()=>wms(CH_WMS,'ch.bafu.wrz-wildruhezonen_portal','OFEV / swisstopo')],
@@ -864,7 +866,7 @@ const OV={
   bio:["Zones de quiétude (Biodiv'Sports)",'Surtout France, pratiques terrestres ; zones cliquables',()=>bioLayer]
 };
 const ovInst={};
-function setOv(k,on){const l=ovInst[k]||(ovInst[k]=OV[k][2]());if(on){l.addTo(map);if(k==='bio')loadBio();if(k==='fish')loadFish()}else map.removeLayer(l);S.ov=S.ov.filter(x=>x!==k);if(on)S.ov.push(k);saveS()}
+function setOv(k,on){const l=ovInst[k]||(ovInst[k]=OV[k][2]());if(on){l.addTo(map);if(k==='bio')loadBio();if(k==='fish')loadFish()}else map.removeLayer(l);S.ov=S.ov.filter(x=>x!==k);if(on)S.ov.push(k);saveS();legend()}
 const spotLayer=L.layerGroup().addTo(map),boardLayer=L.layerGroup().addTo(map),nearLayer=L.layerGroup().addTo(map),pickLayer=L.layerGroup().addTo(map);
 const markers=new Map();
 const GLYPH={
@@ -2570,9 +2572,32 @@ function sClick(t){
 function renderDrawer(){const d=$('#drawer'),db=d.querySelector('.db'),top=db?db.scrollTop:0;d.innerHTML=drawerHTML();const n=d.querySelector('.db');if(n)n.scrollTop=top;renderMarkers();if(tab==='season'){loadZoneSpecies();sAfter()}if(tab==='book')loadInatObs();if(tab==='home')loadHome()}
 function openDrawer(t){pushSheet();const was=tab;tab=t;$('#drawer').hidden=false;const pg=t==='jardin'||(t==='home'&&(S.hs||'a')!=='b');if(t==='home'&&was!=='home'){hSub=null;hPanel=false;hForm=null}if(t==='jardin'&&was!=='jardin'){gView=null;gSheet=null;gRem=false;gSkip=0}if(t==='season'&&was!=='season'){sView=sNext;sNext=null;sSheet=null;sMo=false;sKind=''}$('#drawer').classList.toggle('page',pg);$('#drawer').classList.toggle('home',t==='home');if(pg)$('#drawer').classList.remove('full');renderDrawer();document.querySelectorAll('.tool').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===t));if(innerWidth<=720&&(selId||editing))$('#spot').hidden=true}
 function closeDrawer(){tab=null;$('#drawer').hidden=true;$('#drawer').classList.remove('full','page','home');document.querySelectorAll('.tool').forEach(b=>b.setAttribute('aria-pressed','false'));if(innerWidth<=720&&(selId||editing))$('#spot').hidden=false}
+/* Légende (19/12/2026, demande de Bastien) : les spots, puis les espaces naturels affichés, aux couleurs des serveurs
+   (lues dans legend/, récupérées par tools/legendes.py ; les couches WMS sont affichées à 50 % d'opacité). */
+const ZLEG={
+  rn:[['Réserve naturelle nationale','#6c2d5e','#6c2d5e'],['Réserve naturelle régionale ou de Corse','#66cdab','#479078']],
+  zps:[['Natura 2000 Oiseaux (ZPS)','#a7c827','#758c1b']],
+  apb:[['Arrêté de protection de biotope','#ff7800','#b25400']],
+  cen:[['Site d’un Conservatoire d’espaces naturels','#757800','#525400']],
+  z1:[['ZNIEFF de type 1','#008714','#005e0e']],
+  pn:[['Parc national : cœur','#707342','#707342'],['Parc national : aire d’adhésion','#a3b01f','#a3b01f']],
+  vog:[['Réserve d’oiseaux d’eau et migrateurs','#c500ff','#c500ff','h']],
+  jbg:[['District franc fédéral','#ffaa00','#ffaa00','d']],
+  wrz:[['Zone de tranquillité contraignante','#fb3317','#fb3317'],['Zone de tranquillité recommandée','#fbc900','#c9a100']],
+  bio:[['Zone de quiétude en vigueur ce mois-ci','#f97316','#c2410c','b'],['Zone de quiétude hors période','#c8a27c','#8a6a4a','x']],
+  fish:[['Station de suivi des poissons','#0e7490','#fff','c']]
+};
+function zsw([,f,s,k]){
+  const r=(fo,extra='')=>`<rect x="1.5" y="1.5" width="13" height="13" rx="2" fill="${f}" fill-opacity="${fo}" stroke="${s}" stroke-width="1.6"${extra}/>`;
+  const body=k==='c'?`<circle cx="8" cy="8" r="5.5" fill="${f}" stroke="${s}" stroke-width="2"/>`
+    :k==='h'?r(.08)+[5,8,11].map(y=>`<path d="M2 ${y}H14" stroke="${f}" stroke-width="1.3"/>`).join('')
+    :k==='d'?r(.08)+`<path d="M2 9L9 2M2 14L14 2M7 14L14 7" stroke="${f}" stroke-width="1.3"/>`
+    :k==='b'?r(.35):k==='x'?r(.12,' stroke-dasharray="3 2"'):r(.5);
+  return `<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="1.5" width="13" height="13" rx="2" fill="#fff"/>${body}</svg>`}
 function legend(){
   const ic=k=>`<svg viewBox="-14 -14 28 28" aria-hidden="true"><rect x="-11.5" y="-11.5" width="23" height="23" rx="${k==='p'?11.5:6.5}" fill="${TYPES[k][1]}"/>${GLYPH[k].replace(/COL/g,TYPES[k][1])}</svg>`;
-  $('#legendBody').innerHTML=`<span>${ic('h')}Observatoire</span><br><span>${ic('t')}Tour d’observation</span><br><span><svg viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" fill="#fff" stroke="#8a6d2f" stroke-width="2.4"/></svg>Panneau ou sentier nature</span><br><span>${ic('p')}Mon spot</span><br><span>${ic('s')}Baguage ou suivi de migration</span><br><span>${ic('f')}Balade en famille</span><br><span class="mut">✓ visité · ★ favori · contour orange : à visiter</span>`;
+  const z=Object.keys(OV).filter(k=>S.ov.includes(k)&&ZLEG[k]).flatMap(k=>ZLEG[k]);
+  $('#legendBody').innerHTML=`<span>${ic('h')}Observatoire</span><br><span>${ic('t')}Tour d’observation</span><br><span><svg viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" fill="#fff" stroke="#8a6d2f" stroke-width="2.4"/></svg>Panneau ou sentier nature</span><br><span>${ic('p')}Mon spot</span><br><span>${ic('s')}Baguage ou suivi de migration</span><br><span>${ic('f')}Balade en famille</span><br><span class="mut">✓ visité · ★ favori · contour orange : à visiter</span>`+(z.length?`<b class="lgh">Espaces naturels affichés</b>${z.map(e=>`<span>${zsw(e)}${esc(e[0])}</span>`).join('<br>')}`:'');
 }
 
 /* ---------- accueil « Autour de moi » ---------- */

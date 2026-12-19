@@ -23,6 +23,8 @@ Adresse : https://disc0d0g.github.io/affut/
 - Fiches espèces : statut et réglementation en France (protection nationale, listes rouges, directives européennes, plan national d'actions, d'après TAXREF) et rappel suisse ; « Pour aller plus loin » avec des études récentes en accès libre (OpenAlex) et les fiches INPN, GBIF et Wikipédia.
 - Règles à connaître dans chaque espace protégé et rappel de la loi dans Aide (France et Suisse).
 
+- Légende (19/12/2026) : sous les spots, les espaces naturels affichés avec leurs couleurs (lues sur les légendes officielles, dossier legend/, robot « Légendes des espaces naturels »). Couche des parcs nationaux corrigée (Patrinat_PN2_France : cœur et aire d'adhésion), réserves naturelles de Corse ajoutées. Tours d'observation exclues des spots dans les aérodromes, les terrains militaires ou quand l'accès est interdit ou privé.
+
 ## Installer sur Android
 Ouvre l'adresse dans Chrome, puis menu ⋮ et « Installer l'application ».
 
