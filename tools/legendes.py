@@ -16,7 +16,7 @@ CH = 'https://wms.geo.admin.ch/'
 LAYERS = {
     'rnn': (GEOPF, 'Patrinat_RNN_France'), 'rnr': (GEOPF, 'Patrinat_RNR_France'), 'zps': (GEOPF, 'Patrinat_ZPS_France'),
     'apb': (GEOPF, 'Patrinat_APB_France'), 'cen': (GEOPF, 'Patrinat_CEN_France'), 'z1': (GEOPF, 'Patrinat_ZNIEFF1_France'),
-    'pn': (GEOPF, 'Patrinat_Parc_national'), 'vog': (CH, 'ch.bafu.bundesinventare-vogelreservate'),
+    'rnc': (GEOPF, 'Patrinat_RNC_France'), 'pn': (GEOPF, 'Patrinat_PN2_France'), 'vog': (CH, 'ch.bafu.bundesinventare-vogelreservate'),
     'jbg': (CH, 'ch.bafu.bundesinventare-jagdbanngebiete'), 'wrz': (CH, 'ch.bafu.wrz-wildruhezonen_portal'),
 }
 
