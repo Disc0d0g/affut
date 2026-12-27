@@ -11,7 +11,7 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-      - run: pip install -q pillow
+      - run: pip install -q pillow playwright && python3 -m playwright install --with-deps chromium >/dev/null
       - run: python3 t/go.py
       - run: |
           git config user.name "affut-bot"
