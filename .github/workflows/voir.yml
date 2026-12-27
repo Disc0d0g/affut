@@ -1,0 +1,47 @@
+# Affût : listes « À voir ici » de chaque spot (GBIF), préparées pour le mois en cours.
+# Le 1er du mois (lancé depuis la branche main, voir .github/workflows/robots.yml sur main), ou à la main.
+name: À voir ici
+on:
+  workflow_dispatch:
+    inputs:
+      passe:
+        description: 'Numéro du passage (la suite est relancée jusqu au 4e)'
+        default: '1'
+  push:
+    branches: [gh-pages]
+    paths: ['tools/voir.py', '.github/workflows/voir.yml']
+permissions:
+  contents: write
+  pages: write
+  actions: write
+concurrency:
+  group: voir
+  cancel-in-progress: ${{ github.event_name == 'push' }}
+jobs:
+  voir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 200
+    steps:
+      - uses: actions/checkout@v4
+      - name: Préparer les listes
+        id: listes
+        run: python3 tools/voir.py
+        env:
+          VOIR_BUDGET_MIN: '150'
+      - name: Enregistrer dans le dépôt
+        run: |
+          git config user.name "affut-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add voir
+          if git diff --cached --quiet; then echo "Rien de nouveau"; exit 0; fi
+          git commit -qm "À voir ici : listes du $(date +%m/%Y)"
+          for i in 1 2 3; do git pull --rebase -q origin gh-pages && git push -q origin HEAD:gh-pages && break; sleep 10; done
+      - name: Republier le site
+        run: |
+          curl -s -X POST -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" -H "Accept: application/vnd.github+json" \
+            https://api.github.com/repos/${{ github.repository }}/pages/builds || true
+      - name: Relancer la suite
+        if: steps.listes.outputs.suite == 'oui' && fromJSON(inputs.passe || '1') < 4
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run voir.yml --ref gh-pages -f passe=$(( ${{ inputs.passe || '1' }} + 1 ))

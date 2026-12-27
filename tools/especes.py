@@ -2,7 +2,8 @@
 """Affût : index des espèces de France métropolitaine et de Suisse pour la recherche de l'appli.
 
 Lancé par GitHub Actions (.github/workflows/especes.yml) ou à la main : python3 tools/especes.py
-Sortie : index-especes.json, une ligne par espèce : [clé GBIF, nom français, nom scientifique, nom anglais, groupe, nombre d'observations]
+Sortie : index-especes.json, une ligne par espèce : [clé GBIF, nom français, nom scientifique, nom anglais, groupe, nombre d'observations, ordre]
+L'appli s'en sert pour la recherche et pour nommer les espèces sans interroger GBIF.
 Groupes : o = oiseaux, m = mammifères, p = poissons. Classement par nombre d'observations (20 dernières années).
 Données : GBIF.org (noms du référentiel GBIF et de TAXREF).
 """
@@ -80,7 +81,7 @@ def one(item):
     fr = fr_best(vn)
     if not fr and ' ' in sci:
         fr = taxref_fr(sci)
-    return [int(key), fr, sci, en_best(vn), g, n]
+    return [int(key), fr, sci, en_best(vn), g, n, sp.get('order') or '']
 
 
 def main():

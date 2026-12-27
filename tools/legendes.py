@@ -18,6 +18,9 @@ LAYERS = {
     'apb': (GEOPF, 'Patrinat_APB_France'), 'cen': (GEOPF, 'Patrinat_CEN_France'), 'z1': (GEOPF, 'Patrinat_ZNIEFF1_France'),
     'rnc': (GEOPF, 'Patrinat_RNC_France'), 'pn': (GEOPF, 'Patrinat_PN2_France'), 'vog': (CH, 'ch.bafu.bundesinventare-vogelreservate'),
     'jbg': (CH, 'ch.bafu.bundesinventare-jagdbanngebiete'), 'wrz': (CH, 'ch.bafu.wrz-wildruhezonen_portal'),
+    'pnr': (GEOPF, 'Patrinat_PNR_France'), 'ram': (GEOPF, 'Patrinat_RAMSAR_France'), 'rb': (GEOPF, 'Patrinat_RB_France'),
+    'cdl': (GEOPF, 'Patrinat_CDL_France'), 'z2': (GEOPF, 'Patrinat_ZNIEFF2_France'), 'sic': (GEOPF, 'Patrinat_SIC_France'),
+    'rncfs': (GEOPF, 'Patrinat_RNCFS_France'),
 }
 
 
