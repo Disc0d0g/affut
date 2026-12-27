@@ -1,0 +1,29 @@
+# Affût : lance les robots de la branche gh-pages à leur date.
+# GitHub ne tient compte des tâches programmées que sur la branche par défaut (main) : ce fichier ne fait que réveiller
+# les robots, dont le code est sur gh-pages (dossiers .github/workflows et tools).
+name: Réveil des robots
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 3 * * 1'   # chaque lundi : spots d'OpenStreetMap (les carreaux de plus de 25 jours sont refaits)
+    - cron: '41 4 1 * *'   # le 1er du mois : index des espèces
+    - cron: '23 1 1 * *'   # le 1er du mois : listes « À voir ici »
+permissions:
+  actions: write
+jobs:
+  reveil:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      R: ${{ github.repository }}
+    steps:
+      - name: Spots d'OpenStreetMap
+        if: github.event.schedule == '17 3 * * 1' || github.event_name == 'workflow_dispatch'
+        run: gh workflow run spots.yml -R "$R" --ref gh-pages
+      - name: Index des espèces
+        if: github.event.schedule == '41 4 1 * *'
+        run: gh workflow run especes.yml -R "$R" --ref gh-pages
+      - name: À voir ici
+        if: github.event.schedule == '23 1 1 * *'
+        run: gh workflow run voir.yml -R "$R" --ref gh-pages
