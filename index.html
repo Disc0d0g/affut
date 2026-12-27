@@ -86,7 +86,10 @@ button{cursor:pointer}
 .dh,.sh{display:flex;align-items:flex-start;gap:10px;padding:14px 16px 10px;border-bottom:1px solid var(--line)}
 .dh h2,.sh h2{margin:0;font:700 26px/1.08 'Archivo Narrow',sans-serif;text-wrap:balance}
 .dh p,.sh p{margin:4px 0 0;color:var(--mut);font-size:14.5px}
-.sh .st{flex:1}
+.sh .st{flex:1;min-width:0}.x.shr{display:grid;place-items:center;color:var(--acc)}.x.shr+.x{margin-left:0}
+.ovg{border-bottom:1px solid var(--line)}.ovg summary{display:flex;align-items:center;gap:8px;min-height:46px;cursor:pointer;font-weight:700;list-style:none}.ovg summary::-webkit-details-marker{display:none}.ovg summary::after{content:'';margin-left:auto;flex:none;width:9px;height:9px;border:solid var(--mut);border-width:0 2px 2px 0;transform:rotate(45deg);margin-right:4px}.ovg[open] summary::after{transform:rotate(225deg)}.ovg summary small{font-weight:400;color:var(--mut)}.ovg .opt:last-child{border-bottom:0}
+.pbl{display:grid;gap:8px;margin:8px 0 14px}.pbl button{min-height:46px;padding:8px 14px;text-align:left;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font-weight:600}.pbl button[aria-pressed=true]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc);color:var(--acc)}
+.sppb{margin-top:14px;text-align:center}.hidu{list-style:none;margin:0;padding:0}.hidl{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}.hidl span{flex:1;min-width:0}.hidl small{display:block;color:var(--mut);font-size:13.5px}.hidl .btn{flex:none}
 .x{margin-left:auto;flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--bg2);font-size:24px;line-height:1}
 .db,.sb{overflow:auto;padding:4px 16px calc(28px + env(safe-area-inset-bottom));flex:1;overscroll-behavior:contain}
 h3{margin:20px 0 8px;font:700 18px/1.2 'Archivo Narrow',sans-serif;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px}
@@ -701,6 +704,14 @@ const safeUrl=u=>{u=String(u||'').trim();return /^https?:\/\//i.test(u)?u:''};
 const toText=h=>{try{return new DOMParser().parseFromString(String(h||''),'text/html').body.textContent.replace(/\s+\n/g,'\n').trim()}catch(e){return ''}};
 let toastT;function toast(m,ms=3400,k){const t=$('#toast');t.textContent=m;t.classList.toggle('err',k==='err');t.classList.toggle('ok',k==='ok');t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),ms)}
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
+/* Mesure d'audience GoatCounter, sans cookie ni identifiant (27/12/2026). STAT : code du compte (« affut » pour affut.goatcounter.com) ;
+   vide : rien n'est envoyé. On compte seulement la partie de l'appli ouverte, jamais un lieu, un spot ou une espèce. */
+const STAT='';
+const statOk=()=>!!STAT&&!S.noStat&&navigator.doNotTrack!=='1'&&navigator.onLine!==false&&location.protocol==='https:';
+const vuT=new Map();
+function vu(p,t){if(!statOk())return;const n=Date.now();if(n-(vuT.get(p)||0)<30000)return;vuT.set(p,n);
+  const q=new URLSearchParams({p:'/'+p,t:t||'Affût',rnd:Math.random().toString(36).slice(2)});if(p==='ouverture'&&document.referrer)q.set('r',document.referrer);
+  try{new Image().src=`https://${STAT}.goatcounter.com/count?${q}`}catch(e){}}
 async function getJSON(url,opt={},ms=20000){const ac=new AbortController(),t=setTimeout(()=>ac.abort(),ms);try{const r=await fetch(url,{...opt,signal:ac.signal});if(!r.ok)throw new Error('HTTP '+r.status);return await r.json()}finally{clearTimeout(t)}}
 async function pool(items,n,fn){const out=new Array(items.length);let i=0;await Promise.all(Array.from({length:Math.min(n,items.length)},async()=>{while(i<items.length){const k=i++;try{out[k]=await fn(items[k])}catch(e){out[k]=null}}}));return out}
 
@@ -722,7 +733,7 @@ const SENS=new Set(['Gypaetus barbatus','Aquila chrysaetos','Falco peregrinus','
 const isSens=n=>n&&(SENS.has(n.sci)||n.ord==='Chiroptera');
 /* Clés GBIF des espèces sensibles (734 : ordre des chauves-souris) */
 const SENS_KEYS=[2480649,2480506,2481047,5959092,2473682,2473577,2473663,5227679,5232162,5739298,2497509,2481909,2480666,2480685,2480696,5844449,2480910,2480850,2477804,2474055,4408498,2497701,2482100,5219173,2435240,7964291,2433753,2433433,5219007,734];
-const FRZ=[['patrinat_rnn:rnn','Réserve naturelle nationale',1],['patrinat_rnr:rnr','Réserve naturelle régionale',1],['patrinat_rb:rb','Réserve biologique',1],['patrinat_apb:apb','Arrêté de protection de biotope',1],['patrinat_pn:parc_national','Parc national',1],['patrinat_cen:cen','Site d’un Conservatoire d’espaces naturels',2],['patrinat_ramsar:ramsar','Site Ramsar (zone humide)',2],['patrinat_zps:zps','Natura 2000 Oiseaux (ZPS)',2],['patrinat_sic:sic','Natura 2000 Habitats (ZSC)',2],['patrinat_znieff1:znieff1','ZNIEFF de type 1',3],['patrinat_pnr:pnr','Parc naturel régional',3],['patrinat_znieff2:znieff2','ZNIEFF de type 2',4]];
+const FRZ=[['patrinat_rnn:rnn','Réserve naturelle nationale',1],['patrinat_rnr:rnr','Réserve naturelle régionale',1],['patrinat_rb:rb','Réserve biologique',1],['patrinat_apb:apb','Arrêté de protection de biotope',1],['patrinat_pn2:pn','Parc national',1],['patrinat_rnc:pnm','Réserve naturelle de Corse',1],['patrinat_cen:cen','Site d’un Conservatoire d’espaces naturels',2],['patrinat_cdl2:cdl','Site du Conservatoire du littoral',2],['patrinat_rncfs:rncfs','Réserve nationale de chasse et de faune sauvage',2],['patrinat_ramsar:ramsar','Site Ramsar (zone humide)',2],['patrinat_zps:zps','Natura 2000 Oiseaux (ZPS)',2],['patrinat_sic:sic','Natura 2000 Habitats (ZSC)',2],['patrinat_znieff1:znieff1','ZNIEFF de type 1',3],['patrinat_pnr:pnr','Parc naturel régional',3],['patrinat_znieff2:znieff2','ZNIEFF de type 2',4]];
 const CHZ='ch.bafu.bundesinventare-vogelreservate,ch.bafu.bundesinventare-jagdbanngebiete,ch.bafu.wrz-wildruhezonen_portal,ch.bafu.schutzgebiete-ramsar,ch.bafu.bundesinventare-auen,ch.bafu.bundesinventare-amphibien,ch.bafu.bundesinventare-flachmoore,ch.bafu.bundesinventare-hochmoore,ch.bafu.schutzgebiete-smaragd';
 const WMO=c=>c==null?'':c===0?'Ciel clair':c<=2?'Peu nuageux':c===3?'Couvert':c<=48?'Brouillard':c<=57?'Bruine':c<=67?'Pluie':c<=77?'Neige':c<=82?'Averses':c<=86?'Averses de neige':'Orages';
 
@@ -742,6 +753,8 @@ const TL={idx:null,rows:new Map(),load:new Map(),err:new Set(),ready:null,keep:s
 /* Les spots du carnet venus des carreaux restent connus même quand leur carreau n'est plus chargé */
 function tKeep(){let ch=false;for(const rs of TL.rows.values())for(const r of rs)if(B.spots[r[0]]&&JSON.stringify(TL.keep[r[0]])!==JSON.stringify(r)){TL.keep[r[0]]=r;ch=true}if(ch)store.set('affut.tkeep.v1',TL.keep)}
 let INFO={groups:{},species:{},sensitive:{}},AG={events:[],stations:[],network:[]},GD={quiz:null,trails:[],contacts:[],tools:{},invasive:{},help:{}};
+/* Spots retirés pour tout le monde (exclus.json, rempli après un signalement) */
+let EXC=new Set();
 let BUNDLE=[],ALL=[],byId=new Map(),selId=null,tab=null,picking=false,editing=null,dataReady=false;
 const spCache=new Map(),zoneCache=new Map(),quietCache=new Map(),wxCache=new Map(),seasonCache=new Map();
 const curMonth=()=>S.month??new Date().getMonth();
@@ -754,7 +767,7 @@ function fromRow([id,cat,lat,lng,t]){t=t||{};const name=t.name||t['board:title']
 function title(s){return s.name||TYPES[s.cat][0]}
 function buildAll(){
   const seen=new Set(),out=[];
-  const xo=new Set((TL.idx&&TL.idx.x)||[]),off=r=>!B.spots[r[0]]&&(xo.has(r[0])||r[1]==='t'&&/^(no|private)$/.test((r[4]||{}).access||''));
+  const xo=new Set((TL.idx&&TL.idx.x)||[]),hid=B.hide||{},off=r=>!!hid[r[0]]||!B.spots[r[0]]&&(EXC.has(r[0])||xo.has(r[0])||r[1]==='t'&&/^(no|private)$/.test((r[4]||{}).access||''));
   for(const r of BUNDLE.concat(LIVE.rows,...TL.rows.values(),Object.values(TL.keep))){if(seen.has(r[0])||off(r))continue;seen.add(r[0]);out.push(fromRow(r))}
   (GD.trails||[]).forEach(tr=>out.push({id:tr.id,cat:'f',lat:tr.lat,lng:tr.lng,t:{},name:tr.t,src:'trail',tr}));
   (AG.stations||[]).forEach(st=>out.push({id:st.id,cat:'s',lat:st.lat,lng:st.lng,t:{},name:st.t,src:'station',st}));
@@ -762,11 +775,11 @@ function buildAll(){
   ALL=out;ALL.forEach(s=>s.key=nrm(title(s)+' '+(s.t.operator||'')+' '+(s.t.description||'')));byId=new Map(ALL.map(s=>[s.id,s]));
 }
 async function loadExtras(){
-  const [i,a,g,jd,jr,lx0]=await Promise.all([getJSON('especes.json',{},15000).catch(()=>null),getJSON('agenda.json',{},15000).catch(()=>null),getJSON('guide.json',{},15000).catch(()=>null),getJSON('jardin.json',{},15000).catch(()=>null),getJSON('jour.json',{},15000).catch(()=>null),getJSON('lexique.json',{},15000).catch(()=>null)]);if(jr&&Array.isArray(jr.items))JOUR=jr;if(lx0&&Array.isArray(lx0.mots))lexSet(lx0.mots);
+  const [i,a,g,jd,jr,lx0,ex]=await Promise.all([getJSON('especes.json',{},15000).catch(()=>null),getJSON('agenda.json',{},15000).catch(()=>null),getJSON('guide.json',{},15000).catch(()=>null),getJSON('jardin.json',{},15000).catch(()=>null),getJSON('jour.json',{},15000).catch(()=>null),getJSON('lexique.json',{},15000).catch(()=>null),getJSON('exclus.json',{},15000).catch(()=>null)]);if(ex&&ex.spots)EXC=new Set(Object.keys(ex.spots));if(jr&&Array.isArray(jr.items))JOUR=jr;if(lx0&&Array.isArray(lx0.mots))lexSet(lx0.mots);
   if(i)INFO=i;if(a)AG=a;if(g){GD=g;indexInv()}if(jd)JD=jd;buildAll();renderMarkers();if(tab)renderDrawer();if(selId&&!spV&&!zoneView&&!editing&&byId.get(selId))renderSpot(byId.get(selId));
   if(!selId)openFromHash();
-  if(!selId&&!tab&&!/^#s=/.test(HASH0)&&hStartHome())openDrawer('home');
-  if(g&&!S.lvl&&!S.qskip&&!/^#s=/.test(HASH0))openQuiz(true);
+  if(!selId&&!tab&&!/^#[se]=/.test(HASH0)&&hStartHome())openDrawer('home');
+  if(g&&!S.lvl&&!S.qskip&&!/^#[se]=/.test(HASH0))openQuiz(true);
   if(selId&&!zoneView){const ab=$('#agirBox'),s=byId.get(selId);if(ab&&s)ab.innerHTML=agirHTML(s.lat,s.lng)}
 }
 async function loadBundle(){
@@ -819,7 +832,32 @@ async function liveSearch(){
   const rows=r.rows,n=r.n;
   toast(rows.length?`${rows.length} spots trouvés dans la zone${n<rows.length?' ('+n+' nouveaux)':''}`:'Aucun observatoire ni panneau nature recensé ici dans OpenStreetMap');
 }
-function openFromHash(){const m=location.hash.match(/^#s=(.+)$/);if(m){const id=decodeURIComponent(m[1]);if(!byId.get(id))return;try{history.replaceState(history.state,'',location.pathname+location.search)}catch(e){}openSpot(id)}}
+/* Liens directs : #s=<spot>@<lat>,<lng> (la position permet de charger le bon carreau chez la personne qui reçoit le lien), #e=<clé GBIF> */
+const spotHash=s=>'#s='+encodeURIComponent(s.id)+(s.src==='osm'?'@'+s.lat.toFixed(4)+','+s.lng.toFixed(4):'');
+function hashSpot(){const m=location.hash.match(/^#s=([^@]+)(?:@(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?))?$/);if(!m)return null;let id=m[1];try{id=decodeURIComponent(id)}catch(e){}return{id,ll:m[2]!=null?[+m[2],+m[3]]:null}}
+let hashSeek='';
+const hashClear=()=>{try{history.replaceState(history.state,'',location.pathname+location.search)}catch(e){}};
+function openFromHash(){
+  const e=location.hash.match(/^#e=(\d+)$/);if(e){hashClear();openSpx(e[1]);return}
+  const h=hashSpot();if(!h)return;
+  if(byId.get(h.id)){hashClear();openSpot(h.id);return}
+  if(!h.ll||hashSeek===h.id||!inCover(h.ll[0],h.ll[1]))return;
+  hashSeek=h.id;map.setView(h.ll,14,{animate:false});
+  (async()=>{await TL.ready;await loadTiles(L.latLngBounds([h.ll,h.ll]).pad(.01));const n=hashSpot();if(!n||n.id!==h.id)return;
+    if(byId.get(h.id)){hashClear();openSpot(h.id)}else{hashClear();toast('Ce spot n’est plus dans la liste : voici la carte de l’endroit',5000)}})();
+}
+function copyLink(u){const ok=()=>toast('Lien copié : colle-le dans un message',3400,'ok');
+  const old=()=>{const t=document.createElement('textarea');t.value=u;t.style.cssText='position:fixed;opacity:0';document.body.appendChild(t);t.select();let k=false;try{k=document.execCommand('copy')}catch(e){}t.remove();if(k)ok();else toast('Lien à copier : '+u,9000)};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(ok,old);else old()}
+/* Partage : la fenêtre du téléphone (messages, WhatsApp…), sinon le lien est copié. v : « s:<spot> » ou « e:<clé GBIF> » */
+async function shareIt(v){
+  const k=v.slice(2),base=location.origin+location.pathname;let t,u;
+  if(v[0]==='s'){const s=byId.get(k);if(!s)return;t=title(s)+' : un coin pour observer la faune, sur Affût';u=base+spotHash(s)}
+  else{const nm=NAMES[k];if(!nm)return;t=nmTxt(nm)+' : où la voir et comment la reconnaître, sur Affût';u=base+'#e='+k}
+  vu('partage','Partage');
+  if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({title:'Affût',text:t,url:u})}catch(e){if(e&&e.name!=='AbortError')copyLink(u)}}else copyLink(u)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-sh]');if(b)shareIt(b.dataset.sh)});
+const shBtn=v=>`<button class="x shr" data-sh="${esc(v)}" aria-label="Partager" title="Partager">${ico('share',19)}</button>`;
 
 /* ---------- carte ---------- */
 const v0=store.get(K.view,null);
@@ -859,14 +897,25 @@ const OV={
   cen:['Sites des Conservatoires d’espaces naturels','France',()=>wms(GEOPF_WMS,'Patrinat_CEN_France','PatriNat / IGN')],
   z1:['ZNIEFF de type 1','France, zones d’intérêt écologique',()=>wms(GEOPF_WMS,'Patrinat_ZNIEFF1_France','PatriNat / IGN')],
   pn:['Parcs nationaux','France, cœur et aire d’adhésion',()=>wms(GEOPF_WMS,'Patrinat_PN2_France','PatriNat / IGN')],
+  rb:['Réserves biologiques','France, en forêt publique',()=>wms(GEOPF_WMS,'Patrinat_RB_France','PatriNat / IGN')],
+  cdl:['Sites du Conservatoire du littoral','France',()=>wms(GEOPF_WMS,'Patrinat_CDL_France','PatriNat / IGN')],
+  rncfs:['Réserves nationales de chasse et de faune sauvage','France',()=>wms(GEOPF_WMS,'Patrinat_RNCFS_France','PatriNat / IGN')],
+  pnr:['Parcs naturels régionaux','France',()=>wms(GEOPF_WMS,'Patrinat_PNR_France','PatriNat / IGN')],
+  ram:['Sites Ramsar','France, zones humides d’importance internationale',()=>wms(GEOPF_WMS,'Patrinat_RAMSAR_France','PatriNat / IGN')],
+  sic:['Natura 2000 Habitats (SIC)','France',()=>wms(GEOPF_WMS,'Patrinat_SIC_France','PatriNat / IGN')],
+  z2:['ZNIEFF de type 2','France, grands ensembles naturels',()=>wms(GEOPF_WMS,'Patrinat_ZNIEFF2_France','PatriNat / IGN')],
   vog:["Réserves d'oiseaux d'eau et migrateurs",'Suisse',()=>wms(CH_WMS,'ch.bafu.bundesinventare-vogelreservate','OFEV / swisstopo')],
   jbg:['Districts francs fédéraux','Suisse',()=>wms(CH_WMS,'ch.bafu.bundesinventare-jagdbanngebiete','OFEV / swisstopo')],
   wrz:['Zones de tranquillité de la faune','Suisse',()=>wms(CH_WMS,'ch.bafu.wrz-wildruhezonen_portal','OFEV / swisstopo')],
   fish:['Stations de suivi des poissons','France, pêches scientifiques (Hub’Eau) ; points cliquables',()=>fishLayer],
   bio:["Zones de quiétude (Biodiv'Sports)",'Surtout France, pratiques terrestres ; zones cliquables',()=>bioLayer]
 };
+/* Rangement des couches dans l'onglet Carte (27/12/2026) : un groupe s'ouvre d'office s'il a une couche affichée */
+const OVG=[['Réserves et parcs nationaux',['rn','pn','rb','apb']],['Sites gérés et labels',['cen','cdl','rncfs','pnr','ram']],['Natura 2000 et inventaires',['zps','sic','z1','z2']],['Suisse',['vog','jbg','wrz']],['Quiétude et poissons',['bio','fish']]];
+const ovN=ks=>{const n=ks.filter(k=>S.ov.includes(k)).length;return n?n+(n>1?' affichées':' affichée'):ks.length+' couches'};
+const ovgHTML=()=>OVG.map(([t,ks],i)=>`<details class="ovg"${ks.some(k=>S.ov.includes(k))?' open':''}><summary>${t} <small data-ovn="${i}">${ovN(ks)}</small></summary>${ks.map(k=>`<label class="opt"><input type="checkbox" data-ov="${k}" ${S.ov.includes(k)?'checked':''}><span>${esc(OV[k][0])}<small>${esc(OV[k][1])}</small></span></label>`).join('')}</details>`).join('');
 const ovInst={};
-function setOv(k,on){const l=ovInst[k]||(ovInst[k]=OV[k][2]());if(on){l.addTo(map);if(k==='bio')loadBio();if(k==='fish')loadFish()}else map.removeLayer(l);S.ov=S.ov.filter(x=>x!==k);if(on)S.ov.push(k);saveS();legend()}
+function setOv(k,on){const l=ovInst[k]||(ovInst[k]=OV[k][2]());if(on){l.addTo(map);if(k==='bio')loadBio();if(k==='fish')loadFish()}else map.removeLayer(l);S.ov=S.ov.filter(x=>x!==k);if(on)S.ov.push(k);saveS();legend();document.querySelectorAll('[data-ovn]').forEach(e=>e.textContent=ovN(OVG[+e.dataset.ovn][1]))}
 const spotLayer=L.layerGroup().addTo(map),boardLayer=L.layerGroup().addTo(map),nearLayer=L.layerGroup().addTo(map),pickLayer=L.layerGroup().addTo(map);
 const markers=new Map();
 const GLYPH={
@@ -924,6 +973,8 @@ const refOf=(lat,lng)=>`${(+lat).toFixed(4)},${(+lng).toFixed(4)}`;
 function gbifWeb(geoBounds){const b=geoBounds,w=b.getWest().toFixed(4),s=b.getSouth().toFixed(4),e=b.getEast().toFixed(4),n=b.getNorth().toFixed(4);return `https://www.gbif.org/occurrence/search?geometry=${encodeURIComponent(`POLYGON((${w} ${s},${e} ${s},${e} ${n},${w} ${n},${w} ${s}))`)}&license=CC0_1_0&license=CC_BY_4_0&taxon_key=212&taxon_key=359`}
 async function nameOf(key){
   const c=NAMES[key];if(c&&(c.v===2||(c.fr&&!S.en)))return c;
+  /* nom, ordre et groupe déjà préparés dans index-especes.json */
+  await espIndex();const x=ESPK.get(String(key));if(x&&x.ord&&x.fr&&(x.en||!S.en)){NAMES[key]={fr:x.fr,sci:x.sci,ord:x.ord,cls:{o:'Aves',m:'Mammalia'}[x.g]||'',en:x.en||'',v:2};if(++namesDirty%10===0)store.set(K.names,NAMES);return NAMES[key]}
   const [sp,vn]=await Promise.all([getJSON(GBIF+'species/'+key),getJSON(GBIF+'species/'+key+'/vernacularNames?limit=300').catch(()=>({results:[]}))]);
   const fr=(vn.results||[]).filter(v=>v.language==='fra'&&v.vernacularName);
   const best=fr.find(v=>/taxref/i.test(v.source||''))||fr.find(v=>/eunis|catalogue of life/i.test(v.source||''))||fr[0];
@@ -950,6 +1001,28 @@ async function speciesList(geo,cls,m){
   let hidden=0;const list=[];counts.forEach((c,i)=>{const nm=names[i];if(!nm)return;if(isSens(nm)){hidden++;return}list.push({...c,nm})});
   return{total:j.count||0,list:list.slice(0,lim),hidden};
 }
+/* Listes « À voir ici » préparées chaque mois par le robot (dossier voir/, tools/voir.py) : mois en cours, rayon de 3 km.
+   Elles s'affichent sans attendre GBIF. Hors ligne, la dernière liste connue sert de secours, même pour un autre rayon. */
+const VR={p:null,t:new Map()};
+const vrIdx=()=>VR.p||(VR.p=getJSON('voir/index.json',{},8000).then(j=>j&&Array.isArray(j.t)?j:null).catch(()=>{VR.p=null;return null}));
+function vrTile(k){
+  if(!VR.t.has(k)){VR.t.set(k,getJSON('voir/'+k+'.json',{},12000).then(j=>j&&j.s&&j.l?j:null).catch(()=>{VR.t.delete(k);return null}));while(VR.t.size>6)VR.t.delete(VR.t.keys().next().value)}
+  return VR.t.get(k)}
+async function vrList(s,cls,m,r,any){
+  if(s.src!=='osm')return null;if(!any&&r!==3)return null;
+  const k=tKey(Math.floor(s.lat),Math.floor(s.lng)),ix=await vrIdx();if(!ix||!ix.t.includes(k))return null;
+  const j=await vrTile(k);if(!j||j.s[s.id]==null)return null;
+  if(!any&&(j.m!==m||Date.now()-Date.parse(j.d)>75*864e5))return null;
+  const L=j.l[j.s[s.id]],o=cls==='bird'?0:3,a=L[o+2],it=[];for(let i=0;i<a.length;i+=2)it.push({key:String(j.k[a[i]]),n:a[i+1]});
+  const names=await pool(it.map(x=>x.key),8,nameOf);store.set(K.names,NAMES);let hidden=L[o+1];const list=[];
+  it.forEach((x,i)=>{const nm=names[i];if(!nm)return;if(isSens(nm)){hidden++;return}list.push({...x,nm})});
+  return{total:L[o],hidden,list,m:j.m,d:j.d,old:!!any}}
+async function spotList(s,cls,m,r){
+  const a=await vrList(s,cls,m,r).catch(()=>null);if(a)return a;
+  try{return await speciesList(geoSpot(s,r),cls,m)}catch(e){const b=await vrList(s,cls,m,r,true).catch(()=>null);if(b)return b;throw e}}
+/* Les listes des carreaux affichés sont gardées d'avance pour le hors ligne */
+let vrT;function vrWarm(){clearTimeout(vrT);const c=navigator.connection;if(c&&c.saveData)return;
+  vrT=setTimeout(async()=>{if(map.getZoom()<11||navigator.onLine===false)return;const ix=await vrIdx();if(ix)tilesIn(map.getBounds()).filter(k=>ix.t.includes(k)).slice(0,2).forEach(vrTile)},4000)}
 const life=k=>!!(B.life&&B.life[k])||!!(NAMES[k]&&NAMES[k].sci&&lifeIdx().has(nrmSci(NAMES[k].sci)));
 /* Noms français absents ou mal orthographiés dans GBIF */
 const FRFIX={'Pipistrellus kuhlii':'Pipistrelle de Kuhl','Rhinolophus hipposideros':'Petit rhinolophe','Rhinolophus ferrumequinum':'Grand rhinolophe','Myotis mystacinus':'Murin à moustaches','Hypsugo savii':'Vespère de Savi','Tadarida teniotis':'Molosse de Cestoni'};
@@ -962,7 +1035,7 @@ function spListHTML(r,geo,emptyMsg,ref,allYear){
   if(!r.list.length)return `<p class="hint">${emptyMsg}</p>`+sensNote(r.hidden);
   const mx=r.list[0].n||1;
   return `<ul class="sp" data-geo="${esc(geo)}" data-ref="${esc(ref)}">${r.list.map(x=>`<li><button data-sp="${esc(x.key)}" aria-expanded="false"><span class="nm"><b>${esc(nmTxt(x.nm))}${lifeTag(x.key)}${invTag(x.nm)}</b>${sciLine(x.nm)}</span><span class="bar"><i style="width:${Math.max(4,Math.round(x.n/mx*100))}%"></i></span><small>${fmt(x.n)}</small></button><div class="ses" hidden></div></li>`).join('')}</ul>
-  <p class="hint">${fmt(r.total)} observations sur 10 ans${allYear?'':' pour ces mois'}. Le nombre reflète aussi le passage des observateurs, pas seulement l’abondance. Touche une espèce pour sa fiche.</p>${sensNote(r.hidden)}`;
+  <p class="hint">${fmt(r.total)} observations sur 10 ans${allYear?'':' pour ces mois'}. Le nombre reflète aussi le passage des observateurs, pas seulement l’abondance. Touche une espèce pour sa fiche.${r.old?` Liste gardée pour le hors ligne : ${winTxt(r.m)}, dans un rayon de 3 km.`:''}</p>${sensNote(r.hidden)}`;
 }
 
 /* ---------- espèces rares ---------- */
@@ -1033,7 +1106,7 @@ function ficheHTML(key,nm,inf,w,evs,ref){
   ${evs.length?`<div class="blk"><b>Agir pour elle</b><ul class="ev">${evs.map(e=>evItem(e,ref[0],ref[1])).join('')}</ul></div>`:''}
   ${inf.w?'':idHelp(grpOf(nm))}
   ${moreHTML(nm.sci,key)}
-  ${key&&!inf.noLife?obsLinks(nm,key):''}<div class="row">${key&&/^\d+$/.test(key)&&key!=='734'?`<a class="btn sm ghost" href="https://www.gbif.org/species/${encodeURIComponent(key)}" target="_blank" rel="noopener">Fiche GBIF</a>`:''}</div></div>`;
+  ${key&&!inf.noLife?obsLinks(nm,key):''}<div class="row">${key&&/^\d+$/.test(key)&&key!=='734'?`<a class="btn sm ghost" href="https://www.gbif.org/species/${encodeURIComponent(key)}" target="_blank" rel="noopener">Fiche GBIF</a><button class="btn sm ghost" data-sh="e:${esc(key)}">Partager</button>`:''}</div></div>`;
 }
 async function fillCal(el,geo,key){
   const ck=geo+'|'+key;
@@ -1228,12 +1301,15 @@ async function loadMore(det){
 }
 
 /* ---------- règles des espaces protégés ---------- */
-const ZRULE={'patrinat_rnn:rnn':'rn','patrinat_rnr:rnr':'rn','patrinat_rb:rb':'rb','patrinat_apb:apb':'apb','patrinat_pn:parc_national':'pn','patrinat_cen:cen':'cen','patrinat_ramsar:ramsar':'ramsar','patrinat_zps:zps':'n2000','patrinat_sic:sic':'n2000','patrinat_znieff1:znieff1':'znieff','patrinat_znieff2:znieff2':'znieff','patrinat_pnr:pnr':'pnr'};
+const ZRULE={'patrinat_rnn:rnn':'rn','patrinat_rnr:rnr':'rn','patrinat_rb:rb':'rb','patrinat_apb:apb':'apb','patrinat_pn2:pn':'pn','patrinat_rnc:pnm':'rn','patrinat_cdl2:cdl':'cdl','patrinat_rncfs:rncfs':'rncfs','patrinat_cen:cen':'cen','patrinat_ramsar:ramsar':'ramsar','patrinat_zps:zps':'n2000','patrinat_sic:sic':'n2000','patrinat_znieff1:znieff1':'znieff','patrinat_znieff2:znieff2':'znieff','patrinat_pnr:pnr':'pnr'};
 const RULES={
   rn:'Réserve naturelle : chaque réserve a son propre règlement, affiché aux entrées. Il interdit souvent de quitter les sentiers, la cueillette, le feu, le camping et les drones, et encadre la venue des chiens.',
   rb:'Réserve biologique en forêt publique : un règlement propre peut limiter l’accès, surtout dans les réserves intégrales laissées en libre évolution.',
   apb:'Arrêté de protection de biotope : un arrêté préfectoral fixe des interdictions propres à ce site (accès, périodes, activités) pour protéger le milieu d’espèces protégées. Lis l’arrêté ou les panneaux sur place.',
   pn:'Cœur de parc national : chaque parc a sa réglementation (chiens, cueillette, feu, bivouac, drones). Le directeur du parc peut interdire l’accès de certains lieux aux chiens, même tenus en laisse.',
+  pna:'Aire d’adhésion d’un parc national : villages et vallées associés au parc par une charte. La réglementation du cœur ne s’y applique pas ; suis les panneaux et les règles communales.',
+  cdl:'Site du Conservatoire du littoral : terrain public protégé de la construction, le plus souvent ouvert à pied. Reste sur les sentiers et suis les panneaux (chiens, feu, camping, véhicules).',
+  rncfs:'Réserve nationale de chasse et de faune sauvage : la chasse n’y est pas permise, sauf exceptions décidées par l’État, pour protéger et étudier la faune. Des règles d’accès peuvent être affichées sur place.',
   cen:'Site géré par un Conservatoire d’espaces naturels, souvent avec son propriétaire : suis les sentiers balisés et les panneaux, et respecte les périodes de tranquillité.',
   ramsar:'Site Ramsar : label international des zones humides, sans règlement propre. Les règles des autres protections du site s’appliquent.',
   n2000:'Natura 2000 : pas d’interdiction générale pour les promeneurs. Les manifestations sportives et certains travaux peuvent devoir passer par une évaluation des incidences Natura 2000.',
@@ -1247,7 +1323,7 @@ const RULES={
   ch:'En Suisse, les mammifères et oiseaux sauvages qui ne sont pas chassables sont protégés (loi sur la chasse, art. 7), et les cantons assurent leur protection contre les dérangements.'
 };
 function zoneRulesHTML(z){
-  const k=z.src==='fr'?ZRULE[z.tn]:/vogelreservate/.test(z.layer||'')?'vog':/jagdbann/.test(z.layer||'')?'jbg':/wildruhe/.test(z.layer||'')?'wrz':z.src==='ch'?'chinv':'';
+  const k=z.src==='fr'?(z.adh?'pna':ZRULE[z.tn]):/vogelreservate/.test(z.layer||'')?'vog':/jagdbann/.test(z.layer||'')?'jbg':/wildruhe/.test(z.layer||'')?'wrz':z.src==='ch'?'chinv':'';
   return `<div class="rules"><b>Règles à connaître</b>${RULES[k]?`<p>${RULES[k]}</p>`:''}<p class="small">${z.src==='ch'?RULES.ch:RULES.fr}</p></div>`;
 }
 
@@ -1344,7 +1420,7 @@ async function loadSpecies(s){
   const m=curMonth(),r=S.radius,cls=S.cls,ck=cls==='rare'?[s.id,r,'rare'].join('|'):[s.id,m,r,cls].join('|'),box=$('#spBox');if(!box)return;
   const geo=geoSpot(s,r),ref=refOf(s.lat,s.lng);
   let res=spCache.get(ck);
-  if(!res){box.innerHTML=`<p class="load">${cls==='rare'?'Recherche des raretés (comparaison avec la région)…':'Recherche des observations GBIF…'}</p>`;try{res=cls==='rare'?await rareList(geo,s.lat,s.lng):await speciesList(geo,cls,m);spCache.set(ck,res)}catch(e){if(selId===s.id&&$('#spBox'))$('#spBox').innerHTML='<p class="hint">GBIF ne répond pas pour le moment. Réessaie plus tard.</p>';return}}
+  if(!res){box.innerHTML=`<p class="load">${cls==='rare'?'Recherche des raretés (comparaison avec la région)…':'Recherche des observations GBIF…'}</p>`;try{res=cls==='rare'?await rareList(geo,s.lat,s.lng):await spotList(s,cls,m,r);if(!res.old)spCache.set(ck,res)}catch(e){if(selId===s.id&&$('#spBox'))$('#spBox').innerHTML='<p class="hint">GBIF ne répond pas pour le moment. Réessaie plus tard.</p>';return}}
   const b=$('#spBox');if(selId!==s.id||!b||zoneView||S.cls!==cls)return;
   const h=$('#spHead');if(h)h.innerHTML=spHead(m);
   if(cls==='rare'){b.innerHTML=rareHTML(res,geo,ref);fillLast(b,geo,res.list)}
@@ -1360,7 +1436,7 @@ async function zonesAt(lat,lng){
   const d=.0003,a=lng-d,b=lat-d,c=lng+d,e=lat+d,f=x=>x.toFixed(5);
   const cql=encodeURIComponent(`INTERSECTS(geom,SRID=4326;POLYGON((${f(a)} ${f(b)},${f(c)} ${f(b)},${f(c)} ${f(e)},${f(a)} ${f(e)},${f(a)} ${f(b)})))`);
   const fr=await Promise.all(FRZ.map(([tn,lab,rk])=>getJSON(`https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=${tn}&OUTPUTFORMAT=application/json&PROPERTYNAME=nom_site,url_fiche,gest_site,id_mnhn&CQL_FILTER=${cql}&COUNT=5`,{},15000)
-    .then(j=>(j.features||[]).map(x=>({src:'fr',tn,lab,rk,name:fixCase(x.properties.nom_site),url:safeUrl(x.properties.url_fiche),gest:x.properties.gest_site,id:x.properties.id_mnhn}))).catch(()=>null)));
+    .then(j=>(j.features||[]).map(x=>({src:'fr',tn,lab:/^FR34/.test(x.properties.id_mnhn||'')&&tn==='patrinat_pn2:pn'?'Parc national, aire d’adhésion':lab,adh:tn==='patrinat_pn2:pn'&&/^FR34/.test(x.properties.id_mnhn||''),rk:/^FR34/.test(x.properties.id_mnhn||'')&&tn==='patrinat_pn2:pn'?3:rk,name:fixCase(String(x.properties.nom_site||'').replace(/\s*\[aire d'adhésion\]/i,'')),url:safeUrl(x.properties.url_fiche),gest:x.properties.gest_site,id:x.properties.id_mnhn}))).catch(()=>null)));
   const ch=await getJSON(`https://api3.geo.admin.ch/rest/services/api/MapServer/identify?geometry=${lng},${lat}&geometryType=esriGeometryPoint&sr=4326&layers=all:${CHZ}&tolerance=0&returnGeometry=false&lang=fr&mapExtent=5.9,45.8,10.5,47.8&imageDisplay=100,100,96`,{},15000)
     .then(j=>(j.results||[]).map(x=>({src:'ch',layer:x.layerBodId,fid:x.featureId??x.id,lab:x.layerName||'Inventaire fédéral',rk:/oiseaux|francs|tranquillit/i.test(x.layerName||'')?1:2,name:(x.attributes&&(x.attributes.label||x.attributes.name))||'',url:safeUrl(x.attributes&&(x.attributes.refobjblatt||x.attributes.refobjblat)),gest:''}))).catch(()=>null);
   const all=fr.concat([ch]);if(all.every(x=>x===null))return null;
@@ -1504,7 +1580,21 @@ function tagsOf(s){
 /* Fiche d'un spot simplifiée (maquette validée le 17/12/2026) : accueil = y aller et carnet, « À voir ici », « Bon à savoir »
    (quiétude, meilleur moment), tuiles ; chaque tuile ouvre une sous-vue (spV) avec le contenu complet d'avant. */
 let spV=null,spFocus=null;
-const SPV={sp:'Toutes les espèces',zones:'Espaces naturels',quiet:'Quiétude de la faune',wx:'Lumière et météo',sens:'Espèces sensibles',inv:'Espèces envahissantes',fish:'Poissons des rivières et des lacs',agir:'Agir près d’ici',book:'Mon carnet'};
+const SPV={sp:'Toutes les espèces',zones:'Espaces naturels',quiet:'Quiétude de la faune',wx:'Lumière et météo',sens:'Espèces sensibles',inv:'Espèces envahissantes',fish:'Poissons des rivières et des lacs',agir:'Agir près d’ici',book:'Mon carnet',pb:'Ce spot pose problème ?'};
+/* Signaler ou masquer un spot (27/12/2026). SIGNAL_URL : adresse du formulaire créé avec affut-signalement.gs (vide : seulement masquer et
+   prévenir OpenStreetMap). PBR : mêmes mots que les choix du formulaire. */
+const SIGNAL_URL='',SIGNAL_E={spot:'',id:'',pb:''};
+const PBR=[['acces','Interdit ou inaccessible'],['disparu','N’existe plus'],['place','Mal placé sur la carte'],['faune','Ce n’est pas un lieu pour observer'],['autre','Autre chose']];
+let pbR='';
+function signalUrl(s,r){if(!SIGNAL_URL)return '';const q=new URLSearchParams({usp:'pp_url'}),p=PBR.find(x=>x[0]===r);
+  if(SIGNAL_E.spot)q.set(SIGNAL_E.spot,title(s));if(SIGNAL_E.id)q.set(SIGNAL_E.id,s.id+' '+location.origin+location.pathname+spotHash(s));if(SIGNAL_E.pb&&p)q.set(SIGNAL_E.pb,p[1]);return SIGNAL_URL+'?'+q.toString()}
+function pbHTML(s){
+  const u=signalUrl(s,pbR),osm=`https://www.openstreetmap.org/note/new?lat=${s.lat}&lon=${s.lng}#map=18/${s.lat}/${s.lng}`;
+  return `<p class="small">Qu’est-ce qui ne va pas ?</p><div class="pbl" role="group" aria-label="Problème">${PBR.map(([v,t])=>`<button data-a="pbr" data-v="${v}" aria-pressed="${pbR===v}">${t}</button>`).join('')}</div>
+  <div id="pbGo"${pbR?'':' hidden'}><div class="row">${u?`<a class="btn pri" href="${esc(u)}" target="_blank" rel="noopener" data-a="pbsend">Masquer et signaler</a><button class="btn ghost" data-a="pbhide">Masquer seulement</button>`:'<button class="btn pri" data-a="pbhide">Masquer ce spot</button>'}</div>
+  <p class="hint">Le spot disparaît tout de suite de ta carte. Tu peux le remettre depuis ton profil${NBSP}: « Spots masqués ».${u?' Le signalement ouvre un court formulaire, déjà rempli.':''}</p>
+  <p class="small">Les spots viennent d’OpenStreetMap, une carte écrite par des bénévoles. <a href="${esc(osm)}" target="_blank" rel="noopener">Laisser une note sur OpenStreetMap</a> aide à corriger l’erreur pour tout le monde. La note est publique${NBSP}: n’y mets rien de personnel.</p></div>`}
+function hideSpot(s,r){B.hide=B.hide||{};B.hide[s.id]={d:today(),r:r||'',n:title(s)};saveB();pbR='';vu('signalement','Spot masqué');closeSpot();syncBack();buildAll();renderMarkers();if(tab)renderDrawer();toast('Spot masqué. Pour le revoir : Profil, « Spots masqués ».',5000,'ok')}
 const spGrp=()=>tabsF().map(([k])=>k).filter(k=>CLS[k]);
 function spBookHTML(b){
   return `<label class="lab" for="note">Notes perso</label><textarea id="note" rows="3" placeholder="Accès, meilleure heure, ce qu'il faut emporter…">${esc(b.note||'')}</textarea>
@@ -1528,7 +1618,7 @@ function renderSpot(s){
   const sub=s.src==='station'?s.st.org:s.src==='trail'?s.tr.place:[t.operator||'',km!=null&&km<300?'à '+(km<10?fmt(km,1):fmt(Math.round(km)))+' km de chez toi':''].filter(Boolean).join(' · ');
   const head=`<div class="sh" data-a="sheet">
     <div class="st"><h2>${esc(title(s))}</h2>${sub?`<p>${esc(sub)}</p>`:''}</div>
-    <button class="x" data-a="close" aria-label="Fermer la fiche">×</button></div>`;
+    ${s.src==='perso'?'':shBtn('s:'+s.id)}<button class="x" data-a="close" aria-label="Fermer la fiche">×</button></div>`;
   let body;
   if(!spV){
     const grp=spGrp(),ns=(b.sorties||[]).length,nev=eventsNear(s.lat,s.lng,false).filter(e=>evStatus(e)!=='past').length;
@@ -1552,7 +1642,7 @@ function renderSpot(s){
     ${t.opening_hours&&t.opening_hours!=='24/7'?`<p class="small"><b>Horaires :</b> ${esc(t.opening_hours)}</p>`:''}
     <div class="links">${links.join('')}</div>
     <p class="foot">${s.src==='osm'&&!s.name?'Ce spot n’a pas de nom dans OpenStreetMap : tu peux en proposer un avec le lien « Voir ou corriger ». ':''}Spot : ${s.src==='perso'?'ton carnet':s.src==='station'?'agenda Affût':s.src==='trail'?'sélection Affût, sources citées':'contributeurs OpenStreetMap (ODbL)'}. Espèces : GBIF.org et ses fournisseurs de données (licences CC0 et CC BY 4.0 uniquement). Fiches : Wikipédia (CC BY-SA) et textes Affût.</p>
-    </details>`;
+    </details>${s.src==='osm'?`<p class="small sppb"><button class="lnk" data-spv="pb">Ce spot pose problème ?</button></p>`:''}`;
   }else{
     const v=spV;let c='';
     if(v==='sp')c=`<p class="small" id="spHead">${spHead(m)}</p><div class="seg" role="group" aria-label="Rayon"><span class="segl">Dans un rayon de</span>${[1,3,5].map(k=>`<button data-a="radius" data-v="${k}" aria-pressed="${r===k}">${k} km</button>`).join('')}<button data-a="pickMonth">Changer de mois</button></div>
@@ -1566,6 +1656,7 @@ function renderSpot(s){
     else if(v==='fish')c=fishSection(s.lat,s.lng,true).replace('<details class="inv fish"','<details class="inv fish spopen"');
     else if(v==='agir')c=`<div id="agirBox">${agirHTML(s.lat,s.lng)}</div><p class="small"><button class="lnk" data-a="aide">Animal blessé ou en détresse ? Contacts utiles près d’ici</button></p>`;
     else if(v==='book')c=spBookHTML(b);
+    else if(v==='pb')c=pbHTML(s);
     body=`<div class="spsubh"><button class="spback" data-a="spback">${ico('back',20)}<span>Fiche</span></button><h3>${SPV[v]}</h3></div>${c}`;
   }
   el.innerHTML=head+`<div class="sb">${body}</div>`;
@@ -1578,8 +1669,8 @@ function renderSpot(s){
 /* Rangée « À voir ici » : les espèces les plus signalées de chaque groupe choisi, mêmes données que « Tout voir » */
 async function loadSpRow(s){
   const grp=spGrp();if(!grp.length)return;
-  const m=curMonth(),r=S.radius,geo=geoSpot(s,r);let res;
-  try{res=await Promise.all(grp.map(async c=>{const ck=[s.id,m,r,c].join('|');let x=spCache.get(ck);if(!x){x=await speciesList(geo,c,m);spCache.set(ck,x)}return[c,x]}))}
+  const m=curMonth(),r=S.radius;let res;
+  try{res=await Promise.all(grp.map(async c=>{const ck=[s.id,m,r,c].join('|');let x=spCache.get(ck);if(!x){x=await spotList(s,c,m,r);if(!x.old)spCache.set(ck,x)}return[c,x]}))}
   catch(e){const b=$('#spRow');if(b&&selId===s.id&&!spV)b.innerHTML='<p class="hint">GBIF ne répond pas pour le moment. Réessaie plus tard.</p>';return}
   const box=$('#spRow');if(selId!==s.id||!box||spV)return;
   const n=res.reduce((a,[,x])=>a+x.list.length,0),N=$('#spN');if(N)N.textContent=n?' · '+n:'';
@@ -1603,7 +1694,7 @@ function spSum(s){
   const inf=$('#spInfo');if(inf)inf.hidden=!((qd&&qd.innerHTML)||(wd&&wd.innerHTML));
 }
 function spGo(s,v,focus){
-  spV=v||null;spFocus=focus||null;renderSpot(s);const sb=$('#spot .sb');if(sb)sb.scrollTop=0;
+  if(v!=='pb'||spV!=='pb')pbR='';spV=v||null;spFocus=focus||null;renderSpot(s);const sb=$('#spot .sb');if(sb)sb.scrollTop=0;
   if(spV&&innerWidth<=720)$('#spot').classList.add('full');
   if(spV==='sp')loadSpecies(s);else if(spV==='zones')loadZones(s);else if(spV==='quiet')loadQuiet(s);else if(spV==='wx')loadWx(s);
   const f=spV?$('#spot .spback'):$('#spot [data-spv="'+(v===null&&spLast?spLast:'')+'"]');if(f)f.focus({preventScroll:!spV});
@@ -1612,9 +1703,10 @@ let spLast='';
 function openSpot(id){
   const s=byId.get(id);if(!s)return;
   if(innerWidth<=720)closeDrawer();
+  vu('spot','Fiche d’un spot');
   zoneView=null;spxView=null;spV=null;spFocus=null;const prev=selId;selId=id;editing=null;
   if(prev&&prev!==id)updMarker(byId.get(prev));updMarker(s);
-  pushSheet();try{history.replaceState(history.state,'','#s='+encodeURIComponent(id))}catch(e){}
+  pushSheet();try{history.replaceState(history.state,'',spotHash(s))}catch(e){}
   $('#spot').hidden=false;renderSpot(s);focusOn([s.lat,s.lng],14);
   loadSpecies(s);loadZones(s);loadQuiet(s);loadWx(s);
 }
@@ -1744,6 +1836,7 @@ async function openQuiz(welcome){
   if(welcome&&!Array.isArray(S.int)){S.int=['bird','mam'];fixCls();saveS()}
   const el=$('#quiz'),qz=GD.quiz;if(!qz)return;el.hidden=false;
   if(welcome){el.innerHTML=`<div class="qzc"><h2>Bienvenue sur Affût</h2><p>Qu’est-ce qui t’intéresse ? Les fiches n’afficheront que ces groupes. Avec « Poissons et rivières », la carte montre aussi les stations de suivi des poissons, avec les règles de base pour pêcher.</p>${intChips(true)}<p>Et avant de partir, un petit test : ${esc(qz.intro)}</p><div class="row"><button class="btn pri" data-q="start">Tester mon niveau</button><button class="btn ghost" data-q="pick">Choisir mon niveau</button><button class="btn ghost" data-q="later">Plus tard</button></div><p class="small mut">Tu retrouveras le quiz et ces choix dans ton profil.</p></div>`;el.querySelector('[data-q=start]').focus();return}
+  vu('quiz','Quiz');
   const qs=qzPick();QZ={i:0,score:0,ans:[],imgs:{},qs,order:qs.map(q=>shuffle(q.o.map((t,j)=>({t,ok:j===0}))))};
   el.innerHTML='<div class="qzc"><p class="load">Chargement des photos…</p></div>';
   try{
@@ -1763,11 +1856,14 @@ function renderQ(){
 }
 const QG={bird:'Oiseaux',mam:'Mammifères',fish:'Poissons'};
 const qzGroups=()=>{const g=['bird','mam','fish'].filter(x=>hasI(x));return g.length?g:['bird','mam']};
-/* 10 questions des groupes cochés, chacun son tour, puis des plus faciles aux plus dures */
+/* 10 questions partagées entre les groupes cochés : dans chaque groupe, une question tirée au hasard par palier de difficulté,
+   de préférence une photo qui n'est pas passée dans les derniers quiz (S.qzV) ; posées des plus faciles aux plus dures */
 function qzPick(){
-  const use=qzGroups(),by={};use.forEach(g=>by[g]=GD.quiz.q.filter(q=>(q.g||'bird')===g).sort((a,b)=>(a.d||2)-(b.d||2)));
-  const out=[];for(let i=0;out.length<10&&use.some(g=>by[g].length);i++){const q=by[use[i%use.length]].shift();if(q)out.push(q)}
-  return out.map((q,i)=>[q,i]).sort((a,b)=>(a[0].d||2)-(b[0].d||2)||a[1]-b[1]).map(x=>x[0]);
+  const use=qzGroups(),old=new Set(S.qzV||[]),out=[];
+  use.forEach((g,x)=>{const L=shuffle(GD.quiz.q.filter(q=>(q.g||'bird')===g)).sort((a,b)=>(a.d||2)-(b.d||2)),n=Math.min(L.length,Math.floor(10/use.length)+(x<10%use.length?1:0));
+    for(let i=0;i<n;i++){const p=L.slice(Math.floor(i*L.length/n),Math.floor((i+1)*L.length/n)),f=p.filter(q=>!old.has(q.sci));out.push((f.length?f:p)[0])}});
+  S.qzV=out.map(q=>q.sci).concat(S.qzV||[]).slice(0,30);saveS();
+  return out.sort((a,b)=>(a.d||2)-(b.d||2));
 }
 /* fin du quiz : le niveau proposé par groupe, avec les 4 niveaux pour le changer */
 function qzEndLevels(per){
@@ -2060,7 +2156,8 @@ const GI={
   star:'<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z"/>',
   ring:'<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>',
   people:'<circle cx="9" cy="8" r="3.2"/><circle cx="17" cy="9" r="2.6"/><path d="M3 20a6 6 0 0 1 12 0M14 20a4.5 4.5 0 0 1 7.5-3.4"/>',
-  down:'<path d="M6 9l6 6 6-6"/>'
+  down:'<path d="M6 9l6 6 6-6"/>',
+  share:'<circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.7l7.4-4.3M8.3 13.3l7.4 4.3"/>'
 };
 const ico=(k,s=22)=>`<svg class="gi" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${GI[k]||''}</svg>`;
 const GICO={oiseaux:'bird',pollin:'flower',herisson:'hog',chauves:'moon',haie:'tree',poules:'coop',moustiques:'drop'};
@@ -2247,6 +2344,7 @@ function gLexPage(){
   <ul class="gml lexall">${ms.map(m=>`<li><button data-lex="${esc(m.id)}"><span><b>${esc(m.t)}</b><small>${esc(cut(m.d,90))}</small></span>${ico('next',18)}</button></li>`).join('')}</ul>`;
 }
 function jardinPage(){
+  if(gView)vu('jardin/'+String(gView).split(':')[0],'Mon jardin : '+String(gView).split(':')[0]);
   const g=gp(),pollOk=B.gpoll&&!(B.gpoll.a!=='non'&&B.gpoll.p===undefined),wiz=!!JD&&pollOk&&((gW&&gW.end)||gEdit||!g||!g.goals||!g.goals.length);
   let title='Mon jardin',sub='Plan pour accueillir la faune chez toi',back=false,edit=false,body='';
   if(!JD)body='<p class="load">Chargement…</p>';
@@ -2378,13 +2476,14 @@ function gElsewhere(){const E=JD.elsewhere;if(!E)return '';
    renommé dans le formulaire, le changer ici aussi, sinon la formule n'est plus cochée. Sans ETUDE_URL, le bouton note
    seulement l'intérêt sur l'appareil. */
 const ETUDE_URL='https://docs.google.com/forms/d/e/1FAIpQLSdn9stl6zB3IikwmVGcf0WY6b0koJ4oVuRIPLPJ8vJAiJdc_A/viewform';
-const ETUDE_E={goals:'entry.1397887635',espace:'entry.723485547',commune:'entry.452460774',formule:'entry.879879614'};
+const ETUDE_E={goals:'entry.1397887635',espace:'entry.723485547',commune:'entry.452460774',formule:'entry.879879614',terrain:'entry.163620976'};
 const ETUDE_F={express:'Avis express à distance, sur photos (69 €)',complet:'Conseil complet à distance, sur photos et en visio (129 €)',place:'Visite conseil sur place en Auvergne-Rhône-Alpes (dès 150 €)'};
 function etudeUrl(f){if(!ETUDE_URL)return '';const g=gp()||{},q=new URLSearchParams({usp:'pp_url'});
   if(ETUDE_E.formule&&ETUDE_F[f])q.set(ETUDE_E.formule,ETUDE_F[f]);
   if(ETUDE_E.goals)(g.goals||[]).forEach(id=>{const o=(JD.goals||[]).find(x=>x.id===id);if(o)q.append(ETUDE_E.goals,o.t)});
   if(ETUDE_E.espace&&g.ans){const o=((JD.q||[]).find(x=>x.id==='espace')||{o:[]}).o.find(([v])=>v===g.ans.espace);if(o)q.set(ETUDE_E.espace,o[1])}
   if(ETUDE_E.commune&&B.home&&B.home.name)q.set(ETUDE_E.commune,B.home.name);
+  if(ETUDE_E.terrain&&g.ans){const l=(JD.q||[]).filter(x=>!qHidden(x,g.ans)).map(x=>{const o=x.o.find(([v])=>v===g.ans[x.id]);return o?x.t.replace(/[\s\u00a0\u202f]*[?:]+$/,'')+' : '+o[1]:''}).filter(Boolean);if(l.length)q.set(ETUDE_E.terrain,'Mes réponses dans Mon jardin : '+l.join(' ; ')+'.\n\n')}
   return ETUDE_URL+'?'+q.toString()}
 function gEtude(){const E=JD.etude;if(!E)return '';const P=B.gpoll||{},on=P.etude,u=!!ETUDE_URL;
   const O=E.o||[{id:'place',t:E.t,w:'',px:'',d:E.p}];
@@ -2428,7 +2527,7 @@ function drawerHTML(){
   if(tab==='filt'){const cnt=c=>ALL.filter(s=>s.cat===c).length;return head('Carte',' ')+`<div class="db">
   <h3>Types de spots</h3><div class="chips">${Object.entries(TYPES).map(([k,[t]])=>chip(k,t,S.types.includes(k),`<small>${cnt(k)}</small>`)).join('')}</div>
   <h3>Fond de carte</h3>${Object.entries(BASES).map(([k,[t,z]])=>`<label class="opt"><input type="radio" name="base" data-base="${k}" ${S.base===k?'checked':''}><span>${t}<small>${z}</small></span></label>`).join('')}
-  <h3>Espaces naturels et quiétude</h3>${Object.entries(OV).map(([k,[t,z]])=>`<label class="opt"><input type="checkbox" data-ov="${k}" ${S.ov.includes(k)?'checked':''}><span>${esc(t)}<small>${esc(z)}</small></span></label>`).join('')}
+  <h3>Espaces naturels et quiétude</h3>${ovgHTML()}
   <p class="hint">Les couches France et Suisse sont des images. Pour savoir dans quel espace se trouve un spot, ouvre sa fiche ou touche la carte.</p>
   <h3>Balades en famille <small>les plus proches</small></h3>${famList()}
   <h3>Carnet</h3><div class="seg">${[['all','Tous'],['new','Pas encore visités'],['todo','À visiter'],['vu','Visités'],['fav','Favoris']].map(([v,t])=>`<button data-book="${v}" aria-pressed="${S.book===v}">${t}</button>`).join('')}</div>
@@ -2460,12 +2559,19 @@ function drawerHTML(){
     <h3>Visités</h3>${lst(v=>v.st==='vu','Rien pour l’instant.')}
     ${lifeListHTML(lifeArr,'<p class="hint">Importe ta liste eBird ou synchronise iNaturalist dans « Mes comptes naturalistes » : les espèces que tu as déjà vues seront signalées dans les fiches. Pour noter une nouvelle observation, chaque fiche espèce renvoie vers eBird, iNaturalist ou Bubo.</p>')}
     <h3>Mes spots</h3>${B.mine.length?`<ul class="list">${B.mine.map(m=>`<li><button data-open="${esc(m.id)}">${esc(m.name)}<small>${esc(m.kind||'')}</small></button></li>`).join('')}</ul>`:'<p class="hint">Ajoute tes propres affûts et coins à observer : ils restent sur cet appareil.</p>'}
+    ${Object.keys(B.hide||{}).length?`<h3>Spots masqués</h3><ul class="hidu">${Object.entries(B.hide).map(([id,x])=>`<li class="hidl"><span>${esc(x.n||'Spot')}<small>${esc([(PBR.find(p=>p[0]===x.r)||[])[1],x.d?dateFR(x.d):''].filter(Boolean).join(' · '))}</small></span><button class="btn sm ghost" data-unhide="${esc(id)}">Remettre</button></li>`).join('')}</ul>`:''}
     <h3>Sauvegarde et partage</h3><p class="hint">Le carnet vit dans ce navigateur. Exporte-le pour le sauvegarder ou l’envoyer à quelqu’un, qui l’importe de son côté.</p>
     <div class="row"><button class="btn" data-a="export">Exporter mon carnet</button><button class="btn" data-a="import">Importer un carnet</button></div>
     <p class="hint">Avec une appli GPS (Locus Map, OsmAnd, Garmin…) : exporte tes spots en GPX pour les retrouver hors ligne, ou importe ici un fichier GPX ou KML de tes points pour les ajouter à « Mes spots ». « Importer un carnet » accepte aussi ces fichiers.</p>
     <div class="row"><button class="btn" data-a="gpx">Exporter mes spots en GPX</button></div>
     ${installEvt?'<div class="row"><button class="btn pri" data-a="install">Installer l’application</button></div>':''}
-    <p class="foot">Prototype. Spots : contributeurs OpenStreetMap, licence ODbL. Espèces : GBIF.org et ses fournisseurs de données, licences CC0 et CC BY 4.0 uniquement ; les espèces sensibles sont masquées. Espaces naturels : PatriNat (OFB, MNHN) et IGN, OFEV et swisstopo. Zones de quiétude : Biodiv'Sports. Fiches espèces : Wikipédia (CC BY-SA) et textes Affût. Agenda, balades et contacts : sélection Affût, sources citées. Quiz : photos Wikimedia Commons. Météo : Open-Meteo. Les données d’observation dépendent de qui est passé : l’absence d’une espèce dans la liste ne veut pas dire qu’elle n’est pas là.</p></div>`;
+    <details class="gdet"><summary>Confidentialité</summary><ul class="law small">
+      <li><b>Sur ton appareil${NBSP}:</b> ton carnet, ton niveau, ta commune, tes séjours et ton plan de jardin restent dans ce navigateur. Affût n’a pas de compte et ne reçoit rien de tout ça.</li>
+      <li><b>Services extérieurs${NBSP}:</b> pour la carte, les espèces, la météo et les fiches, l’appli interroge OpenTopoMap, l’IGN, swisstopo, Esri, OpenStreetMap, GBIF, Wikipédia, Hub’Eau, Biodiv’Sports et Open-Meteo. Comme tout site web, ils voient ton adresse IP et la zone demandée.</li>
+      <li><b>Formulaires${NBSP}:</b> les avis, les signalements et les demandes de conseil passent par Google Forms, seulement si tu les envoies.</li>
+      ${STAT?`<li><b>Mesure d’audience${NBSP}:</b> GoatCounter compte les parties ouvertes (Saison, Mon jardin…), sans cookie ni identifiant. Ni ta position, ni les spots, ni les espèces que tu regardes ne sont transmis.</li>`:''}</ul>
+      ${STAT?`<label class="opt"><input type="checkbox" data-pref="noStat"${S.noStat?' checked':''}><span>Ne pas compter mes visites</span></label>`:''}</details>
+    <p class="foot">Prototype. Spots : contributeurs OpenStreetMap, licence ODbL. Espèces : GBIF.org et ses fournisseurs de données, licences CC0 et CC BY 4.0 uniquement ; les espèces sensibles sont masquées. Espaces naturels : PatriNat (OFB, MNHN) et IGN, OFEV et swisstopo. Zones de quiétude : Biodiv'Sports. Fiches espèces : Wikipédia (CC BY-SA) et textes Affût. Agenda, balades et contacts : sélection Affût, sources citées. Quiz : photos Wikimedia Commons. Météo : Open-Meteo. Les données d’observation dépendent de qui est passé : l’absence d’une espèce dans la liste ne veut pas dire qu’elle n’est pas là.</p></div>`;
   }
   return '';
 }
@@ -2570,7 +2676,7 @@ function sClick(t){
 }
 
 function renderDrawer(){const d=$('#drawer'),db=d.querySelector('.db'),top=db?db.scrollTop:0;d.innerHTML=drawerHTML();const n=d.querySelector('.db');if(n)n.scrollTop=top;renderMarkers();if(tab==='season'){loadZoneSpecies();sAfter()}if(tab==='book')loadInatObs();if(tab==='home')loadHome()}
-function openDrawer(t){pushSheet();const was=tab;tab=t;$('#drawer').hidden=false;const pg=t==='jardin'||(t==='home'&&(S.hs||'a')!=='b');if(t==='home'&&was!=='home'){hSub=null;hPanel=false;hForm=null}if(t==='jardin'&&was!=='jardin'){gView=null;gSheet=null;gRem=false;gSkip=0}if(t==='season'&&was!=='season'){sView=sNext;sNext=null;sSheet=null;sMo=false;sKind=''}$('#drawer').classList.toggle('page',pg);$('#drawer').classList.toggle('home',t==='home');if(pg)$('#drawer').classList.remove('full');renderDrawer();document.querySelectorAll('.tool').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===t));if(innerWidth<=720&&(selId||editing))$('#spot').hidden=true}
+function openDrawer(t){pushSheet();const was=tab;tab=t;if(was!==t)vu({home:'accueil',filt:'carte',season:'saison',jardin:'jardin',book:'profil',aide:'aide'}[t]||t,{home:'Accueil',filt:'Carte (réglages)',season:'Saison',jardin:'Mon jardin',book:'Profil',aide:'Aide'}[t]||t);$('#drawer').hidden=false;const pg=t==='jardin'||(t==='home'&&(S.hs||'a')!=='b');if(t==='home'&&was!=='home'){hSub=null;hPanel=false;hForm=null}if(t==='jardin'&&was!=='jardin'){gView=null;gSheet=null;gRem=false;gSkip=0}if(t==='season'&&was!=='season'){sView=sNext;sNext=null;sSheet=null;sMo=false;sKind=''}$('#drawer').classList.toggle('page',pg);$('#drawer').classList.toggle('home',t==='home');if(pg)$('#drawer').classList.remove('full');renderDrawer();document.querySelectorAll('.tool').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===t));if(innerWidth<=720&&(selId||editing))$('#spot').hidden=true}
 function closeDrawer(){tab=null;$('#drawer').hidden=true;$('#drawer').classList.remove('full','page','home');document.querySelectorAll('.tool').forEach(b=>b.setAttribute('aria-pressed','false'));if(innerWidth<=720&&(selId||editing))$('#spot').hidden=false}
 /* Légende (19/12/2026, demande de Bastien) : les spots, puis les espaces naturels affichés, aux couleurs des serveurs
    (lues dans legend/, récupérées par tools/legendes.py ; les couches WMS sont affichées à 50 % d'opacité). */
@@ -2581,6 +2687,13 @@ const ZLEG={
   cen:[['Site d’un Conservatoire d’espaces naturels','#757800','#525400']],
   z1:[['ZNIEFF de type 1','#008714','#005e0e']],
   pn:[['Parc national : cœur','#707342','#707342'],['Parc national : aire d’adhésion','#a3b01f','#a3b01f']],
+  rb:[['Réserve biologique dirigée','#d86c6c','#d86c6c'],['Réserve biologique intégrale','#980c10','#980c10']],
+  cdl:[['Conservatoire du littoral','#004da8','#004da8']],
+  rncfs:[['Réserve nationale de chasse et de faune sauvage','#ffbee8','#b285a2']],
+  pnr:[['Parc naturel régional','#cda666','#907447']],
+  ram:[['Site Ramsar (zone humide)','#00528f','#003964']],
+  sic:[['Natura 2000 Habitats (SIC)','#d4b01c','#947b14']],
+  z2:[['ZNIEFF de type 2','#8acd87','#61905e']],
   vog:[['Réserve d’oiseaux d’eau et migrateurs','#c500ff','#c500ff','h']],
   jbg:[['District franc fédéral','#ffaa00','#ffaa00','d']],
   wrz:[['Zone de tranquillité contraignante','#fb3317','#fb3317'],['Zone de tranquillité recommandée','#fbc900','#c9a100']],
@@ -2896,6 +3009,7 @@ function importBook(file){
     }
     const mids=new Set(B.mine.map(m=>m.id));(Array.isArray(nb.mine)?nb.mine:[]).forEach(m=>{if(m&&m.id&&typeof m.lat==='number'&&typeof m.lng==='number'&&!mids.has(m.id))B.mine.push({id:String(m.id),lat:m.lat,lng:m.lng,name:String(m.name||'Mon spot'),kind:String(m.kind||''),desc:String(m.desc||'')})});
     if(nb.garden&&typeof nb.garden==='object'&&Array.isArray(nb.garden.goals)&&!(B.garden&&B.garden.goals&&B.garden.goals.length))B.garden={goals:nb.garden.goals.map(String),ans:Object.assign({},nb.garden.ans),done:Object.assign({},nb.garden.done),d:String(nb.garden.d||today()),pl:Object.fromEntries(Object.entries(nb.garden.pl||{}).filter(([,v])=>v&&Number.isInteger(v.y)).map(([k,v])=>[k,{y:v.y}])),mq:Object.fromEntries(Object.entries(nb.garden.mq||{}).filter(([,v])=>Number.isFinite(v)&&v>0)),lpo:Object.fromEntries(Object.entries(nb.garden.lpo||{}).filter(([k])=>/^\d+$/.test(k)).map(([k])=>[k,1])),log:(Array.isArray(nb.garden.log)?nb.garden.log:[]).filter(x=>x&&typeof x.d==='string'&&typeof x.sp==='string').slice(0,2000).map(x=>({id:String(x.id||uid()),d:x.d.slice(0,10),sp:x.sp.slice(0,80)}))};
+    if(nb.hide&&typeof nb.hide==='object'){B.hide=B.hide||{};for(const[k,v]of Object.entries(nb.hide))if(v&&typeof v==='object'&&!B.hide[k])B.hide[k]={d:String(v.d||''),r:String(v.r||''),n:String(v.n||'').slice(0,120)}}
     if(nb.life&&typeof nb.life==='object')for(const[k,v]of Object.entries(nb.life)){if(!B.life[k]&&v&&typeof v==='object')B.life[k]={fr:String(v.fr||''),sci:String(v.sci||''),d:String(v.d||(v.src?'':today())),...(v.src==='inat'||v.src==='ebird'?{src:v.src}:{}),...(Array.isArray(v.c)?{c:v.c.filter(x=>/^[A-Z]{2}$/.test(x))}:{})}}
     if(nb.acc&&typeof nb.acc==='object'){B.acc=B.acc||{};for(const k of ['inat','ebird','bubo','linkedin','web','other'])if(!B.acc[k]&&typeof nb.acc[k]==='string')B.acc[k]=nb.acc[k].slice(0,300)}
     if(nb.home&&typeof nb.home==='object'&&!B.home&&typeof nb.home.lat==='number'&&typeof nb.home.lng==='number')B.home={name:String(nb.home.name||'Chez moi').slice(0,80),lat:nb.home.lat,lng:nb.home.lng};
@@ -2907,9 +3021,9 @@ function importBook(file){
 /* ---------- recherche ---------- */
 /* Espèces : index-especes.json (robot GitHub, oiseaux, mammifères et poissons de France et de Suisse, classés par nombre d'observations) ;
    en secours, recherche GBIF par nom vernaculaire ou scientifique, gardée si l'espèce est signalée en France métropolitaine ou en Suisse. */
-let qT,geoSeq=0,ESPX=null,espxP=null;
+let qT,geoSeq=0;var ESPX=null,espxP=null,ESPK=new Map();
 const SPG={o:'Oiseau',m:'Mammifère',p:'Poisson'},GCLS={Aves:'o',Mammalia:'m',Actinopterygii:'p'};
-function espIndex(){if(!espxP)espxP=getJSON('index-especes.json',{},15000).then(j=>{ESPX=(j&&j.s||[]).map(r=>({key:String(r[0]),fr:r[1],sci:r[2],en:r[3],g:r[4],n:r[5],k:nrm([r[1],r[2],r[3]].join(' '))}));return ESPX}).catch(()=>{ESPX=[];return ESPX});return espxP}
+function espIndex(){if(!espxP)espxP=getJSON('index-especes.json',{},15000).then(j=>{ESPX=(j&&j.s||[]).map(r=>({key:String(r[0]),fr:r[1],sci:r[2],en:r[3],g:r[4],n:r[5],ord:r[6]||'',k:nrm([r[1],r[2],r[3]].join(' '))}));ESPK=new Map(ESPX.map(x=>[x.key,x]));return ESPX}).catch(()=>{ESPX=[];return ESPX});return espxP}
 function espLocal(k){
   const words=k.split(' ').filter(Boolean),hit=x=>words.every(w=>x.k.includes(w));
   const src=ESPX&&ESPX.length?ESPX:Object.entries(NAMES).filter(([,v])=>v&&v.sci&&/\s/.test(v.sci)&&(!v.cls||GCLS[v.cls])).map(([key,v])=>({key,fr:v.fr,sci:v.sci,en:v.en,g:GCLS[v.cls]||'',n:0,k:nrm([v.fr,v.sci,v.en].join(' '))}));
@@ -2950,6 +3064,7 @@ function runSearch(){
 /* ---------- vue d'une espèce : où la voir près de toi, meilleurs mois, fiche ---------- */
 let spxView=null;
 async function openSpx(key){
+  vu('espece','Fiche d’une espèce');
   pushSheet();if(innerWidth<=720)closeDrawer();
   if(selId){const id=selId;selId=null;updMarker(byId.get(id))}zoneView=null;spV=null;editing=null;nearLayer.clearLayers();
   const P=placeCur(),v=spxView={key,P};
@@ -2959,7 +3074,7 @@ async function openSpx(key){
   if(spxView!==v)return;
   if(!nm){el.querySelector('.sb').innerHTML='<p class="hint">GBIF ne répond pas pour le moment. Réessaie plus tard.</p>';return}
   const g=GCLS[nm.cls]||(nm.cls?'':'p'),sens=isSens(nm),geo=`geoDistance=${P.lat.toFixed(4)},${P.lng.toFixed(4)},25km`;
-  el.innerHTML=`<div class="sh" data-a="sheet"><div class="st"><h2>${esc(nmTxt(nm))}</h2><p>${lvN(grpOf(nm))===0&&nmTxt(nm)!==nm.sci?'':`<i>${esc(nm.sci)}</i>`}${S.en&&nm.en?' · '+esc(nm.en):''}${g?' · '+SPG[g]:''}</p></div><button class="x" data-a="spxclose" aria-label="Fermer">×</button></div>
+  el.innerHTML=`<div class="sh" data-a="sheet"><div class="st"><h2>${esc(nmTxt(nm))}</h2><p>${lvN(grpOf(nm))===0&&nmTxt(nm)!==nm.sci?'':`<i>${esc(nm.sci)}</i>`}${S.en&&nm.en?' · '+esc(nm.en):''}${g?' · '+SPG[g]:''}</p></div>${shBtn('e:'+key)}<button class="x" data-a="spxclose" aria-label="Fermer">×</button></div>
   <div class="sb">
     <section class="spsec spxw"><h3>Où la voir près de toi</h3><p class="small">${esc(P.title)}${P.sub&&P.k!=='map'?' · '+esc(P.sub):''}</p><div id="spxW">${sens?'<p class="hint">Espèce sensible : pour ne pas guider vers ses nids, tanières ou gîtes, l’appli ne montre pas où la voir. Sa fiche dit comment te comporter si tu la croises.</p>':'<p class="load">Recherche des spots où elle est signalée…</p>'}</div></section>
     <ul class="sp spx" data-geo="${esc(geo)}" data-ref="${P.lat.toFixed(4)},${P.lng.toFixed(4)}"${sens?' data-sens="1"':''}><li><button data-sp="${esc(key)}" aria-expanded="false" hidden>${esc(nmTxt(nm))}</button><div class="ses" hidden></div></li></ul>
@@ -2997,7 +3112,7 @@ function pushSheet(){if(innerWidth<=720&&!sheetPushed){try{history.pushState({sh
 function syncBack(){if(sheetPushed&&!tab&&!selId&&!editing&&!picking&&!zoneView&&!spxView){sheetPushed=false;ignorePop=true;history.back()}}
 addEventListener('popstate',()=>{
   if(ignorePop){ignorePop=false;return}
-  if(/^#s=/.test(location.hash)){openFromHash();return}
+  if(/^#[se]=/.test(location.hash)){openFromHash();return}
   if(!sheetPushed)return;sheetPushed=false;
   if(picking)cancelPick();else if(tab)closeDrawer();else if(editing){editing=null;pickLayer.clearLayers();$('#spot').hidden=true;$('#spot').innerHTML=''}else if(zoneView)closeZone(true);else if(spxView)closeSpx();else if(selId)closeSpot();
   if(tab||selId||editing||zoneView||spxView)pushSheet();
@@ -3012,6 +3127,7 @@ $('#drawer').addEventListener('click',e=>{
   if(t.dataset.sp){toggleSpecies(t);return}
   if(t.dataset.inv){toggleInv(t);return}
   if(t.dataset.life){toggleLife(t.dataset.life,t);return}
+  if(t.dataset.unhide){delete (B.hide||{})[t.dataset.unhide];saveB();buildAll();renderMarkers();renderDrawer();toast('Spot remis sur la carte');return}
   if(t.dataset.unlife){delete B.life[t.dataset.unlife];saveB();renderDrawer();return}
   if(t.dataset.ag){S.agAll=t.dataset.ag==='1';saveS();renderDrawer();return}
   if(t.dataset.type){const v=t.dataset.type;S.types=S.types.includes(v)?S.types.filter(x=>x!==v):S.types.concat(v);saveS();renderDrawer();return}
@@ -3041,6 +3157,7 @@ function gSetPlanted(id,v){const g=gp();if(!g)return;g.pl=g.pl||{};if(v)g.pl[id]
   const db=$('#drawer .db'),top=db?db.scrollTop:0;renderDrawer();const n=$('#drawer .db');if(n)n.scrollTop=top;if(v)toast('Entretien des premières années calé sur ta plantation')}
 function setPref(k,on){S[k]=!!on;saveS();
   if(k==='en'){zoneKey='';zoneRes=null;spCache.clear();if(selId&&!zoneView)refreshSpot(selId);toast(on?'Les noms anglais s’affichent dans les listes d’espèces':'Noms anglais masqués')}
+  else if(k==='noStat')toast(on?'Tes visites ne sont plus comptées':'Tes visites sont comptées, sans cookie');
   else toast(on?'La carte ne zoomera plus sur les spots':'La carte zoome de nouveau sur les spots')}
 $('#fileIn').addEventListener('change',e=>{const f=e.target.files[0];if(f)(/\.(gpx|kml)$/i.test(f.name)?importPts(f):importBook(f));e.target.value=''});
 $('#spot').addEventListener('click',e=>{
@@ -3068,6 +3185,9 @@ $('#spot').addEventListener('click',e=>{
   else if(a==='cancelEdit'){const was=editing&&!editing.isNew?editing.m.id:null;editing=null;pickLayer.clearLayers();$('#spot').hidden=true;$('#spot').innerHTML='';if(was)openSpot(was);else syncBack()}
   else if(a==='delspot'){if(t.dataset.sure){const id=editing.m.id;B.mine=B.mine.filter(m=>m.id!==id);delete B.spots[id];saveB();editing=null;pickLayer.clearLayers();$('#spot').hidden=true;buildAll();renderMarkers();if(tab==='book')renderDrawer();toast('Spot supprimé');syncBack()}else{t.dataset.sure='1';t.textContent='Confirmer la suppression'}}
   else if(!s)return;
+  else if(a==='pbr'){pbR=t.dataset.v;renderSpot(s);const f=$('#spot [data-a=pbr][aria-pressed=true]');if(f)f.focus({preventScroll:true})}
+  else if(a==='pbhide')hideSpot(s,pbR);
+  else if(a==='pbsend')setTimeout(()=>hideSpot(s,pbR),300);
   else if(a==='st'){const b=bk(s.id),v=t.dataset.v;if(v==='fav')b.fav=!b.fav;else b.st=b.st===v?'':v;saveB();updMarker(s);renderMarkers();
     document.querySelectorAll('#spot .bookb button,#spot .spact button[data-a=st]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v==='fav'?!!b.fav:b.st===x.dataset.v));if(tab==='book')renderDrawer()}
   else if(a==='radius'){S.radius=+t.dataset.v;saveS();document.querySelectorAll('#spot [data-a=radius]').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.v===S.radius));loadSpecies(s)}
@@ -3119,10 +3239,10 @@ $('#quiz').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(
   else if(a==='later'||a==='close'){S.qskip=1;saveS();GM=null;QP=null;closeQuiz()}
   else if(a==='a'&&QZ&&!QZ.ans[QZ.i]){const j=+b.dataset.j,o=QZ.order[QZ.i][j];QZ.ans[QZ.i]={j,ok:o.ok};if(o.ok)QZ.score++;renderQ()}
   else if(a==='next'&&QZ){if(QZ.i+1<QZ.qs.length){QZ.i++;renderQ()}else endQuiz()}});
-let vT,zT;map.on('moveend',()=>{clearTimeout(vT);vT=setTimeout(()=>{const c=map.getCenter();store.set(K.view,{c:[+c.lat.toFixed(5),+c.lng.toFixed(5)],z:map.getZoom()})},400);updHere();clearTimeout(bioT);bioT=setTimeout(()=>{loadBio();loadFish();if(map.getZoom()>=9)loadTiles(map.getBounds().pad(.15))},350);if(tab==='season'||tab==='aide'||tab==='filt'){clearTimeout(zT);zT=setTimeout(()=>renderDrawer(),700)}});
+let vT,zT;map.on('moveend',()=>{clearTimeout(vT);vT=setTimeout(()=>{const c=map.getCenter();store.set(K.view,{c:[+c.lat.toFixed(5),+c.lng.toFixed(5)],z:map.getZoom()})},400);updHere();clearTimeout(bioT);bioT=setTimeout(()=>{loadBio();loadFish();vrWarm();if(map.getZoom()>=9)loadTiles(map.getBounds().pad(.15))},350);if(tab==='season'||tab==='aide'||tab==='filt'){clearTimeout(zT);zT=setTimeout(()=>renderDrawer(),700)}});
 map.on('zoomend',()=>{$('#map').classList.toggle('lbl',map.getZoom()>=13);for(const s of ALL)if(s.cat==='b')updMarker(s)});
 document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('#quiz').hidden){S.qskip=1;saveS();closeQuiz();return}if(e.target.matches('input,textarea,select'))return;setTimeout(syncBack,0);if(picking)cancelPick();else if(tab)closeDrawer();else if(editing){editing=null;pickLayer.clearLayers();$('#spot').hidden=true}else if(zoneView)closeZone(true);else if(spxView)closeSpx();else if(selId)closeSpot()});
-addEventListener('hashchange',()=>{if(ignorePop)return;const m=location.hash.match(/^#s=(.+)$/);if(m&&decodeURIComponent(m[1])!==selId)openFromHash()});
+addEventListener('hashchange',()=>{if(ignorePop)return;const h=hashSpot();if(/^#e=/.test(location.hash)||h&&h.id!==selId){hashSeek='';openFromHash()}});
 
 /* ---------- démarrage ---------- */
 setBase(S.base);S.ov.slice().forEach(k=>{if(OV[k])setOv(k,true)});
@@ -3133,6 +3253,7 @@ function lgSync(){const d=$('#drawer'),sp=$('#spot'),dOn=!d.hidden,pg=dOn&&d.cla
   document.body.classList.toggle('drw',dOn&&!pg);document.body.classList.toggle('pg',pg);document.body.classList.toggle('sht',!sp.hidden)}
 {const mo=new MutationObserver(lgSync);['#drawer','#spot'].forEach(q=>mo.observe($(q),{attributes:true,attributeFilter:['hidden','class']}));lgSync()}
 let installEvt=null;
+vu('ouverture','Ouverture de l’appli');
 legend();buildAll();renderMarkers();TL.ready=loadTileIdx();loadExtras();loadBundle();fitPlaceholder();
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e;if(tab==='book')renderDrawer()});
 addEventListener('offline',()=>toast('Hors ligne : spots, carnet et fonds de carte déjà vus restent disponibles. Les espèces et la météo reviendront avec le réseau.',5000));

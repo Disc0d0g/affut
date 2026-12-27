@@ -1,0 +1,6 @@
+{
+ "_info": "Spots à retirer de l'appli pour tout le monde, après un signalement ou une vérification. Une ligne par spot : son identifiant (dans le signalement, ou dans l'adresse de la fiche après #s=) puis la raison. Le spot disparaît de la carte de chacun à la prochaine ouverture de l'appli.",
+ "_exemple": { "w123456789": "Tour privée, accès interdit (signalé le 28/12/2026)" },
+ "spots": {
+ }
+}

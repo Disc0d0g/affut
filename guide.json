@@ -380,6 +380,636 @@
     "ko": "Chabot commun : grosse tête aplatie, sans barbillons. La loche franche est allongée, avec des barbillons.",
     "g": "fish",
     "d": 4
+   },
+   {
+    "sci": "Anguilla anguilla",
+    "file": "Anguilla_anguilla.jpg",
+    "o": [
+     "Anguille d'Europe",
+     "Thon rouge",
+     "Raie manta",
+     "Poisson volant"
+    ],
+    "ok": "Anguille : un corps de serpent, mais de vraies nageoires.",
+    "ko": "Anguille d'Europe. Elle naît dans la mer des Sargasses, puis traverse l'Atlantique pour grandir dans nos rivières.",
+    "g": "fish",
+    "d": 1
+   },
+   {
+    "sci": "Lepomis gibbosus",
+    "file": "Pumpkinseed_(Lepomis_gibbosus)_(13533753654).jpg",
+    "o": [
+     "Perche soleil",
+     "Perche commune",
+     "Carpe commune",
+     "Rotengle"
+    ],
+    "ok": "Perche soleil : aussi belle qu'envahissante.",
+    "ko": "Perche soleil : corps rond et coloré, tache noire bordée de rouge derrière la joue. Venue d'Amérique du Nord, elle est envahissante ici.",
+    "g": "fish",
+    "d": 2
+   },
+   {
+    "sci": "Tinca tinca",
+    "file": "Tinca_tinca_Prague_Vltava_1.jpg",
+    "o": [
+     "Tanche",
+     "Carpe commune",
+     "Brème commune",
+     "Barbeau fluviatile"
+    ],
+    "ok": "Tanche : vert olive, petites écailles et nageoires arrondies.",
+    "ko": "Tanche : robe vert olive, écailles minuscules, nageoires arrondies. La carpe a de grandes écailles bien visibles.",
+    "g": "fish",
+    "d": 2
+   },
+   {
+    "sci": "Gasterosteus aculeatus",
+    "file": "Gasterosteus_aculeatus_-_Epinoche_-_Three-spined_stickleback.jpg",
+    "o": [
+     "Épinoche",
+     "Vairon",
+     "Ablette",
+     "Perche commune"
+    ],
+    "ok": "Épinoche : trois épines sur le dos et un caractère bien trempé.",
+    "ko": "Épinoche : quelques centimètres et trois épines sur le dos. Au printemps, le mâle a la gorge rouge et garde son nid.",
+    "g": "fish",
+    "d": 2
+   },
+   {
+    "sci": "Oncorhynchus mykiss",
+    "file": "Rainbow_Trout_(Oncorhynchus_mykiss)_(cropped).jpg",
+    "o": [
+     "Truite arc-en-ciel",
+     "Truite fario",
+     "Ombre commun",
+     "Saumon atlantique"
+    ],
+    "ok": "Arc-en-ciel : bande rose sur le flanc et points noirs jusque sur la queue.",
+    "ko": "Truite arc-en-ciel : bande rose le long du flanc, points noirs jusque sur la queue. Elle vient d'Amérique du Nord. La fario a des points rouges.",
+    "g": "fish",
+    "d": 3
+   },
+   {
+    "sci": "Sander lucioperca",
+    "file": "Hal_-_Sander_lucioperca_-_1.jpg",
+    "o": [
+     "Sandre",
+     "Perche commune",
+     "Brochet",
+     "Silure glane"
+    ],
+    "ok": "Sandre : deux nageoires sur le dos et un grand œil vitreux.",
+    "ko": "Sandre : corps allongé, deux nageoires sur le dos, grand œil vitreux. Le brochet n'a qu'une nageoire dorsale, tout près de la queue.",
+    "g": "fish",
+    "d": 3
+   },
+   {
+    "sci": "Abramis brama",
+    "file": "Carp_bream.jpg",
+    "o": [
+     "Brème commune",
+     "Carpe commune",
+     "Gardon",
+     "Rotengle"
+    ],
+    "ok": "Brème : haute, plate comme une assiette, nageoires sombres.",
+    "ko": "Brème commune : corps haut et très aplati sur les côtés, nageoires sombres. Le gardon est plus fin, avec un œil rouge.",
+    "g": "fish",
+    "d": 3
+   },
+   {
+    "sci": "Barbus barbus",
+    "file": "Barbe_Tiergarten_Schoenbrunn_(cropped)_barbeau.jpg",
+    "o": [
+     "Barbeau fluviatile",
+     "Goujon",
+     "Carpe commune",
+     "Loche franche"
+    ],
+    "ok": "Barbeau : quatre barbillons et une bouche tournée vers le fond.",
+    "ko": "Barbeau fluviatile : quatre barbillons, bouche sous le museau pour fouiller le gravier. Le goujon, bien plus petit, n'a que deux barbillons.",
+    "g": "fish",
+    "d": 3
+   },
+   {
+    "sci": "Phoxinus phoxinus",
+    "file": "Vairon_WIKI800px_(cropped).JPG",
+    "o": [
+     "Vairon",
+     "Goujon",
+     "Ablette",
+     "Épinoche"
+    ],
+    "ok": "Vairon : petit, tacheté, toujours en bande.",
+    "ko": "Vairon : moins de 10 cm, flancs tachetés ou barrés de sombre, écailles à peine visibles. Il vit en bande dans les eaux fraîches.",
+    "g": "fish",
+    "d": 3
+   },
+   {
+    "sci": "Salvelinus alpinus",
+    "file": "Salvelinus_alpinus_Kaiyukan.jpg",
+    "o": [
+     "Omble chevalier",
+     "Truite fario",
+     "Gardon",
+     "Ombre commun"
+    ],
+    "ok": "Omble chevalier : nageoires bordées de blanc, un poisson des lacs froids.",
+    "ko": "Omble chevalier : points clairs sur fond sombre et nageoires du ventre bordées de blanc. Chez la truite, les points sont foncés.",
+    "g": "fish",
+    "d": 3
+   },
+   {
+    "sci": "Lota lota",
+    "file": "Trüsche_Zürichsee.jpg",
+    "o": [
+     "Lotte de rivière",
+     "Silure glane",
+     "Anguille d'Europe",
+     "Poisson-chat"
+    ],
+    "ok": "Lotte : un seul barbillon, au milieu du menton.",
+    "ko": "Lotte de rivière : un seul barbillon au menton. C'est la cousine d'eau douce de la morue, active surtout la nuit et l'hiver.",
+    "g": "fish",
+    "d": 3
+   },
+   {
+    "sci": "Salmo salar",
+    "file": "Salmo_salar-Atlantic_Salmon-Atlanterhavsparken_Norway_(cropped).JPG",
+    "o": [
+     "Saumon atlantique",
+     "Truite arc-en-ciel",
+     "Brochet",
+     "Ombre commun"
+    ],
+    "ok": "Saumon atlantique, le grand voyageur.",
+    "ko": "Saumon atlantique : né en rivière, il grandit en mer, puis revient se reproduire là où il est né. Peu de points noirs sous la ligne du flanc.",
+    "g": "fish",
+    "d": 3
+   },
+   {
+    "sci": "Squalius cephalus",
+    "file": "MH-Fische_im_Haus_Ruhrnatur_-_Döbel_02.jpg",
+    "o": [
+     "Chevesne",
+     "Gardon",
+     "Vandoise",
+     "Hotu"
+    ],
+    "ok": "Chevesne : large tête, grande bouche et écailles cernées de sombre.",
+    "ko": "Chevesne : tête large, grande bouche, écailles bordées de sombre. La vandoise est plus fine, avec une petite bouche.",
+    "g": "fish",
+    "d": 4
+   },
+   {
+    "sci": "Barbatula barbatula",
+    "file": "Barbatula_barbatula.jpg",
+    "o": [
+     "Loche franche",
+     "Goujon",
+     "Chabot commun",
+     "Lotte de rivière"
+    ],
+    "ok": "Loche franche : six barbillons et un corps marbré.",
+    "ko": "Loche franche : six barbillons autour de la bouche, corps allongé et marbré. Le goujon n'a que deux barbillons, le chabot aucun.",
+    "g": "fish",
+    "d": 4
+   },
+   {
+    "sci": "Gobio gobio",
+    "file": "Gobio_gobio2.jpg",
+    "o": [
+     "Goujon",
+     "Loche franche",
+     "Barbeau fluviatile",
+     "Vairon"
+    ],
+    "ok": "Goujon : deux barbillons et une rangée de taches sur le flanc.",
+    "ko": "Goujon : un barbillon de chaque côté de la bouche et une rangée de taches sombres sur le flanc. Le barbeau en a quatre et devient bien plus grand.",
+    "g": "fish",
+    "d": 4
+   },
+   {
+    "sci": "Scardinius erythrophthalmus",
+    "file": "Scardinius_erythropthalmus_2009_G1.jpg",
+    "o": [
+     "Rotengle",
+     "Gardon",
+     "Brème commune",
+     "Ablette"
+    ],
+    "ok": "Rotengle : œil doré, bouche tournée vers le haut.",
+    "ko": "Rotengle : œil doré, bouche tournée vers le haut, nageoire dorsale nettement en arrière. Chez le gardon, l'œil est rouge.",
+    "g": "fish",
+    "d": 4
+   },
+   {
+    "sci": "Sus scrofa",
+    "file": "Wildschwein,_Nähe_Pulverstampftor_(cropped).jpg",
+    "o": [
+     "Sanglier",
+     "Hippopotame",
+     "Tapir",
+     "Paresseux"
+    ],
+    "ok": "Sanglier, le laboureur des forêts.",
+    "ko": "Sanglier ! L'hippopotame ne retourne pas les pelouses, à notre connaissance.",
+    "g": "mam",
+    "d": 1
+   },
+   {
+    "sci": "Marmota marmota",
+    "file": "Marmotte_2014_2015_(10).JPG",
+    "o": [
+     "Marmotte des Alpes",
+     "Koala",
+     "Wombat",
+     "Loutre de mer"
+    ],
+    "ok": "Marmotte : elle siffle, puis elle file au terrier.",
+    "ko": "Marmotte des Alpes. Elle dort environ six mois par an : le koala fait encore mieux, mais pas ici.",
+    "g": "mam",
+    "d": 1
+   },
+   {
+    "sci": "Talpa europaea",
+    "file": "Mr_Mole.jpg",
+    "o": [
+     "Taupe d'Europe",
+     "Otarie",
+     "Ornithorynque",
+     "Hamster"
+    ],
+    "ok": "Taupe : deux pelles à la place des mains.",
+    "ko": "Taupe d'Europe : pattes avant en forme de pelle et yeux minuscules. L'otarie creuse beaucoup moins bien.",
+    "g": "mam",
+    "d": 1
+   },
+   {
+    "sci": "Cervus elaphus",
+    "file": "Cervus_elaphus_Luc_Viatour_6.jpg",
+    "o": [
+     "Cerf élaphe",
+     "Chevreuil",
+     "Daim",
+     "Renne"
+    ],
+    "ok": "Cerf élaphe, avec ses grands bois ramifiés.",
+    "ko": "Cerf élaphe : grande taille, bois longs et ramifiés. Le daim a des bois aplatis en palette, le chevreuil de courtes pointes.",
+    "g": "mam",
+    "d": 2
+   },
+   {
+    "sci": "Oryctolagus cuniculus",
+    "file": "Oryctolagus_cuniculus_-_euqirneto_-_419737670_(cropped).jpeg",
+    "o": [
+     "Lapin de garenne",
+     "Lièvre d'Europe",
+     "Lièvre variable",
+     "Marmotte des Alpes"
+    ],
+    "ok": "Lapin : tête ronde, oreilles sans pointe noire.",
+    "ko": "Lapin de garenne : plus petit et plus rond que le lièvre, oreilles sans pointe noire. Il vit en groupe, dans des terriers.",
+    "g": "mam",
+    "d": 2
+   },
+   {
+    "sci": "Myocastor coypus",
+    "file": "Myocastor_coypus_-_ragondin.jpg",
+    "o": [
+     "Ragondin",
+     "Castor d'Europe",
+     "Rat musqué",
+     "Loutre d'Europe"
+    ],
+    "ok": "Ragondin : museau blanc et longues moustaches.",
+    "ko": "Ragondin : museau et moustaches blancs, queue ronde comme celle d'un rat. Le castor a la queue large et plate.",
+    "g": "mam",
+    "d": 2
+   },
+   {
+    "sci": "Dama dama",
+    "file": "Fallow_deer_in_field_(cropped).jpg",
+    "o": [
+     "Daim",
+     "Cerf élaphe",
+     "Chevreuil",
+     "Renne"
+    ],
+    "ok": "Daim : bois en palette et robe tachetée.",
+    "ko": "Daim : bois aplatis en palette, robe tachetée de blanc en été. Le cerf a des bois ronds et ramifiés.",
+    "g": "mam",
+    "d": 2
+   },
+   {
+    "sci": "Ovis gmelini",
+    "file": "Ovis_orientalis_LC0267.jpg",
+    "o": [
+     "Mouflon",
+     "Bouquetin des Alpes",
+     "Chamois",
+     "Chèvre"
+    ],
+    "ok": "Mouflon : cornes enroulées et selle claire sur le dos.",
+    "ko": "Mouflon : les cornes du mâle s'enroulent de chaque côté de la tête. Celles du bouquetin partent en arc vers l'arrière.",
+    "g": "mam",
+    "d": 2
+   },
+   {
+    "sci": "Procyon lotor",
+    "file": "Raccoon_in_Central_Park_(35264).jpg",
+    "o": [
+     "Raton laveur",
+     "Blaireau européen",
+     "Genette commune",
+     "Lérot"
+    ],
+    "ok": "Raton laveur : masque noir et queue annelée.",
+    "ko": "Raton laveur : masque noir et queue annelée. Venu d'Amérique du Nord, il s'est installé dans plusieurs régions de France.",
+    "g": "mam",
+    "d": 2
+   },
+   {
+    "sci": "Lepus timidus",
+    "file": "Lepus_timidus_in_Volgograd_Oblast.jpg",
+    "o": [
+     "Lièvre variable",
+     "Lapin de garenne",
+     "Lièvre d'Europe",
+     "Hermine"
+    ],
+    "ok": "Lièvre variable : blanc l'hiver, brun l'été.",
+    "ko": "Lièvre variable : il devient blanc en hiver. Dans les Alpes, il vit plus haut que le lièvre d'Europe, qui reste brun.",
+    "g": "mam",
+    "d": 2
+   },
+   {
+    "sci": "Ondatra zibethicus",
+    "file": "Bisamratte.jpg",
+    "o": [
+     "Rat musqué",
+     "Ragondin",
+     "Castor d'Europe",
+     "Loutre d'Europe"
+    ],
+    "ok": "Rat musqué : petit, roux, sans moustaches blanches.",
+    "ko": "Rat musqué : bien plus petit que le ragondin, pelage roux, pas de museau blanc, queue aplatie sur les côtés.",
+    "g": "mam",
+    "d": 3
+   },
+   {
+    "sci": "Mustela erminea",
+    "file": "Røyskatt_(Mustela_erminea_erminea),_Lista,_Norway.jpg",
+    "o": [
+     "Hermine",
+     "Belette d'Europe",
+     "Fouine",
+     "Putois d'Europe"
+    ],
+    "ok": "Hermine : le bout de la queue est noir, été comme hiver.",
+    "ko": "Hermine : le bout de la queue est toujours noir, même quand elle devient blanche en hiver. La belette n'a pas ce pinceau noir.",
+    "g": "mam",
+    "d": 3
+   },
+   {
+    "sci": "Eliomys quercinus",
+    "file": "Lérot.jpg",
+    "o": [
+     "Lérot",
+     "Loir gris",
+     "Muscardin",
+     "Rat des moissons"
+    ],
+    "ok": "Lérot, le petit voleur masqué du verger.",
+    "ko": "Lérot : masque noir autour des yeux. Le loir est gris, sans masque, avec une queue touffue.",
+    "g": "mam",
+    "d": 3
+   },
+   {
+    "sci": "Glis glis",
+    "file": "Glis_glis_Haut-Doubs.jpg",
+    "o": [
+     "Loir gris",
+     "Lérot",
+     "Écureuil roux",
+     "Muscardin"
+    ],
+    "ok": "Loir : gris, grands yeux noirs et queue touffue.",
+    "ko": "Loir gris : pelage gris uni, grands yeux noirs, queue touffue. Le lérot porte un masque noir, le muscardin est roux doré.",
+    "g": "mam",
+    "d": 3
+   },
+   {
+    "sci": "Mustela putorius",
+    "file": "Mustela_putorius_01-cropped.jpg",
+    "o": [
+     "Putois d'Europe",
+     "Fouine",
+     "Martre des pins",
+     "Blaireau européen"
+    ],
+    "ok": "Putois : masque sombre sur une face claire.",
+    "ko": "Putois d'Europe : museau blanc et masque sombre autour des yeux. La fouine et la martre n'ont pas de masque.",
+    "g": "mam",
+    "d": 3
+   },
+   {
+    "sci": "Martes martes",
+    "file": "Pine_Marten_(48173751702).jpg",
+    "o": [
+     "Martre des pins",
+     "Fouine",
+     "Putois d'Europe",
+     "Vison d'Amérique"
+    ],
+    "ok": "Martre : bavette jaune orangé et truffe sombre.",
+    "ko": "Martre des pins : bavette jaune orangé, qui ne descend pas sur les pattes. Celle de la fouine est blanche et souvent fourchue.",
+    "g": "mam",
+    "d": 4
+   },
+   {
+    "sci": "Apodemus sylvaticus",
+    "file": "ApodemusSylvaticus.jpg",
+    "o": [
+     "Mulot sylvestre",
+     "Campagnol roussâtre",
+     "Souris grise",
+     "Musaraigne musette"
+    ],
+    "ok": "Mulot : grands yeux, grandes oreilles, longue queue.",
+    "ko": "Mulot sylvestre : grands yeux et grandes oreilles, dos brun. Le campagnol a de petites oreilles et la queue courte, la musaraigne un museau pointu.",
+    "g": "mam",
+    "d": 4
+   },
+   {
+    "sci": "Cyanistes caeruleus",
+    "file": "Eurasian_blue_tit_Lancashire.jpg",
+    "o": [
+     "Mésange bleue",
+     "Colibri",
+     "Ara",
+     "Pingouin"
+    ],
+    "ok": "Mésange bleue, l'acrobate des mangeoires.",
+    "ko": "Mésange bleue : calotte bleue et ventre jaune. Les colibris, eux, vivent en Amérique.",
+    "g": "bird",
+    "d": 1
+   },
+   {
+    "sci": "Turdus merula",
+    "file": "Common_Blackbird.jpg",
+    "o": [
+     "Merle noir",
+     "Vautour fauve",
+     "Flamant rose",
+     "Kiwi"
+    ],
+    "ok": "Merle noir : le premier à chanter le matin, ou presque.",
+    "ko": "Merle noir : le mâle est tout noir, avec le bec orangé. La femelle est brune.",
+    "g": "bird",
+    "d": 1
+   },
+   {
+    "sci": "Alcedo atthis",
+    "file": "Alcedo_atthis_-England-8_(cropped).jpg",
+    "o": [
+     "Martin-pêcheur d'Europe",
+     "Toucan",
+     "Perroquet",
+     "Canari"
+    ],
+    "ok": "Martin-pêcheur : une flèche bleue au ras de l'eau.",
+    "ko": "Martin-pêcheur d'Europe : dos bleu, ventre orange. On le repère souvent à son cri aigu, avant de voir passer l'éclair bleu.",
+    "g": "bird",
+    "d": 1
+   },
+   {
+    "sci": "Carduelis carduelis",
+    "file": "072_Wild_European_goldfinch_at_the_Parc_Jura_vaudois_Photo_by_Giles_Laurent.jpg",
+    "o": [
+     "Chardonneret élégant",
+     "Pinson des arbres",
+     "Bouvreuil pivoine",
+     "Verdier d'Europe"
+    ],
+    "ok": "Chardonneret : face rouge et barre jaune sur l'aile.",
+    "ko": "Chardonneret élégant : face rouge et large barre jaune sur l'aile. Il adore les graines de chardon et de cardère.",
+    "g": "bird",
+    "d": 2
+   },
+   {
+    "sci": "Upupa epops",
+    "file": "Upupa_in_posa.jpg",
+    "o": [
+     "Huppe fasciée",
+     "Geai des chênes",
+     "Pic épeiche",
+     "Coucou gris"
+    ],
+    "ok": "Huppe : la coiffure la plus soignée du verger.",
+    "ko": "Huppe fasciée : huppe orangée, long bec courbe, ailes rayées de noir et blanc. Elle revient d'Afrique au printemps.",
+    "g": "bird",
+    "d": 2
+   },
+   {
+    "sci": "Podiceps cristatus",
+    "file": "Podiceps_cristatus_2_-_Lake_Dulverton.jpg",
+    "o": [
+     "Grèbe huppé",
+     "Canard colvert",
+     "Harle huppé",
+     "Foulque macroule"
+    ],
+    "ok": "Grèbe huppé : col blanc, collerette rousse et belles danses de printemps.",
+    "ko": "Grèbe huppé : long cou blanc, collerette rousse et huppe noire au printemps. Il plonge pour pêcher et porte ses petits sur le dos.",
+    "g": "bird",
+    "d": 2
+   },
+   {
+    "sci": "Fulica atra",
+    "file": "Eurasian_Coot_2023_11_25_03.jpg",
+    "o": [
+     "Foulque macroule",
+     "Gallinule poule-d'eau",
+     "Canard colvert",
+     "Grand Cormoran"
+    ],
+    "ok": "Foulque : bec et front blancs.",
+    "ko": "Foulque macroule : toute noire, bec et front blancs. La gallinule a le bec rouge à pointe jaune.",
+    "g": "bird",
+    "d": 2
+   },
+   {
+    "sci": "Milvus milvus",
+    "file": "Milvus_milvus_Jura.jpg",
+    "o": [
+     "Milan royal",
+     "Milan noir",
+     "Buse variable",
+     "Balbuzard pêcheur"
+    ],
+    "ok": "Milan royal : queue rousse très échancrée.",
+    "ko": "Milan royal : queue rousse en V et taches blanches sous les ailes. Le milan noir est plus sombre, avec la queue à peine échancrée.",
+    "g": "bird",
+    "d": 2
+   },
+   {
+    "sci": "Falco tinnunculus",
+    "file": "Common_kestrel_falco_tinnunculus.jpg",
+    "o": [
+     "Faucon crécerelle",
+     "Épervier d'Europe",
+     "Faucon hobereau",
+     "Buse variable"
+    ],
+    "ok": "Faucon crécerelle : le roi du vol sur place.",
+    "ko": "Faucon crécerelle : dos roux tacheté de noir, tête grise chez le mâle. C'est lui qui fait du surplace au-dessus des champs.",
+    "g": "bird",
+    "d": 3
+   },
+   {
+    "sci": "Milvus migrans",
+    "file": "Milvus_migrans_front(ThKraft).jpg",
+    "o": [
+     "Milan noir",
+     "Milan royal",
+     "Busard des roseaux",
+     "Aigle royal"
+    ],
+    "ok": "Milan noir : sombre, avec la queue à peine échancrée.",
+    "ko": "Milan noir : brun sombre, queue peu échancrée, presque droite quand il l'étale. Le milan royal a la queue rousse, en V bien marqué.",
+    "g": "bird",
+    "d": 3
+   },
+   {
+    "sci": "Phoenicurus ochruros",
+    "file": "Männlicher_Hausrotschwanz_by_Mag._Christian_Bechter,_Vorarlberg.jpg",
+    "o": [
+     "Rougequeue noir",
+     "Rougequeue à front blanc",
+     "Merle noir",
+     "Traquet motteux"
+    ],
+    "ok": "Rougequeue noir : la queue rousse qui tremble sur le toit.",
+    "ko": "Rougequeue noir : gris sombre, face noire et queue rousse. Le rougequeue à front blanc a le ventre orange et le front blanc.",
+    "g": "bird",
+    "d": 3
+   },
+   {
+    "sci": "Certhia brachydactyla",
+    "file": "Short-toed_treecreeper_(Certhia_brachydactyla_brachydactyla).jpg",
+    "o": [
+     "Grimpereau des jardins",
+     "Sittelle torchepot",
+     "Pic épeichette",
+     "Torcol fourmilier"
+    ],
+    "ok": "Grimpereau : une petite souris qui grimpe en spirale.",
+    "ko": "Grimpereau des jardins : dos couleur d'écorce, bec fin et courbe, il monte le long des troncs. À l'œil, on le confond avec le grimpereau des bois : c'est le chant qui tranche.",
+    "g": "bird",
+    "d": 4
    }
   ],
   "levels": [
@@ -408,7 +1038,7 @@
     "d": "Pattes jaunes, sourcil discret… rien ne t'échappe. Pense à partager tes observations : elles comptent pour les suivis."
    }
   ],
-  "_info": "q : sci, file (photo Wikimedia Commons), o (la bonne réponse en premier), ok et ko (messages), g (groupe : bird, mam ou fish), d (difficulté de 1 à 4). Le quiz prend 10 questions dans les groupes cochés, des plus faciles aux plus dures."
+  "_info": "q : sci, file (photo Wikimedia Commons), o (la bonne réponse en premier), ok et ko (messages), g (groupe : bird, mam ou fish), d (difficulté de 1 à 4). Le quiz tire 10 questions au hasard dans les groupes cochés, des plus faciles aux plus dures, en évitant celles des derniers quiz."
  },
  "trails": [
   {

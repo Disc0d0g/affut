@@ -25,6 +25,8 @@ Adresse : https://disc0d0g.github.io/affut/
 
 - Légende (19/12/2026) : sous les spots, les espaces naturels affichés avec leurs couleurs (lues sur les légendes officielles, dossier legend/, robot « Légendes des espaces naturels »). Couche des parcs nationaux corrigée (Patrinat_PN2_France : cœur et aire d'adhésion), réserves naturelles de Corse ajoutées. Tours d'observation exclues des spots dans les aérodromes, les terrains militaires ou quand l'accès est interdit ou privé.
 
+- Mise à jour du 27/12/2026 : bouton Partager sur les fiches des spots et des espèces (liens `#s=<spot>@<lat>,<lng>` et `#e=<clé GBIF>`) ; « Ce spot pose problème ? » masque un spot sur l'appareil et permet de le signaler (`exclus.json` retire un spot pour tout le monde) ; sept couches d'espaces naturels de plus, rangées par groupes ; listes « À voir ici » préparées chaque mois (dossier `voir/`, script `tools/voir.py`) ; quiz de 72 photos tirées au hasard ; mesure d'audience sans cookies prête mais éteinte (constante `STAT`) ; rubrique Confidentialité dans Profil. Les robots sont réveillés à leur date par `.github/workflows/robots.yml`, sur la branche `main`.
+
 ## Installer sur Android
 Ouvre l'adresse dans Chrome, puis menu ⋮ et « Installer l'application ».
 
