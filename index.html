@@ -778,8 +778,8 @@ async function loadExtras(){
   const [i,a,g,jd,jr,lx0,ex]=await Promise.all([getJSON('especes.json',{},15000).catch(()=>null),getJSON('agenda.json',{},15000).catch(()=>null),getJSON('guide.json',{},15000).catch(()=>null),getJSON('jardin.json',{},15000).catch(()=>null),getJSON('jour.json',{},15000).catch(()=>null),getJSON('lexique.json',{},15000).catch(()=>null),getJSON('exclus.json',{},15000).catch(()=>null)]);if(ex&&ex.spots)EXC=new Set(Object.keys(ex.spots));if(jr&&Array.isArray(jr.items))JOUR=jr;if(lx0&&Array.isArray(lx0.mots))lexSet(lx0.mots);
   if(i)INFO=i;if(a)AG=a;if(g){GD=g;indexInv()}if(jd)JD=jd;buildAll();renderMarkers();if(tab)renderDrawer();if(selId&&!spV&&!zoneView&&!editing&&byId.get(selId))renderSpot(byId.get(selId));
   if(!selId)openFromHash();
-  if(!selId&&!tab&&!/^#[se]=/.test(HASH0)&&hStartHome())openDrawer('home');
-  if(g&&!S.lvl&&!S.qskip&&!/^#[se]=/.test(HASH0))openQuiz(true);
+  if(!selId&&!tab&&!/^#[sev]=/.test(HASH0)&&hStartHome())openDrawer('home');
+  if(g&&!S.lvl&&!S.qskip&&!/^#[sev]=/.test(HASH0))openQuiz(true);
   if(selId&&!zoneView){const ab=$('#agirBox'),s=byId.get(selId);if(ab&&s)ab.innerHTML=agirHTML(s.lat,s.lng)}
 }
 async function loadBundle(){
@@ -839,6 +839,12 @@ let hashSeek='';
 const hashClear=()=>{try{history.replaceState(history.state,'',location.pathname+location.search)}catch(e){}};
 function openFromHash(){
   const e=location.hash.match(/^#e=(\d+)$/);if(e){hashClear();openSpx(e[1]);return}
+  /* #v=accueil, carte, saison, jardin, conseil, quiz, aide : liens de la page de présentation */
+  const w=(location.hash.match(/^#v=(\w+)$/)||[])[1];
+  if(w){if((w==='conseil'||w==='jardin')&&!JD||w==='quiz'&&!GD.quiz)return;hashClear();
+    const t={accueil:'home',saison:'season',jardin:'jardin',conseil:'jardin',aide:'aide'}[w];
+    if(t){if(selId)closeSpot();openDrawer(t);if(w==='conseil'){gView='etude';renderDrawer()}}else if(w==='quiz')openQuiz(false);else if(tab)closeDrawer();
+    return}
   const h=hashSpot();if(!h)return;
   if(byId.get(h.id)){hashClear();openSpot(h.id);return}
   if(!h.ll||hashSeek===h.id||!inCover(h.ll[0],h.ll[1]))return;
@@ -2348,6 +2354,7 @@ function jardinPage(){
   const g=gp(),pollOk=B.gpoll&&!(B.gpoll.a!=='non'&&B.gpoll.p===undefined),wiz=!!JD&&pollOk&&((gW&&gW.end)||gEdit||!g||!g.goals||!g.goals.length);
   let title='Mon jardin',sub='Plan pour accueillir la faune chez toi',back=false,edit=false,body='';
   if(!JD)body='<p class="load">Chargement…</p>';
+  else if(gView==='etude'&&JD.etude&&(!pollOk||wiz)){title=JD.etude.t||title;sub='';back=true;body=gEtude()}
   else if(!pollOk)body=pollHTML();
   else if(wiz)body=gWizard();
   else{
@@ -3112,7 +3119,7 @@ function pushSheet(){if(innerWidth<=720&&!sheetPushed){try{history.pushState({sh
 function syncBack(){if(sheetPushed&&!tab&&!selId&&!editing&&!picking&&!zoneView&&!spxView){sheetPushed=false;ignorePop=true;history.back()}}
 addEventListener('popstate',()=>{
   if(ignorePop){ignorePop=false;return}
-  if(/^#[se]=/.test(location.hash)){openFromHash();return}
+  if(/^#[sev]=/.test(location.hash)){openFromHash();return}
   if(!sheetPushed)return;sheetPushed=false;
   if(picking)cancelPick();else if(tab)closeDrawer();else if(editing){editing=null;pickLayer.clearLayers();$('#spot').hidden=true;$('#spot').innerHTML=''}else if(zoneView)closeZone(true);else if(spxView)closeSpx();else if(selId)closeSpot();
   if(tab||selId||editing||zoneView||spxView)pushSheet();
@@ -3242,7 +3249,7 @@ $('#quiz').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(
 let vT,zT;map.on('moveend',()=>{clearTimeout(vT);vT=setTimeout(()=>{const c=map.getCenter();store.set(K.view,{c:[+c.lat.toFixed(5),+c.lng.toFixed(5)],z:map.getZoom()})},400);updHere();clearTimeout(bioT);bioT=setTimeout(()=>{loadBio();loadFish();vrWarm();if(map.getZoom()>=9)loadTiles(map.getBounds().pad(.15))},350);if(tab==='season'||tab==='aide'||tab==='filt'){clearTimeout(zT);zT=setTimeout(()=>renderDrawer(),700)}});
 map.on('zoomend',()=>{$('#map').classList.toggle('lbl',map.getZoom()>=13);for(const s of ALL)if(s.cat==='b')updMarker(s)});
 document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('#quiz').hidden){S.qskip=1;saveS();closeQuiz();return}if(e.target.matches('input,textarea,select'))return;setTimeout(syncBack,0);if(picking)cancelPick();else if(tab)closeDrawer();else if(editing){editing=null;pickLayer.clearLayers();$('#spot').hidden=true}else if(zoneView)closeZone(true);else if(spxView)closeSpx();else if(selId)closeSpot()});
-addEventListener('hashchange',()=>{if(ignorePop)return;const h=hashSpot();if(/^#e=/.test(location.hash)||h&&h.id!==selId){hashSeek='';openFromHash()}});
+addEventListener('hashchange',()=>{if(ignorePop)return;const h=hashSpot();if(/^#[ev]=/.test(location.hash)||h&&h.id!==selId){hashSeek='';openFromHash()}});
 
 /* ---------- démarrage ---------- */
 setBase(S.base);S.ov.slice().forEach(k=>{if(OV[k])setOv(k,true)});

@@ -1,5 +1,5 @@
 /* Affût : cache de l'appli, des spots de la zone test et des fonds de carte déjà vus */
-const APP = 'affut-app-v29';
+const APP = 'affut-app-v30';
 const TILES = 'affut-tiles-v1';
 const MAX_TILES = 3000;
 const SHELL = ['./', './index.html', './manifest.webmanifest', './spots-leman.json', './especes.json', './agenda.json', './guide.json', './jardin.json', './jour.json', './icon-192.png', './icon-512.png',
@@ -32,6 +32,8 @@ self.addEventListener('fetch', e => {
   // Page de l'appli : réseau d'abord en revalidant (GitHub Pages met 10 min en cache), cache si hors ligne
   if (req.mode === 'navigate') {
     if (!req.url.startsWith(SCOPE)) return;
+    // les autres pages du site (presentation.html) ne remplacent pas l'appli dans le cache
+    if (u.pathname !== new URL(SCOPE).pathname && !u.pathname.endsWith('/index.html')) return;
     e.respondWith(fetch(req.url, { cache: 'no-cache', credentials: 'same-origin' }).then(r => { if (r.ok) { const cp = r.clone(); caches.open(APP).then(c => c.put('./index.html', cp)); } return r; })
       .catch(() => caches.match('./index.html')));
     return;
