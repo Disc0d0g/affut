@@ -5,82 +5,15 @@
 ---
 200 * {"key":2490719,"nubKey":2490719,"nameKey":11565748,"taxonID":"gbif:2490719","sourceTaxonKey":175892017,"kingdom":"Animalia","phylum":"Chordata","order":"Passeriformes","family":"Turdidae","genus":"Turdus","species":"Turdus merula","kingdomKey":1,"phylumKey":44,"classKey":212,"orderKey":729,"familyKey":5290,"genusKey":2490714,"speciesKey":2490719,"datasetKey":"d7dddbf4-2cf0-4f39-9b2a-bb099caae36c",
 ---
-v29 après 0
+v29 après 1
 ---
-marqueurs 121
----
-ERR Failed to read the 'localStorage' property from 'Window': Access is denied for this document.
----
-Observatoire
+Pitohui cristatus
 
-à 53 km de chez toi
-
-×
-
-Observatoire
-
-Y aller
-À visiter
-Favori
-Visité
-À voir ici ce mois-ci
-Tout voir · 37
-Corneille noire
-77 obs.
-Mouette rieuse
-76 obs.
-Castor d'Eurasie
-5 obs.
-Héron cendré
-67 obs.
-Canard colvert
-64 obs.
-Hermine
-2 obs.
-Merle noir
-63 obs.
-Grèbe huppé
-60 obs.
-Renard roux
-2 obs.
-Bon à savoir
-Zone de quiétude en vigueur à moins de 2 km
-Reste sur les sentiers et les observatoires (déc. à juin)
-Espaces naturels
-5 espaces protégés ou inventaires
-Espèces sensibles
-Masquées pour les protéger
-Envahissantes
-À moins de 5 km
-Agir près d’ici
-8 rendez-vous à venir
-Mon carnet
-Notes et sorties
-Animal en détresse
-Contacts utiles
-Pour aller plus loin
-
-Ce spot pose problème ?
----
-ERR Failed to read the 'localStorage' property from 'Window': Access is denied for this document.
----
-ERR Failed to read the 'localStorage' property from 'Window': Access is denied for this document.
----
-Mésange à longue queue
-
-Aegithalos caudatus · Oiseau
+Pitohui cristatus · Oiseau
 
 ×
 Où la voir près de toi
 
 Autour de chez moi · Annecy
 
-Réserve naturelle du Moulin-de-VertBalade en famille · 32 km · 117 obs. à moins de 2 km
-Réserve naturelle du Bout du Lac d'AnnecyBalade en famille · 15 km · 79 obs. à moins de 2 km
-Pointe à l
----
-ERR Failed to read the 'localStorage' property from 'Window': Access is denied for this document.
----
-ERR Failed to read the 'localStorage' property from 'Window': Access is denied for this document.
----
-quiz 72 photos, manquantes : []
+Pas d’observation partagée autour des 20 spots les plus proches ces 10 dernières années. Les meill
