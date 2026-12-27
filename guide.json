@@ -876,14 +876,14 @@
     "file": "Alcedo_atthis_-England-8_(cropped).jpg",
     "o": [
      "Martin-pêcheur d'Europe",
-     "Toucan",
-     "Perroquet",
-     "Canari"
+     "Guêpier d'Europe",
+     "Geai des chênes",
+     "Mésange bleue"
     ],
     "ok": "Martin-pêcheur : une flèche bleue au ras de l'eau.",
     "ko": "Martin-pêcheur d'Europe : dos bleu, ventre orange. On le repère souvent à son cri aigu, avant de voir passer l'éclair bleu.",
     "g": "bird",
-    "d": 1
+    "d": 2
    },
    {
     "sci": "Carduelis carduelis",
