@@ -9,5 +9,12 @@
  "pn": "https://data.geopf.fr/wms-v/ows?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetLegendGraphic&FORMAT=image%2Fpng&LAYER=Patrinat_PN2_France&SLD_VERSION=1.1.0",
  "vog": "https://wms.geo.admin.ch/?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetLegendGraphic&FORMAT=image%2Fpng&LAYER=ch.bafu.bundesinventare-vogelreservate&SLD_VERSION=1.1.0&LANG=fr",
  "jbg": "https://wms.geo.admin.ch/?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetLegendGraphic&FORMAT=image%2Fpng&LAYER=ch.bafu.bundesinventare-jagdbanngebiete&SLD_VERSION=1.1.0&LANG=fr",
- "wrz": "https://wms.geo.admin.ch/?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetLegendGraphic&FORMAT=image%2Fpng&LAYER=ch.bafu.wrz-wildruhezonen_portal&SLD_VERSION=1.1.0&LANG=fr"
+ "wrz": "https://wms.geo.admin.ch/?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetLegendGraphic&FORMAT=image%2Fpng&LAYER=ch.bafu.wrz-wildruhezonen_portal&SLD_VERSION=1.1.0&LANG=fr",
+ "pnr": "https://data.geopf.fr/wms-v/ows?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetLegendGraphic&FORMAT=image%2Fpng&LAYER=Patrinat_PNR_France&SLD_VERSION=1.1.0",
+ "ram": "https://data.geopf.fr/wms-v/ows?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetLegendGraphic&FORMAT=image%2Fpng&LAYER=Patrinat_RAMSAR_France&SLD_VERSION=1.1.0",
+ "rb": "https://data.geopf.fr/wms-v/ows?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetLegendGraphic&FORMAT=image%2Fpng&LAYER=Patrinat_RB_France&SLD_VERSION=1.1.0",
+ "cdl": "https://data.geopf.fr/wms-v/ows?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetLegendGraphic&FORMAT=image%2Fpng&LAYER=Patrinat_CDL_France&SLD_VERSION=1.1.0",
+ "z2": "https://data.geopf.fr/wms-v/ows?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetLegendGraphic&FORMAT=image%2Fpng&LAYER=Patrinat_ZNIEFF2_France&SLD_VERSION=1.1.0",
+ "sic": "https://data.geopf.fr/wms-v/ows?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetLegendGraphic&FORMAT=image%2Fpng&LAYER=Patrinat_SIC_France&SLD_VERSION=1.1.0",
+ "rncfs": "https://data.geopf.fr/wms-v/ows?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetLegendGraphic&FORMAT=image%2Fpng&LAYER=Patrinat_RNCFS_France&SLD_VERSION=1.1.0"
 }
