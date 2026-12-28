@@ -1590,7 +1590,7 @@ let spV=null,spFocus=null;
 const SPV={sp:'Toutes les espèces',zones:'Espaces naturels',quiet:'Quiétude de la faune',wx:'Lumière et météo',sens:'Espèces sensibles',inv:'Espèces envahissantes',fish:'Poissons des rivières et des lacs',agir:'Agir près d’ici',book:'Mon carnet',pb:'Ce spot pose problème ?'};
 /* Signaler ou masquer un spot (27/12/2026). SIGNAL_URL : adresse du formulaire créé avec affut-signalement.gs (vide : seulement masquer et
    prévenir OpenStreetMap). PBR : mêmes mots que les choix du formulaire. */
-const SIGNAL_URL='',SIGNAL_E={spot:'',id:'',pb:''};
+const SIGNAL_URL='https://docs.google.com/forms/d/e/1FAIpQLSf2D0zytRgCfHWwJoiVmKrqgDVI9sK4JVVSCtyeCcejk0U2BA/viewform',SIGNAL_E={spot:'entry.54849036',id:'entry.235416848',pb:'entry.1902215390'};
 const PBR=[['acces','Interdit ou inaccessible'],['disparu','N’existe plus'],['place','Mal placé sur la carte'],['faune','Ce n’est pas un lieu pour observer'],['autre','Autre chose']];
 let pbR='';
 function signalUrl(s,r){if(!SIGNAL_URL)return '';const q=new URLSearchParams({usp:'pp_url'}),p=PBR.find(x=>x[0]===r);
