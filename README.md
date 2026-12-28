@@ -2,7 +2,7 @@
 
 Prototype de carte « où observer la faune », installable sur Android.
 
-Adresse : https://disc0d0g.github.io/affut/
+Adresse : https://affut-nature.fr/
 
 ## Ce qu'elle fait
 - Accueil « Autour de moi » : l'espèce du jour (choisie parmi les espèces signalées autour ce mois-ci, ou dans le calendrier de l'auteur, fichier `jour.json`) avec un défi de la semaine, les spots les plus proches, les espèces à chercher, les sorties, la météo, la tâche du mois de Mon jardin et les raretés. Autour de sa position (GPS), de sa commune (« chez moi ») ou d'un séjour enregistré avec ses dates ; France et Suisse. Trois styles au choix (Fil du jour, Carte et volet, Tuiles), proposés au premier lancement et modifiables dans Profil. Sur téléphone, la navigation est en bas de l'écran.

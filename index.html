@@ -10,8 +10,8 @@
 <meta property="og:locale" content="fr_FR">
 <meta property="og:title" content="Affût · où observer la faune">
 <meta property="og:description" content="Où observer la faune près de chez toi : les spots, les espèces du moment et les bons gestes pour l’accueillir dans ton jardin.">
-<meta property="og:url" content="https://disc0d0g.github.io/affut/">
-<meta property="og:image" content="https://disc0d0g.github.io/affut/couverture.jpg">
+<meta property="og:url" content="https://affut-nature.fr/">
+<meta property="og:image" content="https://affut-nature.fr/couverture.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -2127,7 +2127,7 @@ function icsFold(l){const out=[];let s=l;while(s.length>72){out.push(s.slice(0,7
 function icsFor(list){
   const now=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+Z$/,'Z');
   const ev=list.filter(a=>a.rem).map(a=>{const d=nextDate(a.rem),e=new Date(d);e.setDate(e.getDate()+1);
-    return ['BEGIN:VEVENT','UID:affut-'+a.id+'@disc0d0g.github.io','DTSTAMP:'+now,'DTSTART;VALUE=DATE:'+ymd(d),'DTEND;VALUE=DATE:'+ymd(e),'RRULE:FREQ=YEARLY','SUMMARY:'+icsEsc(a.t+' (Affût)'),'DESCRIPTION:'+icsEsc(a.how),'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsEsc(a.t),'TRIGGER:PT9H','END:VALARM','END:VEVENT'].map(icsFold).join('\r\n')});
+    return ['BEGIN:VEVENT','UID:affut-'+a.id+'@affut-nature.fr','DTSTAMP:'+now,'DTSTART;VALUE=DATE:'+ymd(d),'DTEND;VALUE=DATE:'+ymd(e),'RRULE:FREQ=YEARLY','SUMMARY:'+icsEsc(a.t+' (Affût)'),'DESCRIPTION:'+icsEsc(a.how),'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsEsc(a.t),'TRIGGER:PT9H','END:VALARM','END:VEVENT'].map(icsFold).join('\r\n')});
   return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Affut//Mon jardin//FR','CALSCALE:GREGORIAN','X-WR-CALNAME:Affût, mon jardin'].concat(ev,['END:VCALENDAR']).join('\r\n');
 }
 /* Mon jardin simplifié (11/12/2026, d'après les maquettes validées par Bastien) :
@@ -2433,7 +2433,7 @@ function gListTxt(m,n){
   if(m.mix){m.mix.forEach(x=>L.push(x.t+' : '+x.sp.join(', ')));if(m.seed)L.push('Semences : '+Math.round(n*m.seed.g[0])+' à '+Math.round(n*m.seed.g[1])+' g')}
   else(m.strata||[]).forEach(st=>{const c=m.unit==='m'?Math.max(1,Math.round(n*st.r)):Math.round(n*st.r);L.push('');L.push(st.t+(st.f?' (force '+st.f+')':'')+' : '+c);gAlloc(st.sp,c).forEach(([x,k])=>L.push('- '+x[0]+' ('+x[1]+') : '+k))});
   const b=gBudget(m,n).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();if(b)L.push('',b);
-  L.push('','Liste préparée avec Affût, Mon jardin : https://disc0d0g.github.io/affut/');return L.join('\n');
+  L.push('','Liste préparée avec Affût, Mon jardin : https://affut-nature.fr/');return L.join('\n');
 }
 function gQty(m,n){
   if(m.mix)return gBudget(m,n);
@@ -2455,7 +2455,7 @@ const gTeaser=m=>`<div class="gmod lock"><div class="gmb"><b>${esc(m.t)}</b><p c
 function gCareIcs(m,pl){
   const now=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+Z$/,'Z');
   const ev=((JD.care||{})[m.care]||[]).filter(([n])=>n>0).map(([n,t])=>{const y=pl.y+1+n,d=`${y}0215`,e=`${y}0216`;
-    return ['BEGIN:VEVENT','UID:affut-'+m.id+'-'+pl.y+'-'+n+'@disc0d0g.github.io','DTSTAMP:'+now,'DTSTART;VALUE=DATE:'+d,'DTEND;VALUE=DATE:'+e,'SUMMARY:'+icsEsc(m.t+' : entretien année '+n+' (Affût)'),'DESCRIPTION:'+icsEsc(t),'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsEsc(m.t),'TRIGGER:PT9H','END:VALARM','END:VEVENT'].map(icsFold).join('\r\n')});
+    return ['BEGIN:VEVENT','UID:affut-'+m.id+'-'+pl.y+'-'+n+'@affut-nature.fr','DTSTAMP:'+now,'DTSTART;VALUE=DATE:'+d,'DTEND;VALUE=DATE:'+e,'SUMMARY:'+icsEsc(m.t+' : entretien année '+n+' (Affût)'),'DESCRIPTION:'+icsEsc(t),'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsEsc(m.t),'TRIGGER:PT9H','END:VALARM','END:VEVENT'].map(icsFold).join('\r\n')});
   return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Affut//Mon jardin//FR','CALSCALE:GREGORIAN'].concat(ev,['END:VCALENDAR']).join('\r\n');
 }
 function gLpoSt(g){const P=JD.lpo;if(!P)return [];const acts=JD.actions||[],man=g.lpo||{},pl=g.pl||{},logN=(g.log||[]).length;
