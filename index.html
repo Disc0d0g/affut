@@ -704,13 +704,14 @@ const safeUrl=u=>{u=String(u||'').trim();return /^https?:\/\//i.test(u)?u:''};
 const toText=h=>{try{return new DOMParser().parseFromString(String(h||''),'text/html').body.textContent.replace(/\s+\n/g,'\n').trim()}catch(e){return ''}};
 let toastT;function toast(m,ms=3400,k){const t=$('#toast');t.textContent=m;t.classList.toggle('err',k==='err');t.classList.toggle('ok',k==='ok');t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),ms)}
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
-/* Mesure d'audience GoatCounter, sans cookie ni identifiant (27/12/2026). STAT : code du compte (« affut » pour affut.goatcounter.com) ;
-   vide : rien n'est envoyé. On compte seulement la partie de l'appli ouverte, jamais un lieu, un spot ou une espèce. */
-const STAT='';
-const statOk=()=>!!STAT&&!S.noStat&&navigator.doNotTrack!=='1'&&navigator.onLine!==false&&location.protocol==='https:';
+/* Mesure d'audience GoatCounter, sans cookie ni identifiant (27/12/2026). STAT : code du compte (« xyz » pour xyz.goatcounter.com) ;
+   vide : rien n'est envoyé. On compte seulement la partie de l'appli ouverte, jamais un lieu, un spot ou une espèce.
+   Compte partagé avec Speedfly map depuis le 28/12/2026 : STATP range les pages d'Affût à part (« /affut/… », Speedfly map envoie « / » et « /appli »). */
+const STAT='speedflymap',STATP='/affut/';
+const statOk=()=>!!STAT&&!S.noStat&&!navigator.webdriver&&navigator.doNotTrack!=='1'&&navigator.onLine!==false&&location.protocol==='https:';
 const vuT=new Map();
 function vu(p,t){if(!statOk())return;const n=Date.now();if(n-(vuT.get(p)||0)<30000)return;vuT.set(p,n);
-  const q=new URLSearchParams({p:'/'+p,t:t||'Affût',rnd:Math.random().toString(36).slice(2)});if(p==='ouverture'&&document.referrer)q.set('r',document.referrer);
+  const q=new URLSearchParams({p:STATP+p,t:'Affût · '+(t||p),rnd:Math.random().toString(36).slice(2)});if(p==='ouverture'&&document.referrer)q.set('r',document.referrer);
   try{new Image().src=`https://${STAT}.goatcounter.com/count?${q}`}catch(e){}}
 async function getJSON(url,opt={},ms=20000){const ac=new AbortController(),t=setTimeout(()=>ac.abort(),ms);try{const r=await fetch(url,{...opt,signal:ac.signal});if(!r.ok)throw new Error('HTTP '+r.status);return await r.json()}finally{clearTimeout(t)}}
 async function pool(items,n,fn){const out=new Array(items.length);let i=0;await Promise.all(Array.from({length:Math.min(n,items.length)},async()=>{while(i<items.length){const k=i++;try{out[k]=await fn(items[k])}catch(e){out[k]=null}}}));return out}
@@ -2577,7 +2578,7 @@ function drawerHTML(){
       <li><b>Sur ton appareil${NBSP}:</b> ton carnet, ton niveau, ta commune, tes séjours et ton plan de jardin restent dans ce navigateur. Affût n’a pas de compte et ne reçoit rien de tout ça.</li>
       <li><b>Services extérieurs${NBSP}:</b> pour la carte, les espèces, la météo et les fiches, l’appli interroge OpenTopoMap, l’IGN, swisstopo, Esri, OpenStreetMap, GBIF, Wikipédia, Hub’Eau, Biodiv’Sports et Open-Meteo. Comme tout site web, ils voient ton adresse IP et la zone demandée.</li>
       <li><b>Formulaires${NBSP}:</b> les avis, les signalements et les demandes de conseil passent par Google Forms, seulement si tu les envoies.</li>
-      ${STAT?`<li><b>Mesure d’audience${NBSP}:</b> GoatCounter compte les parties ouvertes (Saison, Mon jardin…), sans cookie ni identifiant. Ni ta position, ni les spots, ni les espèces que tu regardes ne sont transmis.</li>`:''}</ul>
+      ${STAT?`<li><b>Mesure d’audience${NBSP}:</b> GoatCounter compte les parties ouvertes (Saison, Mon jardin…), avec le pays, le navigateur et le site d’où tu viens, sans cookie ni identifiant. Ni ta position, ni les spots, ni les espèces que tu regardes ne sont transmis.</li>`:''}</ul>
       ${STAT?`<label class="opt"><input type="checkbox" data-pref="noStat"${S.noStat?' checked':''}><span>Ne pas compter mes visites</span></label>`:''}</details>
     <p class="foot">Prototype. Spots : contributeurs OpenStreetMap, licence ODbL. Espèces : GBIF.org et ses fournisseurs de données, licences CC0 et CC BY 4.0 uniquement ; les espèces sensibles sont masquées. Espaces naturels : PatriNat (OFB, MNHN) et IGN, OFEV et swisstopo. Zones de quiétude : Biodiv'Sports. Fiches espèces : Wikipédia (CC BY-SA) et textes Affût. Agenda, balades et contacts : sélection Affût, sources citées. Quiz : photos Wikimedia Commons. Météo : Open-Meteo. Les données d’observation dépendent de qui est passé : l’absence d’une espèce dans la liste ne veut pas dire qu’elle n’est pas là.</p></div>`;
   }
