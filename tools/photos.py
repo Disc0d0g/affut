@@ -74,16 +74,18 @@ def auteur(raw):
         or re.search(r'^(?:The )?original uploader was\s+(.+?)\s+at\s', s, re.I) \
         or re.search(r'^(?:This|The) (?:picture|photo|image|illustration)\b.*?\bby\s*\(?\s*(?:user\s*:?\s*)?(.+)$', s, re.I) \
         or re.search(r'^(?:photography captured|photo taken|creator\s*:|photo by|flickr user)\s*(?:by\s+)?(.+)$', s, re.I) \
-        or re.search(r'references to\s+(\S+)', s)
+        or re.search(r'references to\s+(\S+)|sur fli\w+ par\s+(\S+)', s, re.I)
     if m:
-        s = m.group(1)
+        s = next(g for g in m.groups() if g)
     s = re.split(r'\s+(?:by using|derivative work|camera location|original(?:ly)? upload|you must credit|this (?:file|image|photo)|uploader\s*:|if you plan|and release|at waarneming|at obser|see also|photo uploaded|sur flikr)'
-                 r'|,? some rights reserved|\s*;\s*posted|\s+\.\s|\s*\(\s*(?:=|user|there are|to contact|original text|inaturalist|talk|\)|$)|\)\w|\s*\[|\s+at \w+ wikipedia|\s+on de\.wiki| from (?=[A-Z])', s, flags=re.I)[0]
+                 r'|,? some rights reserved|\s*;\s*posted|\s+\.\s|\s*\(\s*(?:=|user|there are|to contact|original text|inaturalist|talk|\)|$)|\)\w|\s*\[|,? first upload|\s+at \w+ wikipedia|\s+on de\.wiki| from (?=[A-Z])', s, flags=re.I)[0]
     s = re.sub(r'^\(c\)\s*', '', s)
     s = re.sub(r'\(\s*\)|\(\s*$', '', s)
     s = re.sub(r'\s+([,.)])', r'\1', re.sub(r'\(\s+', '(', s))
-    s = re.sub(r'\s+', ' ', s).strip(' ,;:/.-(')
-    if re.match(r'(anonymous|unknown author|unknown)\b', s, re.I) and 'USFWS' not in s:
+    s = re.sub(r'^unknown,\s*', '', re.sub(r'\s+', ' ', s), flags=re.I).strip(' ,;:/.-("“”')
+    if s.count(')') > s.count('('):
+        s = s.replace(')', '')
+    if re.match(r'(anonymous|unknown author|unknown)\b', s, re.I):
         s = 'Auteur inconnu'
     if len(s) < 2 or re.match(r'this is', s, re.I):
         s = flickr.group(1) + ' (Flickr)' if flickr else 'Voir la page de la photo'
