@@ -1,0 +1,35 @@
+# Affût : contrôle des liens de l'appli, le 1er du mois (réveillé par robots.yml sur main).
+# S'il trouve des liens morts, il ouvre ou met à jour le ticket « Liens à vérifier » du dépôt.
+name: Contrôle des liens
+on:
+  workflow_dispatch:
+  push:
+    branches: [gh-pages]
+    paths: ['tools/liens.py', '.github/workflows/liens.yml']
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: liens
+  cancel-in-progress: true
+jobs:
+  liens:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ouvrir les liens
+        id: liens
+        run: python3 tools/liens.py
+      - name: Signaler les liens morts
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MORTS: ${{ steps.liens.outputs.morts }}
+        run: |
+          n=$(gh issue list --state open --search 'in:title "Liens à vérifier"' --json number --jq '.[0].number // empty')
+          if [ "$MORTS" = "0" ]; then
+            if [ -n "$n" ]; then gh issue close "$n" --comment "Contrôle du $(date +%d/%m/%Y) : plus aucun lien mort."; fi
+            exit 0
+          fi
+          if [ -n "$n" ]; then gh issue edit "$n" --body-file liens.md; gh issue comment "$n" --body "Contrôle du $(date +%d/%m/%Y) : $MORTS liens morts, liste à jour ci-dessus.";
+          else gh issue create --title "Liens à vérifier" --body-file liens.md; fi

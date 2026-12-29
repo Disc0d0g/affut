@@ -1,0 +1,36 @@
+# Affût : sentiers balisés à côté des spots (OpenStreetMap), le 1er du mois (réveillé par robots.yml sur main).
+name: Sentiers balisés
+on:
+  workflow_dispatch:
+  push:
+    branches: [gh-pages]
+    paths: ['tools/rando.py', '.github/workflows/rando.yml']
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: rando
+  cancel-in-progress: ${{ github.event_name == 'push' }}
+jobs:
+  rando:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Chercher les sentiers
+        run: python3 tools/rando.py
+        env:
+          SPOTS_BUDGET_MIN: '90'
+      - name: Enregistrer dans le dépôt
+        run: |
+          git config user.name "affut-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add rando
+          if git diff --cached --quiet; then echo "Rien de nouveau"; exit 0; fi
+          git commit -m "Sentiers balisés : relevé du $(date +%d/%m/%Y)"
+          git pull --rebase origin gh-pages
+          git push origin HEAD:gh-pages
+      - name: Republier le site
+        run: |
+          curl -s -X POST -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" -H "Accept: application/vnd.github+json" \
+            https://api.github.com/repos/${{ github.repository }}/pages/builds || true
