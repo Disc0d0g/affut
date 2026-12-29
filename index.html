@@ -942,7 +942,7 @@ const ZG=[
   {k:'res',t:'Réserves et biotopes',s:'Les lieux les plus réglementés',l:['rn','rb','apb','rncfs'],d:'Les lieux les mieux protégés. Un règlement y dit ce qui est permis : lis le panneau à l’entrée.'},
   {k:'parc',t:'Parcs naturels',s:'Nationaux et régionaux',l:['pn','pnr'],d:'Deux sortes de parcs, très différentes : le cœur d’un parc national a un règlement strict, un parc régional n’en a pas pour les promeneurs.'},
   {k:'n2k',t:'Natura 2000',s:'Sites européens, oiseaux et habitats',l:['zps','sic'],d:'Le réseau européen des sites où vivent des espèces et des milieux menacés. On y habite, on y cultive et on s’y promène : les activités doivent rester compatibles avec cette nature.',u:['Natura 2000, ministère de la Transition écologique','https://www.ecologie.gouv.fr/politiques-publiques/reseau-europeen-natura-2000']},
-  {k:'znf',t:'ZNIEFF',s:'Inventaire de la nature, types 1 et 2',l:['z1','z2'],d:'Zone naturelle d’intérêt écologique, faunistique et floristique. C’est un inventaire : des naturalistes ont noté que l’endroit est riche. Ce n’est pas une protection.',u:['L’inventaire ZNIEFF, INPN','https://inpn.mnhn.fr/programme/inventaire-znieff/presentation']},
+  {k:'znf',t:'ZNIEFF',s:'Inventaire de la nature, types 1 et 2',l:['z1','z2'],d:'Zone naturelle d’intérêt écologique, faunistique et floristique. C’est un inventaire : des naturalistes ont noté que l’endroit est riche. Ce n’est pas une protection.',u:['L’inventaire des ZNIEFF, ministère','https://www.notre-environnement.gouv.fr/actualites/breves/article/depuis-40-ans-l-inventaire-znieff-recense-la-biodiversite-la-plus-remarquable']},
   {k:'cons',t:'Sites préservés et zones humides',s:'Conservatoires, littoral, Ramsar',l:['cen','cdl','ram'],d:'Des terrains achetés ou entretenus pour la nature, et des zones humides reconnues dans le monde entier.'},
   {k:'ch',t:'Suisse',s:'Oiseaux d’eau, districts francs, tranquillité',l:['vog','jbg','wrz'],d:'La Confédération et les cantons protègent la faune sauvage avec leurs propres zones.'},
   {k:'bio',t:'Zones de quiétude',s:'Où la faune a besoin de calme',l:['bio'],d:'Des secteurs où les animaux sont fragiles à certaines périodes : nidification, mise bas, hiver.'},
@@ -1545,12 +1545,15 @@ async function loadSpecies(s){
 /* ---------- espaces naturels ---------- */
 const fixCase=n=>n&&n.length>6&&n===n.toUpperCase()?cap(n.toLowerCase()).replace(/([dl][’'])(\p{L})/gu,(m,p,c)=>p+c.toUpperCase()):n;
 const ZREF=new Map();let zseq=0;const zref=z=>{const k='z'+(++zseq);ZREF.set(k,z);return k};
+/* Fiches des zones de l'INPN : leur nouveau site ne les a pas encore remises en ligne (toutes en erreur 404 le 29/12/2026).
+   Repasser à true quand une adresse comme https://inpn.mnhn.fr/zone/znieff/820000389 répondra de nouveau. */
+const INPN_ZONES=false;
 async function zonesAt(lat,lng){
   /* contour exact (le filtre BBOX du service ne compare que les rectangles englobants), avec ~30 m de marge */
   const d=.0003,a=lng-d,b=lat-d,c=lng+d,e=lat+d,f=x=>x.toFixed(5);
   const cql=encodeURIComponent(`INTERSECTS(geom,SRID=4326;POLYGON((${f(a)} ${f(b)},${f(c)} ${f(b)},${f(c)} ${f(e)},${f(a)} ${f(e)},${f(a)} ${f(b)})))`);
   const fr=await Promise.all(FRZ.map(([tn,lab,rk])=>getJSON(`https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=${tn}&OUTPUTFORMAT=application/json&PROPERTYNAME=nom_site,url_fiche,gest_site,id_mnhn&CQL_FILTER=${cql}&COUNT=5`,{},15000)
-    .then(j=>(j.features||[]).map(x=>({src:'fr',tn,lab:/^FR34/.test(x.properties.id_mnhn||'')&&tn==='patrinat_pn2:pn'?'Parc national, aire d’adhésion':lab,adh:tn==='patrinat_pn2:pn'&&/^FR34/.test(x.properties.id_mnhn||''),rk:/^FR34/.test(x.properties.id_mnhn||'')&&tn==='patrinat_pn2:pn'?3:rk,name:fixCase(String(x.properties.nom_site||'').replace(/\s*\[aire d'adhésion\]/i,'')),url:safeUrl(x.properties.url_fiche),gest:x.properties.gest_site,id:x.properties.id_mnhn}))).catch(()=>null)));
+    .then(j=>(j.features||[]).map(x=>({src:'fr',tn,lab:/^FR34/.test(x.properties.id_mnhn||'')&&tn==='patrinat_pn2:pn'?'Parc national, aire d’adhésion':lab,adh:tn==='patrinat_pn2:pn'&&/^FR34/.test(x.properties.id_mnhn||''),rk:/^FR34/.test(x.properties.id_mnhn||'')&&tn==='patrinat_pn2:pn'?3:rk,name:fixCase(String(x.properties.nom_site||'').replace(/\s*\[aire d'adhésion\]/i,'')),url:INPN_ZONES?safeUrl(x.properties.url_fiche):'',gest:x.properties.gest_site,id:x.properties.id_mnhn}))).catch(()=>null)));
   const ch=await getJSON(`https://api3.geo.admin.ch/rest/services/api/MapServer/identify?geometry=${lng},${lat}&geometryType=esriGeometryPoint&sr=4326&layers=all:${CHZ}&tolerance=0&returnGeometry=false&lang=fr&mapExtent=5.9,45.8,10.5,47.8&imageDisplay=100,100,96`,{},15000)
     .then(j=>(j.results||[]).map(x=>({src:'ch',layer:x.layerBodId,fid:x.featureId??x.id,lab:x.layerName||'Inventaire fédéral',rk:/oiseaux|francs|tranquillit/i.test(x.layerName||'')?1:2,name:(x.attributes&&(x.attributes.label||x.attributes.name))||'',url:safeUrl(x.attributes&&(x.attributes.refobjblatt||x.attributes.refobjblat)),gest:''}))).catch(()=>null);
   const all=fr.concat([ch]);if(all.every(x=>x===null))return null;
