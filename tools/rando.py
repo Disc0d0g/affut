@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Affût : sentiers balisés qui passent à côté des spots (France et Suisse), d'après OpenStreetMap.
 
-Demandé par Bastien le 29/12/2026. Lancé le 1er du mois par GitHub Actions (.github/workflows/rando.yml).
+Demandé par Disc0d0g le 29/12/2026. Lancé le 1er du mois par GitHub Actions (.github/workflows/rando.yml).
 Pour chaque spot de spots/, on cherche les itinéraires de randonnée qui ont un nom et qui passent à moins de 300 m.
 Sortie : rando/<carreau>.json = {"r": {id: [nom, numéro, réseau, km, lien, ffr]}, "s": {spot: [ids]}} et rando/index.json.
   réseau : i international, n national, r régional, l local ; ffr : 1 pour les GR et GR de Pays.

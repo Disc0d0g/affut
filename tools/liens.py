@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Affût : ouvre une fois par mois les liens montrés dans l'appli et signale ceux qui sont morts.
 
-Suggestion validée par Bastien le 29/12/2026. Lancé le 1er du mois (.github/workflows/liens.yml).
+Suggestion validée par Disc0d0g le 29/12/2026. Lancé le 1er du mois (.github/workflows/liens.yml).
 Un lien est « mort » si la page n'existe plus (404, 410) ou si l'adresse du site est cassée, deux fois de suite à quelques
 minutes d'écart. Un site qui refuse les robots (401, 403…) ou qui ne leur répond pas (délai dépassé, connexion coupée :
 c'est le cas de ge.ch, qui marche dans un navigateur) n'est pas compté comme mort : il est listé à part, à ouvrir à la main.

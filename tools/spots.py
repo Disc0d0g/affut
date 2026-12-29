@@ -101,7 +101,7 @@ def ask(url, data, timeout):
     return j['elements']
 
 
-# Règles de tri (version FILTER_V). v2 (19/12/2026, demande de Bastien) : les tours d'observation situées dans
+# Règles de tri (version FILTER_V). v2 (19/12/2026, demande de Disc0d0g) : les tours d'observation situées dans
 # un aérodrome ou un terrain militaire, ou marquées d'accès interdit ou privé, ne sont pas des spots
 # (exemple : les tours autour des pistes de l'aéroport de Genève).
 FILTER_V = 2
