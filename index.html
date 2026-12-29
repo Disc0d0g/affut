@@ -2366,7 +2366,7 @@ function icsFor(list){
     return ['BEGIN:VEVENT','UID:affut-'+a.id+'@affut-nature.fr','DTSTAMP:'+now,'DTSTART;VALUE=DATE:'+ymd(d),'DTEND;VALUE=DATE:'+ymd(e),'RRULE:FREQ=YEARLY','SUMMARY:'+icsEsc(a.t+' (Affût)'),'DESCRIPTION:'+icsEsc(a.how),'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsEsc(a.t),'TRIGGER:PT9H','END:VALARM','END:VEVENT'].map(icsFold).join('\r\n')});
   return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Affut//Mon jardin//FR','CALSCALE:GREGORIAN','X-WR-CALNAME:Affût, mon jardin'].concat(ev,['END:VCALENDAR']).join('\r\n');
 }
-/* Mon jardin simplifié (11/12/2026, d'après les maquettes validée par Disc0d0g) :
+/* Mon jardin simplifié (11/12/2026, d'après les maquettes validées par Disc0d0g) :
    une action à la fois en grand (« Ta prochaine action »), une rangée « Ce mois-ci », des tuiles qui ouvrent chaque partie,
    le détail d'une action dans un volet, un premier lancement en questions une par une. */
 let gView=null,gSheet=null,gSkip=0,gSeason=null,gRem=false,gW=null,gFocus=null;
@@ -2766,7 +2766,7 @@ function gToggleDone(id,on){const g=gp();if(!g)return;g.done=g.done||{};const a=
 /* ---------- tiroir ---------- */
 const chip=(v,t,on,extra='')=>`<button class="chip" data-type="${v}" aria-pressed="${on}">${t}${extra}</button>`;
 let zoneRes=null,zoneKey='';
-/* Profil et Aide en tuiles (29/12/2026, suggestion validées) : une chose à la fois, comme Mon jardin et Saison */
+/* Profil et Aide en tuiles (29/12/2026, suggestion validée) : une chose à la fois, comme Mon jardin et Saison */
 let pView=null,pSeg='',aView=null,aNext=null;
 const P_TITLES={carnet:'Mon carnet',spots:'Mes spots',vues:'Mes espèces vues',niveau:'Mon niveau',comptes:'Mes comptes',affichage:'Affichage',sauvegarde:'Sauvegarde',apropos:'À propos'};
 const A_TITLES={urgence:'Un animal en détresse',contacts:'Contacts utiles',loi:'Ce que dit la loi',identifier:'Identifier une espèce',signaler:'Signaler'};
