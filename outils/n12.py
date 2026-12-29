@@ -7,6 +7,9 @@ def api(r):
     if 'commons.wikimedia.org' in u:
         q=U.parse_qs(U.urlparse(u).query);ts=(q.get('titles') or [''])[0].split('|')
         return r.fulfill(body=json.dumps({'query':{'pages':{str(i+1):{'title':t,'imageinfo':[{'thumburl':'https://upload.wikimedia.org/x/thumb/a/b/%d.jpg/330px.jpg'%i,'url':'https://upload.wikimedia.org/x/%d.jpg'%i,'descriptionurl':'https://commons.wikimedia.org/wiki/x','extmetadata':{'Artist':{'value':'Quelqu’un'},'LicenseShortName':{'value':'CC BY 4.0'}}}]} for i,t in enumerate(ts)}}}),content_type='application/json',headers={'access-control-allow-origin':'*'})
+    if 'wikipedia.org' in u and '|' in U.unquote(u):
+        ts=(U.parse_qs(U.urlparse(u).query).get('titles') or [''])[0].split('|')
+        return r.fulfill(body=json.dumps({'query':{'pages':{str(i+1):{'title':t,'pageimage':'X%d.jpg'%i,'thumbnail':{'source':'https://upload.wikimedia.org/x/thumb/a/b/%d.jpg/330px.jpg'%i},'extract':t+' est une espèce commune en Europe.'} for i,t in enumerate(ts)}}}),content_type='application/json',headers={'access-control-allow-origin':'*'})
     return api0(r)
 AU2=AUD.replace("'.mis','#testBar','.toast'","'#tst','#qres','#pickbar','#here','#legend','#hdrop'")
 N=[0];seen={}
