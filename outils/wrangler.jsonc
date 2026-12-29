@@ -1,0 +1,5 @@
+{
+  "name": "affut",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./site"  // copie du site sans tools/, outils/ ni .github/ (essai local du 29/12/2026, rien en ligne) }
+}
