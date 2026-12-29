@@ -960,7 +960,7 @@ const OV={
   fish:['Stations de suivi des poissons','France, pêches scientifiques (Hub’Eau) ; points cliquables',()=>fishLayer],
   bio:["Zones de quiétude (Biodiv’Sports)",'Surtout France, pratiques terrestres ; zones cliquables',()=>bioLayer]
 };
-/* Couches réunies en 8 familles (29/12/2026, demande de Bastien : ZNIEFF 1 et 2 ensemble, Natura 2000 ensemble…).
+/* Couches réunies en 8 familles (29/12/2026, demande de Disc0d0g : ZNIEFF 1 et 2 ensemble, Natura 2000 ensemble…).
    Une case par famille dans l'onglet Carte ; le détail type par type et les explications sont dans « C'est quoi ? » (zinfoHTML).
    k, titre, ce que c'est en une ligne, couches, phrase d'introduction, lien officiel */
 const ZG=[
@@ -1051,7 +1051,7 @@ function pass(s){
   if(S.book==='fav'&&!b.fav)return false;if(S.book==='new'&&b.st==='vu')return false;
   return true;
 }
-/* Vue de loin (suggestion validée par Bastien le 29/12/2026) : sous le zoom 11, les panneaux et sentiers nature sont regroupés en pastilles
+/* Vue de loin (suggestion validée par Disc0d0g le 29/12/2026) : sous le zoom 11, les panneaux et sentiers nature sont regroupés en pastilles
    qui donnent leur nombre ; les observatoires, les tours et tout ce qui est dans le carnet restent affichés un par un. */
 const FARZ=11,cluLayer=L.layerGroup().addTo(map);let farOn=null;
 const isFar=()=>map.getZoom()<FARZ;
@@ -1400,7 +1400,7 @@ function accChange(t){
   if(v&&!/^https?:\/\/\S+$/i.test(v)){toast('Colle l’adresse complète, qui commence par https://',3400,'err');return}
   ACC()[k]=v;saveB();toast(v?'Lien enregistré':'Lien retiré');renderDrawer();
 }
-/* Mes défis réussis (suggestion validée par Bastien le 29/12/2026) : par semaine, la plus récente en haut */
+/* Mes défis réussis (suggestion validée par Disc0d0g le 29/12/2026) : par semaine, la plus récente en haut */
 function defisHTML(){
   const L=(B.defis||[]).map((x,i)=>({...x,i}));if(!L.length)return '<p class="hint">Pas encore de défi réussi. Le défi de la semaine est sur l’accueil.</p>';
   if(!PHO||!ESPX)Promise.all([phoLoad(),espIndex()]).then(()=>{const b=$('#dfList');if(b&&!b.dataset.ok&&PHO){b.dataset.ok=1;b.outerHTML=defisHTML()}}).catch(()=>{});
@@ -1550,7 +1550,7 @@ function evItem(e,lat,lng){
   return `<li><span class="st ${st}">${lab}</span><span class="st">${esc(e.kind||'')}</span><b>${esc(e.t)}</b><small>${esc(evDates(e))}${e.time?', '+esc(e.time):''}${e.note?' · '+esc(e.note.charAt(0).toLowerCase()+e.note.slice(1)):''}</small><small>${esc(e.place||'')}${dist}</small><small>${esc(e.org||'')}</small><details><summary>Détails</summary>${e.desc?`<p>${esc(e.desc)}</p>`:''}${e.contact?`<p>${esc(e.contact)}</p>`:''}${safeUrl(e.url)?`<p><a href="${esc(e.url)}" target="_blank" rel="noopener">Plus d’infos</a></p>`:''}</details></li>`;
 }
 function stationsNear(lat,lng){return(AG.stations||[]).map(st=>({st,d:hav([lat,lng],[st.lat,st.lng])})).sort((a,b)=>a.d-b.d)}
-/* Proposer une balade, un contact ou un évènement (suggestion validée par Bastien le 29/12/2026) : formulaire Google créé avec
+/* Proposer une balade, un contact ou un évènement (suggestion validée par Disc0d0g le 29/12/2026) : formulaire Google créé avec
    affut-propositions.gs. Les liens restent cachés tant que PROP_URL est vide. PROPT : mêmes mots que les choix du formulaire. */
 const PROP_URL='https://docs.google.com/forms/d/e/1FAIpQLScNAOrhFIQV_cOsc6iLBYJGOCJPrMpvPT_d4NrUzf63GQ0JBw/viewform',PROP_E={type:'entry.1730393349'};
 const PROPT={b:'Une balade en famille',c:'Un contact ou un centre de soins',e:'Un évènement ou une sortie'};
@@ -1761,7 +1761,7 @@ function tagsOf(s){
   if(s.src==='perso'&&t.kind)o.push(t.kind);
   return o;
 }
-/* ---------- sentiers balisés (demande de Bastien, 29/12/2026) ----------
+/* ---------- sentiers balisés (demande de Disc0d0g, 29/12/2026) ----------
    Noms, longueurs et liens : rando/ (robot mensuel tools/rando.py, OpenStreetMap). Tracé : demandé à OpenStreetMap quand on le touche.
    Les tracés des GR appartiennent à la FFRandonnée : ils sont nommés, jamais dessinés, avec un renvoi vers mongr.fr. */
 const RD={p:null,t:new Map(),g:new Map(),cells:new Map()};
@@ -2366,7 +2366,7 @@ function icsFor(list){
     return ['BEGIN:VEVENT','UID:affut-'+a.id+'@affut-nature.fr','DTSTAMP:'+now,'DTSTART;VALUE=DATE:'+ymd(d),'DTEND;VALUE=DATE:'+ymd(e),'RRULE:FREQ=YEARLY','SUMMARY:'+icsEsc(a.t+' (Affût)'),'DESCRIPTION:'+icsEsc(a.how),'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsEsc(a.t),'TRIGGER:PT9H','END:VALARM','END:VEVENT'].map(icsFold).join('\r\n')});
   return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Affut//Mon jardin//FR','CALSCALE:GREGORIAN','X-WR-CALNAME:Affût, mon jardin'].concat(ev,['END:VCALENDAR']).join('\r\n');
 }
-/* Mon jardin simplifié (11/12/2026, d'après les maquettes validées par Bastien) :
+/* Mon jardin simplifié (11/12/2026, d'après les maquettes validée par Disc0d0g) :
    une action à la fois en grand (« Ta prochaine action »), une rangée « Ce mois-ci », des tuiles qui ouvrent chaque partie,
    le détail d'une action dans un volet, un premier lancement en questions une par une. */
 let gView=null,gSheet=null,gSkip=0,gSeason=null,gRem=false,gW=null,gFocus=null;
@@ -2766,7 +2766,7 @@ function gToggleDone(id,on){const g=gp();if(!g)return;g.done=g.done||{};const a=
 /* ---------- tiroir ---------- */
 const chip=(v,t,on,extra='')=>`<button class="chip" data-type="${v}" aria-pressed="${on}">${t}${extra}</button>`;
 let zoneRes=null,zoneKey='';
-/* Profil et Aide en tuiles (29/12/2026, suggestion validée par Bastien) : une chose à la fois, comme Mon jardin et Saison */
+/* Profil et Aide en tuiles (29/12/2026, suggestion validées) : une chose à la fois, comme Mon jardin et Saison */
 let pView=null,pSeg='',aView=null,aNext=null;
 const P_TITLES={carnet:'Mon carnet',spots:'Mes spots',vues:'Mes espèces vues',niveau:'Mon niveau',comptes:'Mes comptes',affichage:'Affichage',sauvegarde:'Sauvegarde',apropos:'À propos'};
 const A_TITLES={urgence:'Un animal en détresse',contacts:'Contacts utiles',loi:'Ce que dit la loi',identifier:'Identifier une espèce',signaler:'Signaler'};
@@ -2955,7 +2955,7 @@ function sClick(t){
 function renderDrawer(){const d=$('#drawer'),db=d.querySelector('.db'),top=db?db.scrollTop:0;d.innerHTML=drawerHTML();const n=d.querySelector('.db');if(n)n.scrollTop=top;renderMarkers();if(tab==='season'){loadZoneSpecies();sAfter()}if(tab==='book')loadInatObs();if(tab==='home')loadHome()}
 function openDrawer(t){pushSheet();const was=tab;tab=t;if(was!==t)vu({home:'accueil',filt:'carte',season:'saison',jardin:'jardin',book:'profil',aide:'aide'}[t]||t,{home:'Accueil',filt:'Carte (réglages)',season:'Saison',jardin:'Mon jardin',book:'Profil',aide:'Aide'}[t]||t);$('#drawer').hidden=false;const pg=t==='jardin'||(t==='home'&&(S.hs||'a')!=='b');if(t==='home'&&was!=='home'){hSub=null;hPanel=false;hForm=null}if(t==='jardin'&&was!=='jardin'){gView=null;gSheet=null;gRem=false;gSkip=0}if(t==='book'&&was!=='book'){pView=null;pSeg=''}if(t==='aide'&&was!=='aide'){aView=aNext;aNext=null}if(t==='season'&&was!=='season'){sView=sNext;sNext=null;sSheet=null;sMo=false;sKind=''}$('#drawer').classList.toggle('page',pg);$('#drawer').classList.toggle('home',t==='home');if(pg)$('#drawer').classList.remove('full');if(was!==t){const db=$('#drawer .db');if(db)db.scrollTop=0}renderDrawer();document.querySelectorAll('.tool').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===t));if(innerWidth<=720&&(selId||editing))$('#spot').hidden=true}
 function closeDrawer(){tab=null;$('#drawer').hidden=true;$('#drawer').classList.remove('full','page','home');document.querySelectorAll('.tool').forEach(b=>b.setAttribute('aria-pressed','false'));if(innerWidth<=720&&(selId||editing))$('#spot').hidden=false}
-/* Légende (19/12/2026, demande de Bastien) : les spots, puis les espaces naturels affichés, aux couleurs des serveurs
+/* Légende (19/12/2026, demande de Disc0d0g) : les spots, puis les espaces naturels affichés, aux couleurs des serveurs
    (lues dans legend/, récupérées par tools/legendes.py ; les couches WMS sont affichées à 50 % d'opacité). */
 const ZLEG={
   rn:[['Réserve naturelle nationale','#6c2d5e','#6c2d5e'],['Réserve naturelle régionale ou de Corse','#66cdab','#479078']],
@@ -2991,7 +2991,7 @@ function legend(){
 }
 
 /* ---------- test de 5 minutes ---------- */
-/* Pour les testeurs (29/12/2026, suggestion validée par Bastien). Lien : #v=test. Trois missions repérées toutes seules, puis trois
+/* Pour les testeurs (29/12/2026, suggestion validée par Disc0d0g). Lien : #v=test. Trois missions repérées toutes seules, puis trois
    questions. Rien ne part tout seul : le testeur ouvre le formulaire Google prérempli (TEST_URL, créé avec affut-test.gs), ou envoie
    ses réponses en message tant que TEST_URL est vide. */
 const TEST_URL='https://docs.google.com/forms/d/e/1FAIpQLSdXgSA0Tzw0MplWXc27vD2n-nC77rwS0BaT33PYnlYKvH87TQ/viewform',TEST_E={m:'entry.119005001',f:'entry.1141200246',r:'entry.2025427317',c:'entry.2136596351',a:'entry.1126415253'};
@@ -3144,7 +3144,7 @@ function hPickSp(P,sp){
 }
 function nextSunday(){const d=new Date(),n=(7-d.getDay())%7||7;d.setDate(d.getDate()+n);return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)}
 const defiOn=()=>{if(B.defi&&B.defi.until<today()){B.defi=null;saveB()}return B.defi||null};
-/* Défi de la semaine en 10 étapes, du lundi au dimanche (demande de Bastien, 29/12/2026) : chaque espèce trouvée ouvre l'étape suivante,
+/* Défi de la semaine en 10 étapes, du lundi au dimanche (demande de Disc0d0g, 29/12/2026) : chaque espèce trouvée ouvre l'étape suivante,
    plus discrète. B.defi = étape en cours ; B.defis = toutes les réussites {key, sci, name, g, d, n}. */
 const isoD=d=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
 const weekMon=s=>{const d=new Date((s||today())+'T12:00');d.setDate(d.getDate()-(d.getDay()+6)%7);return isoD(d)};
