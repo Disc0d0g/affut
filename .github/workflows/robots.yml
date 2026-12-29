@@ -8,6 +8,7 @@ on:
     - cron: '17 3 * * 1'   # chaque lundi : spots d'OpenStreetMap (les carreaux de plus de 25 jours sont refaits)
     - cron: '41 4 1 * *'   # le 1er du mois : index des espèces
     - cron: '23 1 1 * *'   # le 1er du mois : listes « À voir ici »
+    - cron: '11 6 1 * *'   # le 1er du mois : photos des espèces
 permissions:
   actions: write
 jobs:
@@ -27,3 +28,6 @@ jobs:
       - name: À voir ici
         if: github.event.schedule == '23 1 1 * *'
         run: gh workflow run voir.yml -R "$R" --ref gh-pages
+      - name: Photos des espèces
+        if: github.event.schedule == '11 6 1 * *'
+        run: gh workflow run photos.yml -R "$R" --ref gh-pages
