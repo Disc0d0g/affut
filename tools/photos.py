@@ -63,6 +63,35 @@ def text(s):
     return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', s))).strip()
 
 
+def auteur(raw):
+    """Nom de l'auteur, sans les adresses, les noms de fichiers ni les phrases automatiques de Commons (la page de la photo reste en lien)"""
+    s = raw
+    flickr = re.search(r'flickr\.com/(?:photos|people)/([^/\s)]+)', s)
+    s = re.sub(r'\S+@\S+\.\w+', '', s)
+    s = re.sub(r'(https?://|www\.)[^\s)]+', '', s)
+    s = re.sub(r'^(File:)?[\w\-,.’\']+\.(jpe?g|png|JPG)\s*:\s*', '', s, flags=re.I)
+    m = re.search(r'No machine-readable author provided\.\s*(.+?)\s+assumed', s) \
+        or re.search(r'^(?:The )?original uploader was\s+(.+?)\s+at\s', s, re.I) \
+        or re.search(r'^(?:This|The) (?:picture|photo|image|illustration)\b.*?\bby\s*\(?\s*(?:user\s*:?\s*)?(.+)$', s, re.I) \
+        or re.search(r'^(?:photography captured|photo taken|creator\s*:|photo by|flickr user)\s*(?:by\s+)?(.+)$', s, re.I) \
+        or re.search(r'references to\s+(\S+)', s)
+    if m:
+        s = m.group(1)
+    s = re.split(r'\s+(?:by using|derivative work|camera location|original(?:ly)? upload|you must credit|this (?:file|image|photo)|uploader\s*:|if you plan|and release|at waarneming|at obser|see also|photo uploaded|sur flikr)'
+                 r'|,? some rights reserved|\s*;\s*posted|\s+\.\s|\s*\(\s*(?:=|user|there are|to contact|original text|inaturalist|talk|\)|$)|\)\w|\s*\[|\s+at \w+ wikipedia|\s+on de\.wiki| from (?=[A-Z])', s, flags=re.I)[0]
+    s = re.sub(r'^\(c\)\s*', '', s)
+    s = re.sub(r'\(\s*\)|\(\s*$', '', s)
+    s = re.sub(r'\s+([,.)])', r'\1', re.sub(r'\(\s+', '(', s))
+    s = re.sub(r'\s+', ' ', s).strip(' ,;:/.-(')
+    if re.match(r'(anonymous|unknown author|unknown)\b', s, re.I) and 'USFWS' not in s:
+        s = 'Auteur inconnu'
+    if len(s) < 2 or re.match(r'this is', s, re.I):
+        s = flickr.group(1) + ' (Flickr)' if flickr else 'Voir la page de la photo'
+    if len(s) > 52:
+        s = s[:50].rsplit(' ', 1)[0].rstrip(' ,;') + '…'
+    return s
+
+
 def credits(files):
     out = {}
     for c in chunks(files, 50):
@@ -81,8 +110,7 @@ def credits(files):
             by = text((m.get('Artist') or {}).get('value')) or text((m.get('Credit') or {}).get('value'))
             if not FREE.match(lic) or not by:
                 continue
-            by = re.sub(r'\s*\((talk|discussion|discuter)[^)]*\)', '', by, flags=re.I)
-            by = by[:57].rstrip() + '…' if len(by) > 60 else by
+            by = auteur(by)
             u = (ii.get('thumburl') or '').split('?')[0]
             f = back.get(p['title'], p['title']).split(':', 1)[1].replace('_', ' ')
             mm = THUMB.match(u)

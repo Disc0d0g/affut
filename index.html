@@ -93,7 +93,7 @@ button{cursor:pointer}
 .zgr{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line)}.zgr .opt{flex:1;min-width:0;border-bottom:0}.zgr>.lnk{flex:none;min-height:44px;font-size:14px}
 .zh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-top:12px;border-bottom:2px solid var(--line)}.zh b{font:700 18px/1.3 'Archivo Narrow',sans-serif}.zh .lnk{font-size:14px;min-height:34px}
 .leaflet-popup-content .zh{margin-top:8px}.leaflet-popup-content .zh:first-child{margin-top:0;padding-right:14px}
-.lgz{margin:3px 0 5px;line-height:1.5}.lgz b{display:block}.lgz span{margin-right:8px;white-space:nowrap}#legendBody .lnk{min-height:32px;font-size:13px}
+#legend .lgz{margin:3px 0 5px;padding:0;line-height:1.5}.lgz b{display:block}.lgz span{margin-right:8px;white-space:nowrap}#legendBody .lnk{min-height:32px;font-size:13px}
 .zi .zt{border-top:1px solid var(--line);padding:10px 0 4px}.zi .zt h3{display:flex;align-items:flex-start;gap:8px;margin:0;font-size:19px}.zi .zt .opt{border-bottom:0}.zi .zt p{margin:4px 0}.zi .zr{padding:10px 12px;border-radius:10px;background:var(--bg2)}.zsws{flex:none;display:flex;gap:3px;margin-top:2px}.zsws svg{width:20px;height:20px}
 .pbl{display:grid;gap:8px;margin:8px 0 14px}.pbl button{min-height:46px;padding:8px 14px;text-align:left;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font-weight:600}.pbl button[aria-pressed=true]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc);color:var(--acc)}
 .sppb{margin-top:14px;text-align:center}.hidu{list-style:none;margin:0;padding:0}.hidl{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}.hidl span{flex:1;min-width:0}.hidl small{display:block;color:var(--mut);font-size:13.5px}.hidl .btn{flex:none}
@@ -552,7 +552,7 @@ body.pg #legend{display:none}
 .scd>small{margin-top:auto;color:var(--mut);font-size:14px}
 .scd.sp1{width:140px;min-height:0;padding:0;overflow:hidden;gap:2px}
 .sph{position:relative;display:grid;place-items:center;width:100%;height:96px;overflow:hidden}.sph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 38%}.sph img.pt{object-position:50% 16%}
-.phc{margin-top:6px;color:var(--mut);font-size:13px}.phc summary{display:inline-block;min-height:32px;line-height:32px;cursor:pointer}.phc ul{margin:0;padding-left:18px}.phc p{margin:6px 0 0}.sph.b{background:#dce9f3;color:#075a8f}.sph.v{background:#efe6f5;color:#6b3f8f}
+.phc{margin-top:6px;color:var(--mut);font-size:13px}.phc summary::before{content:'▸ '}.phc[open] summary::before{content:'▾ '}.phc summary{display:inline-block;min-height:32px;line-height:32px;cursor:pointer}.phc ul{margin:0;padding-left:18px}.phc p{margin:6px 0 0}.sph.b{background:#dce9f3;color:#075a8f}.sph.v{background:#efe6f5;color:#6b3f8f}
 .scd.sp1 b{padding:8px 10px 0}.scd.sp1>small{padding:0 10px 10px}
 .srare.urg{margin:0 0 6px}
 #tst{position:fixed;left:0;right:0;bottom:var(--nav);height:var(--tst);z-index:1290;display:flex;align-items:center;gap:8px;padding:6px 10px 6px 14px;background:#fff3e6;color:#2a1c10;border-top:2px solid var(--hot)}#tst[hidden]{display:none}
@@ -954,8 +954,8 @@ const ZT={
   rncfs:['Un territoire consacré à la protection et à l’étude de la faune sauvage, souvent avec l’Office français de la biodiversité.','rncfs',['Les réserves de l’OFB','https://ofb.gouv.fr/les-reserves']],
   pn:['Un grand territoire d’exception, en deux parties : le cœur, très protégé, et l’aire d’adhésion, où des communes s’associent au parc.','=Dans le cœur, chaque parc a ses règles : chiens, cueillette, feu, bivouac, drones… Lis les panneaux. Dans l’aire d’adhésion, ce sont les règles habituelles.',['Les parcs nationaux de France','https://parcsnationaux.fr/']],
   pnr:['Un territoire rural habité, dont les communes suivent une charte pour préserver la nature et les paysages.','=Pas de règlement propre pour les promeneurs. Les règles communales et générales s’appliquent.',['Les parcs naturels régionaux','https://www.parcs-naturels-regionaux.fr/']],
-  zps:['Sites choisis pour leurs oiseaux : nidification, migration ou hivernage. ZPS veut dire « zone de protection spéciale ».','n2000'],
-  sic:['Sites choisis pour leurs milieux, leurs plantes et leurs autres animaux : chauves-souris, amphibiens, insectes… ZSC veut dire « zone spéciale de conservation ».','n2000'],
+  zps:['Sites choisis pour leurs oiseaux : nidification, migration ou hivernage. ZPS veut dire « zone de protection spéciale ».','=Rien d’interdit en plus pour une promenade. Les manifestations sportives et certains travaux doivent parfois vérifier d’abord leur effet sur la nature.'],
+  sic:['Sites choisis pour leurs milieux, leurs plantes et leurs autres animaux : chauves-souris, amphibiens, insectes… ZSC veut dire « zone spéciale de conservation ».','=Rien d’interdit en plus pour une promenade. Les manifestations sportives et certains travaux doivent parfois vérifier d’abord leur effet sur la nature.'],
   z1:['Un secteur, souvent petit, où vivent des espèces ou des milieux rares.','=Pas de règlement propre. Les règles générales s’appliquent (espèces protégées, propriété privée).'],
   z2:['Un grand ensemble naturel riche et peu modifié. Il contient souvent des zones de type 1.','=Pas de règlement propre. Les règles générales s’appliquent (espèces protégées, propriété privée).'],
   cen:['Un terrain acheté, loué ou entretenu par une association, le Conservatoire d’espaces naturels de la région.','cen',['Le rôle des Conservatoires','https://reseau-cen.org/les-5-missions-des-conservatoires/']],
@@ -1567,7 +1567,7 @@ async function loadZones(s){
   if(selId===s.id)spSum(s);
   const box=$('#zoneBox');if(selId!==s.id||!box)return;
   if(r===null){box.innerHTML='<p class="hint">Services cartographiques injoignables pour le moment.</p>';return}
-  {const c=$('#cntZones');if(c)c.textContent=r.length?r.length+(r.length>1?' espaces protégés ou inventaires':' espace protégé ou inventaire'):'aucun ici'}
+  {const c=$('#cntZones');if(c)c.textContent=r.length?r.length+(r.length>1?' zones ici':' zone ici'):'aucun ici'}
   box.innerHTML=r.length?zGroups(r).map(([g,l])=>zHead(g)+`<ul class="zl">${l.map(({z,lab})=>`<li><b>${esc(z.name||z.lab)}</b><small>${esc(lab)}${z.gest?' · '+esc(z.gest):''}${z.url?` · <a href="${esc(z.url)}" target="_blank" rel="noopener">fiche</a>`:''}</small><button class="lnk" data-zone="${zref(z)}">Bilan naturaliste de la zone</button></li>`).join('')}</ul>`).join(''):'<p class="hint">Hors des espaces protégés et inventaires recensés (France et Suisse).</p>';
 }
 function geomToWKT(g){
@@ -1700,7 +1700,7 @@ function tagsOf(s){
 /* Fiche d'un spot simplifiée (maquette validée le 17/12/2026) : accueil = y aller et carnet, « À voir ici », « Bon à savoir »
    (quiétude, meilleur moment), tuiles ; chaque tuile ouvre une sous-vue (spV) avec le contenu complet d'avant. */
 let spV=null,spFocus=null;
-const SPV={sp:'Toutes les espèces',zones:'Espaces naturels',quiet:'Quiétude de la faune',wx:'Lumière et météo',sens:'Espèces sensibles',inv:'Espèces envahissantes',fish:'Poissons des rivières et des lacs',agir:'Agir près d’ici',book:'Mon carnet',pb:'Ce spot pose problème ?'};
+const SPV={sp:'Toutes les espèces',zones:'Zones protégées',quiet:'Quiétude de la faune',wx:'Lumière et météo',sens:'Espèces sensibles',inv:'Espèces envahissantes',fish:'Poissons des rivières et des lacs',agir:'Agir près d’ici',book:'Mon carnet',pb:'Ce spot pose problème ?'};
 /* Signaler ou masquer un spot (27/12/2026). SIGNAL_URL : adresse du formulaire créé avec affut-signalement.gs (vide : seulement masquer et
    prévenir OpenStreetMap). PBR : mêmes mots que les choix du formulaire. */
 const SIGNAL_URL='https://docs.google.com/forms/d/e/1FAIpQLSf2D0zytRgCfHWwJoiVmKrqgDVI9sK4JVVSCtyeCcejk0U2BA/viewform',SIGNAL_E={spot:'entry.54849036',id:'entry.235416848',pb:'entry.1902215390'};
@@ -1743,7 +1743,7 @@ function renderSpot(s){
   if(!spV){
     const grp=spGrp(),ns=(b.sorties||[]).length,nev=eventsNear(s.lat,s.lng,false).filter(e=>evStatus(e)!=='past').length;
     const tiles=[
-      ['zones','leaf','g','Espaces naturels','<span id="tzN">Protections et règles</span>'],
+      ['zones','leaf','g','Zones protégées','<span id="tzN">Protections et règles</span>'],
       grp.length?['sens','eye','v','Espèces sensibles','Masquées pour les protéger']:null,
       ['inv','warn','o','Envahissantes','À moins de 5 km'],
       hasI('fish')?['fish','fish','b','Poissons','Rivières et lacs proches']:null,
@@ -1804,13 +1804,13 @@ async function loadSpRow(s){
 /* « Bon à savoir » et compteurs des tuiles, à partir des données déjà chargées */
 function spSum(s){
   if(selId!==s.id||spV||zoneView)return;
-  const z=zoneCache.get(s.id),tz=$('#tzN');if(tz&&z)tz.textContent=z.length?z.length+(z.length>1?' espaces protégés ou inventaires':' espace protégé ou inventaire'):'Aucun espace protégé ici';
+  const z=zoneCache.get(s.id),tz=$('#tzN');if(tz&&z)tz.textContent=z.length?z.length+(z.length>1?' zones ici':' zone ici'):'Aucune zone ici';
   const q=quietCache.get(s.id),qd=$('#spQ');
   if(qd&&q){const act=q.filter(f=>inMonth(f.properties.period)),f0=(act[0]||q[0]||{}).properties||{},mt=monthsTxt(f0.period);
     qd.innerHTML=q.length?`<button class="spinf q" data-spv="quiet"><span class="ic">${ico('warn',22)}</span><span><b>${act.length?(act.length>1?act.length+' zones de quiétude en vigueur':'Zone de quiétude en vigueur'):q.length>1?q.length+' zones de quiétude':'Zone de quiétude'} à moins de 2 km</b><small>${act.length?'Reste sur les sentiers et les observatoires'+(mt?' ('+esc(mt)+')':''):'Pas en vigueur ce mois-ci'+(mt?' : '+esc(mt):'')}</small></span>${ico('next',18)}</button>`:''}
   const w=wxCache.get(s.id),wd=$('#spW');
   if(wd&&w&&w.d&&w.d.sunrise){const d=w.d,now=new Date(),sr=new Date(d.sunrise[0]),i=now<new Date(sr.getTime()+2*36e5)?0:1;
-    if(d.sunrise[i]){const hm=x=>x.slice(11,16).replace(':',' h ').replace(/^0/,''),a=d.sunrise[i],bb=new Date(new Date(a).getTime()+2*36e5),e=String(bb.getHours())+' h '+String(bb.getMinutes()).padStart(2,'0');
+    if(d.sunrise[i]){const hm=x=>x.slice(11,16).replace(':',' h ').replace(/^0/,''),a=d.sunrise[i],bb=new Date(new Date(a).getTime()+2*36e5),e=String(bb.getHours())+' h '+String(bb.getMinutes()).padStart(2,'0');
       wd.innerHTML=`<button class="spinf w" data-spv="wx"><span class="ic">${ico('sun',22)}</span><span><b>${i?'Demain':'Aujourd’hui'}, le meilleur moment : ${hm(a)} à ${e}</b><small>Après le lever du soleil · ${esc(WMO(d.weather_code[i]))}, ${fmt(Math.round(d.temperature_2m_min[i])+0)} à ${fmt(Math.round(d.temperature_2m_max[i])+0)} °C, vent ${fmt(d.wind_speed_10m_max[i])} km/h</small></span>${ico('next',18)}</button>`}}
   const inf=$('#spInfo');if(inf)inf.hidden=!((qd&&qd.innerHTML)||(wd&&wd.innerHTML));
 }
@@ -3062,7 +3062,7 @@ function hSpotsNear(P,n){
 }
 const kmTxt=d=>d<950?'<1 km':fmt(d/1000)+' km';
 function hSpotsHTML(l,pending){
-  if(!l.length)return pending?'<p class="load">Recherche des spots dans OpenStreetMap…</p>':'<p class="hint">Aucun observatoire ni sentier nature recensé à moins de 40 km. Regarde la carte pour les espaces naturels proches.</p>';
+  if(!l.length)return pending?'<p class="load">Recherche des spots dans OpenStreetMap…</p>':'<p class="hint">Aucun observatoire ni sentier nature recensé à moins de 40 km. Regarde la carte pour les zones protégées proches.</p>';
   return `<ul class="hsp">${l.map(x=>`<li><button data-open="${esc(x.s.id)}"><i>${kmTxt(x.d)}</i><span><b>${esc(title(x.s))}</b><small>${x.s.name?esc(TYPES[x.s.cat][0]):'Sans nom dans OpenStreetMap'}${x.s.tr&&x.s.tr.place?', '+esc(x.s.tr.place.split(',')[0]):''}</small></span></button></li>`).join('')}</ul>${pending?'<p class="load">Recherche d’autres spots dans OpenStreetMap…</p>':''}`;
 }
 async function hEnsureSpots(P){
@@ -3455,7 +3455,7 @@ const ZOV=Object.keys(OV).filter(k=>k!=='bio'&&k!=='fish');
 map.on('click',async e=>{
   if(picking){const ll=e.latlng;cancelPick();openEdit({id:uid(),lat:+ll.lat.toFixed(5),lng:+ll.lng.toFixed(5),name:'',kind:KINDS[0],desc:''},true);return}
   if(!S.ov.some(k=>ZOV.includes(k))||map.getZoom()<9)return;
-  const pop=L.popup({maxWidth:300}).setLatLng(e.latlng).setContent('<p class="load">Espaces naturels ici…</p>').openOn(map);
+  const pop=L.popup({maxWidth:300}).setLatLng(e.latlng).setContent('<p class="load">Recherche des zones…</p>').openOn(map);
   const r=await zonesAt(e.latlng.lat,e.latlng.lng);if(!map.hasLayer(pop))return;
   pop.setContent(r&&r.length?zGroups(r).map(([g,l])=>zHead(g)+l.map(({z,lab})=>`<div class="zp"><span>${esc(z.name||z.lab)}</span><small>${esc(lab)}</small><button class="lnk" data-zone="${zref(z)}">Bilan naturaliste</button></div>`).join('')).join(''):r===null?'<small>Services cartographiques injoignables pour le moment.</small>':'<small>Aucun espace protégé ni inventaire recensé ici.</small>');
 });
