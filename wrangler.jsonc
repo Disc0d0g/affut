@@ -3,5 +3,8 @@
   // Les fichiers à ne pas mettre en ligne sont listés dans .assetsignore.
   "name": "affut",
   "compatibility_date": "2026-12-01",
+  // Pas d'adresse en workers.dev : elle contiendrait le nom du compte. L'appli répond seulement sur son domaine.
+  "workers_dev": false,
+  "preview_urls": false,
   "assets": { "directory": "./" }
 }
