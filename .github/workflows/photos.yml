@@ -1,0 +1,36 @@
+# Affût : photo de chaque espèce (Wikimedia Commons, licences libres) pour les cartes « À voir ici ».
+# Refait le 1er de chaque mois, au push de ces fichiers, ou à la main (onglet Actions, « Run workflow »).
+name: Photos des espèces
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '11 6 1 * *'
+  push:
+    branches: [gh-pages]
+    paths: ['tools/photos.py', 'tools/photos-choix.json', '.github/workflows/photos.yml']
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: photos
+  cancel-in-progress: ${{ github.event_name == 'push' }}
+jobs:
+  photos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Chercher les photos
+        run: python3 tools/photos.py
+      - name: Enregistrer dans le dépôt
+        run: |
+          git config user.name "affut-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add photos.json
+          if git diff --cached --quiet; then echo "Rien de nouveau"; exit 0; fi
+          git commit -m "Photos des espèces : relevé du $(date +%d/%m/%Y)"
+          for i in 1 2 3; do git pull --rebase origin gh-pages && git push origin HEAD:gh-pages && break; sleep 10; done
+      - name: Republier le site
+        run: |
+          curl -s -X POST -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" -H "Accept: application/vnd.github+json" \
+            https://api.github.com/repos/${{ github.repository }}/pages/builds || true
