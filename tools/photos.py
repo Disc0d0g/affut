@@ -4,15 +4,16 @@
 Lancé par GitHub Actions (.github/workflows/photos.yml) ou à la main : python3 tools/photos.py
 Entrée : index-especes.json ; choix à la main dans tools/photos-choix.json ({"nom scientifique": "Nom du fichier Commons.jpg"},
 ou "" pour ne pas montrer de photo).
-Sortie : photos.json, {"d": date, "b": adresse de base, "s": {clé GBIF: [chemin du fichier, auteur, licence]}}.
+Sortie : photos.json, {"d": date, "b": adresse de base, "w": largeur, "s": {clé GBIF: [chemin du fichier, auteur, licence]}}.
+Adresse d'une vignette : b + chemin + '/' + w + 'px-' + nom du fichier (le chemin est écrit en clair, l'appli l'encode).
 Source : photo principale de l'article de Wikipédia en français, sinon en anglais, seulement si elle est sur Wikimedia Commons
 sous licence libre. L'auteur et la licence sont affichés dans la fiche de l'espèce et sous les cartes.
 """
-import datetime, html, json, os, re, sys, time, urllib.parse, urllib.request
+import datetime, glob, html, json, os, re, sys, time, urllib.parse, urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 UA = 'Affut-photos/1.0 (https://affut-nature.fr/)'
-BASE = 'https://upload.wikimedia.org/wikipedia/commons/thumb/'
+THUMB = re.compile(r'^(https://[a-z]+\.wikimedia\.org/wikipedia/commons/thumb/)(./../([^/]+))/(\d+)px-(.+)$')
 W = 330
 FREE = re.compile(r'^(cc|public domain|pd|no restrictions|gfdl|fal|attribution|copyrighted free use)', re.I)
 
@@ -54,6 +55,9 @@ def lead(host, names):
     return out
 
 
+bases = {}
+
+
 def text(s):
     s = re.sub(r'<(style|script)[^>]*>.*?</\1>', '', s or '', flags=re.S)
     return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', s))).strip()
@@ -81,8 +85,11 @@ def credits(files):
             by = by[:57].rstrip() + '…' if len(by) > 60 else by
             u = (ii.get('thumburl') or '').split('?')[0]
             f = back.get(p['title'], p['title']).split(':', 1)[1].replace('_', ' ')
-            mm = re.match(re.escape(BASE) + r'(./../([^/]+))/' + str(W) + r'px-(.+)$', u)
-            out[f] = [mm.group(1) if mm and mm.group(3) == mm.group(2) else u, by, lic]
+            mm = THUMB.match(u)
+            if mm and mm.group(5) == mm.group(3) and mm.group(4) == str(W):
+                bases[mm.group(1)] = bases.get(mm.group(1), 0) + 1
+                u = mm.group(1), urllib.parse.unquote(mm.group(2))
+            out[f] = [u, by, lic]
         time.sleep(.4)
     return out
 
@@ -93,6 +100,19 @@ def main():
     old = json.load(open(path, encoding='utf-8'))['s'] if os.path.exists(path) else {}
     cp = os.path.join(ROOT, 'tools', 'photos-choix.json')
     choix = json.load(open(cp, encoding='utf-8')) if os.path.exists(cp) else {}
+    # espèces des listes « À voir ici » absentes de l'index : on demande leur nom scientifique à GBIF
+    have = {r[0] for r in idx}
+    more = set()
+    for f in glob.glob(os.path.join(ROOT, 'voir', '*_*.json')):
+        more |= {k for k in json.load(open(f, encoding='utf-8'))['k'] if isinstance(k, int) and k not in have}
+    for k in sorted(more):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(f'https://api.gbif.org/v1/species/{k}', headers={'User-Agent': UA}), timeout=40) as r:
+                n = json.loads(r.read().decode('utf-8')).get('canonicalName')
+            if n:
+                idx.append([k, '', n, '', 'x', 0, ''])
+        except Exception as e:  # noqa: BLE001
+            print('  GBIF', k, e, flush=True)
     names = [r[2] for r in idx if r[2]]
     ph = lead('fr.wikipedia.org', names)
     print(len(ph), 'photos sur Wikipédia en français,', len(names), 'espèces', flush=True)
@@ -125,9 +145,13 @@ def main():
             out[k] = cr[ph[n]]
         elif k in old and choix.get(n, 1) and n not in ph:
             out[k] = old[k]
-    json.dump({'d': datetime.date.today().isoformat(), 'src': 'Wikimedia Commons, auteurs et licences indiqués', 'b': BASE, 'w': W, 's': out},
+    base = max(bases, key=bases.get) if bases else ''
+    for k, v in out.items():
+        if isinstance(v[0], tuple):
+            out[k] = [v[0][1] if v[0][0] == base else v[0][0] + urllib.parse.quote(v[0][1]) + f'/{W}px-' + urllib.parse.quote(v[0][1].rsplit('/', 1)[1])] + v[1:]
+    json.dump({'d': datetime.date.today().isoformat(), 'src': 'Wikimedia Commons, auteurs et licences indiqués', 'b': base, 'w': W, 's': out},
               open(path, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
-    g = {'o': [0, 0], 'm': [0, 0], 'p': [0, 0]}
+    g = {'o': [0, 0], 'm': [0, 0], 'p': [0, 0], 'x': [0, 0]}
     for r in idx:
         g[r[4]][1] += 1
         g[r[4]][0] += str(r[0]) in out
