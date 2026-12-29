@@ -1545,7 +1545,7 @@ async function loadSpecies(s){
 /* ---------- espaces naturels ---------- */
 const fixCase=n=>n&&n.length>6&&n===n.toUpperCase()?cap(n.toLowerCase()).replace(/([dl][’'])(\p{L})/gu,(m,p,c)=>p+c.toUpperCase()):n;
 const ZREF=new Map();let zseq=0;const zref=z=>{const k='z'+(++zseq);ZREF.set(k,z);return k};
-/* Fiches des zones de l'INPN : leur nouveau site ne les a pas encore remises en ligne (toutes en erreur 404 le 29/12/2026).
+/* Fiches des zones de l'INPN : pas encore remises en ligne après la cyberattaque du Muséum de fin juillet 2025 (toutes en erreur 404 le 29/12/2026).
    Repasser à true quand une adresse comme https://inpn.mnhn.fr/zone/znieff/820000389 répondra de nouveau. */
 const INPN_ZONES=false;
 async function zonesAt(lat,lng){
@@ -1884,8 +1884,8 @@ function idHelp(g){
   return `<div class="blk idb"><b>Pas sûr de l’identification ?</b>Compare avec ${ids.slice(0,3).map(linkA).join(', ')}.${ids[3]?' Pour apprendre sur le terrain, les '+linkA(ids[3])+' sont une bonne base.':''}</div>`;
 }
 function invBlock(iv,lat,lng){
-  const rl=reportLinks(lat,lng,t=>/INPN|info fauna|frelon/i.test(t.t));
-  return `<div class="blk invb"><b>Espèce exotique envahissante</b>${esc(iv.w)}<i> Bons gestes : ${esc(iv.c)}</i>${rl.length?`<i> Signaler : ${rl.map(linkA).join(', ')}.</i>`:''}</div>`;
+  const rl=reportLinks(lat,lng,t=>/exotiques|info fauna|frelon/i.test(t.t));
+  return `<div class="blk invb"><b>Espèce exotique envahissante</b>${esc(iv.w)}<i> Bons gestes : ${esc(iv.c)}</i>${rl.length?`<i> Reconnaître ou signaler : ${rl.map(linkA).join(', ')}.</i>`:''}</div>`;
 }
 const invCache=new Map();
 async function invList(geo){
@@ -2885,7 +2885,7 @@ function legend(){
 /* Pour les testeurs (29/12/2026, suggestion validée par Bastien). Lien : #v=test. Trois missions repérées toutes seules, puis trois
    questions. Rien ne part tout seul : le testeur ouvre le formulaire Google prérempli (TEST_URL, créé avec affut-test.gs), ou envoie
    ses réponses en message tant que TEST_URL est vide. */
-const TEST_URL='',TEST_E={m:'',f:'',r:'',c:'',a:''};
+const TEST_URL='https://docs.google.com/forms/d/e/1FAIpQLSdXgSA0Tzw0MplWXc27vD2n-nC77rwS0BaT33PYnlYKvH87TQ/viewform',TEST_E={m:'entry.119005001',f:'entry.1141200246',r:'entry.2025427317',c:'entry.2136596351',a:'entry.1126415253'};
 const TS=store.get('affut.test.v1',{}),saveT=()=>store.set('affut.test.v1',TS);
 const TM=[['spot','Trouve un spot près de chez toi et ouvre sa fiche.','Trouver un spot près de chez toi'],['share','Trouve un animal à voir ce mois-ci et partage sa fiche.','Partager la fiche d’un animal'],['jardin','Dans « Mon jardin », coche une action que tu fais déjà.','Cocher une action dans « Mon jardin »']];
 const tSec=s=>s<60?s+' s':Math.floor(s/60)+' min'+(s%60?' '+String(s%60).padStart(2,'0'):'');
