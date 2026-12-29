@@ -1,0 +1,7 @@
+{
+  // Hébergement Cloudflare : le site est envoyé tel quel, sans programme côté serveur.
+  // Les fichiers à ne pas mettre en ligne sont listés dans .assetsignore.
+  "name": "affut",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./" }
+}

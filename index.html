@@ -1552,7 +1552,7 @@ function evItem(e,lat,lng){
 function stationsNear(lat,lng){return(AG.stations||[]).map(st=>({st,d:hav([lat,lng],[st.lat,st.lng])})).sort((a,b)=>a.d-b.d)}
 /* Proposer une balade, un contact ou un évènement (suggestion validée par Bastien le 29/12/2026) : formulaire Google créé avec
    affut-propositions.gs. Les liens restent cachés tant que PROP_URL est vide. PROPT : mêmes mots que les choix du formulaire. */
-const PROP_URL='',PROP_E={type:''};
+const PROP_URL='https://docs.google.com/forms/d/e/1FAIpQLScNAOrhFIQV_cOsc6iLBYJGOCJPrMpvPT_d4NrUzf63GQ0JBw/viewform',PROP_E={type:'entry.1730393349'};
 const PROPT={b:'Une balade en famille',c:'Un contact ou un centre de soins',e:'Un évènement ou une sortie'};
 const propA=(k,l,cls)=>PROP_URL?`<a${cls?` class="${cls}"`:''} href="${esc(PROP_URL+'?usp=pp_url'+(PROP_E.type?'&'+PROP_E.type+'='+encodeURIComponent(PROPT[k]):''))}" target="_blank" rel="noopener">${l}</a>`:'';
 function agirHTML(lat,lng){

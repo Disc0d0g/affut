@@ -1,5 +1,5 @@
 /* Affût : cache de l'appli, des spots de la zone test et des fonds de carte déjà vus */
-const APP = 'affut-app-v40';
+const APP = 'affut-app-v41';
 const TILES = 'affut-tiles-v1';
 const MAX_TILES = 3000;
 const SHELL = ['./', './manifest.webmanifest', './spots-leman.json', './especes.json', './agenda.json', './guide.json', './jardin.json', './jour.json', './photos.json', './icon-192.png', './icon-512.png',
@@ -24,6 +24,9 @@ async function trimTiles() {
   for (let i = 0; i < keys.length - MAX_TILES; i++) await c.delete(keys[i]);
 }
 
+// Certains hébergeurs renvoient /index.html vers / : le navigateur refuse alors la réponse telle quelle pour ouvrir une page
+const propre = r => r.redirected ? new Response(r.body, { status: r.status, statusText: r.statusText, headers: r.headers }) : r;
+
 self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;
@@ -34,7 +37,7 @@ self.addEventListener('fetch', e => {
     if (!req.url.startsWith(SCOPE)) return;
     // les autres pages du site (presentation.html) ne remplacent pas l'appli dans le cache
     if (u.pathname !== new URL(SCOPE).pathname && !u.pathname.endsWith('/index.html')) return;
-    e.respondWith(fetch(req.url, { cache: 'no-cache', credentials: 'same-origin' }).then(r => { if (r.ok) { const cp = r.clone(); caches.open(APP).then(c => c.put('./', cp)); } return r; })
+    e.respondWith(fetch(req.url, { cache: 'no-cache', credentials: 'same-origin' }).then(propre).then(r => { if (r.ok) { const cp = r.clone(); caches.open(APP).then(c => c.put('./', cp)); } return r; })
       .catch(() => caches.match('./')));
     return;
   }
