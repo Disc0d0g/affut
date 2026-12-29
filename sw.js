@@ -1,5 +1,5 @@
 /* Affût : cache de l'appli, des spots de la zone test et des fonds de carte déjà vus */
-const APP = 'affut-app-v39';
+const APP = 'affut-app-v40';
 const TILES = 'affut-tiles-v1';
 const MAX_TILES = 3000;
 const SHELL = ['./', './index.html', './manifest.webmanifest', './spots-leman.json', './especes.json', './agenda.json', './guide.json', './jardin.json', './jour.json', './photos.json', './icon-192.png', './icon-512.png',
@@ -46,8 +46,8 @@ self.addEventListener('fetch', e => {
     return;
   }
 
-  // Listes « À voir ici » (dossier voir/, refaites chaque mois) : réseau d'abord, cache hors ligne
-  if (u.href.startsWith(SCOPE + 'voir/') && u.pathname.endsWith('.json')) {
+  // Listes « À voir ici » et sentiers balisés (dossiers voir/ et rando/, refaits chaque mois) : réseau d'abord, cache hors ligne
+  if ((u.href.startsWith(SCOPE + 'voir/') || u.href.startsWith(SCOPE + 'rando/')) && u.pathname.endsWith('.json')) {
     e.respondWith(fetch(req.url, { cache: 'no-cache' }).then(r => { if (r.ok) { const cp = r.clone(); caches.open(APP).then(c => c.put(req, cp)); } return r; })
       .catch(() => caches.match(req).then(h => h || new Response('null', { status: 504 }))));
     return;

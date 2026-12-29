@@ -79,6 +79,10 @@ button{cursor:pointer}
 .om.fav::after{content:"★";position:absolute;top:-8px;left:-5px;color:var(--hot);font-size:14px;text-shadow:0 0 2px #fff,0 0 2px #fff}
 .om .lb{display:none;position:absolute;left:28px;top:5px;width:max-content;max-width:150px;font:600 14px/1.2 'Archivo Narrow',sans-serif;color:#15231d;background:rgba(255,255,255,.9);padding:1px 6px;border-radius:4px;pointer-events:none}
 #map.lbl .om .lb{display:block}
+.bcl{display:grid;place-items:center;border-radius:50%;background:rgba(255,253,246,.94);border:2px solid #8a6d2f;color:#5b4618;font:700 12.5px 'Source Sans 3',sans-serif;box-shadow:0 1px 3px rgba(0,0,0,.25);cursor:pointer}.bcl i{width:6px;height:6px;border-radius:50%;background:#8a6d2f}
+#legend .lgc{display:inline-grid;width:20px;height:20px;font-size:11px;font-style:normal;border-width:1.5px;box-shadow:none;vertical-align:-4px;margin-right:4px}
+#map.far .om svg{transform:scale(.8)}#map.far.far2 .om svg{transform:scale(.52)}#map.far2 .om::before,#map.far2 .om::after{display:none}
+.rdb a.btn{text-decoration:none;color:var(--ink)}
 #map.picking,#map.picking .leaflet-interactive{cursor:crosshair}
 #here{position:fixed;left:50%;top:68px;transform:translateX(-50%);z-index:1000;min-height:40px;padding:6px 16px;border:0;border-radius:20px;background:var(--acc);color:var(--onacc);font-weight:600;box-shadow:var(--sh)}
 /* tiroir et fiche */
@@ -386,6 +390,12 @@ body.pg #legend{display:none}
 .sp.hone>li>button .nm b{color:var(--acc);text-decoration:underline;font-size:15.5px}
 .hdefi{border-color:var(--pine);box-shadow:inset 4px 0 0 var(--pine)}
 .hdefi p{margin:6px 0 0}
+.dfb{display:flex;gap:4px;margin:8px 0 10px}.dfb i{flex:1;height:8px;border-radius:4px;background:var(--line)}.dfb i.ok{background:var(--pine)}.dfb i.on{background:var(--hot)}
+.dfs{display:flex;gap:12px;align-items:center}.dfs p{margin:0;font-size:14.5px;color:var(--mut);line-height:1.3}.dfs b{display:block;font:700 21px/1.15 'Archivo Narrow',sans-serif;color:var(--ink)}.dfs small{display:block;margin-top:2px}
+.dfi{flex:none;display:grid;place-items:center;width:64px;height:64px;border-radius:12px;overflow:hidden;background:var(--bg2);color:var(--mut)}.dfi img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.rdl{list-style:none;margin:8px 0;padding:0}.rdl li{padding:12px 0;border-bottom:1px solid var(--line)}.rdl b{display:block;font-weight:600;font-size:16.5px}.rdl small{color:var(--mut);font-size:14px}.rdb{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin-top:8px}
+.dfl{display:flex;flex-wrap:wrap;gap:2px 18px;margin-top:4px}
+.dfw{list-style:none;margin:0;padding:0}.dfw li{border-bottom:1px solid var(--line)}.dfw li>*{display:flex;gap:12px;align-items:center;width:100%;padding:8px 0;border:0;background:none;text-align:left;color:var(--ink);min-height:60px;font:inherit}.dfw .dfi{width:52px;height:52px;border-radius:10px}.dfw b{display:block;font-weight:600}.dfw small{color:var(--mut);font-size:14px}
 .hblk{margin:18px 0}
 .hblk h3{margin:0 0 6px}
 .hblk h4{margin:10px 0 0;font:700 15px 'Archivo Narrow',sans-serif;color:var(--ink2)}
@@ -946,6 +956,7 @@ const OV={
   vog:["Réserves d’oiseaux d’eau et de migrateurs",'Suisse',()=>wms(CH_WMS,'ch.bafu.bundesinventare-vogelreservate','OFEV / swisstopo')],
   jbg:['Districts francs fédéraux','Suisse',()=>wms(CH_WMS,'ch.bafu.bundesinventare-jagdbanngebiete','OFEV / swisstopo')],
   wrz:['Zones de tranquillité de la faune','Suisse',()=>wms(CH_WMS,'ch.bafu.wrz-wildruhezonen_portal','OFEV / swisstopo')],
+  rando:['Sentiers de randonnée balisés','France et Suisse',()=>randoLayer],
   fish:['Stations de suivi des poissons','France, pêches scientifiques (Hub’Eau) ; points cliquables',()=>fishLayer],
   bio:["Zones de quiétude (Biodiv’Sports)",'Surtout France, pratiques terrestres ; zones cliquables',()=>bioLayer]
 };
@@ -1015,9 +1026,9 @@ function openZinfo(k){
   el.innerHTML=zinfoHTML(k);const c=el.querySelector('.x');if(c)c.focus({preventScroll:true});
 }
 document.addEventListener('click',e=>{const t=e.target.closest('[data-zinfo]');if(!t)return;e.preventDefault();e.stopPropagation();openZinfo(t.dataset.zinfo)},true);
-document.addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.ov&&t.closest('#lexBox'))setOv(t.dataset.ov,t.checked)});
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.ov&&t.closest('#lexBox,#drawer'))setOv(t.dataset.ov,t.checked)});
 const ovInst={};
-function setOv(k,on){const l=ovInst[k]||(ovInst[k]=OV[k][2]());if(on){l.addTo(map);if(k==='bio')loadBio();if(k==='fish')loadFish()}else map.removeLayer(l);S.ov=S.ov.filter(x=>x!==k);if(on)S.ov.push(k);saveS();legend();zSync()}
+function setOv(k,on){const l=ovInst[k]||(ovInst[k]=OV[k][2]());if(on){l.addTo(map);if(k==='bio')loadBio();if(k==='fish')loadFish();if(k==='rando'){rdWarned=false;loadRando()}}else map.removeLayer(l);S.ov=S.ov.filter(x=>x!==k);if(on)S.ov.push(k);saveS();legend();zSync()}
 const spotLayer=L.layerGroup().addTo(map),boardLayer=L.layerGroup().addTo(map),nearLayer=L.layerGroup().addTo(map),pickLayer=L.layerGroup().addTo(map);
 const markers=new Map();
 const GLYPH={
@@ -1033,23 +1044,39 @@ function iconFor(s){
   return L.divIcon({className:cls,iconSize:[28,28],iconAnchor:[14,14],html:`<svg viewBox="-14 -14 28 28" aria-hidden="true"><rect x="-11.5" y="-11.5" width="23" height="23" rx="${s.cat==='p'?11.5:6.5}" fill="${col}" stroke="#fff" stroke-width="2"/>${GLYPH[s.cat].replace(/COL/g,col)}</svg><span class="lb">${esc(ty(title(s)))}</span>`});
 }
 function boardStyle(s){const b=bkr(s.id),sel=s.id===selId,z=map.getZoom();return{radius:sel?8:z>=13?6:z>=11?4.5:3,color:sel||b.st==='todo'?'#d95f14':b.fav?'#0a72b5':'#8a6d2f',weight:sel?3.5:2,fillColor:b.st==='vu'?'#15231d':'#fff',fillOpacity:1}}
-function updMarker(s){const m=s&&markers.get(s.id);if(!m)return;if(s.cat==='b'){m.setStyle(boardStyle(s));if(s.id===selId)m.bringToFront()}else{m.setIcon(iconFor(s));m.setZIndexOffset(s.id===selId?1000:s.cat==='b'?0:100)}}
+function updMarker(s){const m=s&&markers.get(s.id);if(!m)return;if(s.cat==='b'){if(isFar()){const on=pass(s)&&loneB(s);if(on!==boardLayer.hasLayer(m)){on?boardLayer.addLayer(m):boardLayer.removeLayer(m)}clusters()}m.setStyle(boardStyle(s));if(s.id===selId)m.bringToFront()}else{m.setIcon(iconFor(s));m.setZIndexOffset(s.id===selId?1000:s.cat==='b'?0:100)}}
 function pass(s){
   const b=bkr(s.id);if(!S.types.includes(s.cat))return false;
   if(S.book==='todo'&&b.st!=='todo')return false;if(S.book==='vu'&&b.st!=='vu')return false;
   if(S.book==='fav'&&!b.fav)return false;if(S.book==='new'&&b.st==='vu')return false;
   return true;
 }
+/* Vue de loin (suggestion validée par Bastien le 29/12/2026) : sous le zoom 11, les panneaux et sentiers nature sont regroupés en pastilles
+   qui donnent leur nombre ; les observatoires, les tours et tout ce qui est dans le carnet restent affichés un par un. */
+const FARZ=11,cluLayer=L.layerGroup().addTo(map);let farOn=null;
+const isFar=()=>map.getZoom()<FARZ;
+const loneB=s=>{const b=bkr(s.id);return s.id===selId||!!b.st||!!b.fav};
+function clusters(){
+  cluLayer.clearLayers();if(!isFar())return;
+  const z=map.getZoom(),C=76,bb=map.getBounds().pad(.15),g=new Map();
+  for(const s of ALL){if(s.cat!=='b'||!bb.contains([s.lat,s.lng])||loneB(s)||!pass(s))continue;
+    const p=map.project([s.lat,s.lng],z),k=Math.floor(p.x/C)+'_'+Math.floor(p.y/C);let c=g.get(k);if(!c)g.set(k,c={n:0,x:0,y:0,l:[]});c.n++;c.x+=p.x;c.y+=p.y;if(c.l.length<400)c.l.push([s.lat,s.lng])}
+  g.forEach(c=>{const ll=map.unproject([c.x/c.n,c.y/c.n],z),w=c.n<10?24:c.n<100?30:36,t=`${c.n} panneau${c.n>1?'x':''} ou sentier${c.n>1?'s':''} nature`;
+    L.marker(ll,{icon:L.divIcon({className:'bcl',iconSize:[w,w],html:c.n>1?String(c.n):'<i></i>'}),title:t+' : touche pour zoomer',alt:t,zIndexOffset:-500}).on('click',e=>{if(picking){pickAt(e);return}
+      const b=L.latLngBounds(c.l),nz=Math.min(15,Math.max(FARZ,z+2,map.getBoundsZoom(b.pad(.2))));map.setView(b.getCenter(),nz)}).addTo(cluLayer)});
+}
+function farSync(){const f=isFar();$('#map').classList.toggle('far',f);$('#map').classList.toggle('far2',map.getZoom()<9);if(f!==farOn){farOn=f;renderMarkers()}else clusters()}
 function renderMarkers(){
-  let n=0;
+  let n=0;const far=isFar();
   for(const s of ALL){
     const bd=s.cat==='b',grp=bd?boardLayer:spotLayer,id=s.id;let m=markers.get(id);
     if(!m){m=bd?L.circleMarker([s.lat,s.lng],{...boardStyle(s),bubblingMouseEvents:false}):L.marker([s.lat,s.lng],{icon:iconFor(s),title:title(s),keyboard:true,zIndexOffset:100});
       m.on('click',e=>onSpotClick(byId.get(id)||s,e));if(bd)m.bindTooltip(()=>esc(title(byId.get(id)||s)),{direction:'top',offset:[0,-6]});markers.set(id,m)}
     else m.setLatLng([s.lat,s.lng]);
-    if(pass(s)){n++;if(!grp.hasLayer(m))grp.addLayer(m)}else if(grp.hasLayer(m))grp.removeLayer(m);
+    const ps=pass(s);if(ps)n++;if(ps&&!(far&&bd&&!loneB(s))){if(!grp.hasLayer(m))grp.addLayer(m)}else if(grp.hasLayer(m))grp.removeLayer(m);
   }
   for(const[id,m]of markers)if(!byId.has(id)){spotLayer.removeLayer(m);boardLayer.removeLayer(m);markers.delete(id)}
+  farOn=far;$('#map').classList.toggle('far',far);$('#map').classList.toggle('far2',map.getZoom()<9);clusters();
   $('#nShown').textContent=n<ALL.length?`${n}/${ALL.length}`:'';
   const fc=$('#fCount');if(fc)fc.textContent=n<ALL.length?`${fmt(n)} spots affichés sur ${fmt(ALL.length)}`:`${fmt(n)} spots affichés`;
 }
@@ -1373,6 +1400,15 @@ function accChange(t){
   if(v&&!/^https?:\/\/\S+$/i.test(v)){toast('Colle l’adresse complète, qui commence par https://',3400,'err');return}
   ACC()[k]=v;saveB();toast(v?'Lien enregistré':'Lien retiré');renderDrawer();
 }
+/* Mes défis réussis (suggestion validée par Bastien le 29/12/2026) : par semaine, la plus récente en haut */
+function defisHTML(){
+  const L=(B.defis||[]).map((x,i)=>({...x,i}));if(!L.length)return '<p class="hint">Pas encore de défi réussi. Le défi de la semaine est sur l’accueil.</p>';
+  if(!PHO||!ESPX)Promise.all([phoLoad(),espIndex()]).then(()=>{const b=$('#dfList');if(b&&!b.dataset.ok&&PHO){b.dataset.ok=1;b.outerHTML=defisHTML()}}).catch(()=>{});
+  const wk=new Map();L.sort((a,b)=>b.d<a.d?-1:b.d>a.d?1:b.i-a.i).forEach(x=>{const w=weekMon(x.d);if(!wk.has(w))wk.set(w,[]);wk.get(w).push(x)});
+  const best=Math.max(...[...wk.values()].map(l=>l.length)),keyOf=x=>x.key||((ESPX||[]).find(r=>r.sci===x.sci)||{}).key||'';
+  return `<div id="dfList"${PHO?' data-ok="1"':''}><p class="small mut">${L.length} espèce${L.length>1?'s':''} trouvée${L.length>1?'s':''} en défi. Meilleure semaine : ${best} étape${best>1?'s':''} sur ${DEFMAX}.</p>${[...wk].map(([w,l])=>`<h3>Semaine du ${esc(dayMonth(w))}${w.slice(0,4)!==today().slice(0,4)?' '+w.slice(0,4):''}</h3><ul class="dfw">${l.map(x=>{const k=keyOf(x),im=k?phoImg(k):'';
+    return `<li><${k?`button data-spx="${esc(k)}"`:'div'}><span class="dfi">${im||ico(x.g==='mam'?'paw':'bird',26)}</span><span><b>${esc(x.name)}</b><small>${esc(dayMonth(x.d))}${x.n?' · étape '+x.n:''}</small></span></${k?'button':'div'}></li>`}).join('')}</ul>`).join('')}<p class="hint">Photos : Wikimedia Commons. Auteur et licence dans la fiche de chaque espèce.</p></div>`;
+}
 function lifeListHTML(arr,empty){
   const n=arr.length,f=lifeF;
   const yrs=[...new Set(arr.map(([,v])=>(v.d||'').slice(0,4)).filter(y=>/^\d{4}$/.test(y)))].sort().reverse();
@@ -1514,13 +1550,17 @@ function evItem(e,lat,lng){
   return `<li><span class="st ${st}">${lab}</span><span class="st">${esc(e.kind||'')}</span><b>${esc(e.t)}</b><small>${esc(evDates(e))}${e.time?', '+esc(e.time):''}${e.note?' · '+esc(e.note.charAt(0).toLowerCase()+e.note.slice(1)):''}</small><small>${esc(e.place||'')}${dist}</small><small>${esc(e.org||'')}</small><details><summary>Détails</summary>${e.desc?`<p>${esc(e.desc)}</p>`:''}${e.contact?`<p>${esc(e.contact)}</p>`:''}${safeUrl(e.url)?`<p><a href="${esc(e.url)}" target="_blank" rel="noopener">Plus d’infos</a></p>`:''}</details></li>`;
 }
 function stationsNear(lat,lng){return(AG.stations||[]).map(st=>({st,d:hav([lat,lng],[st.lat,st.lng])})).sort((a,b)=>a.d-b.d)}
-const PROPOSE='https://github.com/Disc0d0g/affut/issues/new?title='+encodeURIComponent('Évènement à ajouter : ')+'&body='+encodeURIComponent('Titre :\nOrganisateur :\nDate(s) :\nLieu :\nEspèces concernées :\nLien ou contact :\n');
+/* Proposer une balade, un contact ou un évènement (suggestion validée par Bastien le 29/12/2026) : formulaire Google créé avec
+   affut-propositions.gs. Les liens restent cachés tant que PROP_URL est vide. PROPT : mêmes mots que les choix du formulaire. */
+const PROP_URL='',PROP_E={type:''};
+const PROPT={b:'Une balade en famille',c:'Un contact ou un centre de soins',e:'Un évènement ou une sortie'};
+const propA=(k,l,cls)=>PROP_URL?`<a${cls?` class="${cls}"`:''} href="${esc(PROP_URL+'?usp=pp_url'+(PROP_E.type?'&'+PROP_E.type+'='+encodeURIComponent(PROPT[k]):''))}" target="_blank" rel="noopener">${l}</a>`:'';
 function agirHTML(lat,lng){
   const ev=eventsNear(lat,lng,false),up=ev.filter(e=>evStatus(e)!=='past'),past=ev.filter(e=>evStatus(e)==='past'),st=stationsNear(lat,lng).filter(x=>x.d<120000);
   return `${up.length?`<ul class="ev">${up.slice(0,5).map(e=>evItem(e,lat,lng)).join('')}</ul>`:'<p class="hint">Rien de prévu près d’ici dans l’agenda pour le moment.</p>'}
   ${past.length?`<details class="pastev"><summary>Évènements passés (${past.length})</summary><ul class="ev">${past.slice(0,8).map(e=>evItem(e,lat,lng)).join('')}</ul></details>`:''}
   ${st.length?`<p class="small"><b>Stations de baguage et suivis de migration proches :</b> ${st.map(x=>`<button class="lnk" data-open="${esc(x.st.id)}">${esc(x.st.t)}</button> (${Math.round(x.d/1000)} km)`).join(', ')}</p>`:''}
-  <div class="row"><button class="btn sm" data-a="agenda">Tout l’agenda</button><a class="btn sm ghost" href="${esc(PROPOSE)}" target="_blank" rel="noopener">Proposer un évènement</a></div>`;
+  <div class="row"><button class="btn sm" data-a="agenda">Tout l’agenda</button>${propA('e','Proposer un évènement','btn sm ghost')}</div>`;
 }
 function stationHTML(st){
   return `<div class="stbox"><p>${esc(st.season)}${st.since?' · '+esc(st.since):''}${st.ele?' · '+fmt(st.ele)+' m':''}</p><p>${esc(st.what)}</p><p><b>Accès :</b> ${esc(st.access)}</p><p><b>T’impliquer :</b> ${esc(st.help)}</p>${st.contact?`<p><b>Contact :</b> ${esc(st.contact)}</p>`:''}<p>${(st.links||[]).map(([t,u])=>safeUrl(u)?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`:'').join(' · ')}</p></div>`;
@@ -1721,10 +1761,58 @@ function tagsOf(s){
   if(s.src==='perso'&&t.kind)o.push(t.kind);
   return o;
 }
+/* ---------- sentiers balisés (demande de Bastien, 29/12/2026) ----------
+   Noms, longueurs et liens : rando/ (robot mensuel tools/rando.py, OpenStreetMap). Tracé : demandé à OpenStreetMap quand on le touche.
+   Les tracés des GR appartiennent à la FFRandonnée : ils sont nommés, jamais dessinés, avec un renvoi vers mongr.fr. */
+const RD={p:null,t:new Map(),g:new Map(),cells:new Map()};
+const rdIdx=()=>RD.p||(RD.p=getJSON('rando/index.json',{},8000).then(j=>j&&j.t?j:null).catch(()=>{RD.p=null;return null}));
+function rdTile(k){if(!RD.t.has(k)){RD.t.set(k,getJSON('rando/'+k+'.json',{},12000).then(j=>j&&j.r&&j.s?j:null).catch(()=>{RD.t.delete(k);return null}));while(RD.t.size>6)RD.t.delete(RD.t.keys().next().value)}return RD.t.get(k)}
+async function rdFor(s){if(s.src!=='osm')return [];const k=tKey(Math.floor(s.lat),Math.floor(s.lng)),ix=await rdIdx();if(!ix||!ix.t[k])return [];const j=await rdTile(k);return j?(j.s[s.id]||[]).map(id=>({id,x:j.r[id]})).filter(o=>o.x):[]}
+function rdTileOf(s){rdFor(s).then(l=>{const t=$('#tRando');if(!t||selId!==s.id||!l.length)return;t.hidden=false;const n=$('#tzR');if(n)n.textContent=l.length>1?l.length+' passent ici':'1 passe ici'})}
+const RDN={i:'itinéraire international',n:'itinéraire national',r:'sentier régional',l:'sentier local'};
+const RDFFR=/^\s*(GRP?\s?®|GRP?\s?\d|GRP\b|GR\s+de\s+Pays|Grande Randonnée)|(chemin|sentier) des douaniers/i,RDOP=/\bFFRP?\b|FFRandonn|f[ée]d[ée]ration fran[çc]aise de (la )?randonn/i;
+async function loadRd(s){
+  const l=await rdFor(s),b=$('#rdBox');if(!b||selId!==s.id||spV!=='rando')return;
+  if(!l.length){b.innerHTML='<p class="hint">Aucun sentier balisé connu à moins de 300 m.</p>';return}
+  b.innerHTML=`<p>Ils passent à moins de 300 m du spot.</p><ul class="rdl">${l.map(({id,x})=>{const[nom,ref,net,km,web,ffr]=x,u=safeUrl(web);
+    return `<li><b>${esc(nom)}</b><small>${esc([km?(km<10?fmt(km,1):fmt(Math.round(km)))+' km':'',ffr?'Grande randonnée':RDN[net]||'',ref&&!nom.includes(ref)?'n° '+ref:''].filter(Boolean).join(' · '))}</small><div class="rdb">${ffr?`<a class="btn sm" href="https://www.mongr.fr/" target="_blank" rel="noopener">Tracé sur MonGR</a>`:`<button class="btn sm" data-a="rdgo" data-k="${id}">Voir le tracé</button>`}${u?`<a class="lnk" href="${esc(u)}" target="_blank" rel="noopener">Page du sentier</a>`:''}</div></li>`}).join('')}</ul>
+  <p class="hint">Sentiers relevés par les contributeurs d’OpenStreetMap (ODbL). Le balisage sur place fait foi. Les tracés des GR® et GR de Pays® appartiennent à la Fédération française de randonnée.</p>`;
+}
+async function rdAsk(q){const post=(u,ms)=>getJSON(u,{method:'POST',body:'data='+encodeURIComponent('[out:json][timeout:25];'+q),headers:{'Content-Type':'application/x-www-form-urlencoded'}},ms).then(j=>{if(!j||!j.elements)throw new Error('vide');return j.elements});
+  try{return await post(OVERPASS[0],20000)}catch(e){return Promise.any(OVERPASS.slice(1).map(u=>post(u,25000)))}}
+const rdLine=(g,o)=>[L.polyline(g,{color:'#fff',weight:7,opacity:.8,interactive:false}),L.polyline(g,Object.assign({color:'#a3154f',weight:3.5,bubblingMouseEvents:false},o))];
+async function rdGo(id,btn){
+  id=+id;if(btn){btn.disabled=true;btn.textContent='Chargement…'}
+  try{
+    if(!RD.g.has(id)){const el=await rdAsk(`rel(${id});way(r);out geom;`);RD.g.set(id,el.filter(w=>w.geometry).map(w=>w.geometry.map(p=>[+p.lat.toFixed(5),+p.lon.toFixed(5)])))}
+    const g=RD.g.get(id);if(!g.length)throw new Error('vide');
+    nearLayer.clearLayers();const[a,b]=rdLine(g,{interactive:false});a.addTo(nearLayer);b.addTo(nearLayer);
+    const s=byId.get(selId),bb=b.getBounds(),big=bb.getNorthEast().distanceTo(bb.getSouthWest())>25000;
+    if(innerWidth<=720)$('#spot').classList.remove('full');
+    setTimeout(()=>{const p=pad();if(big&&s){map.setView([s.lat,s.lng],13);focusOn([s.lat,s.lng],13)}else map.fitBounds(bb,Object.assign({maxZoom:15},p))},60);
+    if(btn)btn.textContent='Tracé affiché';
+  }catch(e){toast('OpenStreetMap ne répond pas pour le moment. Réessaie dans une minute.',4000,'err');if(btn)btn.textContent='Voir le tracé'}
+  if(btn)btn.disabled=false;
+}
+/* couche « Sentiers balisés » de l'onglet Carte : par cases de 0,1 degré, à partir du zoom 13 */
+var randoLayer=L.layerGroup();let rdWarned=false;const rdSeen=new Set();
+async function loadRando(){
+  if(!map.hasLayer(randoLayer))return;
+  if(map.getZoom()<13){if(!rdWarned){toast('Zoome davantage pour afficher les sentiers balisés');rdWarned=true}return}
+  const b=map.getBounds(),cs=[];for(let y=Math.floor(b.getSouth()*10);y<=Math.floor(b.getNorth()*10);y++)for(let x=Math.floor(b.getWest()*10);x<=Math.floor(b.getEast()*10);x++)cs.push([y,x]);
+  for(const[y,x]of cs.slice(0,6)){const k=y+'_'+x;if(RD.cells.has(k))continue;RD.cells.set(k,1);
+    const bb=[y/10,x/10,(y+1)/10,(x+1)/10].map(v=>v.toFixed(1)).join(',');
+    try{(await rdAsk(`rel["route"~"^(hiking|foot)$"]["name"](${bb});out geom(${bb});`)).forEach(r=>{const t=r.tags||{};if(t.state==='proposed'||RDFFR.test(t.ref||'')||RDFFR.test(t.name)||RDOP.test([t.operator,t.brand].join(' ')))return;
+      const g=(r.members||[]).filter(m=>m.type==='way'&&m.geometry).flatMap(m=>{const o=[];let c=[];m.geometry.forEach(p=>{if(p)c.push([p.lat,p.lon]);else{if(c.length>1)o.push(c);c=[]}});if(c.length>1)o.push(c);return o});if(!g.length)return;
+      const u=safeUrl(t.website||t.url||''),l=L.polyline(g,{color:'#a3154f',weight:3,opacity:.75,bubblingMouseEvents:false});
+      l.on('click',e=>{if(picking)pickAt(e);else L.popup({maxWidth:280}).setLatLng(e.latlng).setContent(`<b>${esc(ty(t.name))}</b><small>${esc(RDN[(t.network||'l')[0]]||'sentier balisé')}</small><button class="lnk" data-rd="${r.id}">Voir tout le tracé</button>${u?`<br><a href="${esc(u)}" target="_blank" rel="noopener">Page du sentier</a>`:''}`).openOn(map)});l.addTo(randoLayer)})}
+    catch(e){RD.cells.delete(k);if(!RD.err){RD.err=1;toast('Sentiers indisponibles pour le moment : OpenStreetMap ne répond pas');setTimeout(()=>{RD.err=0},6e4)}return}}
+}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-rd]');if(t){map.closePopup();rdGo(t.dataset.rd)}});
 /* Fiche d'un spot simplifiée (maquette validée le 17/12/2026) : accueil = y aller et carnet, « À voir ici », « Bon à savoir »
    (quiétude, meilleur moment), tuiles ; chaque tuile ouvre une sous-vue (spV) avec le contenu complet d'avant. */
 let spV=null,spFocus=null;
-const SPV={sp:'Toutes les espèces',zones:'Zones protégées',quiet:'Quiétude de la faune',wx:'Lumière et météo',sens:'Espèces sensibles',inv:'Espèces envahissantes',fish:'Poissons des rivières et des lacs',agir:'Agir près d’ici',book:'Mon carnet',pb:'Ce spot pose problème ?'};
+const SPV={rando:'Sentiers balisés',sp:'Toutes les espèces',zones:'Zones protégées',quiet:'Quiétude de la faune',wx:'Lumière et météo',sens:'Espèces sensibles',inv:'Espèces envahissantes',fish:'Poissons des rivières et des lacs',agir:'Agir près d’ici',book:'Mon carnet',pb:'Ce spot pose problème ?'};
 /* Signaler ou masquer un spot (27/12/2026). SIGNAL_URL : adresse du formulaire créé avec affut-signalement.gs (vide : seulement masquer et
    prévenir OpenStreetMap). PBR : mêmes mots que les choix du formulaire. */
 const SIGNAL_URL='https://docs.google.com/forms/d/e/1FAIpQLSf2D0zytRgCfHWwJoiVmKrqgDVI9sK4JVVSCtyeCcejk0U2BA/viewform',SIGNAL_E={spot:'entry.54849036',id:'entry.235416848',pb:'entry.1902215390'};
@@ -1771,6 +1859,7 @@ function renderSpot(s){
       grp.length?['sens','eye','v','Espèces sensibles','Masquées pour les protéger']:null,
       ['inv','warn','o','Envahissantes','À moins de 5 km'],
       hasI('fish')?['fish','fish','b','Poissons','Rivières et lacs proches']:null,
+      s.src==='osm'?['rando','path','g','Sentiers balisés','<span id="tzR"></span>']:null,
       ['agir','people','o','Agir près d’ici',nev?nev+' rendez-vous à venir':'Comptages, sorties, stations'],
       ['book','book','b','Mon carnet',ns?ns+' sortie'+(ns>1?'s':'')+(b.note?', une note':''):b.note?'Une note':'Notes et sorties'],
       ['aide','help','o','Animal en détresse','Contacts utiles']].filter(Boolean);
@@ -1780,7 +1869,7 @@ function renderSpot(s){
     <div class="spact" role="group" aria-label="Y aller et carnet"><a class="spgo" href="${dir}" target="_blank" rel="noopener">${ico('go',20)}Y aller</a>${tog('todo','mark','À visiter',b.st==='todo')}${tog('fav','star','Favori',!!b.fav)}${tog('vu','check','Visité',b.st==='vu')}</div>
     ${grp.length?`<section class="spsec"><div class="grh"><h3>À voir ici ${S.month==null?'ce mois-ci':'en '+MOL[m]}</h3><button class="lnk" data-spv="sp">Tout voir<span id="spN"></span></button></div><div id="spRow"><p class="load">Recherche des observations GBIF…</p></div></section>`:''}
     <section class="spsec" id="spInfo" hidden><h3>Bon à savoir</h3><div id="spQ"></div><div id="spW"></div></section>
-    <section class="gtiles">${tiles.map(([v,i,c,tt,st])=>`<button class="gtile" ${v==='aide'?'data-a="aide"':`data-spv="${v}"`}><span class="hti ${c}">${ico(i)}</span><b>${tt}</b><small>${st}</small></button>`).join('')}</section>
+    <section class="gtiles">${tiles.map(([v,i,c,tt,st])=>`<button class="gtile"${v==='rando'?' id="tRando" hidden':''} ${v==='aide'?'data-a="aide"':`data-spv="${v}"`}><span class="hti ${c}">${ico(i)}</span><b>${tt}</b><small>${st}</small></button>`).join('')}</section>
     <details class="spmore"><summary>Pour aller plus loin</summary>
     ${desc.length?`<div class="desc">${desc.map(esc).join('<br>')}</div>`:''}
     ${t.opening_hours&&t.opening_hours!=='24/7'?`<p class="small"><b>Horaires :</b> ${esc(t.opening_hours)}</p>`:''}
@@ -1792,6 +1881,7 @@ function renderSpot(s){
     if(v==='sp')c=`<p class="small" id="spHead">${spHead(m)}</p><div class="seg" role="group" aria-label="Rayon"><span class="segl">Dans un rayon de</span>${[1,3,5].map(k=>`<button data-a="radius" data-v="${k}" aria-pressed="${r===k}">${k} km</button>`).join('')}<button data-a="pickMonth">Changer de mois</button></div>
       <div class="tabs" role="group" aria-label="Groupe">${tabsF().map(([k,cc])=>`<button data-a="cls" data-v="${k}" aria-pressed="${S.cls===k}">${cc}</button>`).join('')}</div>
       <div id="spBox"><p class="load">Recherche des observations GBIF…</p></div>`;
+    else if(v==='rando')c='<div id="rdBox"><p class="load">Recherche des sentiers…</p></div>';
     else if(v==='zones')c=`<p class="small" id="cntZones"></p><div id="zoneBox"><p class="load">Recherche des espaces protégés…</p></div>`;
     else if(v==='quiet')c=`<p class="small" id="cntQuiet"></p><div id="quietBox"><p class="load">Recherche des zones de quiétude…</p></div>`;
     else if(v==='wx')c=`<p class="small" id="cntWx"></p><div id="wxBox"><p class="load">Chargement des prévisions…</p></div>`;
@@ -1828,7 +1918,7 @@ async function loadSpRow(s){
 /* « Bon à savoir » et compteurs des tuiles, à partir des données déjà chargées */
 function spSum(s){
   if(selId!==s.id||spV||zoneView)return;
-  const z=zoneCache.get(s.id),tz=$('#tzN');if(tz&&z)tz.textContent=z.length?z.length+(z.length>1?' zones ici':' zone ici'):'Aucune zone ici';
+  rdTileOf(s);const z=zoneCache.get(s.id),tz=$('#tzN');if(tz&&z)tz.textContent=z.length?z.length+(z.length>1?' zones ici':' zone ici'):'Aucune zone ici';
   const q=quietCache.get(s.id),qd=$('#spQ');
   if(qd&&q){const act=q.filter(f=>inMonth(f.properties.period)),f0=(act[0]||q[0]||{}).properties||{},mt=monthsTxt(f0.period);
     qd.innerHTML=q.length?`<button class="spinf q" data-spv="quiet"><span class="ic">${ico('warn',22)}</span><span><b>${act.length?(act.length>1?act.length+' zones de quiétude en vigueur':'Zone de quiétude en vigueur'):q.length>1?q.length+' zones de quiétude':'Zone de quiétude'} à moins de 2 km</b><small>${act.length?'Reste sur les sentiers et les observatoires'+(mt?' ('+esc(mt)+')':''):'Pas en vigueur ce mois-ci'+(mt?' : '+esc(mt):'')}</small></span>${ico('next',18)}</button>`:''}
@@ -1841,7 +1931,7 @@ function spSum(s){
 function spGo(s,v,focus){
   if(v!=='pb'||spV!=='pb')pbR='';spV=v||null;spFocus=focus||null;renderSpot(s);const sb=$('#spot .sb');if(sb)sb.scrollTop=0;
   if(spV&&innerWidth<=720)$('#spot').classList.add('full');
-  if(spV==='sp')loadSpecies(s);else if(spV==='zones')loadZones(s);else if(spV==='quiet')loadQuiet(s);else if(spV==='wx')loadWx(s);
+  if(spV==='rando')loadRd(s);else if(spV==='sp')loadSpecies(s);else if(spV==='zones')loadZones(s);else if(spV==='quiet')loadQuiet(s);else if(spV==='wx')loadWx(s);
   const f=spV?$('#spot .spback'):$('#spot [data-spv="'+(v===null&&spLast?spLast:'')+'"]');if(f)f.focus({preventScroll:!spV});
 }
 let spLast='';
@@ -1940,11 +2030,10 @@ function trailHTML(tr){
 function famList(){
   const c=map.getCenter(),tr=(GD.trails||[]).map(t=>({t,d:hav([c.lat,c.lng],[t.lat,t.lng])})).sort((a,b)=>a.d-b.d);
   if(!tr.length)return '<p class="hint">Sélection en cours de chargement.</p>';
-  return `<ul class="list stl">${tr.map(x=>`<li><button data-open="${esc(x.t.id)}">${esc(x.t.t)}<small>${esc([x.t.dur,x.t.stroller?'poussette':'',x.t.wheel?'fauteuil':''].filter(Boolean).join(' · '))} · ${fmt(x.d/1000)} km</small></button></li>`).join('')}</ul><p class="hint">Première sélection de sentiers faciles avec de la faune à voir. <a href="${esc(PROPOSE_C)}" target="_blank" rel="noopener">Proposer une balade</a></p>`;
+  return `<ul class="list stl">${tr.map(x=>`<li><button data-open="${esc(x.t.id)}">${esc(x.t.t)}<small>${esc([x.t.dur,x.t.stroller?'poussette':'',x.t.wheel?'fauteuil':''].filter(Boolean).join(' · '))} · ${fmt(x.d/1000)} km</small></button></li>`).join('')}</ul><p class="hint">Première sélection de sentiers faciles avec de la faune à voir. ${propA('b','Proposer une balade')}</p>`;
 }
 
 /* contacts utiles */
-const PROPOSE_C='https://github.com/Disc0d0g/affut/issues/new?title='+encodeURIComponent('Contact ou balade à ajouter : ')+'&body='+encodeURIComponent('Nom :\nType (centre de soins, garde, balade…) :\nLieu :\nTéléphone ou lien :\nPourquoi :\n');
 function contactsNear(lat,lng){
   const c=countryOf(lat,lng),out=[];
   (GD.contacts||[]).forEach(x=>{const d=x.lat!=null?hav([lat,lng],[x.lat,x.lng]):null;let ok=false,pri=2;
@@ -1967,7 +2056,7 @@ function aideHTML(){
   const c=map.getCenter(),h=GD.help||{},v=aView,t=GD.tools||{},cs=!v||v==='urgence'||v==='contacts'?contactsNear(c.lat,c.lng):[];
   const head=`<div class="dh gdh">${v?`<button class="gbk" data-a="aback" aria-label="Retour à l’aide">${ico('back')}</button>`:''}<div class="gdt"><h2>${v?A_TITLES[v]:'Aide et contacts'}</h2>${v==='urgence'||v==='contacts'?'<p>Près de la zone affichée sur la carte</p>':''}</div><button class="x" data-a="closeDrawer" aria-label="Fermer">×</button></div>`;
   const ctc=cs.length?`<ul class="ev ct">${cs.map(o=>contactItem(o,c.lat,c.lng)).join('')}</ul>`:'<p class="hint">Pas encore de contact enregistré pour ce secteur. En Suisse, les gardes-faune du canton ; en France, le service départemental de l’OFB.</p>';
-  const prop=`<p class="hint">Il manque un contact ? <a href="${esc(PROPOSE_C)}" target="_blank" rel="noopener">Le proposer</a></p>`;
+  const prop=PROP_URL?`<p class="hint">Il manque un contact ? ${propA('c','Le proposer')}</p>`:'';
   let b='';
   if(!v){const T=[['contacts','people','g','Contacts utiles',cs.length?cs.length+' dans ce secteur':'Centres de soins, gardes'],['loi','book','b','Ce que dit la loi','Les règles à connaître'],['identifier','bird','v','Identifier une espèce','Les applis et les sites utiles'],['signaler','warn','o','Signaler','Une espèce, un nid, une pollution']];
     b=`<button class="srare urg" data-a="aview" data-v="urgence"><span class="hti o">${ico('help')}</span><span><b>${esc(h.title||'Un animal sauvage en détresse ?')}</b><small>Les bons gestes et qui appeler</small></span>${ico('next',18)}</button>
@@ -2281,7 +2370,7 @@ function icsFor(list){
    une action à la fois en grand (« Ta prochaine action »), une rangée « Ce mois-ci », des tuiles qui ouvrent chaque partie,
    le détail d'une action dans un volet, un premier lancement en questions une par une. */
 let gView=null,gSheet=null,gSkip=0,gSeason=null,gRem=false,gW=null,gFocus=null;
-const GI={
+const GI={path:'<circle cx="6" cy="19" r="2.2"/><circle cx="18" cy="5" r="2.2"/><path d="M8.2 19H15a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h6.8"/>',
   go:'<path d="M3 11l18-8-8 18-2-8z"/>',
   mark:'<path d="M6 3h12v18l-6-4-6 4z"/>',
   warn:'<path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4.5M12 17.3v.1"/>',
@@ -2696,6 +2785,7 @@ function drawerHTML(){
   if(tab==='filt'){const cnt=c=>ALL.filter(s=>s.cat===c).length;return head('Carte',' ')+`<div class="db">
   <h3>Types de spots</h3><div class="chips">${Object.entries(TYPES).map(([k,[t]])=>chip(k,t,S.types.includes(k),`<small>${fmt(cnt(k))}</small>`)).join('')}</div>
   <h3>Fond de carte</h3>${Object.entries(BASES).map(([k,[t,z]])=>`<label class="opt"><input type="radio" name="base" data-base="${k}" ${S.base===k?'checked':''}><span>${t}<small>${z}</small></span></label>`).join('')}
+  <h3>Randonnée</h3><label class="opt"><input type="checkbox" data-ov="rando"${S.ov.includes('rando')?' checked':''}><span>Sentiers balisés<small>France et Suisse, en zoomant. Sans les GR®, dont les tracés sont protégés.</small></span></label>
   <h3>Zones protégées</h3>${ovgHTML()}
   <p class="hint">Pour savoir dans quelle zone tu es, touche la carte ou ouvre la fiche d’un spot.</p>
   <h3>Balades en famille <small>les plus proches</small></h3>${famList()}
@@ -2725,10 +2815,10 @@ function drawerHTML(){
       ['sauvegarde','share','g','Sauvegarde','Exporter ou importer ton carnet'],
       ['apropos','leaf','v','À propos','Confidentialité, sources, test']].map(tile).join('')}</section></div>`;
     if(v==='carnet'){
-      const sg=[['sorties','Sorties',all.length],['todo','À visiter',ntodo],['fav','Favoris',nfav],['vu','Visités',nvu]],cur=sg.some(x=>x[0]===pSeg)?pSeg:(sg.find(x=>x[2])||sg[0])[0];
+      const sg=[['sorties','Sorties',all.length],['todo','À visiter',ntodo],['fav','Favoris',nfav],['vu','Visités',nvu],['defis','Défis',(B.defis||[]).length]],cur=sg.some(x=>x[0]===pSeg)?pSeg:(sg.find(x=>x[2])||sg[0])[0];
       return ph+`<div class="db"><div class="seg pseg" role="group" aria-label="Partie du carnet">${sg.map(([k,t,n])=>`<button data-a="pseg" data-v="${k}" aria-pressed="${cur===k}">${t}${n?' '+n:''}</button>`).join('')}</div>
       ${cur==='sorties'?(rec.length?`<ul class="list">${rec.map(x=>{const s=byId.get(x.id);return s?`<li><button data-open="${esc(s.id)}">${esc(dateFR(x.d))} · ${esc(title(s))}<small>${esc(x.sp||'')}</small></button></li>`:''}).join('')}</ul>${all.length>rec.length?`<p class="hint">Les ${rec.length} dernières. Les autres sont dans la fiche de chaque spot.</p>`:''}`:'<p class="hint">Pas encore de sortie. Ouvre la fiche d’un spot, puis « Mon carnet », pour noter la première.</p>')
-      :cur==='todo'?lst(x=>x.st==='todo','Touche « À visiter » sur la fiche d’un spot pour préparer tes sorties.'):cur==='fav'?lst(x=>x.fav,'Touche « Favori » sur la fiche d’un spot pour le retrouver ici.'):lst(x=>x.st==='vu','Touche « Visité » sur la fiche d’un spot où tu es allé.')}</div>`}
+      :cur==='defis'?defisHTML():cur==='todo'?lst(x=>x.st==='todo','Touche « À visiter » sur la fiche d’un spot pour préparer tes sorties.'):cur==='fav'?lst(x=>x.fav,'Touche « Favori » sur la fiche d’un spot pour le retrouver ici.'):lst(x=>x.st==='vu','Touche « Visité » sur la fiche d’un spot où tu es allé.')}</div>`}
     if(v==='spots')return ph+`<div class="db"><p>Tes propres affûts et coins à observer. Ils restent sur cet appareil.</p>
       <div class="row"><button class="btn pri" data-a="newspot">+ Ajouter un spot</button></div>
       ${B.mine.length?`<ul class="list">${B.mine.map(m=>`<li><button data-open="${esc(m.id)}">${esc(m.name)}<small>${esc(m.kind||'')}</small></button></li>`).join('')}</ul>`:''}
@@ -2801,7 +2891,7 @@ function agendaEvHTML(){
   <div class="chips sk" role="group" aria-label="Type d’évènement">${K.map(([k,t])=>`<button class="chip" data-skind="${k}" aria-pressed="${sKind===k}">${t}</button>`).join('')}</div>
   ${up.length?`<ul class="ev">${up.map(e=>evItem(e,c.lat,c.lng)).join('')}</ul>`:'<p class="hint">Rien de prévu pour ce choix pour le moment.</p>'}
   ${past.length?`<details class="pastev"><summary>Évènements passés (${past.length})</summary><ul class="ev">${past.map(e=>evItem(e,c.lat,c.lng)).join('')}</ul></details>`:''}
-  <p class="hint">Agenda de démonstration relevé à la main le 29 novembre 2026, sources citées dans chaque évènement. <a href="${esc(PROPOSE)}" target="_blank" rel="noopener">Proposer un évènement</a></p>`;
+  <p class="hint">Agenda de démonstration relevé à la main le 29 novembre 2026, sources citées dans chaque évènement. ${propA('e','Proposer un évènement')}</p>`;
 }
 function stationsHTML(){
   const c=map.getCenter(),st=stationsNear(c.lat,c.lng);
@@ -2896,8 +2986,8 @@ function zsw([,f,s,k]){
   return `<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="1.5" width="13" height="13" rx="2" fill="#fff"/>${body}</svg>`}
 function legend(){
   const ic=k=>`<svg viewBox="-14 -14 28 28" aria-hidden="true"><rect x="-11.5" y="-11.5" width="23" height="23" rx="${k==='p'?11.5:6.5}" fill="${TYPES[k][1]}"/>${GLYPH[k].replace(/COL/g,TYPES[k][1])}</svg>`;
-  const z=ZG.filter(zgOn);
-  $('#legendBody').innerHTML=`<span>${ic('h')}Observatoire</span><br><span>${ic('t')}Tour d’observation</span><br><span><svg viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" fill="#fff" stroke="#8a6d2f" stroke-width="2.4"/></svg>Panneau ou sentier nature</span><br><span>${ic('p')}Mon spot</span><br><span>${ic('s')}Baguage ou suivi de migration</span><br><span>${ic('f')}Balade en famille</span><br><span class="mut">✓ visité · ★ favori · contour orange : à visiter</span>`+(z.length?`<b class="lgh">Zones affichées</b>${z.map(g=>`<div class="lgz"><b>${g.t}</b> ${g.l.filter(k=>S.ov.includes(k)).flatMap(k=>ZSH[k].map(([t,...ix])=>`<span>${zSw(k,ix)}${t}</span>`)).join(' ')}</div>`).join('')}<button class="lnk" data-zinfo="${z[0].k}">C’est quoi, ces zones ?</button>`:'');
+  const z=ZG.filter(zgOn),rd=S.ov.includes('rando')?'<br><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 12C5 12 5 4 9 4s3 5 6 5" fill="none" stroke="#a3154f" stroke-width="2.6"/></svg>Sentier de randonnée balisé</span>':'';
+  $('#legendBody').innerHTML=`<span>${ic('h')}Observatoire</span><br><span>${ic('t')}Tour d’observation</span><br><span><svg viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" fill="#fff" stroke="#8a6d2f" stroke-width="2.4"/></svg>Panneau ou sentier nature</span><br><span><i class="bcl lgc">12</i>Panneaux regroupés</span><br><span>${ic('p')}Mon spot</span><br><span>${ic('s')}Baguage ou suivi de migration</span><br><span>${ic('f')}Balade en famille</span>${rd}<br><span class="mut">✓ visité · ★ favori · contour orange : à visiter</span>`+(z.length?`<b class="lgh">Zones affichées</b>${z.map(g=>`<div class="lgz"><b>${g.t}</b> ${g.l.filter(k=>S.ov.includes(k)).flatMap(k=>ZSH[k].map(([t,...ix])=>`<span>${zSw(k,ix)}${t}</span>`)).join(' ')}</div>`).join('')}<button class="lnk" data-zinfo="${z[0].k}">C’est quoi, ces zones ?</button>`:'');
 }
 
 /* ---------- test de 5 minutes ---------- */
@@ -3054,30 +3144,49 @@ function hPickSp(P,sp){
 }
 function nextSunday(){const d=new Date(),n=(7-d.getDay())%7||7;d.setDate(d.getDate()+n);return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)}
 const defiOn=()=>{if(B.defi&&B.defi.until<today()){B.defi=null;saveB()}return B.defi||null};
-/* Un défi réussi par semaine, du lundi au dimanche (29/12/2026, signalé par Bastien : on pouvait valider le même à l'infini) */
+/* Défi de la semaine en 10 étapes, du lundi au dimanche (demande de Bastien, 29/12/2026) : chaque espèce trouvée ouvre l'étape suivante,
+   plus discrète. B.defi = étape en cours ; B.defis = toutes les réussites {key, sci, name, g, d, n}. */
 const isoD=d=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
 const weekMon=s=>{const d=new Date((s||today())+'T12:00');d.setDate(d.getDate()-(d.getDay()+6)%7);return isoD(d)};
 const nextMon=()=>{const d=new Date(weekMon()+'T12:00');d.setDate(d.getDate()+7);return isoD(d)};
-function defiWon(){const L=B.defis||[],by=new Map();L.forEach(x=>{const w=weekMon(x.d);if(!by.has(w))by.set(w,x)});if(by.size<L.length){B.defis=[...by.values()];saveB()}return by.get(weekMon())||null}
-const defiDone=nm=>!!nm&&(B.defis||[]).some(x=>x.sci&&x.sci===nm.sci);
-/* espèce proposée pour le défi : celle du jour, sinon une autre de la même liste, jamais une espèce déjà trouvée en défi */
-function hPickDefi(P,sp,c){
-  if(!defiDone(c.nm))return c;
-  const l=[].concat(sp.bird?hWin(sp.bird.list,'bird'):[],sp.mam?hWin(sp.mam.list,'mam'):[]).filter(x=>!defiDone(x.nm));
-  return l.length?l[hHash('defi|'+today()+'|'+P.k)%l.length]:null;
+const DEFMAX=10;
+const defiWins=()=>(B.defis||[]).filter(x=>weekMon(x.d)===weekMon());
+/* déjà trouvée en défi ces deux derniers mois : pas reproposée tout de suite */
+const defiDone=nm=>{const lim=addDays(today(),-60);return !!nm&&(B.defis||[]).some(x=>x.sci&&x.sci===nm.sci&&x.d>=lim)};
+/* part de la liste locale (de la plus signalée à la moins signalée) parcourue de l'étape 1 à l'étape 10, selon le niveau du groupe */
+const DEFW=[[0,.4],[0,.55],[.08,.75],[.18,1]];
+/* espèce de l'étape n : une espèce signalée autour du lieu à cette saison, de plus en plus discrète.
+   Les mammifères, plus durs à voir, prennent les étapes 3, 6 et 9 quand les deux groupes sont choisis. */
+function defiPick(P,sp,n,turn){
+  const has=g=>sp[g]&&sp[g].list.some(c=>!defiDone(c.nm)),gs=['bird','mam'].filter(has);if(!gs.length)return null;
+  const g=gs.length===2?(n%3===0?'mam':'bird'):gs[0],all=sp[g].list.filter(c=>c.n>=2),L=all.length>=6?all:sp[g].list;
+  const[a,b]=DEFW[lvN(g)],c=Math.round((a+(b-a)*(n-1)/(DEFMAX-1))*(L.length-1)),free=L.map((x,i)=>[x,Math.abs(i-c),i]).filter(([x])=>!defiDone(x.nm)&&!isSens(x.nm)).sort((x,y)=>x[1]-y[1]||x[2]-y[2]).slice(0,Math.max(4,Math.round(L.length/12)));
+  return free.length?Object.assign({g},free[(hHash('defi|'+weekMon()+'|'+n+'|'+P.k)+(turn||0))%free.length][0]):null;
 }
-function hEspHTML(c,w,geo,ref,dc){
-  const nm=c.nm,ed=c.ed,txt=ed?ed.t:(w&&w.ex?w.ex.split(/(?<=\.)\s+/).slice(0,2).join(' '):''),df=defiOn()||defiWon();
+let hLast=null;
+function defiSet(turn){
+  const n=defiWins().length+1;if(!hLast||n>DEFMAX)return false;const c=defiPick(hLast.P,hLast.sp,n,turn);if(!c)return false;
+  B.defi={key:c.key,sci:c.nm.sci||'',name:nmTxt(c.nm),g:c.g,n,t:turn||0,at:hLast.P.title,d:today(),until:nextSunday()};saveB();return true;
+}
+function hEspHTML(c,w,geo,ref){
+  const nm=c.nm,ed=c.ed,txt=ed?ed.t:(w&&w.ex?w.ex.split(/(?<=\.)\s+/).slice(0,2).join(' '):'');
   return `${w&&w.img?`<img src="${esc(w.img)}" alt="${esc(nmTxt(nm))}" loading="lazy">`:''}<div class="hb"><span class="hk">Espèce du jour</span><h3>${esc(nmTxt(nm))}</h3>${sciLine(nm)}
   ${txt?`<p>${esc(cut(txt,320))}</p>`:''}${ed?`<p class="small mut">Le mot de ${esc(ed.by||'l’écologue')}</p>`:''}
   ${w&&w.img&&w.by?`<p class="hcred">Photo : ${w.page?phoCred(w)+', via Wikimedia Commons':esc(w.by)+(w.lic?', '+esc(w.lic):'')+', via Wikipédia'}</p>`:''}
-  <ul class="sp hone" data-geo="${esc(geo)}" data-ref="${esc(ref)}"><li><button data-sp="${esc(c.key)}" aria-expanded="false"><span class="nm"><b>Voir sa fiche</b></span></button><div class="ses" hidden></div></li></ul>
-  ${df||!dc?'':`<div class="row"><button class="btn pri" data-a="hdefi" data-k="${esc(dc.key)}">${dc.key===c.key?'Défi : la trouver d’ici dimanche':'Défi : trouver '+esc(nmTxt(dc.nm))+' d’ici dimanche'}</button></div>`}</div>`;
+  <ul class="sp hone" data-geo="${esc(geo)}" data-ref="${esc(ref)}"><li><button data-sp="${esc(c.key)}" aria-expanded="false"><span class="nm"><b>Voir sa fiche</b></span></button><div class="ses" hidden></div></li></ul></div>`;
 }
-function hDefiHTML(){
-  const d=defiOn(),won=defiWon(),n=(B.defis||[]).length;
-  if(!d)return won?`<section class="hcard hdefi"><div class="hb"><span class="hk">Défi de la semaine réussi</span><p>${ico('check',18)} <b>${esc(won.name)}</b>, le ${esc(dayMonth(won.d))}. Prochain défi lundi ${esc(dayMonth(nextMon()))}.</p>${n>1?`<p class="small mut">Défis réussis : ${n}</p>`:''}</div></section>`:'';
-  return `<section class="hcard hdefi"><div class="hb"><span class="hk">Ton défi de la semaine</span><p><b>${esc(d.name)}</b>, à trouver d’ici dimanche ${esc(dayMonth(d.until))}.</p><p class="small">Quand tu l’as vue, note-la dans eBird ou iNaturalist, puis valide ici.</p><div class="row"><button class="btn pri" data-a="hdefiok">Je l’ai trouvée</button><button class="btn ghost" data-a="hdefino">Abandonner</button></div>${n?`<p class="small mut">Défis réussis : ${n}</p>`:''}</div></section>`;
+/* start : montrer aussi l'invitation à commencer (sur l'accueil à tuiles, elle est dans « Espèce du jour ») */
+function hDefiHTML(start){
+  const d=defiOn(),w=defiWins(),n=w.length,card=(k,b)=>`<section class="hcard hdefi" id="hDefi"><div class="hb"><span class="hk">${k}</span>${b}</div></section>`;
+  const bar=`<div class="dfb" role="img" aria-label="${n} étape${n>1?'s':''} sur ${DEFMAX}">${Array.from({length:DEFMAX},(_,i)=>`<i${i<n?' class="ok"':i===n&&d?' class="on"':''}></i>`).join('')}</div>`;
+  const past=(B.defis||[]).length?`<button class="lnk" data-a="hdefis">Mes défis réussis (${B.defis.length})</button>`:'';
+  if(n>=DEFMAX)return card('Défi de la semaine',`${bar}<p>${ico('check',18)} <b>${DEFMAX} étapes sur ${DEFMAX} : bravo !</b> Le prochain défi commence lundi ${esc(dayMonth(nextMon()))}.</p>${past}`);
+  if(d){const im=d.key?phoImg(d.key):'';
+    return card(`Défi de la semaine : étape ${n+1} sur ${DEFMAX}`,`${bar}<div class="dfs">${im?`<span class="dfi">${im}</span>`:''}<p>${n?'À toi de trouver':'Pour commencer'}<b>${esc(d.name)}</b><small>À trouver d’ici dimanche ${esc(dayMonth(d.until))}</small></p></div>
+    <div class="row"><button class="btn pri" data-a="hdefiok">Je l’ai trouvée</button>${d.key?`<button class="btn" data-a="hdefisee">Où la voir</button>`:''}</div>
+    <div class="dfl">${d.key?'<button class="lnk" data-a="hdefialt">Une autre espèce</button>':''}<button class="lnk" data-a="hdefino">Arrêter</button>${past}</div>`)}
+  if(!start&&!n)return '';
+  return card('Défi de la semaine',`${n?bar:''}<p>${n?`Déjà ${n} étape${n>1?'s':''} réussie${n>1?'s':''} cette semaine.`:`Jusqu’à ${DEFMAX} espèces à trouver d’ici dimanche. Des faciles pour commencer, puis de plus en plus discrètes.`}</p><div class="row"><button class="btn pri" data-a="hdefi"${hLast?'':' disabled'}>${n?'Reprendre':'Commencer'}</button></div>${past}`);
 }
 function hSpotsNear(P,n){
   const pri=['h','t','f','s','p'],d=s=>hav([P.lat,P.lng],[s.lat,s.lng]);
@@ -3153,14 +3262,14 @@ function homeHTML(){
   };
   const head=hHead(P),chooser=hChooser();
   if(st==='c'){
-    if(hSub&&bl[hSub])return head+`<div class="db">${top}<button class="lnk hback" data-a="hback">← Accueil</button>${hSub==='esp'?hDefiHTML():''}${bl[hSub]}</div>`;
+    if(hSub&&bl[hSub])return head+`<div class="db">${top}<button class="lnk hback" data-a="hback">← Accueil</button>${hSub==='esp'?hDefiHTML(true):''}${bl[hSub]}</div>`;
     const nEv=hEvents(P).length;
-    const tiles=[['esp','Espèce du jour','<span id="hTesp">…</span>','o'],['spots','Où aller ?','<span id="hTspots">…</span>','g'],['sp','À chercher',esc(cap(whenTxt(P))),'b'],['ev','Sorties',nEv?`${nEv} prévue${nEv>1?'s':''}`:'Rien de prévu pour l’instant','g'],['jardin','Mon jardin','Le plan pour accueillir la faune','g'],S.lvl?['game','Vrai ou faux ?','Le jeu des photos','v']:['quiz','Tester mon niveau','Le quiz en 10 photos','v']];
+    const tiles=[['esp','Espèce du jour et défi','<span id="hTesp">…</span>','o'],['spots','Où aller ?','<span id="hTspots">…</span>','g'],['sp','À chercher',esc(cap(whenTxt(P))),'b'],['ev','Sorties',nEv?`${nEv} prévue${nEv>1?'s':''}`:'Rien de prévu pour l’instant','g'],['jardin','Mon jardin','Le plan pour accueillir la faune','g'],S.lvl?['game','Vrai ou faux ?','Le jeu des photos','v']:['quiz','Tester mon niveau','Le quiz en 10 photos','v']];
     return head+`<div class="db">${top}${chooser}${hDefiHTML()}<h3 class="hq">Que veux-tu faire aujourd’hui ?</h3><div class="htiles">${tiles.map(([k,t,s,c])=>`<button class="htile" data-a="hsub" data-v="${k}"><span class="hti ${c}">${hIcon(k)}</span><b>${t}</b><small>${s}</small></button>`).join('')}</div>
     <button class="htile wide" data-a="hmap">${hIcon('map')}<b>Carte complète</b><small>Tous les spots, les filtres et la légende</small></button>${bl.wx}</div>`;
   }
   const order=st==='b'?['spots','esp','sp','ev','wx','jardin','rare']:['esp','spots','sp','ev','wx','jardin','rare','map'];
-  return head+`<div class="db${st==='b'?' hcomp':''}">${top}${chooser}${hDefiHTML()}${order.map(k=>bl[k]).join('')}</div>`;
+  return head+`<div class="db${st==='b'?' hcomp':''}">${top}${chooser}${defiOn()||defiWins().length?hDefiHTML():''}${order.map(k=>bl[k]+(k==='esp'&&!defiOn()&&!defiWins().length?hDefiHTML(true):'')).join('')}</div>`;
 }
 async function hLoadRare(){
   const P=placeCur(),geo=geoSpot(P,10),ref=refOf(P.lat,P.lng),k=['hr',P.lat.toFixed(3),P.lng.toFixed(3)].join('|');
@@ -3181,12 +3290,13 @@ async function loadHome(){
   if(hRare&&$('#hRare'))hLoadRare();
   let sp;try{sp=await hSpecies(P,placeMonth(P))}catch(e){if(!ok())return;const a=$('#hSp');if(a)a.innerHTML='<p class="hint">GBIF ne répond pas pour le moment. Réessaie plus tard.</p>';const c=$('#hEsp .load');if(c)c.outerHTML='<p class="hint">Indisponible pour le moment.</p>';const t=$('#hTesp');if(t)t.textContent='Indisponible';return}
   if(!ok())return;
+  hLast={P,sp};{const b=$('#hDefi [data-a=hdefi]');if(b)b.disabled=!defiPick(P,sp,defiWins().length+1,0)}phoLoad().then(()=>{const x=$('#hDefi .dfs');if(x&&B.defi&&B.defi.key&&!x.querySelector('.dfi')){const im=phoImg(B.defi.key);if(im)x.insertAdjacentHTML('afterbegin','<span class="dfi">'+im+'</span>')}});
   const geo=geoSpot(P,10),ref=refOf(P.lat,P.lng),a=$('#hSp');if(a)a.innerHTML=hSpHTML(sp,geo,ref);
   const c=hPickSp(P,sp),t=$('#hTesp');if(t)t.textContent=c?nmTxt(c.nm):'Pas assez de données';
   const e=$('#hEsp');if(!e)return;
   if(!c){e.innerHTML='<div class="hb"><span class="hk">Espèce du jour</span><p class="hint">Pas assez d’observations partagées autour de ce lieu pour ce mois.</p></div>';return}
   let w=null;try{[w]=await Promise.all([wikiOf(c.nm.sci),phoLoad()])}catch(x){await phoLoad()}w=phoOver(c.key,w);
-  const e2=$('#hEsp');if(e2&&ok())e2.innerHTML=hEspHTML(c,w,geo,ref,hPickDefi(P,sp,c));
+  const e2=$('#hEsp');if(e2&&ok())e2.innerHTML=hEspHTML(c,w,geo,ref);
 }
 function hClick(t){
   const a=t.dataset.a;
@@ -3200,8 +3310,13 @@ function hClick(t){
     case 'hsethome':case 'haddtrip':hForm=a==='hsethome'?'home':'trip';HGEO=[];hPick=-1;renderDrawer();setTimeout(()=>{const q=$('#hq');if(q)q.focus()},60);return true;
     case 'hcancel':hForm=null;renderDrawer();return true;
     case 'hclose':hPanel=false;hForm=null;renderDrawer();return true;
-    case 'hdefi':{if(defiOn()||defiWon()){renderDrawer();return true}const k=t.dataset.k,nm=NAMES[k]||{};B.defi={key:k,sci:nm.sci||'',name:nmTxt(nm),d:today(),until:nextSunday()};saveB();renderDrawer();toast('Défi lancé : bonne observation !');return true}
-    case 'hdefiok':{const d=defiOn();if(d&&!defiWon()){B.defis=B.defis||[];B.defis.push({sci:d.sci,name:d.name,d:today()});toast('Bravo, défi réussi !')}B.defi=null;saveB();renderDrawer();return true}
+    case 'hdefi':if(!defiOn()&&!defiSet(0))toast('Pas assez d’espèces signalées autour de ce lieu',3400,'err');else if(!defiWins().length)toast('Défi lancé : bonne observation !');renderDrawer();return true;
+    case 'hdefiok':{const d=defiOn();if(d&&defiWins().length<DEFMAX){B.defis=B.defis||[];const n=defiWins().length+1;B.defis.push({key:d.key||'',sci:d.sci,name:d.name,g:d.g||'',d:today(),n});
+      if(d.key&&!life(d.key)){B.life=B.life||{};B.life[d.key]={fr:d.name,sci:d.sci,d:today()}}
+      B.defi=null;saveB();const go=n<DEFMAX&&defiSet(0);toast(n>=DEFMAX?'Bravo, les 10 étapes sont réussies !':go?`Bravo ! Étape ${n+1} : ${B.defi.name}`:'Bravo, étape réussie !',4200,'ok')}renderDrawer();const b=$('#hDefi');if(b)b.scrollIntoView({block:'nearest'});return true}
+    case 'hdefialt':{const d=defiOn();if(d){const old=d.key,t=(d.t||0)+1;for(let i=0;i<4&&(!defiSet(t+i)||B.defi.key===old);i++);if(B.defi&&B.defi.key===old)toast(hLast?'Pas d’autre espèce à proposer pour cette étape':'Réessaie une fois connecté')}renderDrawer();return true}
+    case 'hdefisee':{const d=defiOn();if(d&&d.key)openSpx(d.key);return true}
+    case 'hdefis':openDrawer('book');pView='carnet';pSeg='defis';renderDrawer();return true;
     case 'hdefino':B.defi=null;saveB();renderDrawer();return true;
     case 'hjardin':openDrawer('jardin');return true;
     case 'hseason':sNext='agenda';openDrawer('season');return true;
@@ -3273,6 +3388,7 @@ function importBook(file){
     }
     const mids=new Set(B.mine.map(m=>m.id));(Array.isArray(nb.mine)?nb.mine:[]).forEach(m=>{if(m&&m.id&&typeof m.lat==='number'&&typeof m.lng==='number'&&!mids.has(m.id))B.mine.push({id:String(m.id),lat:m.lat,lng:m.lng,name:String(m.name||'Mon spot'),kind:String(m.kind||''),desc:String(m.desc||'')})});
     if(nb.garden&&typeof nb.garden==='object'&&Array.isArray(nb.garden.goals)&&!(B.garden&&B.garden.goals&&B.garden.goals.length))B.garden={goals:nb.garden.goals.map(String),ans:Object.assign({},nb.garden.ans),done:Object.assign({},nb.garden.done),d:String(nb.garden.d||today()),pl:Object.fromEntries(Object.entries(nb.garden.pl||{}).filter(([,v])=>v&&Number.isInteger(v.y)).map(([k,v])=>[k,{y:v.y}])),mq:Object.fromEntries(Object.entries(nb.garden.mq||{}).filter(([,v])=>Number.isFinite(v)&&v>0)),lpo:Object.fromEntries(Object.entries(nb.garden.lpo||{}).filter(([k])=>/^\d+$/.test(k)).map(([k])=>[k,1])),log:(Array.isArray(nb.garden.log)?nb.garden.log:[]).filter(x=>x&&typeof x.d==='string'&&typeof x.sp==='string').slice(0,2000).map(x=>({id:String(x.id||uid()),d:x.d.slice(0,10),sp:x.sp.slice(0,80)}))};
+    if(Array.isArray(nb.defis)){B.defis=B.defis||[];const kd=x=>x.d+'|'+(x.sci||x.name),have=new Set(B.defis.map(kd));nb.defis.slice(0,2000).forEach(x=>{if(x&&/^\d{4}-\d\d-\d\d$/.test(x.d)&&x.name&&!have.has(kd(x))){have.add(kd(x));B.defis.push({key:/^\d+$/.test(x.key)?String(x.key):'',sci:String(x.sci||'').slice(0,80),name:String(x.name).slice(0,80),g:x.g==='mam'?'mam':'bird',d:x.d,n:+x.n||0})}})}
     if(nb.hide&&typeof nb.hide==='object'){B.hide=B.hide||{};for(const[k,v]of Object.entries(nb.hide))if(v&&typeof v==='object'&&!B.hide[k])B.hide[k]={d:String(v.d||''),r:String(v.r||''),n:String(v.n||'').slice(0,120)}}
     if(nb.life&&typeof nb.life==='object')for(const[k,v]of Object.entries(nb.life)){if(!B.life[k]&&v&&typeof v==='object')B.life[k]={fr:String(v.fr||''),sci:String(v.sci||''),d:String(v.d||(v.src?'':today())),...(v.src==='inat'||v.src==='ebird'?{src:v.src}:{}),...(Array.isArray(v.c)?{c:v.c.filter(x=>/^[A-Z]{2}$/.test(x))}:{})}}
     if(nb.acc&&typeof nb.acc==='object'){B.acc=B.acc||{};for(const k of ['inat','ebird','bubo','linkedin','web','other'])if(!B.acc[k]&&typeof nb.acc[k]==='string')B.acc[k]=nb.acc[k].slice(0,300)}
@@ -3451,6 +3567,7 @@ $('#spot').addEventListener('click',e=>{
   else if(a==='cancelEdit'){const was=editing&&!editing.isNew?editing.m.id:null;editing=null;pickLayer.clearLayers();$('#spot').hidden=true;$('#spot').innerHTML='';if(was)openSpot(was);else syncBack()}
   else if(a==='delspot'){if(t.dataset.sure){const id=editing.m.id;B.mine=B.mine.filter(m=>m.id!==id);delete B.spots[id];saveB();editing=null;pickLayer.clearLayers();$('#spot').hidden=true;buildAll();renderMarkers();if(tab==='book')renderDrawer();toast('Spot supprimé');syncBack()}else{t.dataset.sure='1';t.textContent='Confirmer la suppression'}}
   else if(!s)return;
+  else if(a==='rdgo')rdGo(t.dataset.k,t);
   else if(a==='pbr'){pbR=t.dataset.v;renderSpot(s);const f=$('#spot [data-a=pbr][aria-pressed=true]');if(f)f.focus({preventScroll:true})}
   else if(a==='pbhide')hideSpot(s,pbR);
   else if(a==='pbsend')setTimeout(()=>hideSpot(s,pbR),300);
@@ -3476,7 +3593,7 @@ document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.matches&&d.match
 let noteT;$('#spot').addEventListener('input',e=>{if(e.target.id!=='note'||!selId)return;const id=selId,v=e.target.value;clearTimeout(noteT);noteT=setTimeout(()=>{bk(id).note=v;saveB()},400)});
 $('#pickbar').addEventListener('click',e=>{if(e.target.dataset.a==='cancelPick'){cancelPick();syncBack()}});
 $('#here').addEventListener('click',liveSearch);
-const ZOV=Object.keys(OV).filter(k=>k!=='bio'&&k!=='fish');
+const ZOV=Object.keys(OV).filter(k=>k!=='bio'&&k!=='fish'&&k!=='rando');
 map.on('click',async e=>{
   if(picking){pickAt(e);return}
   if(!S.ov.some(k=>ZOV.includes(k))||map.getZoom()<9)return;
@@ -3505,8 +3622,8 @@ $('#quiz').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(
   else if(a==='later'||a==='close'){S.qskip=1;saveS();GM=null;QP=null;closeQuiz()}
   else if(a==='a'&&QZ&&!QZ.ans[QZ.i]){const j=+b.dataset.j,o=QZ.order[QZ.i][j];QZ.ans[QZ.i]={j,ok:o.ok};if(o.ok)QZ.score++;renderQ()}
   else if(a==='next'&&QZ){if(QZ.i+1<QZ.qs.length){QZ.i++;renderQ()}else endQuiz()}});
-let vT,zT;map.on('moveend',()=>{clearTimeout(vT);vT=setTimeout(()=>{const c=map.getCenter();store.set(K.view,{c:[+c.lat.toFixed(5),+c.lng.toFixed(5)],z:map.getZoom()})},400);updHere();clearTimeout(bioT);bioT=setTimeout(()=>{loadBio();loadFish();vrWarm();if(map.getZoom()>=9)loadTiles(map.getBounds().pad(.15))},350);if(tab==='season'||tab==='aide'||tab==='filt'){clearTimeout(zT);zT=setTimeout(()=>renderDrawer(),700)}});
-map.on('zoomend',()=>{$('#map').classList.toggle('lbl',map.getZoom()>=13);for(const s of ALL)if(s.cat==='b')updMarker(s)});
+let vT,zT;map.on('moveend',()=>{farSync();clearTimeout(vT);vT=setTimeout(()=>{const c=map.getCenter();store.set(K.view,{c:[+c.lat.toFixed(5),+c.lng.toFixed(5)],z:map.getZoom()})},400);updHere();clearTimeout(bioT);bioT=setTimeout(()=>{loadBio();loadFish();loadRando();vrWarm();if(map.getZoom()>=9)loadTiles(map.getBounds().pad(.15))},350);if(tab==='season'||tab==='aide'||tab==='filt'){clearTimeout(zT);zT=setTimeout(()=>renderDrawer(),700)}});
+map.on('zoomend',()=>{$('#map').classList.toggle('lbl',map.getZoom()>=13);if(!isFar())for(const s of ALL)if(s.cat==='b')updMarker(s)});
 document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('#quiz').hidden){S.qskip=1;saveS();closeQuiz();return}if(e.target.matches('input,textarea,select'))return;setTimeout(syncBack,0);if(picking)cancelPick();else if(tab)closeDrawer();else if(editing){editing=null;pickLayer.clearLayers();$('#spot').hidden=true}else if(zoneView)closeZone(true);else if(spxView)closeSpx();else if(selId)closeSpot()});
 addEventListener('hashchange',()=>{if(ignorePop)return;const h=hashSpot();if(/^#[ev]=/.test(location.hash)||h&&h.id!==selId){hashSeek='';openFromHash()}});
 
