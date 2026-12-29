@@ -34,7 +34,9 @@
    TYPE: Archivo Narrow (signalétique des sentiers) + Source Sans 3 ; LAYOUT: carte plein écran, tiroir à gauche, fiche à droite ou feuille basse sur mobile */
 :root{--ink:#15231d;--ink2:#34453c;--mut:#617068;--bg:#fff;--bg2:#f0f4f1;--line:#d9e2dc;--hdr:#12322a;--acc:#0a72b5;--onacc:#fff;--hot:#d95f14;--hott:#b4490a;--pine:#1f6b4a;--okt:#1f6b4a;--bad:#a3261b;--sh:0 10px 30px rgba(8,26,18,.24);--nav:0px;--tst:0px;--nb:calc(var(--nav) + var(--tst))}
 :root.tst{--tst:74px}
-@media (prefers-color-scheme:dark){:root{--ink:#e6eee9;--ink2:#c3d0c8;--mut:#93a39a;--bg:#14201b;--bg2:#1c2b24;--line:#2a3c33;--hdr:#0b1a15;--acc:#4fb0f0;--onacc:#08202f;--hot:#f08a45;--hott:#f08a45;--okt:#8fd3ad;--bad:#ff9d90}input,select,textarea{color-scheme:dark}}
+@media (prefers-color-scheme:dark){:root{--ink:#e6eee9;--ink2:#c3d0c8;--mut:#93a39a;--bg:#14201b;--bg2:#1c2b24;--line:#2a3c33;--hdr:#0b1a15;--acc:#4fb0f0;--onacc:#08202f;--hot:#f08a45;--hott:#f08a45;--okt:#8fd3ad;--bad:#ff9d90;color-scheme:dark}}
+.drawer,.drawer *,.spot,.spot *,#lexBox *,#quiz *,#legend *{scrollbar-width:thin;scrollbar-color:var(--mut) transparent}
+@media (prefers-color-scheme:dark){input,select,textarea{color-scheme:dark}}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 html,body{height:100%;margin:0}
@@ -185,7 +187,7 @@ textarea,.f input,.f select{width:100%;border:1px solid var(--line);border-radiu
 @media (max-width:980px){.brand small{display:none}}
 @media (max-width:379px){.tool .mon{display:none}.tool span::first-letter{text-transform:uppercase}}
 .tool .mon{font-style:normal}
-#legend{position:fixed;left:10px;bottom:calc(34px + var(--nb));z-index:900;background:var(--bg);border-radius:8px;box-shadow:var(--sh);font-size:13px;max-width:260px}
+#legend{position:fixed;left:10px;bottom:calc(var(--ah,18px) + 16px + var(--nb));z-index:900;background:var(--bg);border-radius:8px;box-shadow:var(--sh);font-size:13px;max-width:260px}
 #legend summary{padding:6px 10px;font-weight:600;cursor:pointer}
 #legend div{padding:0 10px 8px;line-height:1.9}
 #legend svg{width:16px;height:16px;vertical-align:-3px;margin-right:3px}
