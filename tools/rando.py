@@ -8,14 +8,14 @@ Sortie : rando/<carreau>.json = {"r": {id: [nom, numéro, réseau, km, lien, ffr
 Les tracés des GR appartiennent à la Fédération française de randonnée : l'appli les nomme et renvoie vers mongr.fr,
 sans jamais les dessiner. Données © les contributeurs d'OpenStreetMap, licence ODbL.
 """
-import datetime, json, os, re, sys, time
+import datetime, json, math, os, re, sys, time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import spots as S
 
 OUT = os.path.join(S.ROOT, 'rando')
 FRESH_DAYS = 25
-PAQUET = 40   # spots par requête
+METHODE = 2   # à augmenter quand la recherche change : tous les carreaux sont alors refaits
 RAYON = 300   # mètres
 MAXI = 8      # sentiers gardés par spot
 GR = re.compile(r'^\s*(GRP?\s?®|GRP?\s?\d|GRP\b|GR\s+de\s+Pays|Grande Randonnée)', re.I)
@@ -51,21 +51,58 @@ def sentier(e):
     return [nom, ref, RES.get(t.get('network'), 'l'), km(t), web if len(web) < 260 else '', 1 if ffr else 0]
 
 
-def demande(rows):
-    q = '[out:json][timeout:170];' + ''.join(
-        f'way(around:{RAYON},{r[2]},{r[3]})[highway]->.w;'
-        f'rel(bw.w)["route"~"^(hiking|foot)$"]["name"]->.r;.r out count;.r convert rel ::id=id(),::=::,_len=length();out;' for r in rows)
-    els = S.run(q, 200)
-    if els is None:
+def demande(k):
+    """Tous les sentiers d'un carreau en une requête : d'abord leurs étiquettes et leur longueur entière, puis leur tracé
+    dans le carreau. La distance aux spots se calcule ici : une requête par spot prenait plus d'une heure pour 40 carreaux."""
+    la, lo = map(int, k.split('_'))
+    bb = f'{la - .01:.2f},{lo - .01:.2f},{la + 1.01:.2f},{lo + 1.01:.2f}'
+    els = S.run(f'[out:json][timeout:170];rel["route"~"^(hiking|foot)$"]["name"]({bb})->.r;'
+                f'.r out count;.r convert rel ::id=id(),::=::,_len=length();out;.r out skel geom({bb});', 200)
+    if not els or els[0].get('type') != 'count':
         return None
-    out, cur = [], None
-    for e in els:
-        if e['type'] == 'count':
-            cur = []
-            out.append(cur)
-        elif cur is not None:
-            cur.append(e)
-    return out if len(out) == len(rows) else None
+    n = int(els[0]['tags']['total'])
+    infos = {e['id']: e for e in els[1:] if e['type'] == 'rel'}
+    traces = {e['id']: e for e in els[1:] if e['type'] == 'relation'}
+    return (infos, traces) if len(infos) == len(traces) == n else None   # réponse coupée : à refaire
+
+
+def lignes(e):
+    """Tracé d'un sentier : listes de points (lat, lon), coupées quand on sort du carreau."""
+    for m in e.get('members', []):
+        if m.get('type') != 'way':
+            continue
+        cur = []
+        for q in m.get('geometry') or []:
+            if q:
+                cur.append((q['lat'], q['lon']))
+            elif cur:
+                yield cur
+                cur = []
+        if cur:
+            yield cur
+
+
+def passe(la, lo, ls):
+    """Vrai si une des lignes passe à moins de RAYON mètres du point (plan local, assez juste à cette échelle)."""
+    ky, kx = 111195.0, 111195.0 * math.cos(math.radians(la))
+    dla, dlo = RAYON / ky, RAYON / kx
+    for (b0, b1, b2, b3), pts in ls:
+        if la < b0 - dla or la > b2 + dla or lo < b1 - dlo or lo > b3 + dlo:
+            continue
+        x0 = y0 = None
+        for a, o in pts:
+            x, y = (o - lo) * kx, (a - la) * ky
+            if x0 is None:
+                d = math.hypot(x, y)
+            else:
+                dx, dy = x - x0, y - y0
+                l2 = dx * dx + dy * dy
+                u = max(0.0, min(1.0, -(x0 * dx + y0 * dy) / l2)) if l2 else 0.0
+                d = math.hypot(x0 + u * dx, y0 + u * dy)
+            if d <= RAYON:
+                return True
+            x0, y0 = x, y
+    return False
 
 
 def main():
@@ -75,7 +112,7 @@ def main():
         old = json.load(open(os.path.join(OUT, 'index.json'), encoding='utf-8'))
     except (OSError, ValueError):
         old = {}
-    counts, dates = dict(old.get('t', {})), dict(old.get('u', {}))
+    counts, dates = dict(old.get('t', {})), dict(old.get('u', {})) if old.get('m') == METHODE else {}
     today = datetime.date.today()
     fresh = lambda k: k in dates and (today - datetime.date.fromisoformat(dates[k])).days < FRESH_DAYS
     todo = sorted((k for k, n in idxs.items() if n and not fresh(k)), key=lambda k: dates.get(k, ''))
@@ -86,30 +123,32 @@ def main():
             print('Temps écoulé : la suite au prochain passage', flush=True)
             break
         rows = json.load(open(os.path.join(S.OUT, k + '.json'), encoding='utf-8'))
-        rel, par, ko = {}, {}, False
-        for i in range(0, len(rows), PAQUET):
-            lot = rows[i:i + PAQUET]
-            res = demande(lot)
-            if res is None:
-                ko = True
-                break
-            for r, els in zip(lot, res):
+        rel, par = {}, {}
+        res = demande(k)
+        time.sleep(1)
+        if res:
+            infos, traces = res
+            bons = []
+            for d in infos:
+                x = sentier(infos[d])
+                if x:
+                    ls = [((min(p[0] for p in l), min(p[1] for p in l), max(p[0] for p in l), max(p[1] for p in l)), l) for l in lignes(traces[d])]
+                    bons.append((d, x, ls))
+            bons.sort(key=lambda b: (ORD[b[1][2]], b[1][3] or 9999, b[0]))
+            for r in rows:
                 vus, ids = set(), []
-                for e in els:
-                    x = sentier(e)
-                    if not x:
-                        continue
+                for d, x, ls in bons:
                     cle = (x[0].lower(), x[1])   # même sentier découpé en morceaux : une seule ligne
-                    if cle in vus:
+                    if cle in vus or not passe(r[2], r[3], ls):
                         continue
                     vus.add(cle)
-                    rel[str(e['id'])] = x
-                    ids.append(e['id'])
-                ids.sort(key=lambda d: (ORD[rel[str(d)][2]], rel[str(d)][3] or 9999))
+                    rel[str(d)] = x
+                    ids.append(d)
+                    if len(ids) == MAXI:
+                        break
                 if ids:
-                    par[r[0]] = ids[:MAXI]
-            time.sleep(1)
-        if ko:
+                    par[r[0]] = ids
+        if not res:
             print(f'{k} : échec, ancienne version gardée', flush=True)
             err.append(k)
             continue
@@ -125,7 +164,7 @@ def main():
     keep = {k for k, n in idxs.items() if n}
     reste = len([k for k in keep if k not in dates])
     with open(os.path.join(OUT, 'index.json'), 'w', encoding='utf-8') as f:
-        json.dump({'d': today.isoformat(), 'src': 'OpenStreetMap (ODbL)', 't': {k: v for k, v in sorted(counts.items()) if k in keep},
+        json.dump({'d': today.isoformat(), 'm': METHODE, 'src': 'OpenStreetMap (ODbL)', 't': {k: v for k, v in sorted(counts.items()) if k in keep},
                    'u': {k: v for k, v in sorted(dates.items()) if k in keep}, 'err': err, 'reste': reste}, f, ensure_ascii=False, separators=(',', ':'))
     print(f'{sum(counts.values())} spots avec un sentier balisé, {len(err)} carreaux en échec, {reste} jamais faits', flush=True)
 
