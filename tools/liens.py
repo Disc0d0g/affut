@@ -2,8 +2,9 @@
 """Affût : ouvre une fois par mois les liens montrés dans l'appli et signale ceux qui sont morts.
 
 Suggestion validée par Bastien le 29/12/2026. Lancé le 1er du mois (.github/workflows/liens.yml).
-Un lien est « mort » si la page n'existe plus (404, 410) ou si le site ne répond pas, deux fois de suite à quelques minutes
-d'écart. Un site qui refuse les robots (401, 403, 429…) n'est pas compté comme mort : il est listé à part.
+Un lien est « mort » si la page n'existe plus (404, 410) ou si l'adresse du site est cassée, deux fois de suite à quelques
+minutes d'écart. Un site qui refuse les robots (401, 403…) ou qui ne leur répond pas (délai dépassé, connexion coupée :
+c'est le cas de ge.ch, qui marche dans un navigateur) n'est pas compté comme mort : il est listé à part, à ouvrir à la main.
 Sortie : liens.md, repris dans un ticket GitHub quand il y a des liens morts. Rien n'est changé dans l'appli.
 """
 import concurrent.futures as cf, json, os, re, sys, time, urllib.error, urllib.parse, urllib.request
@@ -52,7 +53,8 @@ def ouvre(u):
         return ('mort' if e.code in (404, 410) else 'refus'), f'réponse {e.code}'
     except Exception as e:
         t = str(getattr(e, 'reason', e))
-        return ('refus' if 'CERTIFICATE' in t.upper() else 'mort'), 'ne répond pas (' + t[:90] + ')'
+        doute = 'CERTIFICATE' in t.upper() or re.search(r'timed? ?out|reset|refused|unreachable|disconnected', t, re.I)
+        return ('refus' if doute else 'mort'), 'ne répond pas (' + t[:90] + ')'
 
 
 def passe(L):
@@ -74,11 +76,11 @@ def main():
     mort = sorted(u for u, (e, _) in res.items() if e == 'mort')
     refus = sorted(u for u, (e, _) in res.items() if e == 'refus')
     ligne = lambda u: f'- {u} : {res[u][1]} (dans {", ".join(sorted(L[u]))})'
-    txt = [f'{len(L)} liens ouverts : {len(mort)} morts, {len(refus)} qui refusent les robots.', '']
+    txt = [f'{len(L)} liens ouverts : {len(mort)} morts, {len(refus)} à vérifier à la main.', '']
     if mort:
         txt += ['**Liens morts, à remplacer**', ''] + [ligne(u) for u in mort] + ['']
     if refus:
-        txt += ['<details><summary>Refusent les robots, à ouvrir à la main en cas de doute</summary>', ''] + [ligne(u) for u in refus] + ['', '</details>']
+        txt += ['<details><summary>Refusent les robots ou ne leur répondent pas : à ouvrir à la main en cas de doute</summary>', ''] + [ligne(u) for u in refus] + ['', '</details>']
     open(os.path.join(ROOT, 'liens.md'), 'w', encoding='utf-8').write('\n'.join(txt) + '\n')
     print('\n'.join(txt))
     if os.environ.get('GITHUB_OUTPUT'):

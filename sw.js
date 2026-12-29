@@ -1,8 +1,8 @@
 /* Affût : cache de l'appli, des spots de la zone test et des fonds de carte déjà vus */
-const APP = 'affut-app-v39';
+const APP = 'affut-app-v40';
 const TILES = 'affut-tiles-v1';
 const MAX_TILES = 3000;
-const SHELL = ['./', './index.html', './manifest.webmanifest', './spots-leman.json', './especes.json', './agenda.json', './guide.json', './jardin.json', './jour.json', './photos.json', './icon-192.png', './icon-512.png',
+const SHELL = ['./', './manifest.webmanifest', './spots-leman.json', './especes.json', './agenda.json', './guide.json', './jardin.json', './jour.json', './photos.json', './icon-192.png', './icon-512.png',
   'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css', 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'];
 const TILE_HOSTS = ['tile.opentopomap.org', 'data.geopf.fr', 'wmts.geo.admin.ch', 'wms.geo.admin.ch', 'server.arcgisonline.com'];
 const isTileHost = h => TILE_HOSTS.some(t => h === t || h.endsWith('.' + t));
@@ -34,8 +34,8 @@ self.addEventListener('fetch', e => {
     if (!req.url.startsWith(SCOPE)) return;
     // les autres pages du site (presentation.html) ne remplacent pas l'appli dans le cache
     if (u.pathname !== new URL(SCOPE).pathname && !u.pathname.endsWith('/index.html')) return;
-    e.respondWith(fetch(req.url, { cache: 'no-cache', credentials: 'same-origin' }).then(r => { if (r.ok) { const cp = r.clone(); caches.open(APP).then(c => c.put('./index.html', cp)); } return r; })
-      .catch(() => caches.match('./index.html')));
+    e.respondWith(fetch(req.url, { cache: 'no-cache', credentials: 'same-origin' }).then(r => { if (r.ok) { const cp = r.clone(); caches.open(APP).then(c => c.put('./', cp)); } return r; })
+      .catch(() => caches.match('./')));
     return;
   }
 
@@ -46,8 +46,8 @@ self.addEventListener('fetch', e => {
     return;
   }
 
-  // Listes « À voir ici » (dossier voir/, refaites chaque mois) : réseau d'abord, cache hors ligne
-  if (u.href.startsWith(SCOPE + 'voir/') && u.pathname.endsWith('.json')) {
+  // Listes « À voir ici » et sentiers balisés (dossiers voir/ et rando/, refaits chaque mois) : réseau d'abord, cache hors ligne
+  if ((u.href.startsWith(SCOPE + 'voir/') || u.href.startsWith(SCOPE + 'rando/')) && u.pathname.endsWith('.json')) {
     e.respondWith(fetch(req.url, { cache: 'no-cache' }).then(r => { if (r.ok) { const cp = r.clone(); caches.open(APP).then(c => c.put(req, cp)); } return r; })
       .catch(() => caches.match(req).then(h => h || new Response('null', { status: 504 }))));
     return;
