@@ -1,3 +1,22 @@
 {
- "_info": "Photo choisie à la main pour une espèce : nom scientifique, puis nom du fichier sur Wikimedia Commons (sans « File: »). Laisser \"\" pour ne montrer aucune photo."
+ "_info": "Photo choisie à la main pour une espèce : nom scientifique, puis nom du fichier sur Wikimedia Commons (sans « File: »), ou \"en\" pour prendre la photo de Wikipédia en anglais, ou \"\" pour ne montrer aucune photo.",
+ "Saxicola rubicola": "en",
+ "Oriolus oriolus": "en",
+ "Scolopax rusticola": "en",
+ "Crex crex": "en",
+ "Gallinago media": "en",
+ "Rhodostethia rosea": "en",
+ "Ammomanes cinctura": "en",
+ "Falco concolor": "en",
+ "Foudia eminentissima": "en",
+ "Melanocorypha leucoptera": "en",
+ "Emberiza aureola": "en",
+ "Sorex coronatus": "en",
+ "Microtus subterraneus": "en",
+ "Grampus griseus": "en",
+ "Microtus duodecimcostatus": "en",
+ "Talpa caeca": "en",
+ "Homo sapiens": "",
+ "Equus ferus": "",
+ "Bos taurus": ""
 }

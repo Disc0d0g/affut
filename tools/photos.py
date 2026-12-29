@@ -3,8 +3,8 @@
 
 Lancé par GitHub Actions (.github/workflows/photos.yml) ou à la main : python3 tools/photos.py
 Entrée : index-especes.json ; choix à la main dans tools/photos-choix.json ({"nom scientifique": "Nom du fichier Commons.jpg"},
-ou "" pour ne pas montrer de photo).
-Sortie : photos.json, {"d": date, "b": adresse de base, "w": largeur, "s": {clé GBIF: [chemin du fichier, auteur, licence]}}.
+"en" pour la photo de Wikipédia en anglais, "" pour ne pas montrer de photo).
+Sortie : photos.json, {"d": date, "b": adresse de base, "w": largeur, "s": {clé GBIF: [chemin du fichier, auteur, licence, 1 si la photo est en hauteur]}}.
 Adresse d'une vignette : b + chemin + '/' + w + 'px-' + nom du fichier (le chemin est écrit en clair, l'appli l'encode).
 Source : photo principale de l'article de Wikipédia en français, sinon en anglais, seulement si elle est sur Wikimedia Commons
 sous licence libre. L'auteur et la licence sont affichés dans la fiche de l'espèce et sous les cartes.
@@ -89,7 +89,7 @@ def credits(files):
             if mm and mm.group(5) == mm.group(3) and mm.group(4) == str(W):
                 bases[mm.group(1)] = bases.get(mm.group(1), 0) + 1
                 u = mm.group(1), urllib.parse.unquote(mm.group(2))
-            out[f] = [u, by, lic]
+            out[f] = [u, by, lic] + ([1] if ii.get('thumbheight', 0) > ii.get('thumbwidth', 1) else [])
         time.sleep(.4)
     return out
 
@@ -118,17 +118,20 @@ def main():
     print(len(ph), 'photos sur Wikipédia en français,', len(names), 'espèces', flush=True)
     if len(ph) < len(names) * .4:
         sys.exit('Wikipédia n’a pas répondu normalement : photos.json n’est pas touché')
-    en = lead('en.wikipedia.org', [n for n in names if n not in ph])
+    en = lead('en.wikipedia.org', [n for n in names if n not in ph or choix.get(n) == 'en'])
     print(len(en), 'de plus sur Wikipédia en anglais', flush=True)
     for k, v in en.items():
         ph.setdefault(k, v)
     for k, v in choix.items():
         if k.startswith('_'):
             continue
-        if v:
+        if v == 'en':
+            ph[k] = en.get(k) or ph.get(k, '')
+        elif v:
             ph[k] = v.replace('_', ' ')
         else:
             ph.pop(k, None)
+    ph = {k: v for k, v in ph.items() if v}
     cr = credits(sorted(set(ph.values())))
     # deuxième chance en anglais quand la photo française n'est pas libre ou pas sur Commons
     miss = [n for n in names if n in ph and ph[n] not in cr and n not in choix]
