@@ -747,6 +747,8 @@ const GEOPF_WMS='https://data.geopf.fr/wms-v/ows',CH_WMS='https://wms.geo.admin.
 const KEEP=['name','description','operator','opening_hours','wheelchair','access','website','url','board:title','subject','building','shelter','ele','height','fee','inscription','wikipedia','wikidata','panoramax','image','wikimedia_commons'];
 /* Espèces dont on ne publie pas la présence autour d'un spot (dérangement, nids, tanières, gîtes) */
 const SENS=new Set(['Gypaetus barbatus','Aquila chrysaetos','Falco peregrinus','Bubo bubo','Lyrurus tetrix','Tetrao tetrix','Tetrao urogallus','Tetrastes bonasia','Bonasa bonasia','Lagopus muta','Glaucidium passerinum','Aegolius funereus','Strix uralensis','Ciconia nigra','Circaetus gallicus','Hieraaetus pennatus','Neophron percnopterus','Aquila fasciata','Botaurus stellaris','Ixobrychus minutus','Picoides tridactylus','Alectoris graeca','Crex crex','Otus scops','Burhinus oedicnemus','Canis lupus','Lynx lynx','Felis silvestris','Lutra lutra','Ursus arctos','Mustela lutreola']);
+/* L'homme et les animaux domestiques signalés dans GBIF ne sont pas des espèces à chercher (chat, mouton, bœuf, chèvre, cheval, âne, yack, buffle, alpaga) */
+const NOWILD=new Set(['2436436','2435035','2441110','2441022','2441056','2440886','4409270','2440891','2441019','7422937','7515593']);
 const isSens=n=>n&&(SENS.has(n.sci)||n.ord==='Chiroptera');
 /* Clés GBIF des espèces sensibles (734 : ordre des chauves-souris) */
 const SENS_KEYS=[2480649,2480506,2481047,5959092,2473682,2473577,2473663,5227679,5232162,5739298,2497509,2481909,2480666,2480685,2480696,5844449,2480910,2480850,2477804,2474055,4408498,2497701,2482100,5219173,2435240,7964291,2433753,2433433,5219007,734];
@@ -1084,7 +1086,7 @@ async function speciesList(geo,cls,m){
   const j=await getJSON(gbifQ(geo,taxon,m==null?null:win(m),`&facet=speciesKey&facetLimit=${lim+12}`),{},25000);
   const counts=(j.facets&&j.facets[0]?j.facets[0].counts:[]).map(c=>({key:c.name,n:c.count}));
   const names=await pool(counts.map(c=>c.key),8,nameOf);store.set(K.names,NAMES);
-  let hidden=0;const list=[];counts.forEach((c,i)=>{const nm=names[i];if(!nm)return;if(isSens(nm)){hidden++;return}list.push({...c,nm})});
+  let hidden=0;const list=[];counts.forEach((c,i)=>{const nm=names[i];if(!nm||NOWILD.has(String(c.key)))return;if(isSens(nm)){hidden++;return}list.push({...c,nm})});
   return{total:j.count||0,list:list.slice(0,lim),hidden};
 }
 /* Listes « À voir ici » préparées chaque mois par le robot (dossier voir/, tools/voir.py) : mois en cours, rayon de 3 km.
@@ -1101,7 +1103,7 @@ async function vrList(s,cls,m,r,any){
   if(!any&&(j.m!==m||Date.now()-Date.parse(j.d)>75*864e5))return null;
   const L=j.l[j.s[s.id]],o=cls==='bird'?0:3,a=L[o+2],it=[];for(let i=0;i<a.length;i+=2)it.push({key:String(j.k[a[i]]),n:a[i+1]});
   const names=await pool(it.map(x=>x.key),8,nameOf);store.set(K.names,NAMES);let hidden=L[o+1];const list=[];
-  it.forEach((x,i)=>{const nm=names[i];if(!nm)return;if(isSens(nm)){hidden++;return}list.push({...x,nm})});
+  it.forEach((x,i)=>{const nm=names[i];if(!nm||NOWILD.has(x.key))return;if(isSens(nm)){hidden++;return}list.push({...x,nm})});
   return{total:L[o],hidden,list,m:j.m,d:j.d,old:!!any}}
 async function spotList(s,cls,m,r){
   const a=await vrList(s,cls,m,r).catch(()=>null);if(a)return a;
@@ -1139,7 +1141,7 @@ async function rareList(geo,lat,lng){
   for(const cls of ['bird','mam']){
     const [reg,loc]=await Promise.all([regFacets(lat,lng,cls),getJSON(gbifQ(geo,CLS[cls][0],null,`&facet=speciesKey&facetLimit=${cls==='bird'?500:200}`),{},30000)]);
     const thr=Math.max(8,reg.total*1e-4),vthr=Math.max(3,reg.total*2e-5);
-    (loc.facets&&loc.facets[0]?loc.facets[0].counts:[]).forEach(x=>{const rc=reg.map.has(x.name)?reg.map.get(x.name):x.count;if(rc<=thr)cand.push({key:x.name,n:x.count,reg:rc,very:rc<=vthr})});
+    (loc.facets&&loc.facets[0]?loc.facets[0].counts:[]).forEach(x=>{const rc=reg.map.has(x.name)?reg.map.get(x.name):x.count;if(rc<=thr&&!NOWILD.has(String(x.name)))cand.push({key:x.name,n:x.count,reg:rc,very:rc<=vthr})});
   }
   cand.sort((a,b)=>a.reg-b.reg||b.n-a.n);
   const top=cand.slice(0,45),names=await pool(top.map(x=>x.key),8,nameOf);store.set(K.names,NAMES);
@@ -2730,11 +2732,11 @@ function drawerHTML(){
     <h3>Donner ton avis</h3><p>Trois missions, trois questions : ça nous aide à améliorer l’appli.</p><div class="row"><button class="btn" data-a="tstart">Tester l’appli en 5 minutes</button></div>
     <h3>Confidentialité</h3><ul class="law small">
       <li><b>Sur ton appareil${NBSP}:</b> ton carnet, ton niveau, ta commune, tes séjours et ton plan de jardin restent dans ce navigateur. Affût n’a pas de compte et ne reçoit rien de tout ça.</li>
-      <li><b>Services extérieurs${NBSP}:</b> pour la carte, les espèces, la météo et les fiches, l’appli interroge OpenTopoMap, l’IGN, swisstopo, Esri, OpenStreetMap, GBIF, Wikipédia, Hub’Eau, Biodiv’Sports et Open-Meteo. Comme tout site web, ils voient ton adresse IP et la zone demandée.</li>
+      <li><b>Services extérieurs${NBSP}:</b> pour la carte, les espèces, la météo et les fiches, l’appli interroge OpenTopoMap, l’IGN, swisstopo, Esri, OpenStreetMap, GBIF, Wikipédia et Wikimedia Commons, Hub’Eau, Biodiv’Sports et Open-Meteo. Comme tout site web, ils voient ton adresse IP et la zone demandée.</li>
       <li><b>Formulaires${NBSP}:</b> les avis, les signalements et les demandes de conseil passent par Google Forms, seulement si tu les envoies.</li>
       ${STAT?`<li><b>Mesure d’audience${NBSP}:</b> GoatCounter compte les parties ouvertes (Saison, Mon jardin…), avec le pays, le navigateur et le site d’où tu viens, sans cookie ni identifiant. Ni ta position, ni les spots, ni les espèces que tu regardes ne sont transmis.</li>`:''}</ul>
       ${STAT?`<label class="opt"><input type="checkbox" data-pref="noStat"${S.noStat?' checked':''}><span>Ne pas compter mes visites</span></label>`:''}
-    <h3>Sources</h3><p class="foot">Spots : contributeurs OpenStreetMap, licence ODbL. Espèces : GBIF.org et ses fournisseurs de données, licences CC0 et CC BY 4.0 uniquement ; les espèces sensibles sont masquées. Espaces naturels : PatriNat (OFB, MNHN) et IGN, OFEV et swisstopo. Zones de quiétude : Biodiv'Sports. Fiches espèces : Wikipédia (CC BY-SA) et textes Affût. Agenda, balades et contacts : sélection Affût, sources citées. Quiz : photos Wikimedia Commons. Météo : Open-Meteo. Les données d’observation dépendent de qui est passé : l’absence d’une espèce dans la liste ne veut pas dire qu’elle n’est pas là.</p></div>`;
+    <h3>Sources</h3><p class="foot">Spots : contributeurs OpenStreetMap, licence ODbL. Espèces : GBIF.org et ses fournisseurs de données, licences CC0 et CC BY 4.0 uniquement ; les espèces sensibles sont masquées. Espaces naturels : PatriNat (OFB, MNHN) et IGN, OFEV et swisstopo. Zones de quiétude : Biodiv'Sports. Fiches espèces : Wikipédia (CC BY-SA) et textes Affût. Agenda, balades et contacts : sélection Affût, sources citées. Photos : Wikimedia Commons, auteurs crédités sous les cartes et dans les fiches. Météo : Open-Meteo. Les données d’observation dépendent de qui est passé : l’absence d’une espèce dans la liste ne veut pas dire qu’elle n’est pas là.</p></div>`;
   }
   return '';
 }
@@ -3263,7 +3265,7 @@ function importBook(file){
    en secours, recherche GBIF par nom vernaculaire ou scientifique, gardée si l'espèce est signalée en France métropolitaine ou en Suisse. */
 let qT,geoSeq=0;var ESPX=null,espxP=null,ESPK=new Map();
 const SPG={o:'Oiseau',m:'Mammifère',p:'Poisson'},GCLS={Aves:'o',Mammalia:'m',Actinopterygii:'p'};
-function espIndex(){if(!espxP)espxP=getJSON('index-especes.json',{},15000).then(j=>{ESPX=(j&&j.s||[]).map(r=>({key:String(r[0]),fr:r[1],sci:r[2],en:r[3],g:r[4],n:r[5],ord:r[6]||'',k:nrm([r[1],r[2],r[3]].join(' '))}));ESPK=new Map(ESPX.map(x=>[x.key,x]));return ESPX}).catch(()=>{ESPX=[];return ESPX});return espxP}
+function espIndex(){if(!espxP)espxP=getJSON('index-especes.json',{},15000).then(j=>{ESPX=(j&&j.s||[]).filter(r=>!NOWILD.has(String(r[0]))).map(r=>({key:String(r[0]),fr:r[1],sci:r[2],en:r[3],g:r[4],n:r[5],ord:r[6]||'',k:nrm([r[1],r[2],r[3]].join(' '))}));ESPK=new Map(ESPX.map(x=>[x.key,x]));return ESPX}).catch(()=>{ESPX=[];return ESPX});return espxP}
 function espLocal(k){
   const words=k.split(' ').filter(Boolean),hit=x=>words.every(w=>x.k.includes(w));
   const src=ESPX&&ESPX.length?ESPX:Object.entries(NAMES).filter(([,v])=>v&&v.sci&&/\s/.test(v.sci)&&(!v.cls||GCLS[v.cls])).map(([key,v])=>({key,fr:v.fr,sci:v.sci,en:v.en,g:GCLS[v.cls]||'',n:0,k:nrm([v.fr,v.sci,v.en].join(' '))}));

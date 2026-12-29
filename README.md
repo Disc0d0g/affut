@@ -29,6 +29,8 @@ Référencement coupé jusqu'au lancement : `<meta name="robots" content="noinde
 
 - Mise à jour du 27/12/2026 : bouton Partager sur les fiches des spots et des espèces (liens `#s=<spot>@<lat>,<lng>` et `#e=<clé GBIF>`) ; « Ce spot pose problème ? » masque un spot sur l'appareil et permet de le signaler (`exclus.json` retire un spot pour tout le monde) ; sept couches d'espaces naturels de plus, rangées par groupes ; listes « À voir ici » préparées chaque mois (dossier `voir/`, script `tools/voir.py`) ; quiz de 72 photos tirées au hasard ; mesure d'audience sans cookies, allumée le 28/12/2026 (constantes `STAT` et `STATP` : compte GoatCounter « speedflymap », pages rangées sous `/affut/`) ; rubrique Confidentialité dans Profil. Page de présentation `presentation.html` (captures dans `captures/`, affichette A4 à l'impression) et liens directs `#v=accueil`, `carte`, `saison`, `jardin`, `conseil`, `quiz`, `aide`. Les robots sont réveillés à leur date par `.github/workflows/robots.yml`, sur la branche `main`.
 
+- Mise à jour du 29/12/2026 : photos sur les cartes « À voir ici » et « À voir ce mois-ci » (`photos.json`, refait chaque mois par `tools/photos.py`, licences libres seulement, auteurs crédités ; photo d'une espèce à changer dans `tools/photos-choix.json`) ; zones protégées réunies en 8 familles, une case par famille, avec une fenêtre « C'est quoi ? » (`ZG` et `ZT` dans `index.html`) ; Profil et Aide en tuiles ; défi limité à une réussite par semaine ; test de 5 minutes pour les testeurs (lien `#v=test`, formulaire Google branché avec `TEST_URL` et `TEST_E`) ; l'homme et les animaux domestiques ne sont plus proposés.
+
 ## Installer sur Android
 Ouvre l'adresse dans Chrome, puis menu ⋮ et « Installer l'application ».
 
