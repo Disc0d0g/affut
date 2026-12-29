@@ -1,0 +1,15 @@
+# Fichiers du dépôt qui n'ont rien à faire en ligne (hébergement Cloudflare)
+.assetsignore
+.git
+.github
+.gitignore
+.nojekyll
+.vscode
+.wrangler
+node_modules
+wrangler.jsonc
+CNAME
+LICENSE
+README.md
+tools
+outils
