@@ -32,8 +32,8 @@ def s_defi(pg,chk,clk):
     print('stock',pg.evaluate("JSON.stringify(JSON.parse(localStorage['affut.book.v1']).defis.slice(0,2))"),pg.evaluate("Object.keys(JSON.parse(localStorage['affut.book.v1']).life||{}).length"))
     clk('#dfList [data-spx]');pg.wait_for_timeout(1500);chk('defi vers fiche')
 def s_rando(pg,chk,clk):
-    pg.evaluate("location.hash='#s=w483224677@46.2,6.1'");pg.wait_for_timeout(2500);print('tuile :',pg.evaluate("[document.querySelector('#tRando').hidden,document.querySelector('#tRando').innerText]"));chk('fiche spot tuile')
-    clk('#tRando');chk('sentiers');print(pg.evaluate("document.querySelector('#rdBox').innerText.replace(/\\n/g,' | ')"));clk('[data-a=rdgo]');pg.wait_for_timeout(1200);chk('trace')
+    pg.evaluate("location.hash='#s=w483224677@46.2,6.1'");pg.wait_for_timeout(2500);print('tuile :',pg.evaluate("[document.querySelector('#spR button').hidden,document.querySelector('#spR button').innerText]"));chk('fiche spot tuile')
+    clk('#spR button');chk('sentiers');print(pg.evaluate("document.querySelector('#rdBox').innerText.replace(/\\n/g,' | ')"));clk('[data-a=rdgo]');pg.wait_for_timeout(1200);chk('trace')
 def s_couche(pg,chk,clk):
     pg.click('.tool[data-tab=filt]') if W<700 else clk('.tool[data-tab=filt]');pg.wait_for_timeout(500);clk('#drawer input[data-ov=rando]');chk('reglage sentiers');print('ov',pg.evaluate("JSON.parse(localStorage['affut.set.v1']).ov"))
     pg.evaluate("location.hash='#s=w483224677@46.2,6.1'");pg.wait_for_timeout(1500);pg.evaluate("(document.querySelector('#spot [data-a=close]')||{click(){}}).click()")

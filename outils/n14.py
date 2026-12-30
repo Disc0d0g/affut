@@ -19,8 +19,8 @@ for k in ['46_6','46_7','45_6','43_5']:
 def s_vrai(pg,chk,clk):
     for k,s,t in L:
         pg.evaluate("location.hash='#s=%s@%s,%s'"%(s[0],s[2],s[3]));pg.wait_for_timeout(2600)
-        e=pg.evaluate("(()=>{const t=document.querySelector('#tRando');return t?[t.hidden,t.innerText.replace(/\\n/g,' | ')]:'ABSENT'})()");print(k,s[0],len(t),'attendus, GR',sum(x[5] for x in t),'→',e);chk('fiche '+k)
+        e=pg.evaluate("(()=>{const t=document.querySelector('#spR button');return t?[false,t.innerText.replace(/\\n/g,' | ')]:'ABSENT'})()");print(k,s[0],len(t),'attendus, GR',sum(x[5] for x in t),'→',e);chk('fiche '+k)
         if e!='ABSENT' and not e[0]:
-            clk('#tRando');pg.wait_for_timeout(500);chk('sentiers '+k);print('   ',pg.evaluate("document.querySelector('#rdBox').innerText.replace(/\\n/g,' | ').slice(0,700)"))
+            clk('#spR button');pg.wait_for_timeout(500);chk('sentiers '+k);print('   ',pg.evaluate("document.querySelector('#rdBox').innerText.replace(/\\n/g,' | ').slice(0,700)"))
 with sync_playwright() as p:run(p,'vrai',bk,{'pl':'home'},s_vrai,'map')
 print(N[0],'écrans')

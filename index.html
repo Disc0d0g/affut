@@ -83,6 +83,30 @@ button{cursor:pointer}
 #legend .lgc{display:inline-grid;width:20px;height:20px;font-size:11px;font-style:normal;border-width:1.5px;box-shadow:none;vertical-align:middle;margin-right:4px}
 #map.far .om svg{transform:scale(.8)}#map.far.far2 .om svg{transform:scale(.52)}#map.far2 .om::before,#map.far2 .om::after{display:none}
 .rdb a.btn{text-decoration:none;color:var(--ink)}
+/* fiche réduite en bandeau (téléphone) */
+.x.mn{display:none}
+@media (max-width:720px){
+  .spot .sh{position:relative;touch-action:none;padding-top:18px}
+  .spot .sh::before{content:'';position:absolute;top:7px;left:50%;width:38px;height:4px;margin-left:-19px;border-radius:2px;background:var(--line)}
+  .x.mn{display:grid;place-items:center;color:var(--ink)}.x.mn+.x{margin-left:0}.x.shr+.x.mn{margin-left:0}
+  .spot.mini{height:auto!important}
+  .spot.mini .sb,.spot.mini .shr,.spot.mini .back{display:none}
+  .spot.mini .mn svg{transform:rotate(180deg)}
+  .spot.mini .sh{align-items:center;padding:15px 12px 9px 16px;border-bottom:0}
+  .spot.mini .sh h2{font-size:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-wrap:nowrap}
+  .spot.mini .sh p{margin:1px 0 0;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .spot:not(.full):has(.rdsh){height:auto;max-height:52vh}
+  body.bnd #map .leaflet-bottom{margin-bottom:68px}
+  body.bnd #map .leaflet-bottom.leaflet-left{margin-bottom:calc(68px + var(--ah,18px))}
+}
+/* accès d'un sentier */
+.rda{list-style:none;margin:6px 0 0;padding:0}.rda li{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.rda button.pt{flex:1;min-width:0;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left}.rda b{display:block;font-weight:600;font-size:16px;line-height:1.25}.rda small{color:var(--mut);font-size:14px}
+.rda a.btn{flex:none;text-decoration:none;color:var(--ink)}
+.rdp{display:grid;place-items:center;flex:none;width:28px;height:28px;border:2px solid #fff;border-radius:8px;background:#0a72b5;color:#fff;font:700 15px/1 'Archivo Narrow',sans-serif;box-shadow:0 1px 3px rgba(0,0,0,.35)}
+.rdp.d{background:#a3154f;border-radius:50%}.rdp.b{background:#12322a}
+.rdm{background:none;border:0}
+.rdlist button{display:block;width:100%;padding:9px 0;border:0;border-top:1px solid var(--line);background:none;color:var(--acc);font:600 15.5px/1.25 'Source Sans 3',sans-serif;text-align:left}.rdlist small{display:block;color:var(--mut);font-weight:400}
 #map.picking,#map.picking .leaflet-interactive{cursor:crosshair}
 #here{position:fixed;left:50%;top:68px;transform:translateX(-50%);z-index:1000;min-height:40px;padding:6px 16px;border:0;border-radius:20px;background:var(--acc);color:var(--onacc);font-weight:600;box-shadow:var(--sh)}
 /* tiroir et fiche */
@@ -206,6 +230,8 @@ body.pg #legend{display:none}
 #toast{position:fixed;left:50%;bottom:calc(24px + var(--nb));transform:translateX(-50%);z-index:1300;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;box-shadow:var(--sh);width:max-content;max-width:min(560px,calc(100vw - 24px));text-align:center;opacity:0;pointer-events:none;transition:opacity .2s}
 #toast.on{opacity:1}
 .leaflet-popup-content{font:14.5px/1.4 'Source Sans 3',sans-serif;max-height:min(340px,46vh);overflow:auto}
+/* les bulles de la carte restent blanches en mode sombre : couleurs du mode clair dedans */
+.leaflet-popup-content{--ink:#15231d;--ink2:#34453c;--mut:#617068;--bg:#fff;--bg2:#f0f4f1;--line:#d9e2dc;--acc:#0a72b5;--onacc:#fff;--okt:#1f6b4a;--bad:#a3261b}
 .leaflet-popup-content b{display:block;font-size:15px}
 .leaflet-popup-content small{display:block;color:#617068}
 .sp li>button .tg{display:inline-block;margin-left:6px;padding:0 6px;border-radius:8px;font:600 11.5px/18px 'Source Sans 3',sans-serif;background:var(--hot);color:#fff;vertical-align:2px}
@@ -614,6 +640,7 @@ body.pg #legend{display:none}
 .spinf .ic{display:grid;place-items:center}
 .spinf.q{background:#fff1d6}.spinf.q .ic{color:#9a5b00}
 .spinf.w{background:#e8f1f7}.spinf.w .ic{color:#075a8f}
+.spinf.r{background:#fbe9f0}.spinf.r .ic{color:#a3154f}#spR:empty{display:none}
 #spot .gtiles{grid-template-columns:repeat(2,minmax(0,1fr));margin:20px 0 8px}
 #spot .gtile{min-height:100px}
 .spmore{margin-top:14px;border-top:1px solid var(--line);padding-top:4px}
@@ -624,7 +651,7 @@ body.pg #legend{display:none}
 .spback{display:flex;align-items:center;gap:2px;min-height:44px;padding:0 12px 0 6px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font-weight:600}
 #spot details.spopen>summary{display:none}
 #spot details.spopen{border:0;padding:0;margin:0}
-@media (prefers-color-scheme:dark){.spinf.q{background:#3a2a12}.spinf.q .ic{color:#f0b45a}.spinf.w{background:#13324a}.spinf.w .ic{color:#8cc8f2}
+@media (prefers-color-scheme:dark){.spinf.r{background:#43182b}.spinf.r .ic{color:#f3a6c4}.spinf.q{background:#3a2a12}.spinf.q .ic{color:#f0b45a}.spinf.w{background:#13324a}.spinf.w .ic{color:#8cc8f2}
 .spact button[data-v=todo][aria-pressed=true]{background:#13324a;color:#8cc8f2}.spact button[data-v=fav][aria-pressed=true]{background:#3a2a12;color:#f0b45a}.spact button[data-v=vu][aria-pressed=true]{background:#173a2b;color:#8fd3ad}#spot .scd small.inv{color:#f29b8f}.sph.b{background:#13324a;color:#8cc8f2}.sph.v{background:#33244a;color:#cdb2ea}}
 
 /* recherche d'espèces (17/12/2026) */
@@ -905,6 +932,7 @@ async function shareIt(v){
   vu('partage','Partage');if(v[0]==='e')tHit('share');
   if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({title:'Affût',text:t,url:u})}catch(e){if(e&&e.name!=='AbortError')copyLink(u)}}else copyLink(u)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-sh]');if(b)shareIt(b.dataset.sh)});
+const mnBtn=()=>`<button class="x mn" data-a="mini" aria-expanded="${!$('#spot').classList.contains('mini')}" aria-label="Réduire ou agrandir la fiche">${ico('down',20)}</button>`;
 const shBtn=v=>`<button class="x shr" data-sh="${esc(v)}" aria-label="Partager" title="Partager">${ico('share',19)}</button>`;
 
 /* ---------- carte ---------- */
@@ -1044,7 +1072,16 @@ function iconFor(s){
   return L.divIcon({className:cls,iconSize:[28,28],iconAnchor:[14,14],html:`<svg viewBox="-14 -14 28 28" aria-hidden="true"><rect x="-11.5" y="-11.5" width="23" height="23" rx="${s.cat==='p'?11.5:6.5}" fill="${col}" stroke="#fff" stroke-width="2"/>${GLYPH[s.cat].replace(/COL/g,col)}</svg><span class="lb">${esc(ty(title(s)))}</span>`});
 }
 function boardStyle(s){const b=bkr(s.id),sel=s.id===selId,z=map.getZoom();return{radius:sel?8:z>=13?6:z>=11?4.5:3,color:sel||b.st==='todo'?'#d95f14':b.fav?'#0a72b5':'#8a6d2f',weight:sel?3.5:2,fillColor:b.st==='vu'?'#15231d':'#fff',fillOpacity:1}}
-function updMarker(s){const m=s&&markers.get(s.id);if(!m)return;if(s.cat==='b'){if(isFar()){const on=pass(s)&&loneB(s);if(on!==boardLayer.hasLayer(m)){on?boardLayer.addLayer(m):boardLayer.removeLayer(m)}clusters()}m.setStyle(boardStyle(s));if(s.id===selId)m.bringToFront()}else{m.setIcon(iconFor(s));m.setZIndexOffset(s.id===selId?1000:s.cat==='b'?0:100)}}
+/* halo autour du spot ouvert, et zone de toucher plus large au doigt */
+let halo=null;
+function selHalo(){const s=selId&&byId.get(selId);if(halo){halo.remove();halo=null}
+  if(s)halo=L.circleMarker([s.lat,s.lng],{radius:21,color:'#d95f14',weight:3,fillColor:'#d95f14',fillOpacity:.2,interactive:false}).addTo(map)}
+const COARSE=matchMedia('(pointer:coarse)').matches;
+const fat=(l,doigt,souris)=>{l._clickTolerance=()=>(l.options.weight||0)/2+(COARSE?doigt:souris);return l};
+/* au doigt, plusieurs panneaux peuvent être sous le toucher : on prend le plus proche */
+function nearB(s,e){if(s.cat!=='b'||!e||!e.containerPoint)return s;let b=s,d=1e9;
+  boardLayer.eachLayer(m=>{const x=m.sid&&byId.get(m.sid);if(!x)return;const k=map.latLngToContainerPoint(m.getLatLng()).distanceTo(e.containerPoint);if(k<d){d=k;b=x}});return b}
+function updMarker(s){selHalo();const m=s&&markers.get(s.id);if(!m)return;if(s.cat==='b'){if(isFar()){const on=pass(s)&&loneB(s);if(on!==boardLayer.hasLayer(m)){on?boardLayer.addLayer(m):boardLayer.removeLayer(m)}clusters()}m.setStyle(boardStyle(s));if(s.id===selId)m.bringToFront()}else{m.setIcon(iconFor(s));m.setZIndexOffset(s.id===selId?1000:s.cat==='b'?0:100)}}
 function pass(s){
   const b=bkr(s.id);if(!S.types.includes(s.cat))return false;
   if(S.book==='todo'&&b.st!=='todo')return false;if(S.book==='vu'&&b.st!=='vu')return false;
@@ -1070,19 +1107,20 @@ function renderMarkers(){
   let n=0;const far=isFar();
   for(const s of ALL){
     const bd=s.cat==='b',grp=bd?boardLayer:spotLayer,id=s.id;let m=markers.get(id);
-    if(!m){m=bd?L.circleMarker([s.lat,s.lng],{...boardStyle(s),bubblingMouseEvents:false}):L.marker([s.lat,s.lng],{icon:iconFor(s),title:title(s),keyboard:true,zIndexOffset:100});
-      m.on('click',e=>onSpotClick(byId.get(id)||s,e));if(bd)m.bindTooltip(()=>esc(title(byId.get(id)||s)),{direction:'top',offset:[0,-6]});markers.set(id,m)}
+    if(!m){m=bd?fat(L.circleMarker([s.lat,s.lng],{...boardStyle(s),bubblingMouseEvents:false}),9,2):L.marker([s.lat,s.lng],{icon:iconFor(s),title:title(s),keyboard:true,zIndexOffset:100});
+      m.sid=id;m.on('click',e=>onSpotClick(nearB(byId.get(id)||s,e),e));if(bd)m.bindTooltip(()=>esc(title(byId.get(id)||s)),{direction:'top',offset:[0,-6]});markers.set(id,m)}
     else m.setLatLng([s.lat,s.lng]);
     const ps=pass(s);if(ps)n++;if(ps&&!(far&&bd&&!loneB(s))){if(!grp.hasLayer(m))grp.addLayer(m)}else if(grp.hasLayer(m))grp.removeLayer(m);
   }
   for(const[id,m]of markers)if(!byId.has(id)){spotLayer.removeLayer(m);boardLayer.removeLayer(m);markers.delete(id)}
+  const sm=selId&&markers.get(selId);if(sm&&sm.bringToFront&&boardLayer.hasLayer(sm))sm.bringToFront();
   farOn=far;$('#map').classList.toggle('far',far);$('#map').classList.toggle('far2',map.getZoom()<9);clusters();
   $('#nShown').textContent=n<ALL.length?`${n}/${ALL.length}`:'';
   const fc=$('#fCount');if(fc)fc.textContent=n<ALL.length?`${fmt(n)} spots affichés sur ${fmt(ALL.length)}`:`${fmt(n)} spots affichés`;
 }
 /* en mode « place ton spot », toucher un repère ou une zone compte comme toucher la carte */
 function pickAt(e){let ll=e.latlng;try{if(e.originalEvent)ll=map.mouseEventToLatLng(e.originalEvent)}catch(x){}cancelPick();openEdit({id:uid(),lat:+ll.lat.toFixed(5),lng:+ll.lng.toFixed(5),name:'',kind:KINDS[0],desc:''},true)}
-function onSpotClick(s,e){if(picking){if(e)pickAt(e);return}openSpot(s.id)}
+function onSpotClick(s,e){if(picking){if(e)pickAt(e);return}openSpot(s.id,true)}
 function updHere(){const z=map.getZoom()>=10&&dataReady&&!covered(map.getBounds());$('#here').hidden=!z||picking}
 function pad(){
   const m=innerWidth<=720,sp=!$('#spot').hidden,dr=!$('#drawer').hidden;
@@ -1656,8 +1694,8 @@ let zoneView=null;
 async function openZone(z){
   const back=zoneView?zoneView.back:selId;pushSheet();if(innerWidth<=720)closeDrawer();
   const v=zoneView={z,back,geo:null,res:{}};const bs=back&&byId.get(back);
-  const el=$('#spot');el.hidden=false;
-  el.innerHTML=`<div class="sh" data-a="sheet"><div class="st">${bs?`<button class="back" data-a="zback">← ${esc(title(bs))}</button>`:''}<h2>${esc(z.name||z.lab)}</h2><p>${esc(z.lab)}${z.gest?' · '+esc(z.gest):''}</p></div><button class="x" data-a="zclose" aria-label="Fermer">×</button></div>
+  const el=$('#spot');el.hidden=false;el.classList.remove('mini');
+  el.innerHTML=`<div class="sh" data-a="sheet"><div class="st">${bs?`<button class="back" data-a="zback">← ${esc(title(bs))}</button>`:''}<h2>${esc(z.name||z.lab)}</h2><p>${esc(z.lab)}${z.gest?' · '+esc(z.gest):''}</p></div>${mnBtn()}<button class="x" data-a="zclose" aria-label="Fermer">×</button></div>
   <div class="sb"><div id="zBody"><p class="load">Chargement du contour de la zone…</p></div></div>`;
   let g=null;try{g=await zoneGeom(z)}catch(e){}
   if(zoneView!==v)return;
@@ -1699,7 +1737,7 @@ async function loadZoneSp(){
 function closeZone(toSpot){
   const v=zoneView;zoneView=null;nearLayer.clearLayers();
   if(toSpot&&v&&v.back&&byId.get(v.back)){openSpot(v.back);return}
-  $('#spot').hidden=true;$('#spot').classList.remove('full');$('#spot').innerHTML='';
+  $('#spot').hidden=true;$('#spot').classList.remove('full','mini');$('#spot').innerHTML='';
   if(selId){const id=selId;selId=null;updMarker(byId.get(id));try{history.replaceState(history.state,'',location.pathname+location.search)}catch(e){}}
 }
 
@@ -1764,36 +1802,90 @@ function tagsOf(s){
 /* ---------- sentiers balisés (demande de Disc0d0g, 29/12/2026) ----------
    Noms, longueurs et liens : rando/ (robot mensuel tools/rando.py, OpenStreetMap). Tracé : demandé à OpenStreetMap quand on le touche.
    Les tracés des GR appartiennent à la FFRandonnée : ils sont nommés, jamais dessinés, avec un renvoi vers mongr.fr. */
-const RD={p:null,t:new Map(),g:new Map(),cells:new Map()};
-const rdIdx=()=>RD.p||(RD.p=getJSON('rando/index.json',{},8000).then(j=>j&&j.t?j:null).catch(()=>{RD.p=null;return null}));
+const RD={p:null,d:0,t:new Map(),g:new Map(),cells:new Map()};
+const rdIdx=()=>RD.p&&Date.now()-RD.d<36e5?RD.p:(RD.d=Date.now(),RD.t.clear(),RD.p=getJSON('rando/index.json',{},8000).then(j=>j&&j.t?j:null).catch(()=>{RD.p=null;return null}));
 function rdTile(k){if(!RD.t.has(k)){RD.t.set(k,getJSON('rando/'+k+'.json',{},12000).then(j=>j&&j.r&&j.s?j:null).catch(()=>{RD.t.delete(k);return null}));while(RD.t.size>6)RD.t.delete(RD.t.keys().next().value)}return RD.t.get(k)}
 async function rdFor(s){if(s.src!=='osm')return [];const k=tKey(Math.floor(s.lat),Math.floor(s.lng)),ix=await rdIdx();if(!ix||!ix.t[k])return [];const j=await rdTile(k);return j?(j.s[s.id]||[]).map(id=>({id,x:j.r[id]})).filter(o=>o.x):[]}
-function rdTileOf(s){rdFor(s).then(l=>{const t=$('#tRando');if(!t||selId!==s.id||!l.length)return;t.hidden=false;const n=$('#tzR');if(n)n.textContent=l.length>1?l.length+' passent ici':'1 passe ici'})}
+function rdTileOf(s){rdFor(s).then(l=>{const t=$('#spR'),n=l.length;if(!t||selId!==s.id||!n)return;
+  t.innerHTML=`<button class="spinf r" data-spv="rando"><span class="ic">${ico('path',22)}</span><span><b>${n>1?n+' sentiers balisés passent ici':'Un sentier balisé passe ici'}</b><small>${esc(l.slice(0,2).map(o=>o.x[0]).join(', '))}${n>2?'…':''}</small></span>${ico('next',18)}</button>`})}
+/* Adresses qui ne marchent plus parmi celles d'OpenStreetMap : morts.json, refait chaque mois par tools/liens.py. */
+let MORTS=new Set();getJSON('morts.json',{},15000).then(j=>{if(j&&j.u)MORTS=new Set(j.u)}).catch(()=>{});
+const vivant=u=>{const v=safeUrl(u);return v&&!MORTS.has(String(u).trim())&&!MORTS.has(v)?v:''};
 const RDN={i:'itinéraire international',n:'itinéraire national',r:'sentier régional',l:'sentier local'};
 const RDFFR=/\bGRP?\b|\bGRP?[\s-]?T?\d|grandes? randonn|(chemin|sentier) des douaniers/i,RDREF=/\bGRP\b|\bGRP?[\s-]?T?\d|\bGR\s+(de\s+)?pays/i,RDOP=/\bFFRP?\b|FFRandonn|mongr\.fr|f[ée]d[ée]ration fran[çc]aise de (la )?randonn/i;
 async function loadRd(s){
   const l=await rdFor(s),b=$('#rdBox');if(!b||selId!==s.id||spV!=='rando')return;
   if(!l.length){b.innerHTML='<p class="hint">Aucun sentier balisé connu à moins de 300 m.</p>';return}
-  b.innerHTML=`<p>Ils passent à moins de 300 m du spot.</p><ul class="rdl">${l.map(({id,x})=>{const[nom,ref,net,km,web,ffr]=x,u=safeUrl(web);
+  b.innerHTML=`<p>Ils passent à moins de 300 m du spot.</p><ul class="rdl">${l.map(({id,x})=>{const[nom,ref,net,km,web,ffr]=x,u=vivant(web);
     return `<li><b>${esc(nom)}</b><small>${esc([km?(km<10?fmt(km,1):fmt(Math.round(km)))+' km':'',ffr?'Grande randonnée':RDN[net]||'',ref&&!nom.includes(ref)?(ffr?'':'n° ')+ref:''].filter(Boolean).join(' · '))}</small><div class="rdb">${ffr?`<a class="btn sm" href="https://www.mongr.fr/" target="_blank" rel="noopener">Tracé sur MonGR</a>`:`<button class="btn sm" data-a="rdgo" data-k="${id}">Voir le tracé</button>`}${u?`<a class="lnk" href="${esc(u)}" target="_blank" rel="noopener">Page du sentier</a>`:''}</div></li>`}).join('')}</ul>
   <p class="hint">Sentiers relevés par les contributeurs d’OpenStreetMap (ODbL). Le balisage sur place fait foi. Les tracés des GR® et GR de Pays® appartiennent à la Fédération française de randonnée.</p>`;
 }
 async function rdAsk(q){const post=(u,ms)=>getJSON(u,{method:'POST',body:'data='+encodeURIComponent('[out:json][timeout:25];'+q),headers:{'Content-Type':'application/x-www-form-urlencoded'}},ms).then(j=>{if(!j||!j.elements)throw new Error('vide');return j.elements});
   try{return await post(OVERPASS[0],20000)}catch(e){return Promise.any(OVERPASS.slice(1).map(u=>post(u,25000)))}}
 const rdLine=(g,o)=>[L.polyline(g,{color:'#fff',weight:7,opacity:.8,interactive:false}),L.polyline(g,Object.assign({color:'#a3154f',weight:3.5,bubblingMouseEvents:false},o))];
-async function rdGo(id,btn){
-  id=+id;if(btn){btn.disabled=true;btn.textContent='Chargement…'}
-  try{
-    if(!RD.g.has(id)){const el=await rdAsk(`rel(${id});way(r);out geom;`);RD.g.set(id,el.filter(w=>w.geometry).map(w=>w.geometry.map(p=>[+p.lat.toFixed(5),+p.lon.toFixed(5)])))}
-    const g=RD.g.get(id);if(!g.length)throw new Error('vide');
-    nearLayer.clearLayers();const[a,b]=rdLine(g,{interactive:false});a.addTo(nearLayer);b.addTo(nearLayer);
-    const s=byId.get(selId),bb=b.getBounds(),big=bb.getNorthEast().distanceTo(bb.getSouthWest())>25000;
-    if(innerWidth<=720)$('#spot').classList.remove('full');
-    setTimeout(()=>{const p=pad();if(big&&s){map.setView([s.lat,s.lng],13);focusOn([s.lat,s.lng],13)}else map.fitBounds(bb,Object.assign({maxZoom:15},p))},60);
-    if(btn)btn.textContent='Tracé affiché';
-  }catch(e){toast('OpenStreetMap ne répond pas pour le moment. Réessaie dans une minute.',4000,'err');if(btn)btn.textContent='Voir le tracé'}
-  if(btn)btn.disabled=false;
-}
+/* Fiche d'un sentier (30/12/2026) : tracé entier, début, parkings et arrêts proches pour s'y rendre. Ouverte depuis la fiche d'un spot ou en
+   touchant un sentier sur la carte. S'appuie sur zoneView, comme les zones protégées : même retour, même fermeture. */
+const rdD=(p,q)=>hav(p,q);
+/* distance (m) d'un point au tracé, segment par segment */
+function rdDist(la,lo,g){const ky=111195,kx=ky*Math.cos(la*Math.PI/180);let m=1e9;
+  for(const l of g){let px=null,py;for(const q of l){const x=(q[1]-lo)*kx,y=(q[0]-la)*ky;let d;
+    if(px===null)d=Math.hypot(x,y);else{const dx=x-px,dy=y-py,n=dx*dx+dy*dy,u=n?Math.max(0,Math.min(1,-(px*dx+py*dy)/n)):0;d=Math.hypot(px+u*dx,py+u*dy)}
+    if(d<m)m=d;px=x;py=y}}return m}
+/* début et fin : premier et dernier morceau, dans l'ordre noté par les contributeurs */
+function rdEnds(g){const f=l=>l[0],e=l=>l[l.length-1],t=(p,l)=>rdD(p,f(l))<20||rdD(p,e(l))<20;let a=f(g[0]),z=e(g[g.length-1]);
+  if(g.length>1){if(t(f(g[0]),g[1])&&!t(e(g[0]),g[1]))a=e(g[0]);const k=g.length-1;if(t(e(g[k]),g[k-1])&&!t(f(g[k]),g[k-1]))z=f(g[k])}
+  return{a,z,loop:rdD(a,z)<80}}
+async function rdGeom(id){
+  if(RD.g.has(id))return RD.g.get(id);
+  const r=(await rdAsk(`rel(${id});out geom;`)).find(x=>x.type==='relation')||{},line=w=>(w.geometry||[]).filter(Boolean).map(p=>[+p.lat.toFixed(5),+p.lon.toFixed(5)]);
+  const ways=(r.members||[]).filter(m=>m.type==='way'&&m.geometry),main=ways.filter(m=>!/^(alternat|excursion|approach|connection|link|variant)/.test(m.role||''));
+  let g=(main.length?main:ways).map(line).filter(l=>l.length>1),all=ways.map(line).filter(l=>l.length>1);
+  if(!g.length){g=all=(await rdAsk(`rel(${id});rel(r);way(r);out geom;`)).map(line).filter(l=>l.length>1)}
+  if(!g.length)throw new Error('vide');
+  const o={t:r.tags||{},g,all,...rdEnds(g),km:g.reduce((n,l)=>{for(let i=1;i<l.length;i++)n+=rdD(l[i-1],l[i]);return n},0)/1000};
+  RD.g.set(id,o);while(RD.g.size>12)RD.g.delete(RD.g.keys().next().value);return o}
+/* parkings publics à moins de 300 m du tracé, arrêts de bus à 500 m, gares à 1 km */
+async function rdAcces(o,f){
+  if(o.ac)return o.ac;const b=L.latLngBounds(o.all.flat());let bb=b.pad(.02);
+  if(b.getNorthEast().distanceTo(b.getSouthWest())>14000){const c=f||o.a;bb=L.latLng(c[0],c[1]).toBounds(9000)}
+  const q=[bb.getSouth()-.003,bb.getWest()-.004,bb.getNorth()+.003,bb.getEast()+.004].map(v=>v.toFixed(4)).join(',');
+  const el=await rdAsk(`nwr["amenity"="parking"]["access"!~"^(private|no|customers|permit|residents|delivery)$"](${q});out center tags 800;(node["highway"="bus_stop"](${q});nwr["railway"~"^(station|halt|tram_stop)$"](${q}););out center tags 500;`);
+  const P=[],B=[],vus=new Set();
+  for(const x of el){const c=x.center||x,t=x.tags||{};if(c.lat==null)continue;const d=rdDist(c.lat,c.lon,o.all),p={ll:[c.lat,c.lon],d,t,n:t.name||''};
+    if(t.amenity==='parking'){if(d<=300&&!/^(street_side|lane|on_kerb|half_on_kerb)$/.test(t.parking||'')){const s0=Math.min(rdD(p.ll,o.a),rdD(p.ll,o.z));p.s=d+(o.loop?0:Math.min(s0,4000)*.1)+(f&&bb!==b?Math.min(rdD(p.ll,f),8000)*.04:0);P.push(p)}}
+    else{const g=/^(station|halt)$/.test(t.railway||'');if(d<=(g?1000:500)){p.g=g;p.s=d-(g?400:0);B.push(p)}}}
+  P.sort((x,y)=>x.s-y.s);B.sort((x,y)=>x.s-y.s);const P3=[];
+  for(const p of P){if(P3.length<3&&!P3.some(q=>rdD(q.ll,p.ll)<200))P3.push(p)}
+  const B2=B.filter(p=>{const k=p.n||p.ll.join();if(vus.has(k))return false;vus.add(k);return true}).slice(0,2);
+  return o.ac={P:P3,B:B2}}
+const rdM=d=>d<30?'au bord du sentier':'à '+(d<1000?Math.round(d/10)*10+' m':fmt(d/1000,1)+' km')+' du sentier';
+const rdDir=(ll,tr)=>`https://www.google.com/maps/dir/?api=1&destination=${ll[0].toFixed(5)},${ll[1].toFixed(5)}${tr?'&travelmode=transit':''}`;
+function rdRow(k,ll,nom,sub,tr){const p=ll.map(v=>v.toFixed(5)).join(',');
+  L.marker(ll,{icon:L.divIcon({className:'rdm',iconSize:[28,28],iconAnchor:[14,14],html:`<span class="rdp ${k}">${{p:'P',b:'B',d:'D'}[k]}</span>`}),title:nom,zIndexOffset:900,bubblingMouseEvents:false}).on('click',e=>{if(picking){pickAt(e);return}L.popup({maxWidth:260}).setLatLng(ll).setContent(`<b>${esc(ty(nom))}</b><small>${esc(ty(sub))}</small><a href="${rdDir(ll,tr)}" target="_blank" rel="noopener">Y aller</a>`).openOn(map)}).addTo(nearLayer);
+  return `<li><span class="rdp ${k}" aria-hidden="true">${{p:'P',b:'B',d:'D'}[k]}</span><button class="pt" data-a="rdpt" data-ll="${p}"><b>${esc(nom)}</b><small>${esc(sub)}</small></button><a class="btn sm" href="${rdDir(ll,tr)}" target="_blank" rel="noopener" aria-label="Y aller : ${esc(nom)}">Y aller</a></li>`}
+async function rdOpen(id,f){
+  id=+id;const back=zoneView?zoneView.back:selId;pushSheet();if(innerWidth<=720)closeDrawer();spxView=null;
+  const v=zoneView={z:{},back,rd:id},bs=back&&byId.get(back),el=$('#spot'),x=[...RD.t.values()].length?await rdNom(id,bs):null;if(zoneView!==v)return;
+  if(!f&&bs)f=[bs.lat,bs.lng];el.hidden=false;el.classList.remove('mini','full');vu('sentier','Fiche d’un sentier');
+  const head=(nom,sub)=>`<div class="sh rdsh" data-a="sheet"><div class="st">${bs?`<button class="back" data-a="zback">← ${esc(title(bs))}</button>`:''}<h2>${esc(nom)}</h2><p>${esc(sub)}</p></div>${mnBtn()}<button class="x" data-a="zclose" aria-label="Fermer">×</button></div>`;
+  el.innerHTML=head(x?x[0]:'Sentier balisé',x?RDN[x[2]]||'':'')+'<div class="sb"><p class="load">Chargement du tracé…</p></div>';
+  let o;try{o=await rdGeom(id)}catch(e){if(zoneView===v)el.querySelector('.sb').innerHTML=`<p class="hint">OpenStreetMap ne répond pas pour le moment.</p><button class="btn" data-a="rdre" data-k="${id}">Réessayer</button>`;return}
+  if(zoneView!==v)return;const t=o.t,km=x&&x[3]||o.km,u=vivant(x&&x[4]||t.website||t.url||''),ft=t.from&&t.to&&t.from!==t.to?`De ${t.from} à ${t.to}`:'';
+  el.innerHTML=head(t.name||x&&x[0]||'Sentier balisé',[(km<10?fmt(km,1):fmt(Math.round(km)))+' km',RDN[(t.network||'l')[0]]||RDN.l,o.loop?'en boucle':''].filter(Boolean).join(' · '))
+    +`<div class="sb">${ft?`<p>${esc(ft)}</p>`:''}<h3>S’y rendre</h3><ul class="rda" id="rdA"></ul><p class="load" id="rdL">Recherche des parkings et des arrêts…</p>${u?`<p><a href="${esc(u)}" target="_blank" rel="noopener">Page du sentier</a></p>`:''}<p class="hint">Tracé, parkings et arrêts relevés par les contributeurs d’OpenStreetMap (ODbL). Vérifie sur place : le balisage fait foi.</p></div>`;
+  nearLayer.clearLayers();const[a,b]=rdLine(o.all,{interactive:false});a.addTo(nearLayer);b.addTo(nearLayer);b.bringToBack();a.bringToBack();
+  $('#rdA').innerHTML=rdRow('d',o.a,o.loop?'Boucle : début noté':'Début du sentier',t.from?t.from:o.loop?'Tu peux partir de n’importe quel point':'Premier point du tracé, pas toujours accessible en voiture');
+  const bbx=b.getBounds(),big=bbx.getNorthEast().distanceTo(bbx.getSouthWest())>25000;
+  setTimeout(()=>{if(zoneView!==v)return;if(big)focusOn(f||o.a,13);else{const p=pad(),lg=$('#legend');if(innerWidth>720&&lg.open)p.paddingTopLeft[0]=Math.max(p.paddingTopLeft[0],lg.offsetWidth+30);map.fitBounds(bbx,Object.assign({maxZoom:16},p))}},60);
+  rdPlus(v,o,f)}
+async function rdPlus(v,o,f){
+  let A;try{A=await rdAcces(o,f)}catch(e){const l=$('#rdL');if(zoneView===v&&l){l.className='hint';l.innerHTML='Les parkings et les arrêts ne se chargent pas pour le moment. <button class="lnk" data-a="rdac">Réessayer</button>'}return}
+  const ul=$('#rdA'),l=$('#rdL');if(zoneView!==v||!ul)return;
+  ul.insertAdjacentHTML('afterbegin',A.P.map(p=>rdRow('p',p.ll,p.n||'Parking',[rdM(p.d),p.t.capacity&&/^\d+$/.test(p.t.capacity)?p.t.capacity+' places':'',p.t.fee==='yes'?'payant':''].filter(Boolean).join(' · '))).join(''));
+  ul.insertAdjacentHTML('beforeend',A.B.map(p=>rdRow('b',p.ll,p.n||(p.g?'Gare':'Arrêt de bus'),(p.n?(p.g?'gare, ':p.t.railway?'tram, ':'arrêt de bus, '):'')+rdM(p.d),true)).join(''));
+  if(l){if(A.P.length||A.B.length)l.remove();else{l.className='hint';l.textContent='Aucun parking public ni arrêt connu à côté du tracé.'}}}
+/* nom et longueur déjà connus par la liste du spot */
+async function rdNom(id,s){if(!s)return null;const e=(await rdFor(s)).find(o=>+o.id===id);return e?e.x:null}
 /* couche « Sentiers balisés » de l'onglet Carte : par cases de 0,1 degré, à partir du zoom 13 */
 var randoLayer=L.layerGroup();let rdWarned=false;const rdSeen=new Set();
 async function loadRando(){
@@ -1804,11 +1896,17 @@ async function loadRando(){
     const bb=[y/10,x/10,(y+1)/10,(x+1)/10].map(v=>v.toFixed(1)).join(',');
     try{(await rdAsk(`rel["route"~"^(hiking|foot)$"]["name"](${bb});out geom(${bb});`)).forEach(r=>{const t=r.tags||{};if(t.state==='proposed'||RDREF.test(t.ref||'')||RDFFR.test(t.name)||RDOP.test([t.operator,t.brand,t.website,t.url].join(' '))||/fixme|\?\s*$/i.test(t.name))return;
       const g=(r.members||[]).filter(m=>m.type==='way'&&m.geometry).flatMap(m=>{const o=[];let c=[];m.geometry.forEach(p=>{if(p)c.push([p.lat,p.lon]);else{if(c.length>1)o.push(c);c=[]}});if(c.length>1)o.push(c);return o});if(!g.length)return;
-      const u=safeUrl(t.website||t.url||''),l=L.polyline(g,{color:'#a3154f',weight:3,opacity:.75,bubblingMouseEvents:false});
-      l.on('click',e=>{if(picking)pickAt(e);else L.popup({maxWidth:280}).setLatLng(e.latlng).setContent(`<b>${esc(ty(t.name))}</b><small>${esc(RDN[(t.network||'l')[0]]||'sentier balisé')}</small><button class="lnk" data-rd="${r.id}">Voir tout le tracé</button>${u?`<br><a href="${esc(u)}" target="_blank" rel="noopener">Page du sentier</a>`:''}`).openOn(map)});l.addTo(randoLayer)})}
+      const l=fat(L.polyline(g,{color:'#a3154f',weight:3,opacity:.75,bubblingMouseEvents:false}),16,6);l.rd={id:r.id,n:t.name,k:RDN[(t.network||'l')[0]]||'sentier balisé'};
+      l.on('click',rdTap);l.addTo(randoLayer);if(map.hasLayer(l))l.bringToBack()})}
     catch(e){RD.cells.delete(k);if(!RD.err){RD.err=1;toast('Sentiers indisponibles pour le moment : OpenStreetMap ne répond pas');setTimeout(()=>{RD.err=0},6e4)}return}}
 }
-document.addEventListener('click',e=>{const t=e.target.closest('[data-rd]');if(t){map.closePopup();rdGo(t.dataset.rd)}});
+/* un toucher peut couvrir plusieurs sentiers : on propose la liste */
+let rdLL=null;
+function rdTap(e){if(picking){pickAt(e);return}const p=map.latLngToLayerPoint(e.latlng),m=new Map();rdLL=[e.latlng.lat,e.latlng.lng];
+  randoLayer.eachLayer(o=>{if(o.rd&&o._containsPoint(p))m.set(o.rd.id,o.rd)});const l=[...m.values()];
+  if(l.length<2){rdOpen((l[0]||e.target.rd).id,rdLL);return}
+  L.popup({maxWidth:290}).setLatLng(e.latlng).setContent(`<b>${l.length} sentiers passent ici</b><div class="rdlist">${l.slice(0,8).map(o=>`<button data-rd="${o.id}">${esc(ty(o.n))}<small>${esc(o.k)}</small></button>`).join('')}</div>`).openOn(map)}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-rd]');if(t){map.closePopup();rdOpen(t.dataset.rd,rdLL)}});
 /* Fiche d'un spot simplifiée (maquette validée le 17/12/2026) : accueil = y aller et carnet, « À voir ici », « Bon à savoir »
    (quiétude, meilleur moment), tuiles ; chaque tuile ouvre une sous-vue (spV) avec le contenu complet d'avant. */
 let spV=null,spFocus=null;
@@ -1842,7 +1940,7 @@ function renderSpot(s){
   if(s.src==='osm'){const[ty,num]=[{n:'node',w:'way',r:'relation'}[s.id[0]],s.id.slice(1)];links.push(`<a href="https://www.openstreetmap.org/${ty}/${num}" target="_blank" rel="noopener">Voir ou corriger sur OpenStreetMap</a>`)}
   if(t.panoramax)links.push(`<a href="https://api.panoramax.xyz/#focus=pic&pic=${encodeURIComponent(t.panoramax)}" target="_blank" rel="noopener">Photo Panoramax</a>`);
   if(t.wikipedia){const[lg,...p]=t.wikipedia.split(':');if(p.length)links.push(`<a href="https://${encodeURIComponent(lg)}.wikipedia.org/wiki/${encodeURIComponent(p.join(':'))}" target="_blank" rel="noopener">Wikipédia</a>`)}
-  const web=safeUrl(t.website||t.url);if(web)links.push(`<a href="${esc(web)}" target="_blank" rel="noopener">Site web</a>`);
+  const web=vivant(t.website||t.url);if(web)links.push(`<a href="${esc(web)}" target="_blank" rel="noopener">Site web</a>`);
   const r=S.radius,box=L.latLng(s.lat,s.lng).toBounds(r*2000);
   links.push(`<a href="${esc(gbifWeb(box))}" target="_blank" rel="noopener">Toutes les observations sur GBIF</a>`);
   if(s.src==='perso')links.push(`<button class="lnk" data-a="edit">Modifier ce spot</button>`);
@@ -1850,7 +1948,7 @@ function renderSpot(s){
   const sub=s.src==='station'?s.st.org:s.src==='trail'?s.tr.place:[t.operator||'',km!=null&&km<300?'à '+(km<10?fmt(km,1):fmt(Math.round(km)))+' km de chez toi':''].filter(Boolean).join(' · ');
   const head=`<div class="sh" data-a="sheet">
     <div class="st"><h2>${esc(title(s))}</h2>${sub?`<p>${esc(sub)}</p>`:''}</div>
-    ${s.src==='perso'?'':shBtn('s:'+s.id)}<button class="x" data-a="close" aria-label="Fermer la fiche">×</button></div>`;
+    ${s.src==='perso'?'':shBtn('s:'+s.id)}${mnBtn()}<button class="x" data-a="close" aria-label="Fermer la fiche">×</button></div>`;
   let body;
   if(!spV){
     const grp=spGrp(),ns=(b.sorties||[]).length,nev=eventsNear(s.lat,s.lng,false).filter(e=>evStatus(e)!=='past').length;
@@ -1859,7 +1957,6 @@ function renderSpot(s){
       grp.length?['sens','eye','v','Espèces sensibles','Masquées pour les protéger']:null,
       ['inv','warn','o','Envahissantes','À moins de 5 km'],
       hasI('fish')?['fish','fish','b','Poissons','Rivières et lacs proches']:null,
-      s.src==='osm'?['rando','path','g','Sentiers balisés','<span id="tzR"></span>']:null,
       ['agir','people','o','Agir près d’ici',nev?nev+' rendez-vous à venir':'Comptages, sorties, stations'],
       ['book','book','b','Mon carnet',ns?ns+' sortie'+(ns>1?'s':'')+(b.note?', une note':''):b.note?'Une note':'Notes et sorties'],
       ['aide','help','o','Animal en détresse','Contacts utiles']].filter(Boolean);
@@ -1867,9 +1964,10 @@ function renderSpot(s){
     body=`<p class="tags"><span class="ty" style="--c:${tyC}">${esc(s.src==='station'?s.st.kind:tyL)}</span>${tagsOf(s).map(x=>`<span>${esc(x)}</span>`).join('')}</p>
     ${s.src==='station'?stationHTML(s.st):''}${s.src==='trail'?trailHTML(s.tr):''}
     <div class="spact" role="group" aria-label="Y aller et carnet"><a class="spgo" href="${dir}" target="_blank" rel="noopener">${ico('go',20)}Y aller</a>${tog('todo','mark','À visiter',b.st==='todo')}${tog('fav','star','Favori',!!b.fav)}${tog('vu','check','Visité',b.st==='vu')}</div>
+    <div id="spR"></div>
     ${grp.length?`<section class="spsec"><div class="grh"><h3>À voir ici ${S.month==null?'ce mois-ci':'en '+MOL[m]}</h3><button class="lnk" data-spv="sp">Tout voir<span id="spN"></span></button></div><div id="spRow"><p class="load">Recherche des observations GBIF…</p></div></section>`:''}
     <section class="spsec" id="spInfo" hidden><h3>Bon à savoir</h3><div id="spQ"></div><div id="spW"></div></section>
-    <section class="gtiles">${tiles.map(([v,i,c,tt,st])=>`<button class="gtile"${v==='rando'?' id="tRando" hidden':''} ${v==='aide'?'data-a="aide"':`data-spv="${v}"`}><span class="hti ${c}">${ico(i)}</span><b>${tt}</b><small>${st}</small></button>`).join('')}</section>
+    <section class="gtiles">${tiles.map(([v,i,c,tt,st])=>`<button class="gtile" ${v==='aide'?'data-a="aide"':`data-spv="${v}"`}><span class="hti ${c}">${ico(i)}</span><b>${tt}</b><small>${st}</small></button>`).join('')}</section>
     <details class="spmore"><summary>Pour aller plus loin</summary>
     ${desc.length?`<div class="desc">${desc.map(esc).join('<br>')}</div>`:''}
     ${t.opening_hours&&t.opening_hours!=='24/7'?`<p class="small"><b>Horaires :</b> ${esc(t.opening_hours)}</p>`:''}
@@ -1930,19 +2028,19 @@ function spSum(s){
 }
 function spGo(s,v,focus){
   if(v!=='pb'||spV!=='pb')pbR='';spV=v||null;spFocus=focus||null;renderSpot(s);const sb=$('#spot .sb');if(sb)sb.scrollTop=0;
-  if(spV&&innerWidth<=720)$('#spot').classList.add('full');
+  if(spV&&innerWidth<=720){$('#spot').classList.remove('mini');$('#spot').classList.add('full')}
   if(spV==='rando')loadRd(s);else if(spV==='sp')loadSpecies(s);else if(spV==='zones')loadZones(s);else if(spV==='quiet')loadQuiet(s);else if(spV==='wx')loadWx(s);
   const f=spV?$('#spot .spback'):$('#spot [data-spv="'+(v===null&&spLast?spLast:'')+'"]');if(f)f.focus({preventScroll:!spV});
 }
 let spLast='';
-function openSpot(id){
+function openSpot(id,garde){   // garde : toucher un autre repère laisse le bandeau réduit
   const s=byId.get(id);if(!s)return;
   if(innerWidth<=720)closeDrawer();
   vu('spot','Fiche d’un spot');tHit('spot');
   zoneView=null;spxView=null;spV=null;spFocus=null;const prev=selId;selId=id;editing=null;
   if(prev&&prev!==id)updMarker(byId.get(prev));updMarker(s);
   pushSheet();try{history.replaceState(history.state,'',spotHash(s))}catch(e){}
-  $('#spot').hidden=false;renderSpot(s);focusOn([s.lat,s.lng],14);
+  if(!garde)$('#spot').classList.remove('mini');$('#spot').hidden=false;renderSpot(s);focusOn([s.lat,s.lng],14);
   loadSpecies(s);loadZones(s);loadQuiet(s);loadWx(s);
 }
 function refreshSpot(id){const s=byId.get(id);if(!s)return;updMarker(s);if(selId===id&&!zoneView){renderSpot(s);loadSpecies(s);loadZones(s);loadQuiet(s);loadWx(s)}renderMarkers();if(tab==='book')renderDrawer()}
@@ -1950,7 +2048,7 @@ function closeSpot(){
   zoneView=null;if(spxView){closeSpx();return}
   if(!selId&&!editing){$('#spot').hidden=true;return}
   const id=selId;selId=null;editing=null;nearLayer.clearLayers();pickLayer.clearLayers();
-  $('#spot').hidden=true;$('#spot').classList.remove('full');$('#spot').innerHTML='';
+  $('#spot').hidden=true;$('#spot').classList.remove('full','mini');$('#spot').innerHTML='';
   updMarker(byId.get(id));
   try{history.replaceState(history.state,'',location.pathname+location.search)}catch(e){}
 }
@@ -1961,7 +2059,7 @@ function startPick(){cancelPick();closeSpot();if(innerWidth<=720)closeDrawer();p
 function cancelPick(){picking=false;$('#map').classList.remove('picking');$('#pickbar').hidden=true;updHere()}
 function openEdit(m,isNew){
   pushSheet();if(selId)closeSpot();editing={m:{...m},isNew};
-  $('#spot').hidden=false;$('#spot').innerHTML=`<div class="sh"><div class="st"><h2>${isNew?'Nouveau spot':'Modifier le spot'}</h2><p>Gardé dans ton carnet, sur cet appareil</p></div><button class="x" data-a="cancelEdit" aria-label="Fermer">×</button></div>
+  $('#spot').hidden=false;$('#spot').classList.remove('mini');$('#spot').innerHTML=`<div class="sh"><div class="st"><h2>${isNew?'Nouveau spot':'Modifier le spot'}</h2><p>Gardé dans ton carnet, sur cet appareil</p></div><button class="x" data-a="cancelEdit" aria-label="Fermer">×</button></div>
   <form id="editF" class="sb f"><label class="lab" for="eN">Nom</label><input id="eN" value="${esc(m.name||'')}" required placeholder="Ex. affût de la roselière">
   <label class="lab" for="eK">Type</label><select id="eK">${KINDS.map(k=>`<option ${m.kind===k?'selected':''}>${esc(k)}</option>`).join('')}</select>
   <label class="lab" for="eD">Description</label><textarea id="eD" rows="4" placeholder="Accès, discrétion, horaires…">${esc(m.desc||'')}</textarea>
@@ -2262,8 +2360,8 @@ function fishSpBtn(e,extra){return `<li><button data-fsp="${esc(e.la)}" aria-exp
 async function openFish(key){
   const back=zoneView?zoneView.back:selId;pushSheet();if(innerWidth<=720)closeDrawer();
   const v=zoneView={z:{},back,fish:key};const bs=back&&byId.get(back);
-  const el=$('#spot');el.hidden=false;
-  el.innerHTML=`<div class="sh" data-a="sheet"><div class="st">${bs?`<button class="back" data-a="zback">← ${esc(title(bs))}</button>`:''}<h2 id="fTitle">Rivière</h2><p id="fSub">Station de suivi des poissons</p></div><button class="x" data-a="zclose" aria-label="Fermer">×</button></div><div class="sb"><div id="fBody"><p class="load">Chargement des pêches…</p></div></div>`;
+  const el=$('#spot');el.hidden=false;el.classList.remove('mini');
+  el.innerHTML=`<div class="sh" data-a="sheet"><div class="st">${bs?`<button class="back" data-a="zback">← ${esc(title(bs))}</button>`:''}<h2 id="fTitle">Rivière</h2><p id="fSub">Station de suivi des poissons</p></div>${mnBtn()}<button class="x" data-a="zclose" aria-label="Fermer">×</button></div><div class="sb"><div id="fBody"><p class="load">Chargement des pêches…</p></div></div>`;
   let d;try{d=await fishData(key)}catch(e){if(zoneView===v)$('#fBody').innerHTML='<p class="hint">Hub’Eau ne répond pas pour le moment. Réessaie plus tard.</p>';return}
   if(zoneView!==v)return;const st=d.st||{};
   $('#fTitle').textContent=riverName(st);$('#fSub').textContent=[stPlace(st),'station de suivi des poissons'].filter(Boolean).join(' · ');
@@ -3448,13 +3546,13 @@ async function openSpx(key){
   pushSheet();if(innerWidth<=720)closeDrawer();
   if(selId){const id=selId;selId=null;updMarker(byId.get(id))}zoneView=null;spV=null;editing=null;nearLayer.clearLayers();
   const P=placeCur(),v=spxView={key,P};
-  const el=$('#spot');el.hidden=false;el.classList.remove('full');
+  const el=$('#spot');el.hidden=false;el.classList.remove('full','mini');
   el.innerHTML=`<div class="sh" data-a="sheet"><div class="st"><h2>Espèce</h2></div><button class="x" data-a="spxclose" aria-label="Fermer">×</button></div><div class="sb"><p class="load">Chargement de l’espèce…</p></div>`;
   let nm=null;try{nm=await nameOf(key)}catch(e){}
   if(spxView!==v)return;
   if(!nm){el.querySelector('.sb').innerHTML='<p class="hint">GBIF ne répond pas pour le moment. Réessaie plus tard.</p>';return}
   const g=GCLS[nm.cls]||(nm.cls?'':'p'),sens=isSens(nm),geo=`geoDistance=${P.lat.toFixed(4)},${P.lng.toFixed(4)},25km`;
-  el.innerHTML=`<div class="sh" data-a="sheet"><div class="st"><h2>${esc(nmTxt(nm))}</h2><p>${lvN(grpOf(nm))===0&&nmTxt(nm)!==nm.sci?'':`<i>${esc(nm.sci)}</i>`}${S.en&&nm.en?' · '+esc(nm.en):''}${g?' · '+SPG[g]:''}</p></div>${shBtn('e:'+key)}<button class="x" data-a="spxclose" aria-label="Fermer">×</button></div>
+  el.innerHTML=`<div class="sh" data-a="sheet"><div class="st"><h2>${esc(nmTxt(nm))}</h2><p>${lvN(grpOf(nm))===0&&nmTxt(nm)!==nm.sci?'':`<i>${esc(nm.sci)}</i>`}${S.en&&nm.en?' · '+esc(nm.en):''}${g?' · '+SPG[g]:''}</p></div>${shBtn('e:'+key)}${mnBtn()}<button class="x" data-a="spxclose" aria-label="Fermer">×</button></div>
   <div class="sb">
     <section class="spsec spxw"><h3>Où la voir près de toi</h3><p class="small">${esc(P.title)}${P.sub&&P.k!=='map'?' · '+esc(P.sub):''}</p><div id="spxW">${sens?'<p class="hint">Espèce sensible : pour ne pas guider vers ses nids, tanières ou gîtes, l’appli ne montre pas où la voir. Sa fiche dit comment te comporter si tu la croises.</p>':'<p class="load">Recherche des spots où elle est signalée…</p>'}</div></section>
     <ul class="sp spx" data-geo="${esc(geo)}" data-ref="${P.lat.toFixed(4)},${P.lng.toFixed(4)}"${sens?' data-sens="1"':''}><li><button data-sp="${esc(key)}" aria-expanded="false" hidden>${esc(nmTxt(nm))}</button><div class="ses" hidden></div></li></ul>
@@ -3472,7 +3570,7 @@ async function spxWhere(v,key){
   b.innerHTML=l.length?`<ul class="list spxl">${l.map(x=>`<li><button data-open="${esc(x.s.id)}">${esc(title(x.s))}<small>${x.s.name?esc(TYPES[x.s.cat][0])+' · ':''}${kmTxt(x.d)} · ${fmt(x.n)} obs. à moins de 2 km</small></button></li>`).join('')}</ul><p class="hint">Observations des 10 dernières années partagées sur GBIF autour des ${near.length} spots les plus proches. Le nombre dépend aussi du passage des observateurs.</p>`
     :`<p class="hint">Pas d’observation partagée autour des ${near.length} spots les plus proches ces 10 dernières années. Les meilleurs mois ci-dessous portent sur 25 km autour.</p>`;
 }
-function closeSpx(){spxView=null;$('#spot').hidden=true;$('#spot').classList.remove('full');$('#spot').innerHTML=''}
+function closeSpx(){spxView=null;$('#spot').hidden=true;$('#spot').classList.remove('full','mini');$('#spot').innerHTML=''}
 
 /* ---------- événements ---------- */
 const TOP=$('#top');
@@ -3542,6 +3640,14 @@ function setPref(k,on){S[k]=!!on;saveS();
   else if(k==='noStat')toast(on?'Tes visites ne sont plus comptées':'Tes visites sont comptées, sans cookie');
   else toast(on?'La carte ne zoomera plus sur les spots':'La carte zoome de nouveau sur les spots')}
 $('#fileIn').addEventListener('change',e=>{const f=e.target.files[0];if(f)(/\.(gpx|kml)$/i.test(f.name)?importPts(f):importBook(f));e.target.value=''});
+/* Fiche réduite en bandeau (demande de Disc0d0g, 30/12/2026) : bandeau, moitié d'écran, plein écran. Bouton ⌄, glissement sur l'en-tête,
+   ou déplacement de la carte. */
+function spStep(d){const el=$('#spot'),c=el.classList,k=Math.max(0,Math.min(2,(c.contains('mini')?0:c.contains('full')?2:1)+d));
+  c.toggle('mini',k===0);c.toggle('full',k===2);const b=el.querySelector('.x.mn');if(b)b.setAttribute('aria-expanded',k>0)}
+{let y0=null;const el=$('#spot');
+  el.addEventListener('touchstart',e=>{const h=e.target.closest('.sh');y0=h&&e.touches.length===1&&innerWidth<=720&&!editing?[e.touches[0].clientX,e.touches[0].clientY]:null},{passive:true});
+  el.addEventListener('touchend',e=>{if(!y0)return;const t=e.changedTouches[0],dx=t.clientX-y0[0],dy=t.clientY-y0[1];y0=null;if(Math.abs(dy)>26&&Math.abs(dy)>Math.abs(dx))spStep(dy>0?-1:1)},{passive:true})}
+map.on('dragstart',()=>{const el=$('#spot');if(innerWidth<=720&&!el.hidden&&!editing&&!el.classList.contains('full')&&!el.classList.contains('mini'))spStep(-1)});
 $('#spot').addEventListener('click',e=>{
   const t=e.target.closest('[data-a],[data-sp],[data-open],[data-life],[data-inv],[data-fsp],[data-spv],[data-spcard]');if(!t)return;
   if(t.dataset.spv||t.dataset.spcard){const s=byId.get(selId);if(!s)return;spLast=t.dataset.spv||'sp';if(t.dataset.spcard){const[c,k]=t.dataset.spcard.split('|');S.cls=c;saveS();spGo(s,'sp',k)}else spGo(s,t.dataset.spv);return}
@@ -3552,7 +3658,11 @@ $('#spot').addEventListener('click',e=>{
   if(t.dataset.life){toggleLife(t.dataset.life,t);return}
   if(t.dataset.open){openSpot(t.dataset.open);return}
   const a=t.dataset.a,s=byId.get(selId);
-  if(a==='sheet'){if(innerWidth<=720&&(e.target===t||e.target.closest('.st'))&&!e.target.closest('button'))$('#spot').classList.toggle('full');return}
+  if(a==='mini'){spStep($('#spot').classList.contains('mini')?1:-9);return}
+  if(a==='sheet'){if(innerWidth<=720&&(e.target===t||e.target.closest('.st'))&&!e.target.closest('button')){if($('#spot').classList.contains('mini'))spStep(1);else $('#spot').classList.toggle('full')}return}
+  if(a==='rdre'){rdOpen(t.dataset.k);return}
+  if(a==='rdac'){const v=zoneView,o=v&&RD.g.get(v.rd),b=v&&byId.get(v.back);if(o){const l=t.parentElement;l.className='load';l.textContent='Recherche des parkings et des arrêts…';rdPlus(v,o,b?[b.lat,b.lng]:null)}return}
+  if(a==='rdpt'){const ll=t.dataset.ll.split(',').map(Number);if(innerWidth<=720)spStep(-9);map.setView(ll,Math.max(map.getZoom(),16));return}
   if(a==='zclose'){closeZone(false);syncBack();return}
   if(a==='spxclose'){closeSpx();syncBack();return}
   if(a==='zback'){closeZone(true);return}
@@ -3567,7 +3677,7 @@ $('#spot').addEventListener('click',e=>{
   else if(a==='cancelEdit'){const was=editing&&!editing.isNew?editing.m.id:null;editing=null;pickLayer.clearLayers();$('#spot').hidden=true;$('#spot').innerHTML='';if(was)openSpot(was);else syncBack()}
   else if(a==='delspot'){if(t.dataset.sure){const id=editing.m.id;B.mine=B.mine.filter(m=>m.id!==id);delete B.spots[id];saveB();editing=null;pickLayer.clearLayers();$('#spot').hidden=true;buildAll();renderMarkers();if(tab==='book')renderDrawer();toast('Spot supprimé');syncBack()}else{t.dataset.sure='1';t.textContent='Confirmer la suppression'}}
   else if(!s)return;
-  else if(a==='rdgo')rdGo(t.dataset.k,t);
+  else if(a==='rdgo')rdOpen(t.dataset.k);
   else if(a==='pbr'){pbR=t.dataset.v;renderSpot(s);const f=$('#spot [data-a=pbr][aria-pressed=true]');if(f)f.focus({preventScroll:true})}
   else if(a==='pbhide')hideSpot(s,pbR);
   else if(a==='pbsend')setTimeout(()=>hideSpot(s,pbR),300);
@@ -3633,7 +3743,7 @@ $('#map').classList.toggle('lbl',map.getZoom()>=13);
 $('#legend').open=innerWidth>720;
 /* la légende reste visible à côté du tiroir et des fiches */
 function lgSync(){const d=$('#drawer'),sp=$('#spot'),dOn=!d.hidden,pg=dOn&&d.classList.contains('page');
-  document.body.classList.toggle('drw',dOn&&!pg);document.body.classList.toggle('pg',pg);document.body.classList.toggle('sht',!sp.hidden)}
+  document.body.classList.toggle('drw',dOn&&!pg);document.body.classList.toggle('pg',pg);document.body.classList.toggle('sht',!sp.hidden);document.body.classList.toggle('bnd',!sp.hidden&&sp.classList.contains('mini'))}
 {const mo=new MutationObserver(lgSync);['#drawer','#spot'].forEach(q=>mo.observe($(q),{attributes:true,attributeFilter:['hidden','class']}));lgSync()}
 let installEvt=null;
 vu('ouverture','Ouverture de l’appli');
