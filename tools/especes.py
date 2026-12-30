@@ -54,6 +54,7 @@ def nettoie(rows):
     choix = json.load(open(os.path.join(ROOT, 'tools', 'noms-fr.json'), encoding='utf-8'))
     for r in rows:
         r[1] = sans_article(r[1])
+        r[1] = r[1].replace(' de le ', ' de la ').replace(" de L'", " de l'").replace('Ecaille', 'Écaille').replace('Echiquier', 'Échiquier').replace(' a ', ' à ')
         fr, sci = choix.get(r[2], ['', ''])
         if fr:
             r[1], r[2] = fr, sci or r[2]
