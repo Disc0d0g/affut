@@ -1473,7 +1473,6 @@
     "g": [
      "*"
     ],
-    "lkA": "https://www.inaturalist.org/people/{inat}",
     "and": "org.inaturalist.android",
     "ios": 6475737561,
     "web": "https://www.inaturalist.org/"

@@ -54,7 +54,7 @@ def s_applis(pg,chk,clk):
     for i in range(7):clk('#drawer [data-app]',i);pg.wait_for_timeout(120)
     print('hint',TX(pg,'#drawer .apm + .hint'));print(pg.evaluate("[...document.querySelectorAll('.apm a')].map(a=>a.textContent+' '+a.getAttribute('href')+' '+(a.target||'-')).join('\\n')"));chk('applis')
 BL=(sys.argv[5] if len(sys.argv)>5 else 'avis,pb,prop,ch,applis').split(',')
-bk={'garden':{'goals':['oiseaux','herisson'],'ans':{'espace':'moyen'}},'gpoll':{'a':'oui','p':'5','d':'2026-12-20'},'mine':[{'id':'p1','lat':46.2,'lng':6.1,'name':'Mon coin','kind':'Affût','desc':'x'}],'acc':{'inat':'bastien-z'}}
+bk={'garden':{'goals':['oiseaux','herisson'],'ans':{'espace':'moyen'}},'gpoll':{'a':'oui','p':'5','d':'2026-12-20'},'mine':[{'id':'p1','lat':46.2,'lng':6.1,'name':'Mon coin','kind':'Affût','desc':'x'}],'acc':{'inat':'testeur'}}
 with sync_playwright() as p:
     ST={'int':['bird','mam','fish'],'cls':'bird'}
     if 'avis' in BL:run(p,'avis',bk,ST,s_avis)
