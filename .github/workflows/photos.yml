@@ -27,6 +27,7 @@ jobs:
           git config user.name "affut-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add photos.json
+          if [ -f photos-nature.json ]; then git add photos-nature.json; fi
           if git diff --cached --quiet; then echo "Rien de nouveau"; exit 0; fi
           git commit -m "Photos des espèces : relevé du $(date +%d/%m/%Y)"
           for i in 1 2 3; do git pull --rebase origin gh-pages && git push origin HEAD:gh-pages && break; sleep 10; done

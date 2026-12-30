@@ -6,6 +6,8 @@ Entrée : index-especes.json ; choix à la main dans tools/photos-choix.json ({"
 "en" pour la photo de Wikipédia en anglais, "" pour ne pas montrer de photo).
 Sortie : photos.json, {"d": date, "b": adresse de base, "w": largeur, "s": {clé GBIF: [chemin du fichier, auteur, licence, 1 si la photo est en hauteur]}}.
 Adresse d'une vignette : b + chemin + '/' + w + 'px-' + nom du fichier (le chemin est écrit en clair, l'appli l'encode).
+Même travail pour index-nature.json (amphibiens, reptiles, papillons, libellules, plantes, champignons) : photos-nature.json,
+seulement pour les espèces les plus observées de chaque groupe (NATURE), et sans les planches de botanique dessinées.
 Source : photo principale de l'article de Wikipédia en français, sinon en anglais, seulement si elle est sur Wikimedia Commons
 sous licence libre. L'auteur et la licence sont affichés dans la fiche de l'espèce et sous les cartes.
 """
@@ -56,6 +58,10 @@ def lead(host, names):
 
 
 bases = {}
+# groupes de index-nature.json : nombre d'espèces avec photo (les plus observées)
+NATURE = {'a': 70, 'r': 70, 'l': 260, 'd': 80, 'v': 520, 'f': 200}
+# planches dessinées, cartes et schémas : on préfère la photo de Wikipédia en anglais, sinon rien
+DESSIN = re.compile(r'illustration|k(ö|oe|o)hler|medizinal|thom[eéè]|\bsturm\d*|lindman|flora[ _]batava|nordens flora|deutschlands|flora von|bilder|billeder|plate[ _]|tafel|atlas|britton|curtis|\bmap\b|range|herbar|\.(svg|gif|tiff?)$', re.I)
 
 
 def text(s):
@@ -124,31 +130,20 @@ def credits(files):
     return out
 
 
-def main():
-    idx = json.load(open(os.path.join(ROOT, 'index-especes.json'), encoding='utf-8'))['s']
-    path = os.path.join(ROOT, 'photos.json')
+def table(idx, nom, choix, dessins=False):
+    path = os.path.join(ROOT, nom)
     old = json.load(open(path, encoding='utf-8'))['s'] if os.path.exists(path) else {}
-    cp = os.path.join(ROOT, 'tools', 'photos-choix.json')
-    choix = json.load(open(cp, encoding='utf-8')) if os.path.exists(cp) else {}
-    # espèces des listes « À voir ici » absentes de l'index : on demande leur nom scientifique à GBIF
-    have = {r[0] for r in idx}
-    more = set()
-    for f in glob.glob(os.path.join(ROOT, 'voir', '*_*.json')):
-        more |= {k for k in json.load(open(f, encoding='utf-8'))['k'] if isinstance(k, int) and k not in have}
-    for k in sorted(more):
-        try:
-            with urllib.request.urlopen(urllib.request.Request(f'https://api.gbif.org/v1/species/{k}', headers={'User-Agent': UA}), timeout=40) as r:
-                n = json.loads(r.read().decode('utf-8')).get('canonicalName')
-            if n:
-                idx.append([k, '', n, '', 'x', 0, ''])
-        except Exception as e:  # noqa: BLE001
-            print('  GBIF', k, e, flush=True)
+    bases.clear()
     names = [r[2] for r in idx if r[2]]
     ph = lead('fr.wikipedia.org', names)
+    if dessins:
+        ph = {k: v for k, v in ph.items() if not DESSIN.search(v)}
     print(len(ph), 'photos sur Wikipédia en français,', len(names), 'espèces', flush=True)
     if len(ph) < len(names) * .4:
-        sys.exit('Wikipédia n’a pas répondu normalement : photos.json n’est pas touché')
+        sys.exit(f'Wikipédia n’a pas répondu normalement : {nom} n’est pas touché')
     en = lead('en.wikipedia.org', [n for n in names if n not in ph or choix.get(n) == 'en'])
+    if dessins:
+        en = {k: v for k, v in en.items() if not DESSIN.search(v)}
     print(len(en), 'de plus sur Wikipédia en anglais', flush=True)
     for k, v in en.items():
         ph.setdefault(k, v)
@@ -167,6 +162,8 @@ def main():
     miss = [n for n in names if n in ph and ph[n] not in cr and n not in choix]
     if miss:
         e2 = lead('en.wikipedia.org', miss)
+        if dessins:
+            e2 = {k: v for k, v in e2.items() if not DESSIN.search(v)}
         cr.update(credits(sorted(set(e2.values()) - set(cr))))
         for k, v in e2.items():
             if v in cr:
@@ -184,12 +181,38 @@ def main():
             out[k] = [v[0][1] if v[0][0] == base else v[0][0] + urllib.parse.quote(v[0][1]) + f'/{W}px-' + urllib.parse.quote(v[0][1].rsplit('/', 1)[1])] + v[1:]
     json.dump({'d': datetime.date.today().isoformat(), 'src': 'Wikimedia Commons, auteurs et licences indiqués', 'b': base, 'w': W, 's': out},
               open(path, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
-    g = {'o': [0, 0], 'm': [0, 0], 'p': [0, 0], 'x': [0, 0]}
+    g = {}
     for r in idx:
+        g.setdefault(r[4], [0, 0])
         g[r[4]][1] += 1
         g[r[4]][0] += str(r[0]) in out
-    print('photos.json :', len(out), 'espèces', g, os.path.getsize(path), 'octets')
+    print(nom, ':', len(out), 'espèces', g, os.path.getsize(path), 'octets')
     print('sans photo parmi les 200 plus observées :', [r[1] for r in idx[:200] if str(r[0]) not in out])
+
+
+def main():
+    idx = json.load(open(os.path.join(ROOT, 'index-especes.json'), encoding='utf-8'))['s']
+    cp = os.path.join(ROOT, 'tools', 'photos-choix.json')
+    choix = json.load(open(cp, encoding='utf-8')) if os.path.exists(cp) else {}
+    # espèces des listes « À voir ici » absentes de l'index : on demande leur nom scientifique à GBIF
+    have = {r[0] for r in idx}
+    more = set()
+    for f in glob.glob(os.path.join(ROOT, 'voir', '*_*.json')):
+        more |= {k for k in json.load(open(f, encoding='utf-8'))['k'] if isinstance(k, int) and k not in have}
+    for k in sorted(more):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(f'https://api.gbif.org/v1/species/{k}', headers={'User-Agent': UA}), timeout=40) as r:
+                n = json.loads(r.read().decode('utf-8')).get('canonicalName')
+            if n:
+                idx.append([k, '', n, '', 'x', 0, ''])
+        except Exception as e:  # noqa: BLE001
+            print('  GBIF', k, e, flush=True)
+    table(idx, 'photos.json', choix)
+    np = os.path.join(ROOT, 'index-nature.json')
+    if os.path.exists(np):
+        rows = json.load(open(np, encoding='utf-8'))['s']
+        pris = [r for c, n in NATURE.items() for r in sorted((x for x in rows if x[4] == c), key=lambda x: -x[5])[:n]]
+        table(pris, 'photos-nature.json', choix, True)
 
 
 if __name__ == '__main__':
