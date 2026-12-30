@@ -490,7 +490,7 @@ body.pg #legend{display:none}
 .grs>*{scroll-snap-align:start}
 .grs{scroll-padding-inline:16px}
 .gcd,.scd{flex:none;width:152px;min-height:148px;display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);text-align:left}
-.gcd b,.scd b{font:700 17px/1.15 'Archivo Narrow',sans-serif}
+.gcd b,.scd b{font:700 17px/1.15 'Archivo Narrow',sans-serif;hyphens:auto;overflow-wrap:break-word;max-width:100%}
 .gcd small{margin-top:auto;padding:1px 8px;border-radius:999px;background:var(--bg2);color:var(--ink2);font-size:13px}
 .gci{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#e3f1ea;color:#1f6b4a}
 .gcd.done .gci{background:#1f6b4a;color:#fff}.gcd.done b{color:var(--mut)}
@@ -1770,12 +1770,12 @@ function rdTile(k){if(!RD.t.has(k)){RD.t.set(k,getJSON('rando/'+k+'.json',{},120
 async function rdFor(s){if(s.src!=='osm')return [];const k=tKey(Math.floor(s.lat),Math.floor(s.lng)),ix=await rdIdx();if(!ix||!ix.t[k])return [];const j=await rdTile(k);return j?(j.s[s.id]||[]).map(id=>({id,x:j.r[id]})).filter(o=>o.x):[]}
 function rdTileOf(s){rdFor(s).then(l=>{const t=$('#tRando');if(!t||selId!==s.id||!l.length)return;t.hidden=false;const n=$('#tzR');if(n)n.textContent=l.length>1?l.length+' passent ici':'1 passe ici'})}
 const RDN={i:'itinéraire international',n:'itinéraire national',r:'sentier régional',l:'sentier local'};
-const RDFFR=/^\s*(GRP?\s?®|GRP?\s?\d|GRP\b|GR\s+de\s+Pays|Grande Randonnée)|(chemin|sentier) des douaniers/i,RDOP=/\bFFRP?\b|FFRandonn|f[ée]d[ée]ration fran[çc]aise de (la )?randonn/i;
+const RDFFR=/\bGRP?\b|\bGRP?[\s-]?T?\d|grandes? randonn|(chemin|sentier) des douaniers/i,RDREF=/\bGRP\b|\bGRP?[\s-]?T?\d|\bGR\s+(de\s+)?pays/i,RDOP=/\bFFRP?\b|FFRandonn|mongr\.fr|f[ée]d[ée]ration fran[çc]aise de (la )?randonn/i;
 async function loadRd(s){
   const l=await rdFor(s),b=$('#rdBox');if(!b||selId!==s.id||spV!=='rando')return;
   if(!l.length){b.innerHTML='<p class="hint">Aucun sentier balisé connu à moins de 300 m.</p>';return}
   b.innerHTML=`<p>Ils passent à moins de 300 m du spot.</p><ul class="rdl">${l.map(({id,x})=>{const[nom,ref,net,km,web,ffr]=x,u=safeUrl(web);
-    return `<li><b>${esc(nom)}</b><small>${esc([km?(km<10?fmt(km,1):fmt(Math.round(km)))+' km':'',ffr?'Grande randonnée':RDN[net]||'',ref&&!nom.includes(ref)?'n° '+ref:''].filter(Boolean).join(' · '))}</small><div class="rdb">${ffr?`<a class="btn sm" href="https://www.mongr.fr/" target="_blank" rel="noopener">Tracé sur MonGR</a>`:`<button class="btn sm" data-a="rdgo" data-k="${id}">Voir le tracé</button>`}${u?`<a class="lnk" href="${esc(u)}" target="_blank" rel="noopener">Page du sentier</a>`:''}</div></li>`}).join('')}</ul>
+    return `<li><b>${esc(nom)}</b><small>${esc([km?(km<10?fmt(km,1):fmt(Math.round(km)))+' km':'',ffr?'Grande randonnée':RDN[net]||'',ref&&!nom.includes(ref)?(ffr?'':'n° ')+ref:''].filter(Boolean).join(' · '))}</small><div class="rdb">${ffr?`<a class="btn sm" href="https://www.mongr.fr/" target="_blank" rel="noopener">Tracé sur MonGR</a>`:`<button class="btn sm" data-a="rdgo" data-k="${id}">Voir le tracé</button>`}${u?`<a class="lnk" href="${esc(u)}" target="_blank" rel="noopener">Page du sentier</a>`:''}</div></li>`}).join('')}</ul>
   <p class="hint">Sentiers relevés par les contributeurs d’OpenStreetMap (ODbL). Le balisage sur place fait foi. Les tracés des GR® et GR de Pays® appartiennent à la Fédération française de randonnée.</p>`;
 }
 async function rdAsk(q){const post=(u,ms)=>getJSON(u,{method:'POST',body:'data='+encodeURIComponent('[out:json][timeout:25];'+q),headers:{'Content-Type':'application/x-www-form-urlencoded'}},ms).then(j=>{if(!j||!j.elements)throw new Error('vide');return j.elements});
@@ -1802,7 +1802,7 @@ async function loadRando(){
   const b=map.getBounds(),cs=[];for(let y=Math.floor(b.getSouth()*10);y<=Math.floor(b.getNorth()*10);y++)for(let x=Math.floor(b.getWest()*10);x<=Math.floor(b.getEast()*10);x++)cs.push([y,x]);
   for(const[y,x]of cs.slice(0,6)){const k=y+'_'+x;if(RD.cells.has(k))continue;RD.cells.set(k,1);
     const bb=[y/10,x/10,(y+1)/10,(x+1)/10].map(v=>v.toFixed(1)).join(',');
-    try{(await rdAsk(`rel["route"~"^(hiking|foot)$"]["name"](${bb});out geom(${bb});`)).forEach(r=>{const t=r.tags||{};if(t.state==='proposed'||RDFFR.test(t.ref||'')||RDFFR.test(t.name)||RDOP.test([t.operator,t.brand].join(' ')))return;
+    try{(await rdAsk(`rel["route"~"^(hiking|foot)$"]["name"](${bb});out geom(${bb});`)).forEach(r=>{const t=r.tags||{};if(t.state==='proposed'||RDREF.test(t.ref||'')||RDFFR.test(t.name)||RDOP.test([t.operator,t.brand,t.website,t.url].join(' '))||/fixme|\?\s*$/i.test(t.name))return;
       const g=(r.members||[]).filter(m=>m.type==='way'&&m.geometry).flatMap(m=>{const o=[];let c=[];m.geometry.forEach(p=>{if(p)c.push([p.lat,p.lon]);else{if(c.length>1)o.push(c);c=[]}});if(c.length>1)o.push(c);return o});if(!g.length)return;
       const u=safeUrl(t.website||t.url||''),l=L.polyline(g,{color:'#a3154f',weight:3,opacity:.75,bubblingMouseEvents:false});
       l.on('click',e=>{if(picking)pickAt(e);else L.popup({maxWidth:280}).setLatLng(e.latlng).setContent(`<b>${esc(ty(t.name))}</b><small>${esc(RDN[(t.network||'l')[0]]||'sentier balisé')}</small><button class="lnk" data-rd="${r.id}">Voir tout le tracé</button>${u?`<br><a href="${esc(u)}" target="_blank" rel="noopener">Page du sentier</a>`:''}`).openOn(map)});l.addTo(randoLayer)})}

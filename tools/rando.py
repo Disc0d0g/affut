@@ -18,9 +18,10 @@ FRESH_DAYS = 25
 METHODE = 2   # à augmenter quand la recherche change : tous les carreaux sont alors refaits
 RAYON = 300   # mètres
 MAXI = 8      # sentiers gardés par spot
-GR = re.compile(r'^\s*(GRP?\s?®|GRP?\s?\d|GRP\b|GR\s+de\s+Pays|Grande Randonnée)', re.I)
-DOUANE = re.compile(r'(chemin|sentier) des douaniers', re.I)
-FFR = re.compile(r'\bFFRP?\b|FFRandonn|f[ée]d[ée]ration fran[çc]aise de (la )?randonn', re.I)
+# Mêmes règles que RDFFR, RDREF et RDOP dans index.html : à changer aux deux endroits.
+GR = re.compile(r'\bGRP?\b|\bGRP?[\s-]?T?\d|grandes? randonn|(chemin|sentier) des douaniers', re.I)
+GREF = re.compile(r'\bGRP\b|\bGRP?[\s-]?T?\d|\bGR\s+(de\s+)?pays', re.I)
+FFR = re.compile(r'\bFFRP?\b|FFRandonn|mongr\.fr|f[ée]d[ée]ration fran[çc]aise de (la )?randonn', re.I)
 RES = {'iwn': 'i', 'nwn': 'n', 'rwn': 'r', 'lwn': 'l'}
 ORD = {'l': 0, 'r': 1, 'n': 2, 'i': 3}
 
@@ -42,12 +43,12 @@ def sentier(e):
     if t.get('state') in ('proposed', 'disused', 'abandoned') or t.get('disused') == 'yes':
         return None
     nom = ' '.join((t.get('name:fr') or t.get('name') or '').split())[:110]
-    if not nom:
+    if not nom or 'fixme' in nom.lower() or nom.endswith('?'):   # nom pas encore rempli par les contributeurs
         return None
     ref = ' '.join(str(t.get('ref', '')).split())[:14]
     web = next((t[k].strip() for k in ('website', 'url', 'contact:website') if t.get(k, '').strip().startswith('http')), '')
-    op = ' '.join(str(t.get(k, '')) for k in ('operator', 'brand', 'operator:short'))
-    ffr = bool(GR.match(ref) or GR.match(nom) or FFR.search(op) or DOUANE.search(nom)) and 'schweizmobil' not in web
+    op = ' '.join(str(t.get(k, '')) for k in ('operator', 'brand', 'operator:short', 'website', 'url'))
+    ffr = bool(GREF.search(ref) or GR.search(nom) or FFR.search(op)) and 'schweizmobil' not in web
     return [nom, ref, RES.get(t.get('network'), 'l'), km(t), web if len(web) < 260 else '', 1 if ffr else 0]
 
 
