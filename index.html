@@ -608,6 +608,7 @@ body.pg #legend{display:none}
 .api{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:12px;color:#fff;font:700 17px/1 'Archivo Narrow',sans-serif}
 .apm{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px;margin:8px 0 6px}.apt{display:flex;flex-direction:column;align-items:center;gap:7px;padding:12px 6px;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);text-align:center;text-decoration:none}.apt b{font-size:14.5px;line-height:1.2}.apt .api{width:52px;height:52px}
 .apl{list-style:none;margin:0;padding:0}.apr{display:grid;grid-template-columns:44px 1fr;gap:4px 12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.apr>span:nth-child(2) small{display:block;color:var(--mut);font-size:14px;line-height:1.35}.apb{grid-column:2;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.stbox .small{color:var(--ink2)}.chips+.srare.idr{margin-top:12px}.fpos{display:flex;align-items:center;gap:6px;margin:0 0 8px;font-weight:600;color:var(--okt)}.fsc button{min-width:52px;text-align:center;text-align:center;justify-content:center}.tq small span+span{text-align:right}.fq small{max-width:300px}.gavis{width:100%;text-align:left}.hprop{margin:8px 0 0}
 .idc{display:flex;gap:12px;margin:12px 0 4px;padding:14px;border-radius:14px;background:var(--bg2)}.idc p{margin:0 0 8px}.idc p:last-child{margin-bottom:0}.idl{display:flex;flex-wrap:wrap;gap:8px}.idl a,.apb a{text-decoration:none}
 #qres button[data-ident]{display:grid;grid-template-columns:20px 1fr;column-gap:10px;align-items:center}#qres button[data-ident] small{grid-column:2}
 #tst{position:fixed;left:0;right:0;bottom:var(--nav);height:var(--tst);z-index:1290;display:flex;align-items:center;gap:8px;padding:6px 10px 6px 14px;background:#fff3e6;color:#2a1c10;border-top:2px solid var(--hot)}#tst[hidden]{display:none}
@@ -871,6 +872,8 @@ function tKeep(){let ch=false;for(const rs of TL.rows.values())for(const r of rs
 let INFO={groups:{},species:{},sensitive:{}},AG={events:[],stations:[],network:[]},GD={quiz:null,trails:[],contacts:[],tools:{},invasive:{},help:{}};
 /* Spots retirés pour tout le monde (exclus.json, rempli après un signalement) */
 let EXC=new Set();
+/* Spots ajoutés pour tout le monde (ajouts.json, rempli après une proposition vérifiée) */
+let AJO=[];
 let BUNDLE=[],ALL=[],byId=new Map(),selId=null,tab=null,picking=false,editing=null,dataReady=false;
 const spCache=new Map(),zoneCache=new Map(),quietCache=new Map(),wxCache=new Map(),seasonCache=new Map();
 const curMonth=()=>S.month??new Date().getMonth();
@@ -885,13 +888,14 @@ function buildAll(){
   const seen=new Set(),out=[];
   const xo=new Set((TL.idx&&TL.idx.x)||[]),hid=B.hide||{},off=r=>!!hid[r[0]]||!B.spots[r[0]]&&(EXC.has(r[0])||xo.has(r[0])||r[1]==='t'&&/^(no|private)$/.test((r[4]||{}).access||''));
   for(const r of BUNDLE.concat(LIVE.rows,...TL.rows.values(),Object.values(TL.keep))){if(seen.has(r[0])||off(r))continue;seen.add(r[0]);out.push(fromRow(r))}
-  (GD.trails||[]).forEach(tr=>out.push({id:tr.id,cat:'f',lat:tr.lat,lng:tr.lng,t:{},name:tr.t,src:'trail',tr}));
-  (AG.stations||[]).forEach(st=>out.push({id:st.id,cat:'s',lat:st.lat,lng:st.lng,t:{},name:st.t,src:'station',st}));
+  AJO.forEach(r=>{if(!seen.has(r.id)&&!hid[r.id])out.push({id:r.id,cat:r.cat,lat:r.lat,lng:r.lng,t:r.t||{},name:r.name||'',src:'ajout'})});
+  (GD.trails||[]).forEach(tr=>!hid[tr.id]&&out.push({id:tr.id,cat:'f',lat:tr.lat,lng:tr.lng,t:{},name:tr.t,src:'trail',tr}));
+  (AG.stations||[]).forEach(st=>!hid[st.id]&&out.push({id:st.id,cat:'s',lat:st.lat,lng:st.lng,t:{},name:st.t,src:'station',st}));
   B.mine.forEach(m=>out.push({id:m.id,cat:'p',lat:m.lat,lng:m.lng,t:{description:m.desc||'',kind:m.kind||''},name:m.name||'Mon spot',src:'perso'}));
   ALL=out;ALL.forEach(s=>s.key=nrm(title(s)+' '+(s.t.operator||'')+' '+(s.t.description||'')));byId=new Map(ALL.map(s=>[s.id,s]));
 }
 async function loadExtras(){
-  const [i,a,g,jd,jr,lx0,ex]=await Promise.all([getJSON('especes.json',{},15000).catch(()=>null),getJSON('agenda.json',{},15000).catch(()=>null),getJSON('guide.json',{},15000).catch(()=>null),getJSON('jardin.json',{},15000).catch(()=>null),getJSON('jour.json',{},15000).catch(()=>null),getJSON('lexique.json',{},15000).catch(()=>null),getJSON('exclus.json',{},15000).catch(()=>null)]);if(ex&&ex.spots)EXC=new Set(Object.keys(ex.spots));if(jr&&Array.isArray(jr.items))JOUR=jr;if(lx0&&Array.isArray(lx0.mots))lexSet(lx0.mots);
+  const [i,a,g,jd,jr,lx0,ex,aj]=await Promise.all([getJSON('especes.json',{},15000).catch(()=>null),getJSON('agenda.json',{},15000).catch(()=>null),getJSON('guide.json',{},15000).catch(()=>null),getJSON('jardin.json',{},15000).catch(()=>null),getJSON('jour.json',{},15000).catch(()=>null),getJSON('lexique.json',{},15000).catch(()=>null),getJSON('exclus.json',{},15000).catch(()=>null),getJSON('ajouts.json',{},15000).catch(()=>null)]);if(aj&&Array.isArray(aj.spots))AJO=aj.spots.filter(r=>r&&r.id&&TYPES[r.cat]&&isFinite(r.lat)&&isFinite(r.lng));if(ex&&ex.spots)EXC=new Set(Object.keys(ex.spots));if(jr&&Array.isArray(jr.items))JOUR=jr;if(lx0&&Array.isArray(lx0.mots))lexSet(lx0.mots);
   if(i)INFO=i;if(a)AG=a;if(g){GD=g;indexInv()}if(jd)JD=jd;buildAll();renderMarkers();if(tab)renderDrawer();if(selId&&!spV&&!zoneView&&!editing&&byId.get(selId))renderSpot(byId.get(selId));
   if(!selId)openFromHash();
   if(!selId&&!tab&&!/^#[sev]=/.test(HASH0)&&hStartHome())openDrawer('home');
@@ -1045,7 +1049,7 @@ const ZG=[
   {k:'n2k',t:'Natura 2000',s:'Sites européens, oiseaux et habitats',l:['zps','sic'],d:'Le réseau européen des sites où vivent des espèces et des milieux menacés. On y habite, on y cultive et on s’y promène : les activités doivent rester compatibles avec cette nature.',u:['Natura 2000, ministère de la Transition écologique','https://www.ecologie.gouv.fr/politiques-publiques/reseau-europeen-natura-2000']},
   {k:'znf',t:'ZNIEFF',s:'Inventaire de la nature, types 1 et 2',l:['z1','z2'],d:'Zone naturelle d’intérêt écologique, faunistique et floristique. C’est un inventaire : des naturalistes ont noté que l’endroit est riche. Ce n’est pas une protection.',u:['L’inventaire des ZNIEFF, ministère','https://www.notre-environnement.gouv.fr/actualites/breves/article/depuis-40-ans-l-inventaire-znieff-recense-la-biodiversite-la-plus-remarquable']},
   {k:'cons',t:'Sites préservés et zones humides',s:'Conservatoires, littoral, Ramsar',l:['cen','cdl','ram'],d:'Des terrains achetés ou entretenus pour la nature, et des zones humides reconnues dans le monde entier.'},
-  {k:'ch',t:'Suisse',s:'Oiseaux d’eau, districts francs, tranquillité',l:['vog','jbg','wrz'],d:'La Confédération et les cantons protègent la faune sauvage avec leurs propres zones.'},
+  {k:'ch',t:'Zones suisses',s:'Oiseaux d’eau, districts francs, tranquillité',l:['vog','jbg','wrz'],x:['mar','alv','bat','smg'],d:'La Confédération et les cantons protègent la faune sauvage et ses milieux avec leurs propres zones.'},
   {k:'bio',t:'Zones de quiétude',s:'Où la faune a besoin de calme',l:['bio'],d:'Des secteurs où les animaux sont fragiles à certaines périodes : nidification, mise bas, hiver.'},
   {k:'fish',t:'Stations de poissons',s:'Pêches scientifiques en rivière',l:['fish'],d:'Des points de rivière où l’on compte les poissons, année après année.'},
   {k:'eau',t:'Qualité de l’eau',s:'Mesures dans les rivières de France',l:['eau'],d:'Des points où l’eau des rivières est analysée plusieurs fois par an.'}
@@ -1068,12 +1072,20 @@ const ZT={
   vog:['Un lac ou une rivière où les oiseaux d’eau passent l’hiver et font halte pendant la migration.','vog',['Les réserves d’oiseaux d’eau, OFEV','https://www.bafu.admin.ch/fr/reserves-doiseaux-deau-et-de-migrateurs']],
   jbg:['Une zone sans chasse, créée par la Confédération pour la faune sauvage.','jbg',['Les districts francs fédéraux, OFEV','https://www.bafu.admin.ch/fr/districts-francs']],
   wrz:['Un secteur laissé au calme, surtout l’hiver, quand fuir coûte trop d’énergie aux animaux.','wrz',['Zones de tranquillité','https://www.zones-de-tranquillite.ch/']],
+  /* types suisses vus sur une fiche ou en touchant la carte, sans couche à afficher : quatrième case, leur nom */
+  mar:['Haut-marais, une tourbière nourrie par la pluie, ou bas-marais, nourri aussi par l’eau du sol. Les plus précieux sont protégés par la Constitution suisse.','=Reste sur les chemins : le sol est fragile et les plantes mettent très longtemps à repousser. Les règles précises viennent du canton.',['Les marais, OFEV','https://www.bafu.admin.ch/fr/marais'],'Marais d’importance nationale'],
+  alv:['Le bord d’une rivière, d’un lac ou d’un glacier, que l’eau inonde et transforme. La Suisse en protège plus de 300.','=Suis les chemins et les panneaux, surtout au printemps : des oiseaux nichent à même les graviers. Les règles précises viennent du canton.',['Les zones alluviales, OFEV','https://www.bafu.admin.ch/fr/zones-alluviales'],'Zones alluviales d’importance nationale'],
+  bat:['Une mare, un étang ou une gravière où pondent grenouilles, crapauds et tritons.','=Au printemps, n’entre pas dans l’eau, ne touche ni les pontes ni les têtards, et tiens ton chien en laisse. Les règles précises viennent du canton.',['Les sites de reproduction de batraciens, OFEV','https://www.bafu.admin.ch/fr/sites-reproduction-batraciens'],'Sites de reproduction de batraciens'],
+  smg:['Un site du réseau européen Émeraude, pour des espèces et des milieux menacés. C’est le cousin de Natura 2000 dans les pays hors de l’Union européenne.','=Les règles viennent des autres protections du même endroit : suis les panneaux.',['Le réseau Émeraude, OFEV','https://www.bafu.admin.ch/fr/emeraude'],'Réseau Émeraude'],
   bio:['Signalées par des parcs, des réserves et des associations sur Biodiv’Sports. Surtout en France.','=Pendant la période indiquée, contourne le secteur ou reste sur le sentier. Touche une zone sur la carte pour lire le conseil.'],
   fish:['Les poissons sont comptés puis relâchés, pour suivre la santé de la rivière. Données publiques Hub’Eau.','=Touche un point sur la carte pour voir les espèces trouvées.',['30 ans de suivi des poissons, OFB','https://ofb.gouv.fr/doc/dataviz-regard-sur-3-decennies-de-suivi-des-poissons-en-france-metropolitaine']],
   eau:['Oxygène, nitrates, phosphates, température : l’eau est prélevée puis analysée pour les agences de l’eau. Données publiques Hub’Eau, France seulement.','=Touche un point sur la carte pour lire les dernières mesures. Elles ne disent pas si l’on peut boire l’eau ou s’y baigner.',['Les données sur l’eau, Eaufrance','https://www.eaufrance.fr/']]
 };
 /* noms courts pour la légende : [texte, numéros des couleurs de ZLEG] */
 const ZSH={rn:[['nationale',0],['régionale',1]],rb:[['biologique',0,1]],apb:[['biotope',0]],rncfs:[['faune sauvage',0]],pn:[['national (cœur)',0],['national (adhésion)',1]],pnr:[['régional',0]],zps:[['oiseaux',0]],sic:[['habitats',0]],z1:[['type 1',0]],z2:[['type 2',0]],cen:[['Conservatoire',0]],cdl:[['littoral',0]],ram:[['Ramsar',0]],vog:[['oiseaux d’eau',0]],jbg:[['district franc',0]],wrz:[['tranquillité obligatoire',0],['tranquillité recommandée',1]],bio:[['en ce moment',0],['hors période',1]],fish:[['station',0]],eau:[['point de mesure',0]]};
+/* zones suisses d'un point : type d'après la couche de geo.admin.ch, dans l'ordre d'affichage (demandé par Disc0d0g le 30/12/2026) */
+const CHN={jbg:'Districts francs',vog:'Réserves d’oiseaux d’eau',wrz:'Zones de tranquillité',mar:'Marais',alv:'Zones alluviales',bat:'Sites à batraciens',smg:'Réseau Émeraude'};
+const chK=z=>{const l=z.layer||'';return /jagdbann/.test(l)?'jbg':/vogelreservate/.test(l)?'vog':/wildruhe/.test(l)?'wrz':/moor/.test(l)?'mar':/auen/.test(l)?'alv':/amphibien/.test(l)?'bat':/smaragd/.test(l)?'smg':''};
 const zgKey=k=>ZG.find(g=>g.k===k),zgOn=g=>g.l.filter(k=>S.ov.includes(k)).length;
 const zSw=(k,ix)=>(ix||ZLEG[k].map((_,i)=>i)).map(i=>zsw(ZLEG[k][i])).join('');
 const zgSub=g=>{const n=zgOn(g);return n&&n<g.l.length?n+' type'+(n>1?'s':'')+' sur '+g.l.length+' affiché'+(n>1?'s':''):g.s};
@@ -1087,20 +1099,20 @@ function zSync(){
 function setOvg(k,on){zgKey(k).l.forEach(x=>{if(S.ov.includes(x)!==on)setOv(x,on)});zSync()}
 /* Fenêtre « C'est quoi ? » : une famille à la fois, les autres en bas */
 function zinfoHTML(k){
-  const g=zgKey(k),one=g.l.length<2,rule=r=>r[0]==='='?r.slice(1):cap((RULES[r]||'').replace(/^[^:]{3,90}?[\s\u00a0\u202f]:\s/,''));
-  const same=!one&&new Set(g.l.map(x=>ZT[x][1])).size<2;
+  const [fk,sub]=k.split(':'),g=zgKey(fk),all=g.l.concat(g.x||[]),one=all.length<2,L=sub?[sub].concat(all.filter(x=>x!==sub)):all,nm=x=>OV[x]?OV[x][0]:ZT[x][3],rule=r=>r[0]==='='?r.slice(1):cap((RULES[r]||'').replace(/^[^:]{3,90}?[\s\u00a0\u202f]:\s/,''));
+  const same=!one&&new Set(all.map(x=>ZT[x][1])).size<2;
   const ln=u=>u&&safeUrl(u[1])?`<p class="small"><a href="${esc(u[1])}" target="_blank" rel="noopener">${esc(u[0])}</a></p>`:'';
   return `<div class="lexsh" role="dialog" aria-modal="true" aria-labelledby="lexT"><button class="gshbk" data-a="lexclose" tabindex="-1" aria-label="Fermer"></button><section class="gshp zi">
-  <div class="gshh"><div><h2 id="lexT">${g.t}</h2><p>${g.s}</p></div><button class="x" data-a="lexclose" aria-label="Fermer">×</button></div>
-  <p class="lexd">${g.d}</p>
-  ${g.l.map(x=>{const t=ZT[x];return `<div class="zt"><h3><span class="zsws">${zSw(x)}</span>${esc(OV[x][0])}</h3><p>${t[0]}</p>${same?'':`<p><b>Pour toi :</b> ${rule(t[1])}</p>`}${ln(t[2])}<label class="opt"><input type="checkbox" data-ov="${x}"${S.ov.includes(x)?' checked':''}><span>Afficher sur la carte</span></label></div>`}).join('')}
+  <div class="gshh"><div><h2 id="lexT">${sub?CHN[sub]:g.t}</h2><p>${sub?'En Suisse':g.s}</p></div><button class="x" data-a="lexclose" aria-label="Fermer">×</button></div>
+  ${sub?'':`<p class="lexd">${g.d}</p>`}
+  ${L.map((x,i)=>{const t=ZT[x];return `${sub&&i===1?'<h3>Les autres zones suisses</h3>':''}<div class="zt">${sub&&!i?'':`<h3>${OV[x]?`<span class="zsws">${zSw(x)}</span>`:''}${esc(nm(x))}</h3>`}<p>${t[0]}</p>${same?'':`<p><b>Pour toi :</b> ${rule(t[1])}</p>`}${ln(t[2])}${OV[x]?`<label class="opt"><input type="checkbox" data-ov="${x}"${S.ov.includes(x)?' checked':''}><span>Afficher sur la carte</span></label>`:''}</div>`}).join('')}
   ${same?`<p class="zr"><b>Pour toi :</b> ${rule(ZT[g.l[0]][1])}</p>`:''}${ln(g.u)}
-  <h3>Les autres zones</h3><div class="chips">${ZG.filter(o=>o.k!==k).map(o=>`<button class="chip" data-zinfo="${o.k}">${o.t}</button>`).join('')}</div>
+  <h3>Les autres zones</h3><div class="chips">${ZG.filter(o=>o.k!==fk).map(o=>`<button class="chip" data-zinfo="${o.k}">${o.t}</button>`).join('')}</div>
   </section></div>`;
 }
 let lexBack=null;
 function openZinfo(k){
-  if(!zgKey(k))return;if(!lexOpen)lexBack=document.activeElement;lexOpen='z:'+k;let el=$('#lexBox');if(!el){el=document.createElement('div');el.id='lexBox';document.body.appendChild(el)}
+  if(!zgKey(k.split(':')[0]))return;if(!lexOpen)lexBack=document.activeElement;lexOpen='z:'+k;let el=$('#lexBox');if(!el){el=document.createElement('div');el.id='lexBox';document.body.appendChild(el)}
   el.innerHTML=zinfoHTML(k);const c=el.querySelector('.x');if(c)c.focus({preventScroll:true});
 }
 document.addEventListener('click',e=>{const t=e.target.closest('[data-zinfo]');if(!t)return;e.preventDefault();e.stopPropagation();openZinfo(t.dataset.zinfo)},true);
@@ -1169,7 +1181,7 @@ function renderMarkers(){
   const fc=$('#fCount');if(fc)fc.textContent=n<ALL.length?`${fmt(n)} spots affichés sur ${fmt(ALL.length)}`:`${fmt(n)} spots affichés`;
 }
 /* en mode « place ton spot », toucher un repère ou une zone compte comme toucher la carte */
-function pickAt(e){let ll=e.latlng;try{if(e.originalEvent)ll=map.mouseEventToLatLng(e.originalEvent)}catch(x){}cancelPick();openEdit({id:uid(),lat:+ll.lat.toFixed(5),lng:+ll.lng.toFixed(5),name:'',kind:KINDS[0],desc:''},true)}
+function pickAt(e){let ll=e.latlng;try{if(e.originalEvent)ll=map.mouseEventToLatLng(e.originalEvent)}catch(x){}const fn=pickFn;cancelPick();if(fn){fn([+ll.lat.toFixed(5),+ll.lng.toFixed(5)]);return}openEdit({id:uid(),lat:+ll.lat.toFixed(5),lng:+ll.lng.toFixed(5),name:'',kind:KINDS[0],desc:''},true)}
 /* Petite fenêtre avant la fiche (30/12/2026, demandée par Disc0d0g) : au départ sur téléphone, où l'on touche vite le mauvais repère ;
    sur grand écran, la fiche s'ouvre directement. Réglage : Profil, Affichage (S.tap : 'pop', 'direct', ou rien pour suivre l'écran). */
 const tapPop=()=>S.tap==='pop'||S.tap!=='direct'&&innerWidth<=720;
@@ -1644,8 +1656,8 @@ const RULES={
   ch:'En Suisse, les mammifères et oiseaux sauvages qui ne sont pas chassables sont protégés (loi sur la chasse, art. 7), et les cantons assurent leur protection contre les dérangements.'
 };
 function zoneRulesHTML(z){
-  const k=z.src==='fr'?(z.adh?'pna':ZRULE[z.tn]):/vogelreservate/.test(z.layer||'')?'vog':/jagdbann/.test(z.layer||'')?'jbg':/wildruhe/.test(z.layer||'')?'wrz':z.src==='ch'?'chinv':'';
-  return `<div class="rules"><b>Règles à connaître</b>${RULES[k]?`<p>${RULES[k]}</p>`:''}<p class="small">${z.src==='ch'?RULES.ch:RULES.fr}</p></div>`;
+  const k=z.src==='fr'?(z.adh?'pna':ZRULE[z.tn]):/vogelreservate/.test(z.layer||'')?'vog':/jagdbann/.test(z.layer||'')?'jbg':/wildruhe/.test(z.layer||'')?'wrz':z.src==='ch'?'chinv':'',c=z.src==='ch'?ZT[chK(z)]:null,rt=c&&c[1][0]==='='?c[1].slice(1):RULES[k];
+  return `<div class="rules"><b>Règles à connaître</b>${rt?`<p>${rt}</p>`:''}<p class="small">${z.src==='ch'?RULES.ch:RULES.fr}</p></div>`;
 }
 
 /* ---------- poissons signalés (GBIF), lacs compris ---------- */
@@ -1806,9 +1818,9 @@ async function zonesAt(lat,lng){
 /* Zones d'un point, réunies par famille ; un site Natura 2000 présent deux fois (oiseaux et habitats) ne prend qu'une ligne */
 const ZRG={rn:'res',rb:'res',apb:'res',rncfs:'res',pn:'parc',pnr:'parc',n2000:'n2k',znieff:'znf',cen:'cons',cdl:'cons',ramsar:'cons'};
 function zGroups(r){
-  const m=new Map();r.forEach(z=>{const k=z.src==='ch'?'ch':ZRG[ZRULE[z.tn]]||'res',g=m.get(k)||m.set(k,[]).get(k),n=nrm(z.name||''),lab=k==='n2k'?z.lab.replace(/^Natura 2000 /,''):z.lab,same=n&&k==='n2k'&&g.find(x=>x.n===n);
+  const m=new Map();r.forEach(z=>{const c=z.src==='ch'?chK(z):'',k=c?'ch:'+c:z.src==='ch'?(/ramsar/.test(z.layer||'')?'cons':'ch'):ZRG[ZRULE[z.tn]]||'res',g=m.get(k)||m.set(k,[]).get(k),n=nrm(z.name||''),lab=k==='n2k'?z.lab.replace(/^Natura 2000 /,''):z.lab,same=n&&k==='n2k'&&g.find(x=>x.n===n);
     if(same){same.lab+=' et '+lab[0].toLowerCase()+lab.slice(1);const caps=t=>(t.match(/\p{Lu}/gu)||[]).length;if(caps(z.name)>caps(same.z.name))same.z=Object.assign({},same.z,{name:z.name})}else g.push({z,n,lab})});
-  return ZG.filter(g=>m.has(g.k)).map(g=>[g,m.get(g.k)]);
+  return ZG.flatMap(g=>(g.k==='ch'?Object.keys(CHN).map(c=>({k:'ch:'+c,t:CHN[c]})).concat(g):[g]).filter(x=>m.has(x.k)).map(x=>[x,m.get(x.k)]));
 }
 const zHead=g=>`<div class="zh"><b>${g.t}</b><button class="lnk" data-zinfo="${g.k}">C’est quoi ?</button></div>`;
 async function loadZones(s){
@@ -2019,7 +2031,7 @@ async function rdOpen(id,f){
   let o;try{o=await rdGeom(id)}catch(e){if(zoneView===v)el.querySelector('.sb').innerHTML=`<p class="hint">OpenStreetMap ne répond pas pour le moment.</p><button class="btn" data-a="rdre" data-k="${id}">Réessayer</button>`;return}
   if(zoneView!==v)return;const t=o.t,km=x&&x[3]||o.km,u=vivant(x&&x[4]||t.website||t.url||''),ft=t.from&&t.to&&t.from!==t.to?`De ${t.from} à ${t.to}`:'';
   el.innerHTML=head(t.name||x&&x[0]||'Sentier balisé',[(km<10?fmt(km,1):fmt(Math.round(km)))+' km',RDN[(t.network||'l')[0]]||RDN.l,o.loop?'en boucle':''].filter(Boolean).join(' · '))
-    +`<div class="sb">${ft?`<p>${esc(ft)}</p>`:''}<h3>S’y rendre</h3><ul class="rda" id="rdA"></ul><p class="load" id="rdL">Recherche des parkings et des arrêts…</p>${u?`<p><a href="${esc(u)}" target="_blank" rel="noopener">Page du sentier</a></p>`:''}<div id="rdReg"></div><p class="hint">Tracé, parkings et arrêts relevés par les contributeurs d’OpenStreetMap (ODbL). Vérifie sur place : le balisage fait foi.</p></div>`;
+    +`<div class="sb">${ft?`<p>${esc(ft)}</p>`:''}<h3>S’y rendre</h3><ul class="rda" id="rdA"></ul><p class="load" id="rdL">Recherche des parkings et des arrêts…</p>${u?`<p><a href="${esc(u)}" target="_blank" rel="noopener">Page du sentier</a></p>`:''}<div id="rdReg"></div><p class="hint">Tracé, parkings et arrêts relevés par les contributeurs d’OpenStreetMap (ODbL). Vérifie sur place : le balisage fait foi.</p><p class="small sppb">${pbBtn('rd:'+id+':'+(t.name||x&&x[0]||'sans nom'),'Ce sentier pose problème ?')}</p></div>`;
   nearLayer.clearLayers();const[a,b]=rdLine(o.all,{interactive:false});a.addTo(nearLayer);b.addTo(nearLayer);b.bringToBack();a.bringToBack();
   $('#rdA').innerHTML=rdRow('d',o.a,o.loop?'Départ de la boucle':'Début du sentier',t.from?t.from:o.loop?'Tu peux partir de n’importe quel point':'Premier point du tracé, pas toujours accessible en voiture');
   {const c=b.getBounds().getCenter();rdReg(v,c.lat,c.lng)}
@@ -2059,21 +2071,18 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-rd]');if(t
 /* Fiche d'un spot simplifiée (maquette validée le 17/12/2026) : accueil = y aller et carnet, « À voir ici », « Bon à savoir »
    (quiétude, meilleur moment), tuiles ; chaque tuile ouvre une sous-vue (spV) avec le contenu complet d'avant. */
 let spV=null,spFocus=null;
-const SPV={rando:'Sentiers balisés',sp:'Toutes les espèces',zones:'Zones protégées',quiet:'Quiétude de la faune',wx:'Lumière et météo',sens:'Espèces sensibles',inv:'Espèces envahissantes',fish:'Rivières et lacs',agir:'Agir près d’ici',book:'Mon carnet',pb:'Ce spot pose problème ?'};
+const SPV={rando:'Sentiers balisés',sp:'Toutes les espèces',zones:'Zones protégées',quiet:'Quiétude de la faune',wx:'Lumière et météo',sens:'Espèces sensibles',inv:'Espèces envahissantes',fish:'Rivières et lacs',agir:'Agir près d’ici',book:'Mon carnet'};
 /* Signaler ou masquer un spot (27/12/2026). SIGNAL_URL : adresse du formulaire créé avec affut-signalement.gs (vide : seulement masquer et
    prévenir OpenStreetMap). PBR : mêmes mots que les choix du formulaire. */
 const SIGNAL_URL='https://docs.google.com/forms/d/e/1FAIpQLSf2D0zytRgCfHWwJoiVmKrqgDVI9sK4JVVSCtyeCcejk0U2BA/viewform',SIGNAL_E={spot:'entry.54849036',id:'entry.235416848',pb:'entry.1902215390',n:'entry.1808115749'};
 const PBR=[['acces','Interdit ou inaccessible'],['disparu','N’existe plus'],['place','Mal placé sur la carte'],['faune','Ce n’est pas un lieu pour observer'],['autre','Autre chose']];
-let pbR='';
-function signalP(s,r,n){const p=PBR.find(x=>x[0]===r);
-  return [[SIGNAL_E.spot,title(s)],[SIGNAL_E.pb,p?p[1]:'Autre chose'],[SIGNAL_E.id,s.id+' '+location.origin+location.pathname+spotHash(s)],...(n?[[SIGNAL_E.n,n]]:[])]}
-function pbHTML(s){
-  const u=!!SIGNAL_URL,osm=`https://www.openstreetmap.org/note/new?lat=${s.lat}&lon=${s.lng}#map=18/${s.lat}/${s.lng}`;
-  return `<p class="small">Qu’est-ce qui ne va pas ?</p><div class="pbl" role="group" aria-label="Problème">${PBR.map(([v,t])=>`<button data-a="pbr" data-v="${v}" aria-pressed="${pbR===v}">${t}</button>`).join('')}</div>
-  <div id="pbGo"${pbR?'':' hidden'}>${u?'<label class="lab" for="pbN">Précisions, si tu veux</label><textarea id="pbN" rows="2" maxlength="1200" placeholder="Ce que tu as vu sur place, et quand"></textarea>':''}<div class="row">${u?`<button class="btn pri" data-a="pbsend">Masquer et signaler</button><button class="btn ghost" data-a="pbhide">Masquer seulement</button>`:'<button class="btn pri" data-a="pbhide">Masquer ce spot</button>'}</div>
-  <p class="hint">Le spot disparaît tout de suite de ta carte. Tu peux le remettre depuis ton profil${NBSP}: « Mes spots ».${u?' Le signalement est vérifié, puis le spot est corrigé ou retiré pour tout le monde. N’écris rien de personnel.':''}</p>
-  <p class="small">Les spots viennent d’OpenStreetMap, une carte écrite par des bénévoles. <a href="${esc(osm)}" target="_blank" rel="noopener">Laisser une note sur OpenStreetMap</a> aide à corriger l’erreur pour tout le monde. La note est publique${NBSP}: n’y mets rien de personnel.</p></div>`}
-function hideSpot(s,r){B.hide=B.hide||{};B.hide[s.id]={d:today(),r:r||'',n:title(s)};saveB();pbR='';vu('signalement','Spot masqué');closeSpot();syncBack();buildAll();renderMarkers();if(tab)renderDrawer();toast('Spot masqué. Pour le revoir : Profil, « Spots masqués ».',5000,'ok')}
+/* Un signalement part d'un spot (tous types) ou d'un sentier balisé : « rd:<relation>:<nom> ». Masquer le spot est un choix à part (30/12/2026). */
+function pbT(x){const s=byId.get(x);if(s)return{n:title(s),ref:s.id+' '+location.origin+location.pathname+spotHash(s),h:s.src!=='perso',b:s.src==='trail',osm:s.src==='osm'?`https://www.openstreetmap.org/note/new?lat=${s.lat}&lon=${s.lng}#map=18/${s.lat}/${s.lng}`:''};
+  const m=/^rd:(\d+):(.*)$/.exec(x||'');return m?{n:'Sentier : '+m[2],ref:'sentier https://www.openstreetmap.org/relation/'+m[1],h:false,rd:1,osm:'https://www.openstreetmap.org/relation/'+m[1]}:{n:'?',ref:x||'',h:false}}
+const pbBtn=(x,l)=>`<button class="lnk" data-form="pb" data-v="${esc(x)}">${l}</button>`;
+function hideSpot(s,r){B.hide=B.hide||{};B.hide[s.id]={d:today(),r:r||'',n:title(s)};saveB();vu('signalement','Spot masqué');if(selId===s.id)closeSpot();syncBack();buildAll();renderMarkers();if(tab)renderDrawer()}
+const unBtn=id=>`<button class="btn" data-f="unhide" data-id="${esc(id)}">Remettre le spot</button>`;
+const hidTxt='<p class="lexd">Le spot est masqué sur ta carte. Tu peux le remettre tout de suite, ou plus tard dans Profil, « Mes spots ».</p>';
 const spGrp=()=>tabsF().map(([k])=>k).filter(k=>CLS[k]);
 function spBookHTML(b){
   return `<label class="lab" for="note">Notes perso</label><textarea id="note" rows="3" placeholder="Accès, meilleure heure, ce qu’il faut emporter…">${esc(b.note||'')}</textarea>
@@ -2121,8 +2130,8 @@ function renderSpot(s){
     ${desc.length?`<div class="desc">${desc.map(esc).join('<br>')}</div>`:''}
     ${t.opening_hours&&t.opening_hours!=='24/7'?`<p class="small"><b>Horaires :</b> ${esc(t.opening_hours)}</p>`:''}
     <div class="links">${links.join('')}</div>
-    <p class="foot">${s.src==='osm'&&!s.name?'Ce spot n’a pas de nom dans OpenStreetMap : tu peux en proposer un avec le lien « Voir ou corriger ». ':''}Spot : ${s.src==='perso'?'ton carnet':s.src==='station'?'agenda Affût':s.src==='trail'?'sélection Affût, sources citées':'contributeurs OpenStreetMap (ODbL)'}. Espèces : GBIF.org et ses fournisseurs de données (licences CC0 et CC BY 4.0 uniquement). Fiches : Wikipédia (CC BY-SA) et textes Affût.</p>
-    </details>${s.src==='osm'?`<p class="small sppb"><button class="lnk" data-spv="pb">Ce spot pose problème ?</button></p>`:''}`;
+    <p class="foot">${s.src==='osm'&&!s.name?'Ce spot n’a pas de nom dans OpenStreetMap : tu peux en proposer un avec le lien « Voir ou corriger ». ':''}Spot : ${s.src==='perso'?'ton carnet':s.src==='ajout'?'proposé par un utilisateur, vérifié par Affût':s.src==='station'?'agenda Affût':s.src==='trail'?'sélection Affût, sources citées':'contributeurs OpenStreetMap (ODbL)'}. Espèces : GBIF.org et ses fournisseurs de données (licences CC0 et CC BY 4.0 uniquement). Fiches : Wikipédia (CC BY-SA) et textes Affût.</p>
+    </details>${`<p class="small sppb">${s.src==='perso'?'':pbBtn(s.id,s.src==='trail'?'Cette balade pose problème ?':'Ce spot pose problème ?')+' · '}${s.src==='perso'?`<button class="lnk" data-form="prop" data-v="h" data-pos="${s.lat},${s.lng}" data-nm="${esc(s.name)}">Proposer ce spot à tous</button>`:propA('h','Il en manque un ici ?')}</p>`}`;
   }else{
     const v=spV;let c='';
     if(v==='sp')c=`<p class="small" id="spHead">${spHead(m)}</p><div class="seg" role="group" aria-label="Rayon"><span class="segl">Dans un rayon de</span>${[1,3,5].map(k=>`<button data-a="radius" data-v="${k}" aria-pressed="${r===k}">${k} km</button>`).join('')}<button data-a="pickMonth">Changer de mois</button></div>
@@ -2137,7 +2146,6 @@ function renderSpot(s){
     else if(v==='fish')c=`<h4 class="eauh">Qualité de l’eau</h4><div id="eauBox"><p class="load">Recherche des points de mesure…</p></div><h4 class="eauh">Poissons</h4>`+fishSection(s.lat,s.lng,true).replace('<details class="inv fish"','<details class="inv fish spopen"');
     else if(v==='agir')c=`<div id="agirBox">${agirHTML(s.lat,s.lng)}</div><p class="small"><button class="lnk" data-a="aide">Animal blessé ou en détresse ? Contacts utiles près d’ici</button></p>`;
     else if(v==='book')c=spBookHTML(b);
-    else if(v==='pb')c=pbHTML(s);
     body=`<div class="spsubh"><button class="spback" data-a="spback">${ico('back',20)}<span>Fiche</span></button><h3>${SPV[v]}</h3></div>${c}`;
   }
   el.innerHTML=head+`<div class="sb">${body}</div>`;
@@ -2179,7 +2187,7 @@ function spSum(s){
   const inf=$('#spInfo');if(inf)inf.hidden=!((qd&&qd.innerHTML)||(wd&&wd.innerHTML));
 }
 function spGo(s,v,focus){
-  if(v!=='pb'||spV!=='pb')pbR='';spV=v||null;spFocus=focus||null;renderSpot(s);const sb=$('#spot .sb');if(sb)sb.scrollTop=0;
+  spV=v||null;spFocus=focus||null;renderSpot(s);const sb=$('#spot .sb');if(sb)sb.scrollTop=0;
   if(spV&&innerWidth<=720){$('#spot').classList.remove('mini');$('#spot').classList.add('full')}
   if(spV==='rando')loadRd(s);else if(spV==='sp')loadSpecies(s);else if(spV==='zones')loadZones(s);else if(spV==='quiet')loadQuiet(s);else if(spV==='wx')loadWx(s);
   const f=spV?$('#spot .spback'):$('#spot [data-spv="'+(v===null&&spLast?spLast:'')+'"]');if(f)f.focus({preventScroll:!spV});
@@ -2207,8 +2215,9 @@ function closeSpot(){
 
 /* ---------- spot perso ---------- */
 const KINDS=['Affût perso','Point de vue','Mare ou zone humide','Lisière','Autre'];
-function startPick(){cancelPick();closeSpot();if(innerWidth<=720)closeDrawer();picking=true;$('#map').classList.add('picking');$('#pickbar').hidden=false;$('#here').hidden=true}
-function cancelPick(){picking=false;$('#map').classList.remove('picking');$('#pickbar').hidden=true;updHere()}
+let pickFn=null;
+function startPick(m,fn){cancelPick();closeSpot();if(innerWidth<=720)closeDrawer();picking=true;pickFn=typeof fn==='function'?fn:null;$('#pickbar span').textContent=pickFn?m:'Touche la carte pour placer ton spot';$('#map').classList.add('picking');$('#pickbar').hidden=false;$('#here').hidden=true}
+function cancelPick(){picking=false;pickFn=null;$('#map').classList.remove('picking');$('#pickbar').hidden=true;updHere()}
 function openEdit(m,isNew){
   pushSheet();if(selId)closeSpot();editing={m:{...m},isNew};
   $('#spot').hidden=false;$('#spot').classList.remove('mini');$('#spot').innerHTML=`<div class="sh"><div class="st"><h2>${isNew?'Nouveau spot':'Modifier le spot'}</h2><p>Gardé dans ton carnet, sur cet appareil</p></div><button class="x" data-a="cancelEdit" aria-label="Fermer">×</button></div>
@@ -2306,13 +2315,16 @@ function contactItem(o,lat,lng){
 }
 /* ---------- « Identifier une espèce » (30/12/2026, demandé par Disc0d0g) : sortie de l'Aide, avec les applis que l'on a déjà ----------
    Un site ne peut pas voir les applis installées sur un téléphone : on coche « Je l'ai » (S.apps), et l'appli passe en haut.
-   Android : lien « intent » qui ouvre l'appli si elle répond à l'adresse de son site, sinon sa page du Play Store, où « Ouvrir » suffit.
-   iPhone : page de l'App Store, avec le même bouton « Ouvrir ». Ordinateur : site web. Données : guide.json, tools.apps et tools.nature. */
+   Android : une appli ne s'ouvre depuis un site que si son éditeur a prévu une adresse pour ça. C'est le cas d'iNaturalist (profil de la
+   personne, `lkA`). Pour les autres, page du Play Store, où « Ouvrir » suffit : Google a coupé son raccourci « market://launch » en 2026.
+   iPhone : adresse directe de l'appli si elle est connue (`lkI`, BirdNET Live), sinon page de l'App Store. Ordinateur : site web. Données : guide.json, tools.apps et tools.nature. */
 const ISAND=/Android/i.test(navigator.userAgent),ISIOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1;
 const APPS=()=>(GD.tools&&GD.tools.apps)||[],hasApp=x=>(S.apps||[]).includes(x.id);
 const playU=x=>'https://play.google.com/store/apps/details?id='+x.and;
-const appU=x=>ISAND&&x.and?(hasApp(x)?`intent://${x.web.replace(/^https?:\/\//,'')}#Intent;scheme=https;package=${x.and};S.browser_fallback_url=${encodeURIComponent(playU(x))};end`:playU(x)):ISIOS&&x.ios?'https://apps.apple.com/fr/app/id'+x.ios:x.web;
-const appA=(x,cls,t)=>`<a class="${cls}" href="${esc(appU(x))}"${ISAND&&hasApp(x)?'':' target="_blank" rel="noopener"'}>${t}</a>`;
+const appD=x=>{if(!hasApp(x))return '';if(ISIOS)return x.lkI||'';const p=ACC().inat;
+  return ISAND&&x.lkA&&(!/\{inat\}/.test(x.lkA)||p)?`intent://${x.lkA.replace(/^https?:\/\//,'').replace('{inat}',encodeURIComponent(p||''))}#Intent;scheme=https;package=${x.and};S.browser_fallback_url=${encodeURIComponent(playU(x))};end`:''};
+const appU=x=>appD(x)||(ISAND&&x.and?playU(x):ISIOS&&x.ios?'https://apps.apple.com/fr/app/id'+x.ios:x.web);
+const appA=(x,cls,t)=>`<a class="${cls}" href="${esc(appU(x))}"${appD(x)?'':' target="_blank" rel="noopener"'}>${t}</a>`;
 const appI=x=>`<span class="api" style="background:${x.c}">${esc(x.a)}</span>`;
 let idG='';
 function identHTML(){
@@ -2321,7 +2333,7 @@ function identHTML(){
   const row=x=>`<li class="apr">${appI(x)}<span><b>${esc(x.t)}</b><small>${esc(x.d)}</small></span><span class="apb"><button class="chip" data-app="${x.id}" aria-pressed="${hasApp(x)}">${hasApp(x)?'✓ Je l’ai':'Je l’ai'}</button>${hasApp(x)?'':appA(x,'btn sm',mob?'Installer':'Voir le site')}</span></li>`;
   const n=N[idG],ap=A.filter(x=>x.g&&(x.g.includes(idG)||x.g.includes('*'))).sort((a,b)=>hasApp(b)-hasApp(a)||a.g.includes('*')-b.g.includes('*'));
   return `<div class="dh"><div><h2>Identifier une espèce</h2></div><button class="x" data-a="closeDrawer" aria-label="Fermer">×</button></div><div class="db">
-  <h3>Mes applis</h3>${mine.length?`<div class="apm">${mine.map(x=>appA(x,'apt',appI(x)+`<b>${esc(x.s||x.t)}</b>`)).join('')}</div>${mob?`<p class="hint">Si l’appli ne s’ouvre pas toute seule, touche « Ouvrir » dans la page qui s’affiche.</p>`:''}`:`<p class="hint">Touche « Je l’ai » sous les applis de ton téléphone${NBSP}: elles s’afficheront ici, prêtes à ouvrir.</p>`}
+  <h3>Mes applis</h3>${mine.length?`<div class="apm">${mine.map(x=>appA(x,'apt',appI(x)+`<b>${esc(x.s||x.t)}</b>`)).join('')}</div>${mob&&mine.some(x=>!appD(x))?`<p class="hint">${mine.every(x=>!appD(x))?'Touche':'Pour les autres, touche'} « Ouvrir » dans la page qui s’affiche : un site ne peut pas lancer lui-même ces applis.</p>`:''}`:`<p class="hint">Touche « Je l’ai » sous les applis de ton téléphone${NBSP}: elles s’afficheront ici, prêtes à ouvrir.</p>`}
   <h3>Qu’est-ce que tu as vu ?</h3><div class="chips" role="group" aria-label="Groupe d’espèces">${G.map(k=>`<button class="chip" data-idg="${k}" aria-pressed="${idG===k}">${GRP[k].s}</button>`).join('')}</div>
   ${n?`<div class="idc${idG==='fungi'?' warn':''}"><span class="hti ${idG==='bird'?'b':idG==='mam'?'v':'g'}">${ico(GRP[idG].i)}</span><div><p>${esc(n.h||n.t)}</p>${idG==='fungi'?'<p><b>Ne mange jamais un champignon identifié avec une appli ou une photo.</b></p>':ap.length?`<p class="idl">${ap.map(x=>appA(x,'btn sm'+(hasApp(x)?' pri':''),esc(x.s||x.t))).join('')}</p>`:''}${(n.l||[]).filter(l=>!A.some(x=>x.t===l.t)).length?`<p class="small">À lire aussi${NBSP}: ${n.l.filter(l=>!A.some(x=>x.t===l.t)).map(linkA).join(' · ')}</p>`:''}</div></div>`:''}
   <h3>Toutes les applis</h3><ul class="apl">${A.filter(x=>!x.n).map(row).join('')}</ul>
@@ -2343,7 +2355,8 @@ function aideHTML(){
   if(!v){const T=[['contacts','people','g','Contacts utiles',cs.length?cs.length+' dans ce secteur':'Centres de soins, gardes'],['loi','book','b','Ce que dit la loi','Les règles à connaître'],['signaler','warn','o','Signaler','Une espèce, un nid, une pollution']];
     b=`<button class="srare urg" data-a="aview" data-v="urgence"><span class="hti o">${ico('help')}</span><span><b>${esc(h.title||'Un animal sauvage en détresse ?')}</b><small>Les bons gestes et qui appeler</small></span>${ico('next',18)}</button>
     <section class="gtiles">${T.map(([k,i,co,tt,s])=>`<button class="gtile" data-a="aview" data-v="${k}"><span class="hti ${co}">${ico(i)}</span><b>${tt}</b><small>${s}</small></button>`).join('')}
-    <button class="gtile" data-zinfo="res"><span class="hti g">${ico('leaf')}</span><b>Les zones protégées</b><small>Réserve, Natura 2000, ZNIEFF : c’est quoi ?</small></button>
+    <button class="gtile" data-zinfo="res"><span class="hti g">${ico('leaf')}</span><b>Les zones protégées</b><small>Réserve, Natura 2000, ZNIEFF : c’est quoi ?</small></button>
+    <button class="gtile" data-form="prop" data-v="h"><span class="hti o">${ico('plus')}</span><b>Proposer un ajout</b><small>Un spot, une balade, un contact, une sortie</small></button>
     ${LEX.length?`<button class="gtile" data-a="glex"><span class="hti b">${ico('flower')}</span><b>Les mots du jardinier</b><small>Pailler, recéper, compost…</small></button>`:''}</section>`}
   else if(v==='urgence')b=`<ol class="steps">${(h.steps||[]).map(s=>`<li>${esc(s)}</li>`).join('')}</ol><h3>Qui appeler</h3>${ctc}${prop}`;
   else if(v==='contacts')b=ctc+prop;
@@ -2758,6 +2771,7 @@ const GI={path:'<circle cx="6" cy="19" r="2.2"/><circle cx="18" cy="5" r="2.2"/>
   badge:'<circle cx="12" cy="9" r="5"/><path d="M9 13l-2 8 5-3 5 3-2-8"/>',
   user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
   check:'<path d="M5 12l5 5 9-10"/>',
+  plus:'<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>',
   back:'<path d="M15 6l-6 6 6 6"/>',
   next:'<path d="M9 6l6 6-6 6"/>',
   pen:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',
@@ -2816,7 +2830,7 @@ function gTiles(g){
   return `<section class="gtiles">${T.map(([v,i,c,t,s,n])=>`<button class="gtile" data-gview="${v}"><span class="hti ${c}">${ico(i)}</span><b>${t}</b><small>${s}</small>${n!=null?`<span class="gmini"><i style="width:${Math.round(n/15*100)}%"></i></span>`:''}</button>`).join('')}</section>`;
 }
 function avisMini(){const done=!!(B.gpoll&&B.gpoll.avis);
-  return `<a class="gavis" href="${esc(avisUrl())}" target="_blank" rel="noopener" data-avis="1"><span><b>${done?'Merci pour ton avis !':'Tu testes Mon jardin ?'}</b><small>${done?'Tu peux le compléter quand tu veux.':'Ton avis en 4 minutes, ta réponse sur l’option payante déjà cochée.'}</small></span><em>${done?'Redonner mon avis':'Donner mon avis'}</em></a>`}
+  return `<button class="gavis" data-form="avis"><span><b>${done?'Merci pour ton avis !':'Tu testes Mon jardin ?'}</b><small>${done?'Tu peux le compléter quand tu veux.':'Ton avis en 4 minutes, sans quitter l’appli.'}</small></span><em>${done?'Redonner mon avis':'Donner mon avis'}</em></button>`}
 function gHome(g){return gHero(g)+gProgress(g)+gMonthRow(g)+gTiles(g)+avisMini()}
 /* volet d'une action */
 function gSheetHTML(g){
@@ -2997,15 +3011,17 @@ function gClick2(t){
   return false;
 }
 
-/* Avis des testeurs : formulaire Google « Affût · Mon jardin : ton avis de testeur » (créé le 09/12/2026 avec affut-formulaire.gs).
-   Le bouton « Donner mon avis » l'ouvre avec les réponses du sondage de l'appli déjà cochées (questions 10 et 11).
-   Les libellés de AVIS_A et AVIS_P doivent rester identiques aux choix du formulaire. */
+/* Avis des testeurs : formulaire Google « Affût · Mon jardin : ton avis de testeur » (09/12/2026), rempli dans l'appli depuis le 30/12/2026
+   (FORMS.avis). Appareil, extérieur, objectifs et réponses du sondage sont déjà cochés. Les libellés doivent rester identiques au formulaire. */
 const AVIS_URL='https://docs.google.com/forms/d/e/1FAIpQLSfdPlcJ2jvm6UcP-W_knnIMrfaZTVqFbVSYS_nazuwoIm7Qlw/viewform';
-const AVIS_E={a:'entry.1581363403',p:'entry.380756303'};
+const AVIS_X=[['balcon','Balcon ou terrasse'],['petit','Petit jardin (moins de 200 m²)'],['moyen','Jardin moyen (200 à 1 000 m²)'],['grand','Grand terrain (plus de 1 000 m²)'],['','Pas d’extérieur, j’ai juste regardé']];
 const AVIS_A={oui:'Oui, sûrement',peut:'Peut-être',non:'Non, pas pour moi'};
 const AVIS_P={'2':'2 €','5':'5 €','10':'10 €',plus:'Plus, si c’est très complet'};
-function avisUrl(){const g=B.gpoll||{},q=new URLSearchParams({usp:'pp_url'});if(AVIS_A[g.a])q.set(AVIS_E.a,AVIS_A[g.a]);if(AVIS_P[g.p])q.set(AVIS_E.p,AVIS_P[g.p]);return AVIS_URL+'?'+q.toString()}
-function avisHTML(){const done=!!(B.gpoll&&B.gpoll.avis);return `<div class="avis"><b>${done?'Merci pour ton avis !':'Tu testes Mon jardin ?'}</b><p>${done?'Tu peux le compléter ou le redonner quand tu veux.':'Donne ton avis en 4 minutes : ce qui t’a servi, ce qui t’a bloqué, ce qui manque. Tes réponses partent dans un formulaire Google, ta réponse sur l’option payante est déjà cochée.'}</p><a class="btn${done?'':' pri'}" href="${esc(avisUrl())}" target="_blank" rel="noopener" data-avis="1">${done?'Redonner mon avis':'Donner mon avis'}</a></div>`}
+function avisV(){const p=B.gpoll||{},g=gp()||{},v={};v[1341380790]=/iPad|Tablet/i.test(navigator.userAgent)||ISAND&&!/Mobile/i.test(navigator.userAgent)?'Tablette':ISAND?'Téléphone Android':ISIOS?'iPhone':'Ordinateur';
+  const x=g.ans&&AVIS_X.find(o=>o[0]&&o[0]===g.ans.espace);if(x)v[1852576347]=x[1];
+  const gl=(g.goals||[]).map(id=>((JD.goals||[]).find(o=>o.id===id)||{}).t).filter(Boolean).map(t=>t.replace(/'/g,'’'));if(gl.length)v[323231919]=gl;
+  if(AVIS_A[p.a])v[1581363403]=AVIS_A[p.a];if(AVIS_P[p.p])v[380756303]=AVIS_P[p.p];return v}
+function avisHTML(){const done=!!(B.gpoll&&B.gpoll.avis);return `<div class="avis"><b>${done?'Merci pour ton avis !':'Tu testes Mon jardin ?'}</b><p>${done?'Tu peux le compléter ou le redonner quand tu veux.':'Donne ton avis en 4 minutes : ce qui t’a servi, ce qui t’a bloqué, ce qui manque. Tout se remplit ici, et ce que l’appli sait déjà est coché.'}</p><button class="btn${done?'':' pri'}" data-form="avis">${done?'Redonner mon avis':'Donner mon avis'}</button></div>`}
 /* Ancien envoi direct, non utilisé : les réponses passent par le formulaire ci-dessus. */
 const POLL_URL='';
 function sendPoll(){if(!POLL_URL||!B.gpoll)return;try{fetch(POLL_URL,{method:'POST',mode:'no-cors',body:new URLSearchParams({a:B.gpoll.a||'',p:B.gpoll.p||'',etude:B.gpoll.etude?'1':'',d:B.gpoll.d||''})}).catch(()=>{})}catch(e){}}
@@ -3014,7 +3030,6 @@ function pollHTML(){
   if(!g)return `<div class="gpoll"><b>Une question avant d’entrer</b><p>${esc(P.q||'')}</p><div class="seg">${(P.o||[]).map(([v,t])=>`<button data-gpoll="${v}">${esc(t)}</button>`).join('')}</div><p class="hint">Ta réponse reste sur cet appareil. Tu pourras nous l’envoyer avec ton avis.</p></div>`;
   return `<div class="gpoll"><b>Merci !</b><p>${esc(P.pq||'')}</p><div class="seg">${(P.po||[]).map(([v,t])=>`<button data-gprix="${v}">${esc(t)}</button>`).join('')}</div><p><button class="lnk" data-gprix="">Passer</button></p></div>`;
 }
-$('#drawer').addEventListener('click',e=>{const a=e.target.closest('a[data-avis]');if(!a)return;B.gpoll=B.gpoll||{a:'',d:today()};B.gpoll.avis=today();saveB();setTimeout(()=>{if(tab==='jardin')renderDrawer()},600)});
 /* modèles de plantation : fiches de chantier, quantités selon la taille */
 function gAlloc(sp,c){
   if(c<=0)return [];const tot=sp.reduce((a,x)=>a+(x[2]||1),0);
@@ -3174,6 +3189,7 @@ function drawerHTML(){
   if(tab==='home')return homeHTML();
   if(tab==='filt'){const cnt=c=>ALL.filter(s=>s.cat===c).length;return head('Carte',' ')+`<div class="db">
   <h3>Types de spots</h3><div class="chips">${Object.entries(TYPES).map(([k,[t]])=>chip(k,t,S.types.includes(k),`<small>${fmt(cnt(k))}</small>`)).join('')}</div>
+  <button class="srare idr" data-form="prop" data-v="h"><span class="hti o">${ico('plus')}</span><span><b>Il manque un spot ?</b><small>Observatoire, tour, balade, panneau : propose-le</small></span>${ico('next',18)}</button>
   <h3>Fond de carte</h3>${Object.entries(BASES).map(([k,[t,z]])=>`<label class="opt"><input type="radio" name="base" data-base="${k}" ${S.base===k?'checked':''}><span>${t}<small>${z}</small></span></label>`).join('')}
   <h3>Randonnée</h3><label class="opt"><input type="checkbox" data-ov="rando"${S.ov.includes('rando')?' checked':''}><span>Sentiers balisés<small>France et Suisse, en zoomant. Sans les GR®, dont les tracés sont protégés.</small></span></label>
   <h3>Zones protégées</h3>${ovgHTML()}
@@ -3401,17 +3417,40 @@ async function fVide(){if(fEnc||navigator.onLine===false)return;let l=store.get(
   while(l.length){try{await fPost(l[0].u,l[0].p)}catch(e){break}l=store.get(KENV,[]).slice(1);store.set(KENV,l);n++}
   fEnc=false;if(n)toast(n>1?`${n} réponses en attente sont parties`:'Ta réponse en attente est partie',4000,'ok')}
 addEventListener('online',()=>setTimeout(fVide,1500));setTimeout(fVide,6000);
-const PROPH={b:['Proposer une balade','Un sentier facile, avec de la faune à voir'],c:['Proposer un contact','Un centre de soins, une association, un garde'],e:['Proposer un évènement','Une sortie, un comptage, un atelier']};
+/* Propositions (30/12/2026) : h, t, n = un spot à ajouter à la carte. Le formulaire Google des propositions n'a pas ces choix : ils arrivent
+   dans celui des signalements, avec « À ajouter : … ». Une fois vérifié, le spot s'ajoute à ajouts.json (et, mieux, à OpenStreetMap). */
+const PROPY=[['h','Un observatoire'],['t','Une tour d’observation'],['n','Un panneau ou sentier nature'],['b','Une balade en famille'],['c','Un contact ou un centre de soins'],['e','Un évènement ou une sortie']];
+const PROPH={h:'Un abri pour observer sans être vu',t:'Une tour ou une plateforme pour voir loin',n:'Des panneaux qui parlent de la nature',b:'Un sentier facile, avec de la faune à voir',c:'Un centre de soins, une association, un garde',e:'Une sortie, un comptage, un atelier'};
+const propSp=x=>'htn'.includes(x);
+const posT=()=>FO.pos?`${FO.pos[0].toFixed(5)}, ${FO.pos[1].toFixed(5)} https://www.openstreetmap.org/?mlat=${FO.pos[0].toFixed(5)}&mlon=${FO.pos[1].toFixed(5)}#map=17/${FO.pos[0].toFixed(5)}/${FO.pos[1].toFixed(5)}`:'';
 const FORMS={
-  prop:()=>({u:PROP_URL,h:(PROPH[FO.x]||PROPH.b)[0],p:(PROPH[FO.x]||PROPH.b)[1],fix:[[1730393349,PROPT[FO.x]||PROPT.b]],
-    f:[[193943452,'tx','Son nom',{r:1,h:{b:'Par exemple : Sentier des castors',c:'Par exemple : Centre de soins de…',e:'Par exemple : Comptage des oiseaux d’eau'}[FO.x]}],
-      [382871736,'tx','Où ?',{r:1,h:FO.x==='b'?'La commune et le point de départ':'La commune'}],
+  prop:()=>{const x=PROPH[FO.x]?FO.x:'h',sp=propSp(x),v=i=>String(FO.v[i]||'').trim();return{u:sp?SIGNAL_URL:PROP_URL,h:'Proposer un ajout',p:PROPH[x],fix:[[1730393349,PROPT[x]]],
+    f:[['x','ty','Tu proposes…',{c:PROPY}],
+      ...(sp||x==='b'?[['pos','pos',sp?'Où est-il ?':'Le point de départ',{r:sp?1:0}]]:[]),
+      [193943452,'tx','Son nom',{r:sp?0:1,h:{h:'S’il en a un',t:'Si elle en a un',n:'Le titre du panneau ou du sentier',b:'Par exemple : Sentier des castors',c:'Par exemple : Centre de soins de…',e:'Par exemple : Comptage des oiseaux d’eau'}[x]}],
+      ...(sp?[]:[[382871736,'tx','Où ?',{r:1,h:x==='b'?'La commune et le lieu de départ':'La commune'}]]),
       [1416871884,'tx','Un lien ou un téléphone pour vérifier',{h:'Site officiel, page de l’organisateur, numéro public'}],
-      ...(FO.x==='c'?[]:[[1136632990,'tx',FO.x==='e'?'Quand ?':'Quelle saison ?',{h:FO.x==='e'?'La ou les dates':'La meilleure période'}]]),
-      [1452890482,'ta','Précisions',{h:FO.x==='b'?'Durée, poussette ou fauteuil, animaux à voir, règles sur place':'Ce qu’il faut savoir'}]],
+      ...(x==='c'||sp?[]:[[1136632990,'tx',x==='e'?'Quand ?':'Quelle saison ?',{h:x==='e'?'La ou les dates':'La meilleure période'}]]),
+      [1452890482,'ta','Précisions',{h:sp?'Ouvert à tous ? Comment y aller, ce qu’on y voit':x==='b'?'Durée, poussette ou fauteuil, animaux à voir, règles sur place':'Ce qu’il faut savoir'}]],
+    pairs:sp?()=>[[SIGNAL_E.spot,'À ajouter : '+PROPY.find(o=>o[0]===x)[1].replace(/^Une? /,'')+(v(193943452)?' « '+v(193943452)+' »':'')],[SIGNAL_E.pb,'Autre chose'],[SIGNAL_E.n,[v(1452890482),v(1416871884)].filter(Boolean).join('\n')||'(sans précision)'],[SIGNAL_E.id,posT()]]:null,
     n:'Pas besoin de donner ton nom. N’indique jamais l’emplacement d’un nid, d’un terrier ou d’une espèce sensible.',
-    m:'Ta proposition sera vérifiée avant d’être ajoutée à Affût.'}),
-  etude:()=>({u:ETUDE_URL,h:'Demander un conseil',p:'2 minutes, sans engagement',pg:1,
+    m:sp?'Le spot sera vérifié, puis ajouté à la carte pour tout le monde.':'Ta proposition sera vérifiée avant d’être ajoutée à Affût.'}},
+  pb:()=>{const o=pbT(FO.x);return{u:SIGNAL_URL,h:o.rd?'Ce sentier pose problème ?':o.b?'Cette balade pose problème ?':'Ce spot pose problème ?',p:esc(o.n.replace(/^Sentier : /,'')),fix:[[54849036,o.n],[235416848,o.ref]],
+    f:[[1902215390,'ch','Qu’est-ce qui ne va pas ?',{r:1,c:PBR.filter(([k])=>!o.rd||k!=='faune').map(x=>x[1])}],[1808115749,'ta','Précisions',{h:'Ce que tu as vu sur place, et quand'}],...(o.h?[['hide','lo',o.b?'Masquer aussi cette balade sur ma carte':'Masquer aussi ce spot sur ma carte']]:[])],
+    b2:o.h?'<button type="button" class="btn ghost" data-f="hide">Masquer sans signaler</button>':'',
+    n:'Le signalement est vérifié, puis corrigé pour tout le monde. N’écris rien de personnel.'+(o.osm?` Les spots et les sentiers viennent d’OpenStreetMap, une carte écrite par des bénévoles : <a href="${esc(o.osm)}" target="_blank" rel="noopener">tu peux aussi y corriger l’erreur</a>.`:''),m:'Ton signalement sera vérifié.'}},
+  avis:()=>({u:AVIS_URL,h:'Ton avis de testeur',p:'Mon jardin, environ 4 minutes',pg:'0,1,2,3',
+    f:[[0,'h','Ton essai'],[1341380790,'ch','Sur quel appareil as-tu testé ?',{c:['Téléphone Android','iPhone','Ordinateur','Tablette']}],
+      [1852576347,'ch','Ton extérieur, c’est plutôt…',{c:AVIS_X.map(x=>x[1])}],[323231919,'mu','Quels objectifs as-tu choisis ?',{c:['Attirer plus d’oiseaux','Des pollinisateurs pour le potager','Un jardin pour le hérisson','Accueillir les chauves-souris','Une haie qui cache et qui abrite','Protéger mes poules','Moins de moustiques, sans insecticide']}],
+      [0,'h','Ce que tu en penses'],[769007589,'sc','Mon jardin t’a-t-il été utile ?',{r:1,b:['Pas du tout','Très utile']}],[1473398974,'sc','Le plan était-il clair et facile à suivre ?',{b:['Pas du tout','Très clair']}],
+      [1614167257,'mu','Qu’est-ce qui t’a le plus servi ?',{c:['Les actions du mois','Le plan saison par saison','Les rappels dans l’agenda','Les modèles de plantation (haie, prairie, bosquet…)','La liste de courses et le budget','Le parcours Refuge LPO','Le carnet de mon jardin']}],
+      [68322874,'ta','Qu’est-ce qui t’a bloqué ou semblé flou ?',{}],[604340809,'ta','Qu’est-ce qui manque pour que tu passes à l’action ?',{}],[563886603,'ch','Vas-tu faire au moins une des actions proposées ?',{c:['Oui, c’est déjà fait','Oui, c’est prévu','Peut-être','Non']}],
+      [0,'h','Et si c’était payant ?'],[1581363403,'ch','Serais-tu intéressé(e) par une option payante, à petit prix, avec des conseils pour accueillir plus d’animaux dans ton jardin ?',{r:1,c:Object.values(AVIS_A)}],[380756303,'ch','Quel prix te semblerait juste, en une fois ?',{c:Object.values(AVIS_P)}],
+      [1096013493,'ch','Une étude sur place t’intéresserait-elle ?',{h:'Un expert vient chez toi, en Auvergne-Rhône-Alpes : diagnostic, plan détaillé, liste de courses chiffrée et suivi, sur devis.',c:['Oui','Peut-être','Non']}],
+      [0,'h','Pour finir'],[1359984306,'sc','Conseillerais-tu Affût à un proche qui a un jardin ?',{b:['Non','Oui, sans hésiter']}],
+      [584153842,'tx','Ton e-mail, si tu veux être prévenu(e) des nouveautés',{ty:'email',ac:'email',h:'Il sert uniquement à te prévenir et n’est jamais transmis. Tu peux demander sa suppression à tout moment.'}]],
+    m:'Ton avis aide à améliorer Mon jardin.'}),
+  etude:()=>({u:ETUDE_URL,h:'Demander un conseil',p:'2 minutes, sans engagement',pg:'0,1',
     f:[[879879614,'ch','Quelle formule t’intéresse ?',{r:1,h:'Les prix sont donnés à titre indicatif : rien n’est à payer maintenant.',c:[...Object.values(ETUDE_F),'Étude complète sur place (sur devis)','Un suivi dans l\'année','Je ne sais pas encore, j\'aimerais en parler']}],
       [1397887635,'mu','Tes objectifs',{c:['Attirer plus d\'oiseaux','Des pollinisateurs pour le potager','Un jardin pour le hérisson','Accueillir les chauves-souris','Une haie qui cache et qui abrite','Protéger mes poules','Moins de moustiques, sans insecticide']}],
       [723485547,'ch','Ton extérieur',{c:['Balcon ou terrasse','Petit jardin','Jardin moyen','Grand terrain']}],
@@ -3426,36 +3465,51 @@ const FORMS={
       [2041672428,'ch','Comment préfères-tu être recontacté(e) ?',{c:['Par e-mail','Par téléphone','Peu importe']}],
       [327652070,'ok','J\'accepte que ces informations servent uniquement à me recontacter au sujet de cette demande. Elles ne sont ni revendues ni partagées, et je peux demander leur suppression à tout moment.',{r:1}]],
     m:'L’écologue va te recontacter sous 3 jours ouvrés pour se présenter. Rien n’est à payer avant.'})};
-let FO={k:'',x:'',v:{},bad:0};
-function fOpen(k,x,v){if(!FO.k||FO.k!==k||FO.x!==(x||'')||v)FO={k,x:x||'',v:v||{},bad:0};fRender(true)}
-function fFld([id,ty0,l,o={}]){const v=FO.v[id],bad=FO.bad===id,req=o.r?'':' <i>facultatif</i>',hi=o.h?`<p class="fh" id="fh${id}">${o.h}</p>`:'',er=bad?`<p class="fe" id="fe${id}">${ty0==='ok'?'Coche cette case pour envoyer.':ty0==='ch'?'Choisis une réponse.':o.ty==='email'&&v?'Cette adresse ne semble pas complète.':'Il manque cette réponse.'}</p>`:'';
+let FO={k:'',x:'',v:{},bad:0,pos:null};
+function fOpen(k,x,v,pos){if(!FO.k||FO.k!==k||FO.x!==(x||'')||v)FO={k,x:x||'',v:v||{},bad:0,pos:pos||null};fRender(true)}
+/* placer un spot proposé : on ferme la feuille, on touche la carte, la feuille revient avec ses réponses */
+function fPlace(){const F=FO;closeLex();startPick('Zoome, puis touche l’endroit exact',ll=>{FO=F;if(ll){FO.pos=ll;FO.bad=0}syncBack();fRender(!ll)})}
+function fGps(b){if(!navigator.geolocation){toast('Localisation indisponible ici');return}b.disabled=true;b.textContent='Recherche…';
+  navigator.geolocation.getCurrentPosition(p=>{if(!document.querySelector('#fo'))return;FO.pos=[+p.coords.latitude.toFixed(5),+p.coords.longitude.toFixed(5)];FO.bad=0;fRender(false)},()=>{toast('Position introuvable. Place le spot sur la carte.',4000,'err');if(document.querySelector('#fo'))fRender(false)},{enableHighAccuracy:true,timeout:15000,maximumAge:60000})}
+function fFld([id,ty0,l,o={}]){const v=FO.v[id],bad=FO.bad===id,req=o.r?'':' <i>facultatif</i>',hi=o.h?`<p class="fh" id="fh${id}">${o.h}</p>`:'',er=bad?`<p class="fe" id="fe${id}">${ty0==='ok'?'Coche cette case pour envoyer.':ty0==='pos'?'Indique où il est.':ty0==='sc'?'Choisis une note.':ty0==='ch'?'Choisis une réponse.':o.ty==='email'&&v?'Cette adresse ne semble pas complète.':'Il manque cette réponse.'}</p>`:'';
   if(ty0==='h')return `<h3>${l}</h3>`;
+  if(ty0==='ty')return `<fieldset class="tq fq"><legend>${l}</legend><div class="fcs">${o.c.map(([k,t])=>`<button data-f="ty" data-v="${k}" aria-pressed="${FO.x===k}">${t}</button>`).join('')}</div></fieldset>`;
+  if(ty0==='pos')return `<fieldset class="tq fq${bad?' bad':''}" data-fid="pos"><legend>${l}${req}</legend>${FO.pos?`<p class="fpos">${ico('check',20)}Placé${NBSP}: ${FO.pos.map(n=>fmt(n,4)).join(' ; ')}</p>`:''}<div class="fcs"><button data-f="place">${FO.pos?'Déplacer sur la carte':'Placer sur la carte'}</button><button data-f="gps">J’y suis en ce moment</button></div>${er}</fieldset>`;
+  if(ty0==='lo')return `<div class="tq fq"><label class="opt"><input type="checkbox" data-fi="${id}"${v?' checked':''}><span>${l}</span></label></div>`;
   const at=`${o.h||bad?` aria-describedby="${[o.h?'fh'+id:'',bad?'fe'+id:''].filter(Boolean).join(' ')}"`:''}${bad?' aria-invalid="true"':''}`;
+  if(ty0==='sc')return `<fieldset class="tq fq${bad?' bad':''}" data-fid="${id}"><legend>${l}${req}</legend><div class="fcs fsc">${[1,2,3,4,5].map(n=>`<button data-f="ch" data-id="${id}" data-v="${n}" aria-pressed="${v===String(n)}">${n}</button>`).join('')}</div><small><span>1${NBSP}: ${o.b[0]}</span><span>5${NBSP}: ${o.b[1]}</span></small>${er}</fieldset>`;
   if(ty0==='ch'||ty0==='mu')return `<fieldset class="tq fq${bad?' bad':''}" data-fid="${id}"><legend>${l}${req}</legend>${hi}<div class="fcs">${o.c.map(c=>`<button data-f="${ty0}" data-id="${id}" data-v="${esc(c)}" aria-pressed="${ty0==='mu'?(v||[]).includes(c):v===c}">${esc(c)}</button>`).join('')}</div>${er}</fieldset>`;
   if(ty0==='ok')return `<div class="tq fq${bad?' bad':''}" data-fid="${id}"><label class="opt"><input type="checkbox" data-fi="${id}"${v?' checked':''}${at}><span>${esc(l)}</span></label>${er}</div>`;
   return `<div class="tq fq${bad?' bad':''}" data-fid="${id}"><label for="f${id}">${l}${req}</label>${hi}${ty0==='ta'?`<textarea id="f${id}" data-fi="${id}" maxlength="3000"${at}>${esc(v||'')}</textarea>`:`<input id="f${id}" data-fi="${id}" type="${o.ty||'text'}" maxlength="300"${o.ac?` autocomplete="${o.ac}"`:' autocomplete="off"'} value="${esc(v||'')}"${at}>`}${o.aj?'<p class="fh">Tes réponses de Mon jardin sont jointes.</p>':''}${er}</div>`}
 function fRender(top){const F=FORMS[FO.k]();const sc=document.querySelector('#lexBox .gshp'),y=sc?sc.scrollTop:0;
-  tSheet(F.h,F.p,`<form class="fo" id="fo" novalidate>${F.f.map(fFld).join('')}${F.n?`<p class="hint">${F.n}</p>`:''}<div class="row"><button class="btn pri" data-f="send">Envoyer</button></div>
+  tSheet(F.h,F.p,`<form class="fo" id="fo" novalidate>${F.f.map(fFld).join('')}${F.n?`<p class="hint">${F.n}</p>`:''}<div class="row"><button class="btn pri" data-f="send">Envoyer</button>${F.b2||''}</div>
   <p class="small mut">Ta réponse arrive dans un formulaire Google, lu seulement par le créateur d’Affût. <button class="lnk" data-f="web">Un souci ? Ouvrir le formulaire</button></p></form>`);
   const n=document.querySelector('#lexBox .gshp');if(n)n.scrollTop=top?0:y}
-function fPaires(F){const p=[];(F.fix||[]).forEach(([i,v])=>p.push(['entry.'+i,v]));
-  F.f.forEach(([id,t,l,o={}])=>{if(!id)return;let v=FO.v[id];if(t==='ok')v=v?l:'';if(Array.isArray(v)){v.forEach(x=>p.push(['entry.'+id,x]));return}
+function fPaires(F){if(F.pairs)return F.pairs();const p=[];(F.fix||[]).forEach(([i,v])=>p.push(['entry.'+i,v]));
+  F.f.forEach(([id,t,l,o={}])=>{if(!id||t==='lo'||t==='ty'||t==='pos')return;let v=FO.v[id];if(id===382871736&&FO.pos)v=[v,'('+posT()+')'].filter(Boolean).join(' ');if(t==='ok')v=v?l:'';if(Array.isArray(v)){v.forEach(x=>p.push(['entry.'+id,x]));return}
     v=String(v||'').trim();if(o.aj)v=[v,o.aj].filter(Boolean).join('\n\n');if(v)p.push(['entry.'+id,v])});return p}
-function fManque(F){const x=F.f.find(([id,t,l,o={}])=>{const v=FO.v[id];if(o.r&&!(Array.isArray(v)?v.length:String(v||'').trim()))return true;return o.ty==='email'&&v&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(v).trim())});return x?x[0]:0}
-const fMerci=(r,m)=>r===null?'':`<p class="lexd">${r?m:'Pas de réseau pour le moment : ta réponse est gardée sur cet appareil. Elle partira toute seule quand tu ouvriras l’appli avec du réseau.'}</p><div class="row"><button class="btn pri" data-t="shut">Continuer dans l’appli</button></div>`;
+function fManque(F){const x=F.f.find(([id,t,l,o={}])=>{const v=t==='pos'?(FO.pos?'1':''):FO.v[id];if(o.r&&!(Array.isArray(v)?v.length:String(v||'').trim()))return true;return o.ty==='email'&&v&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(v).trim())});return x?x[0]:0}
+const fMerci=(r,m,tx='',bt='')=>r===null?'':`<p class="lexd">${r?m:'Pas de réseau pour le moment : ta réponse est gardée sur cet appareil. Elle partira toute seule quand tu ouvriras l’appli avec du réseau.'}</p>${tx}<div class="row"><button class="btn pri" data-t="shut">Continuer dans l’appli</button>${bt}</div>`;
 async function fSend(b){const F=FORMS[FO.k]();FO.bad=fManque(F);
   if(FO.bad){fRender(false);const q=document.querySelector(`#fo [data-fid="${FO.bad}"]`);if(q){q.scrollIntoView({block:'center'});const i=q.querySelector('input,textarea,button');if(i)i.focus({preventScroll:true})}return}
-  b.disabled=true;b.textContent='Envoi…';const p=fPaires(F);if(F.pg)p.push(['fvv','1'],['pageHistory','0,1']);
-  const k=FO.k,x=FO.x,f=FO.v[879879614],r=await fEnvoi(F.u,p);
+  b.disabled=true;b.textContent='Envoi…';const p=fPaires(F);if(F.pg)p.push(['fvv','1'],['pageHistory',F.pg]);
+  const k=FO.k,x=FO.x,f=FO.v[879879614],hd=k==='pb'&&FO.v.hide,pr=FO.v[1902215390],r=await fEnvoi(F.u,p);
   if(r===null){b.disabled=false;b.textContent='Envoyer';toast('Envoi impossible : pas de réseau, et le stockage du navigateur est désactivé',5000,'err');return}
-  vu('formulaire','Formulaire envoyé dans l’appli');FO={k:'',x:'',v:{},bad:0};
+  vu('formulaire','Formulaire envoyé dans l’appli');FO={k:'',x:'',v:{},bad:0,pos:null};
+  if(hd&&byId.get(x))hideSpot(byId.get(x),(PBR.find(o=>o[1]===pr)||[''])[0]);
+  if(k==='avis'){B.gpoll=B.gpoll||{a:'',d:today()};B.gpoll.avis=today();saveB();if(tab==='jardin')renderDrawer()}
   if(k==='etude'){B.gpoll=B.gpoll||{a:'',d:today()};B.gpoll.etude=today();const e=Object.entries(ETUDE_F).find(o=>o[1]===f);B.gpoll.etudeF=e?e[0]:x;saveB();if(tab==='jardin')renderDrawer()}
-  tSheet(r?'C’est envoyé, merci !':'C’est noté, merci !',r?'Tu peux continuer dans l’appli':'Ta réponse attend le réseau',fMerci(r,F.m))}
+  tSheet(r?'C’est envoyé, merci !':'C’est noté, merci !',r?'Tu peux continuer dans l’appli':'Ta réponse attend le réseau',fMerci(r,F.m,hd?hidTxt:'',hd?unBtn(x):''))}
 document.addEventListener('submit',e=>{if(e.target.id!=='fo')return;e.preventDefault();const b=e.target.querySelector('[data-f=send]');if(b&&!b.disabled)fSend(b)},true);
-document.addEventListener('click',e=>{const o=e.target.closest('[data-form]');if(o){e.preventDefault();e.stopPropagation();fOpen(o.dataset.form,o.dataset.v,o.dataset.form==='etude'?etudeV(o.dataset.v):null);return}
+document.addEventListener('click',e=>{const o=e.target.closest('[data-form]');if(o){e.preventDefault();e.stopPropagation();const k=o.dataset.form,ps=(o.dataset.pos||'').split(',').map(Number);fOpen(k,o.dataset.v,k==='etude'?etudeV(o.dataset.v):k==='avis'?avisV():ps.length===2?{193943452:o.dataset.nm||''}:null,ps.length===2?ps:null);return}
+  const uh=e.target.closest('#lexBox [data-f=unhide]');if(uh){e.preventDefault();e.stopPropagation();delete (B.hide||{})[uh.dataset.id];saveB();buildAll();renderMarkers();if(tab)renderDrawer();closeLex();openSpot(uh.dataset.id);toast('Spot remis sur la carte');return}
   const t=e.target.closest('#fo [data-f]');if(!t)return;const a=t.dataset.f,id=t.dataset.id;e.stopPropagation();if(a!=='send')e.preventDefault();
   if(a==='ch'){FO.v[id]=FO.v[id]===t.dataset.v?'':t.dataset.v;t.parentNode.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===t&&!!FO.v[id]))}
   else if(a==='mu'){const l=FO.v[id]=(FO.v[id]||[]).slice(),i=l.indexOf(t.dataset.v);i<0?l.push(t.dataset.v):l.splice(i,1);t.setAttribute('aria-pressed',i<0)}
+  else if(a==='ty'){FO.x=t.dataset.v;FO.bad=0;fRender(false);const b=document.querySelector(`#fo [data-f=ty][data-v="${FO.x}"]`);if(b)b.focus({preventScroll:true})}
+  else if(a==='place')fPlace();
+  else if(a==='gps')fGps(t);
+  else if(a==='hide'){const s=byId.get(FO.x),x=FO.x;if(!s)return;FO={k:'',x:'',v:{},bad:0,pos:null};hideSpot(s,'');tSheet('Spot masqué','Seulement chez toi, sur cet appareil',hidTxt+`<div class="row"><button class="btn pri" data-t="shut">Continuer dans l’appli</button>${unBtn(x)}</div>`)}
   else if(a==='web'){const F=FORMS[FO.k](),q=new URLSearchParams([['usp','pp_url'],...fPaires(F)]);window.open(F.u+'?'+q,'_blank','noopener')}},true);
 document.addEventListener('input',e=>{const i=e.target.dataset&&e.target.dataset.fi;if(i)FO.v[i]=e.target.type==='checkbox'?e.target.checked:e.target.value});
 
@@ -3727,7 +3781,7 @@ function homeHTML(){
   if(!inCover(P.lat,P.lng))return hHead(P)+`<div class="db">${top}<p class="hint">Affût couvre pour l’instant la France et la Suisse : pas de résumé ici. Indique ta commune ou un séjour en France ou en Suisse.</p>${hPanel||hForm?'':'<div class="row"><button class="btn pri" data-a="hplace">Choisir un lieu</button></div>'}</div>`;
   const bl={
     esp:`<section class="hcard hesp" id="hEsp"><div class="hb"><span class="hk">Espèce du jour</span><p class="load">Recherche parmi les espèces signalées autour…</p></div></section>`,
-    spots:`<section class="hblk"><h3>Où aller ${P.k==='gps'?'près de toi':'autour'}</h3><div id="hSpots"><p class="load">Recherche des spots…</p></div></section>`,
+    spots:`<section class="hblk"><h3>Où aller ${P.k==='gps'?'près de toi':'autour'}</h3><div id="hSpots"><p class="load">Recherche des spots…</p></div><p class="small hprop">${propA('h','Il manque un spot ? Propose-le')}</p></section>`,
     sp:`<section class="hblk"><h3>À chercher ${esc(whenTxt(P))}</h3><div id="hSp"><p class="load">Recherche des observations GBIF…</p></div></section>`,
     ev:`<section class="hblk"><h3>Sorties et comptages</h3>${hEvHTML(P)}</section>`,
     wx:`<section class="hblk"><h3>Météo</h3><div id="hWx"><p class="load">Prévisions…</p></div></section>`,
@@ -4069,9 +4123,6 @@ $('#spot').addEventListener('click',e=>{
   else if(a==='delspot'){if(t.dataset.sure){const id=editing.m.id;B.mine=B.mine.filter(m=>m.id!==id);delete B.spots[id];saveB();editing=null;pickLayer.clearLayers();$('#spot').hidden=true;buildAll();renderMarkers();if(tab==='book')renderDrawer();toast('Spot supprimé');syncBack()}else{t.dataset.sure='1';t.textContent='Confirmer la suppression'}}
   else if(!s)return;
   else if(a==='rdgo')rdOpen(t.dataset.k);
-  else if(a==='pbr'){pbR=t.dataset.v;renderSpot(s);const f=$('#spot [data-a=pbr][aria-pressed=true]');if(f)f.focus({preventScroll:true})}
-  else if(a==='pbhide')hideSpot(s,pbR);
-  else if(a==='pbsend'){const r=pbR,n=($('#pbN')||{value:''}).value.trim(),p=signalP(s,r,n);hideSpot(s,r);fEnvoi(SIGNAL_URL,p).then(k=>toast(k?'Signalement envoyé, merci ! Le spot est masqué chez toi.':k===false?'Spot masqué. Ton signalement partira quand tu auras du réseau.':'Spot masqué, mais le signalement n’a pas pu partir',5000,k===null?'err':'ok'))}
   else if(a==='st'){const b=bk(s.id),v=t.dataset.v;if(v==='fav')b.fav=!b.fav;else b.st=b.st===v?'':v;saveB();updMarker(s);renderMarkers();
     document.querySelectorAll('#spot .bookb button,#spot .spact button[data-a=st]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v==='fav'?!!b.fav:b.st===x.dataset.v));if(tab==='book')renderDrawer()}
   else if(a==='radius'){S.radius=+t.dataset.v;saveS();document.querySelectorAll('#spot [data-a=radius]').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.v===S.radius));loadSpecies(s)}
@@ -4092,7 +4143,7 @@ let mqT;$('#drawer').addEventListener('input',e=>{const t=e.target;if(!t.dataset
   const n=Math.min(m.max||1e5,Math.max(1,Math.round(+t.value||0)));if(!(+t.value>0))return;const o=$('#mqo-'+m.id);if(o)o.innerHTML=m.mix?gBudget(m,n):gQty(m,n);const r=$('#mres-'+m.id);if(r)r.innerHTML=gRes(m,n);clearTimeout(mqT);mqT=setTimeout(()=>{g.mq=g.mq||{};g.mq[m.id]=n;saveB()},500)});
 document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.matches&&d.matches('details.gmod[data-mod]')){if(d.open)gOpenMod.add(d.dataset.mod);else gOpenMod.delete(d.dataset.mod)}if(d&&d.matches&&d.matches('details[data-gkeep]')){if(d.open)gOpenMod.add(d.dataset.gkeep);else gOpenMod.delete(d.dataset.gkeep)}},true);
 let noteT;$('#spot').addEventListener('input',e=>{if(e.target.id!=='note'||!selId)return;const id=selId,v=e.target.value;clearTimeout(noteT);noteT=setTimeout(()=>{bk(id).note=v;saveB()},400)});
-$('#pickbar').addEventListener('click',e=>{if(e.target.dataset.a==='cancelPick'){cancelPick();syncBack()}});
+$('#pickbar').addEventListener('click',e=>{if(e.target.dataset.a==='cancelPick'){const fn=pickFn;cancelPick();syncBack();if(fn)fn(null)}});
 $('#here').addEventListener('click',liveSearch);
 const ZOV=Object.keys(OV).filter(k=>!['bio','fish','rando','eau'].includes(k));
 map.on('click',async e=>{

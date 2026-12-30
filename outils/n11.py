@@ -83,7 +83,7 @@ with sync_playwright() as p:
         if J(clk,f'#drawer [data-a=pview][data-v={k}]'):chk('profil '+k)
     go('quiz',1500);chk('quiz');J(clk,'#quiz .opts button,#quiz [data-o]');chk('quiz reponse');pg.keyboard.press('Escape')
     J("location.hash='#s=w483224677@46.2,6.1'");pg.wait_for_timeout(2500);chk('spot')
-    for k in ['sp','zones','quiet','wx','sens','inv','fish','agir','book','pb']:
+    for k in ['sp','zones','quiet','wx','sens','inv','fish','agir','book']:
         J("k=>{const e=document.querySelector(`#spot [data-spv=\"${k}\"]`);if(e)e.click()}",k);pg.wait_for_timeout(700);J("document.querySelectorAll('#spot details').forEach(d=>d.open=true)");chk('spot '+k,600);J("(()=>{const e=document.querySelector('#spot [data-a=spback]');if(e)e.click()})()");pg.wait_for_timeout(150)
     J("location.hash='#e=9705453'");pg.wait_for_timeout(1800);chk('espece')
     json.dump(TXT,open(OUT+TAG+'.json','w'),ensure_ascii=False,indent=0);print(N[0],'écrans, erreurs JS :',er);b.close()

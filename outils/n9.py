@@ -38,7 +38,7 @@ with sync_playwright() as p:
     for k in ['parc','n2k','znf','cons','ch','bio','fish']:J(clk,f'#lexBox [data-zinfo={k}]');pg.wait_for_timeout(120);chk('zones/'+k)
     pg.keyboard.press('Escape')
     pg.evaluate("location.hash='#s=w483224677@46.2,6.1'");pg.wait_for_timeout(2500);chk('spot')
-    for k in ['sp','zones','quiet','wx','sens','inv','fish','agir','book','pb']:
+    for k in ['sp','zones','quiet','wx','sens','inv','fish','agir','book']:
         pg.evaluate("k=>{const e=document.querySelector(`#spot [data-spv=\"${k}\"]`);if(e)e.click()}",k);pg.wait_for_timeout(700);chk('spot/'+k);pg.evaluate("(()=>{const e=document.querySelector('#spot [data-a=spback]');if(e)e.click()})()");pg.wait_for_timeout(200)
     pg.evaluate("location.hash='#e=9705453'");pg.wait_for_timeout(1800);chk('espèce')
     print('erreurs',er);b.close()
