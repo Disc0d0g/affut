@@ -1,5 +1,5 @@
 # Affût : espèces dont iNaturalist cache les lieux d'office (tools/inat.py) et précision publiée pour les espèces sensibles (tools/maille.py).
-# Lancé quand le script change, ou à la main ; le relevé mensuel est fait par especes.yml.
+# Lancé quand le script change, ou à la main.
 name: Espèces sensibles, relevé des sources
 on:
   workflow_dispatch:

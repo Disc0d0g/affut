@@ -1306,33 +1306,6 @@
   }
  ],
  "tools": {
-  "identify": [
-   {
-    "t": "Merlin Bird ID",
-    "d": "Oiseaux, par le chant, la photo ou quelques questions. Gratuit.",
-    "url": "https://merlin.allaboutbirds.org/"
-   },
-   {
-    "t": "iNaturalist",
-    "d": "Toutes les espèces, avec une communauté qui vérifie tes observations.",
-    "url": "https://www.inaturalist.org/"
-   },
-   {
-    "t": "Seek",
-    "d": "La version famille d'iNaturalist, sans compte, avec des défis.",
-    "url": "https://www.inaturalist.org/pages/seek_app"
-   },
-   {
-    "t": "Guides de La Salamandre",
-    "d": "Guides papier et magazines nature pour petits et grands.",
-    "url": "https://www.salamandre.org/"
-   },
-   {
-    "t": "Pl@ntNet",
-    "d": "Les plantes, à partir d'une photo. Gratuit, créé par des organismes de recherche français.",
-    "url": "https://identify.plantnet.org/fr"
-   }
-  ],
   "report": [
    {
     "t": "Faune-France",
@@ -1372,7 +1345,18 @@
    }
   ],
   "nature": {
+   "bird": {
+    "h": "Note sa taille par rapport à un moineau ou à un merle, la forme de son bec, ses couleurs et ce qu'il fait. S'il chante, enregistre-le : c'est souvent le plus sûr.",
+    "t": "",
+    "l": []
+   },
+   "mam": {
+    "h": "On voit plus souvent ses traces que l'animal : photographie empreintes, crottes ou restes de repas avec une pièce ou une main à côté pour l'échelle, et note l'heure et le milieu.",
+    "t": "",
+    "l": []
+   },
    "amph": {
+    "h": "Regarde la peau (lisse ou granuleuse), la forme de la pupille et la longueur des pattes, et écoute le chant.",
     "t": "Regarde la peau (lisse ou granuleuse), la forme de la pupille et la longueur des pattes, et écoute le chant. Compare avec",
     "l": [
      {
@@ -1386,6 +1370,7 @@
     ]
    },
    "rept": {
+    "h": "Pour un serpent, ne t'approche pas pour vérifier : une photo prise de loin suffit. Une vipère a la pupille en fente verticale et beaucoup de petites écailles sur la tête ; une couleuvre a la pupille ronde et de grandes plaques.",
     "t": "Pour un serpent, ne t'approche pas pour vérifier : une photo prise de loin suffit. Une vipère a la pupille en fente verticale et beaucoup de petites écailles sur la tête ; une couleuvre a la pupille ronde et de grandes plaques. Compare avec",
     "l": [
      {
@@ -1399,6 +1384,7 @@
     ]
    },
    "lepi": {
+    "h": "Photographie le dessus et le dessous des ailes, et note la plante où il se pose.",
     "t": "Photographie le dessus et le dessous des ailes, et note la plante où il se pose. Compare avec",
     "l": [
      {
@@ -1416,6 +1402,7 @@
     ]
    },
    "odo": {
+    "h": "Ailes écartées au repos : c'est une libellule ; ailes repliées le long du corps : c'est une demoiselle, le plus souvent. Photographie le corps de côté et le bout de l'abdomen.",
     "t": "Ailes écartées au repos : c'est une libellule ; ailes repliées le long du corps : c'est une demoiselle, le plus souvent. Photographie le corps de côté et le bout de l'abdomen. Compare avec",
     "l": [
      {
@@ -1429,6 +1416,7 @@
     ]
    },
    "plant": {
+    "h": "Photographie la fleur, une feuille et la plante entière : c'est l'ensemble qui permet de trouver",
     "t": "Photographie la fleur, une feuille et la plante entière, puis compare avec",
     "l": [
      {
@@ -1445,7 +1433,104 @@
     "t": "Un champignon se reconnaît au dessous du chapeau, au pied jusqu'à sa base, à l'odeur et à l'arbre voisin, jamais à la seule photo. Une association de mycologie près de chez toi est la meilleure école.",
     "l": []
    }
-  }
+  },
+  "apps": [
+   {
+    "id": "merlin",
+    "t": "Merlin Bird ID",
+    "s": "Merlin",
+    "a": "M",
+    "c": "#0b6e4f",
+    "d": "Les oiseaux, par le chant, la photo ou quelques questions. Gratuit, marche sans réseau.",
+    "g": [
+     "bird"
+    ],
+    "and": "com.labs.merlinbirdid.app",
+    "ios": 773457673,
+    "web": "https://merlin.allaboutbirds.org/"
+   },
+   {
+    "id": "birdnet",
+    "t": "BirdNET",
+    "a": "BN",
+    "c": "#2b5c8a",
+    "d": "Les chants d'oiseaux : tu enregistres, il propose un nom. Gratuit.",
+    "g": [
+     "bird"
+    ],
+    "and": "de.tu_chemnitz.mi.kahst.birdnet",
+    "ios": 1541842885,
+    "web": "https://birdnet.cornell.edu/"
+   },
+   {
+    "id": "inat",
+    "t": "iNaturalist",
+    "a": "iN",
+    "c": "#4d7a00",
+    "d": "Toutes les espèces, avec une communauté qui vérifie tes observations. Compte gratuit.",
+    "g": [
+     "*"
+    ],
+    "and": "org.inaturalist.android",
+    "ios": 6475737561,
+    "web": "https://www.inaturalist.org/"
+   },
+   {
+    "id": "seek",
+    "t": "Seek",
+    "a": "S",
+    "c": "#0f7f74",
+    "d": "La version famille d'iNaturalist : vise avec l'appareil photo, sans compte, avec des défis.",
+    "g": [
+     "*"
+    ],
+    "and": "org.inaturalist.seek",
+    "ios": 1353224144,
+    "web": "https://www.inaturalist.org/pages/seek_app"
+   },
+   {
+    "id": "plantnet",
+    "t": "Pl@ntNet",
+    "a": "Pl",
+    "c": "#3c7a2a",
+    "d": "Les plantes, à partir d'une photo. Gratuit, créé par des organismes de recherche français.",
+    "g": [
+     "plant"
+    ],
+    "and": "org.plantnet",
+    "ios": 600547573,
+    "web": "https://identify.plantnet.org/fr"
+   },
+   {
+    "id": "naturalist",
+    "t": "NaturaList",
+    "a": "NL",
+    "c": "#8a4b14",
+    "d": "Le carnet de terrain de Faune-France et d'ornitho.ch : oiseaux, mammifères, amphibiens, papillons…",
+    "n": 1,
+    "and": "ch.biolovision.naturalist",
+    "ios": 1175280268,
+    "web": "https://www.faune-france.org/"
+   },
+   {
+    "id": "ebird",
+    "t": "eBird",
+    "a": "eB",
+    "c": "#1f6f3a",
+    "d": "Tes listes d'oiseaux, partout dans le monde, avec les lieux où aller.",
+    "n": 1,
+    "and": "edu.cornell.birds.ebird",
+    "ios": 988799279,
+    "web": "https://ebird.org/home"
+   }
+  ],
+  "livres": [
+   {
+    "t": "Guides de La Salamandre",
+    "d": "Guides papier et magazines nature pour petits et grands.",
+    "url": "https://www.salamandre.org/"
+   }
+  ]
  },
  "invasive": {
   "Trachemys scripta": {

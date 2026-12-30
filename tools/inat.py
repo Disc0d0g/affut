@@ -2,7 +2,7 @@
 """Affût : quelles espèces iNaturalist cache-t-il d'office en France et en Suisse ?
 
 Lancé par GitHub Actions (.github/workflows/inat.yml), ou à la main : python3 tools/inat.py
-Sortie : tools/inat.json, lu par tools/especes.py.
+Sortie : tools/inat.json, pour information : ce relevé a servi à choisir les règles de l'appli (voir README).
 
 Méthode (30/12/2026, choix de Disc0d0g : partir de ce que font déjà iNaturalist et NaturaList).
 iNaturalist floute la position d'une observation dans deux cas : l'observateur le demande, ou l'espèce est menacée par la diffusion

@@ -7,11 +7,14 @@ L'appli lit ces fichiers au lieu d'interroger GBIF à l'ouverture d'une fiche : 
 et reste disponible hors ligne. Pour un autre mois ou un autre rayon, elle interroge GBIF comme avant.
 
 Mêmes règles que l'appli (speciesList dans index.html) : observations des 10 dernières années, licences CC0 et CC BY 4.0,
-mois choisi et les deux mois voisins, rayon de 3 km, 30 oiseaux et 15 mammifères au plus, espèces sensibles retirées
-(seul leur nombre est gardé). Les spots très proches (environ 500 m) partagent la même liste.
+mois choisi et les deux mois voisins, rayon de 3 km, 30 oiseaux et 15 mammifères au plus. Trois précisions : position à 3 km près ou
+mieux (ou non indiquée), « ici » ; publiée par commune ou par carré, de 3 à 10 km, « dans le secteur » (12 espèces au plus par groupe) ;
+plus large, elle ne compte pas. Une espèce sensible n'est jamais donnée plus finement que sa maille officielle (MAILLE dans index.html) :
+au-delà de 3 km elle passe « dans le secteur », au-delà de 10 km elle est retirée (seul le nombre est gardé). Les spots très proches (environ 500 m) partagent la même liste.
 
-Format d'un carreau : {"m": mois (0 à 11), "r": 3, "d": date, "k": [clés GBIF], "l": [liste, ...], "s": {id du spot: n° de liste}}
-Une liste : [total oiseaux, sensibles oiseaux, [n° de clé, nombre, ...], total mammifères, sensibles mammifères, [n° de clé, nombre, ...]]
+Format d'un carreau : {"v": 2, "m": mois (0 à 11), "r": 3, "d": date, "k": [clés GBIF], "l": [liste, ...], "s": {id du spot: n° de liste}}
+Une liste : [total oiseaux, sensibles oiseaux, [n° de clé, nombre, ...], total mammifères, sensibles mammifères, [n° de clé, nombre, ...],
+oiseaux du secteur [n° de clé, nombre, ...], mammifères du secteur [n° de clé, nombre, ...]]
 Données : GBIF.org et ses fournisseurs de données.
 """
 import concurrent.futures as cf
@@ -32,11 +35,11 @@ GBIF = 'https://api.gbif.org/v1/'
 UA = 'Affut-voir/1.0 (+https://disc0d0g.github.io/affut/)'
 BUDGET = float(os.environ.get('VOIR_BUDGET_MIN', '150')) * 60
 WORKERS = int(os.environ.get('VOIR_WORKERS', '5'))
-RADIUS, LIM_B, LIM_M = 3, 30, 15
+RADIUS, LIM_B, LIM_M, LIM_S, FORMAT = 3, 30, 15, 12, 2
 STEP = 0.005  # environ 500 m : les spots d'une même case partagent la liste du premier
 START = time.time()
 over = lambda: time.time() - START > BUDGET
-SPECIES, LOCK = {}, threading.Lock()  # clé GBIF : (groupe 'o', 'm' ou '', sensible)
+SPECIES, LOCK = {}, threading.Lock()  # clé GBIF : (groupe 'o', 'm' ou '', maille en km si elle est sensible, sinon 0, nommée dans SENS)
 
 
 def get(url, tries=5):
@@ -57,10 +60,13 @@ def sensitive():
     m = re.search(r'const SENS=new Set\((\[.*?\])\);', html, re.S)
     if not m:
         sys.exit('Liste des espèces sensibles introuvable dans index.html')
-    return set(re.findall(r"'([^']+)'", m.group(1)))
+    k = re.search(r'const MAILLE=\{(.*?)\};', html, re.S)
+    if not k:
+        sys.exit('Mailles officielles introuvables dans index.html')
+    return set(re.findall(r"'([^']+)'", m.group(1))), {n: int(x) for n, x in re.findall(r"'([^']+)':(\d+)", k.group(1))}
 
 
-SENS = sensitive()
+SENS, MAILLE = sensitive()
 
 
 def species(key):
@@ -71,10 +77,11 @@ def species(key):
     j = get(GBIF + 'species/' + key) or {}
     g = {'Aves': 'o', 'Mammalia': 'm'}.get(j.get('class'), '')
     # Sans réponse de GBIF, l'espèce est traitée comme sensible : on ne publie pas ce qu'on n'a pas pu vérifier.
-    s = not j or (j.get('canonicalName') or '') in SENS or j.get('order') == 'Chiroptera'
+    n = j.get('canonicalName') or ''
+    s = 99 if not j else MAILLE.get(n, 10) if n in SENS or j.get('order') == 'Chiroptera' else 0
     with LOCK:
-        SPECIES[key] = (g, s)
-    return g, s
+        SPECIES[key] = (g, s, n in SENS)
+    return SPECIES[key]
 
 
 def query(lat, lng, month):
@@ -87,21 +94,46 @@ def query(lat, lng, month):
     j = get(GBIF + 'occurrence/search?' + urllib.parse.urlencode(q))
     if j is None:
         return None
-    fac = {f['field']: f['counts'] for f in j.get('facets') or []}
-    cls = {c['name']: c['count'] for c in fac.get('CLASS_KEY', [])}
-    out = {'o': [cls.get('212', 0), 0, []], 'm': [cls.get('359', 0), 0, []]}
+    fac = {f['field']: {c['name']: c['count'] for c in f['counts']} for f in j.get('facets') or []}
+    moy = {}
+    if j.get('count'):
+        # GBIF ne sait pas filtrer « précise ou non indiquée » : on compte tout, puis on retire les positions larges
+        for bande in (f'{RADIUS * 1000},10000', '10001,10000000'):
+            w = get(GBIF + 'occurrence/search?' + urllib.parse.urlencode(q + [('coordinateUncertaintyInMeters', bande)]))
+            if w is None:
+                return None
+            for f in w.get('facets') or []:
+                for c in f['counts']:
+                    if c['name'] in fac.get(f['field'], {}):
+                        fac[f['field']][c['name']] = max(0, fac[f['field']][c['name']] - c['count'])
+                    if f['field'] == 'SPECIES_KEY' and bande.endswith(',10000'):
+                        moy[c['name']] = c['count']
+    cls = fac.get('CLASS_KEY', {})
+    out = {'o': [cls.get('212', 0), 0, [], []], 'm': [cls.get('359', 0), 0, [], []]}
     lim = {'o': LIM_B, 'm': LIM_M}
-    # comme dans l'appli : les espèces sensibles comptent parmi les (limite + 12) premières de leur groupe
+    esp = {k: n for k, n in fac.get('SPECIES_KEY', {}).items() if n > 0}
+    # comme dans l'appli : les (limite + 12) premières de leur groupe
     seen = {'o': 0, 'm': 0}
-    for c in fac.get('SPECIES_KEY', []):
-        g, s = species(c['name'])
+    for k, n in sorted(esp.items(), key=lambda x: -x[1]):
+        g, s, u = species(k)
         if g not in out or seen[g] >= lim[g] + 12:
             continue
         seen[g] += 1
-        if s:
+        if s > 10:
             out[g][1] += 1
+        elif s > RADIUS:
+            out[g][3].append((k, n, u))
         elif len(out[g][2]) < lim[g]:
-            out[g][2].append((c['name'], c['count']))
+            out[g][2].append((k, n))
+    for k, n in sorted(moy.items(), key=lambda x: -x[1])[:80]:
+        g, s, u = species(k)
+        if g in out and k not in esp:
+            if s > 10:
+                out[g][1] += 1
+            else:
+                out[g][3].append((k, n, u))
+    for g in out:
+        out[g][3] = [(k, n) for k, n, u in sorted(out[g][3], key=lambda x: (not x[2], -x[1]))[:LIM_S]]
     return out
 
 
@@ -126,14 +158,14 @@ def tile(name, month, pool):
         return flat
 
     for cell, r in zip(cells, res):
-        entry = [r['o'][0], r['o'][1], pack(r['o'][2]), r['m'][0], r['m'][1], pack(r['m'][2])]
+        entry = [r['o'][0], r['o'][1], pack(r['o'][2]), r['m'][0], r['m'][1], pack(r['m'][2]), pack(r['o'][3]), pack(r['m'][3])]
         sig = json.dumps(entry)
         if sig not in lidx:
             lidx[sig] = len(lists)
             lists.append(entry)
         for row in cell:
             spots[row[0]] = lidx[sig]
-    return {'m': month, 'r': RADIUS, 'd': datetime.date.today().isoformat(), 'k': keys, 'l': lists, 's': spots}, len(cells)
+    return {'v': FORMAT, 'm': month, 'r': RADIUS, 'd': datetime.date.today().isoformat(), 'k': keys, 'l': lists, 's': spots}, len(cells)
 
 
 def main():
@@ -145,7 +177,7 @@ def main():
         p = os.path.join(OUT, t + '.json')
         try:
             j = json.load(open(p, encoding='utf-8'))
-            if j.get('m') == month and int(j.get('d', '0')[:4]) in (tag[1], tag[1] - 1) and \
+            if j.get('v') == FORMAT and j.get('m') == month and int(j.get('d', '0')[:4]) in (tag[1], tag[1] - 1) and \
                     (datetime.date.today() - datetime.date.fromisoformat(j['d'])).days < 60 and not os.environ.get('VOIR_TOUT'):
                 continue
         except (OSError, ValueError, KeyError):

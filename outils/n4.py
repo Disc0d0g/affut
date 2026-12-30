@@ -20,8 +20,8 @@ with sync_playwright() as p:
         pg.wait_for_timeout(400)
         if w<700:pg.evaluate("document.querySelector('#drawer').classList.add('full')")
         pg.screenshot(path=O+tag+'-a0.png')
-        for k in ['urgence','contacts','loi','identifier','signaler']:
+        for k in ['urgence','contacts','loi','signaler']:
             pg.click(f'#drawer [data-a=aview][data-v={k}]');pg.wait_for_timeout(200);pg.screenshot(path=O+f'{tag}-a{k[0]}.png');pg.click('#drawer [data-a=aback]');pg.wait_for_timeout(100)
         pg.click('#drawer [data-zinfo=res]');pg.wait_for_timeout(150);print('zones',pg.inner_text('#lexT'));pg.keyboard.press('Escape');pg.click('#drawer [data-a=glex]');pg.wait_for_timeout(400);print('lexique',pg.inner_text('#drawer h2'))
         print(tag,'erreurs',er);b.close()
-    mont([O+f'm-{i}.png' for i in (0,1,2,3,4)],O+'A.png');mont([O+f'm-{i}.png' for i in (5,6,7,8,'a0')],O+'B.png');mont([O+f'm-a{i}.png' for i in 'uclis'],O+'C.png');mont([O+f'v-{i}.png' for i in (0,1,3)]+[O+'d-0.png',O+'d-a0.png'],O+'D.png');mont([O+f'w-{i}.png' for i in (0,'a0')],O+'E.png')
+    mont([O+f'm-{i}.png' for i in (0,1,2,3,4)],O+'A.png');mont([O+f'm-{i}.png' for i in (5,6,7,8,'a0')],O+'B.png');mont([O+f'm-a{i}.png' for i in 'ucls'],O+'C.png');mont([O+f'v-{i}.png' for i in (0,1,3)]+[O+'d-0.png',O+'d-a0.png'],O+'D.png');mont([O+f'w-{i}.png' for i in (0,'a0')],O+'E.png')

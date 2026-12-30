@@ -24,6 +24,7 @@ def api(r):
         m=re.search(r'/species/(\d+)',u)
         if m:
             s=BY.get(int(m.group(1)));return J({'canonicalName':s[2],'order':s[6],'class':'Aves' if s[4]=='o' else 'Mammalia','results':[{'vernacularName':s[1],'language':'fra','source':'TAXREF'}]} if s else {})
+        if 'coordinateUncertaintyInMeters' in q:return J({'count':0,'facets':[],'results':[]})   # positions larges : aucune
         t=(q.get('taxonKey') or [''])[0];grp={'212':'o','359':'m'}.get(t);l=[x for x in IDX if x[4]==(grp or 'o')][:40]
         fa=(q.get('facet') or [''])[0]
         if fa=='month':return J({'count':100,'facets':[{'counts':[{'name':str(i+1),'count':(i*7)%13+2} for i in range(12)]}]})

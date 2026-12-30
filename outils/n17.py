@@ -27,6 +27,7 @@ def api(r):
         m=re.search(r'/species/(\d+)',u)
         if m and m[1] in NK:
             x=NK[m[1]];GB.append('NOM '+x[2]);return J({'canonicalName':x[2],'order':x[6],'class':{'a':'Amphibia','r':'Squamata','l':'Insecta','d':'Insecta'}.get(x[4],''),'kingdom':{'v':'Plantae','f':'Fungi'}.get(x[4],'Animalia'),'results':[{'vernacularName':x[1],'language':'fra','source':'TAXREF'}]})
+        if 'coordinateUncertaintyInMeters' in q:return J({'count':0,'facets':[],'results':[]})
         ts=q.get('taxonKey') or [];t=ts[0] if ts else ''
         if t in LET and 'facet' in q:
             GB.append(u.split('?')[1][:150]);mo=[int(x) for x in q.get('month',[])];sa=SAI[t];inS=not mo or any(x in sa for x in mo)
