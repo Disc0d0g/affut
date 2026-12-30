@@ -48,7 +48,7 @@ def s_ch(pg,chk,clk):
     pg.evaluate("location.hash='#s=n10072469888@45.9713,6.3468'");pg.wait_for_timeout(2500);clk('#spot [data-spv=zones]');pg.wait_for_timeout(1500);print('zones',PR(pg,'#zoneBox .zh b'));pg.evaluate("[...document.querySelectorAll('#zoneBox .zh')].find(e=>/franc/.test(e.textContent)).scrollIntoView()");chk('zones suisses')
     for k in ('ch:jbg','ch:mar','ch:alv','ch:bat','ch:smg','ch','res'):
         put(pg,{'zinfo':k});print(k,'→',TX(pg,'#lexBox .gshp',420));chk('zinfo '+k.replace(':','_'));clk('#lexBox .x')
-    pg.evaluate("location.hash='#v=carte'");pg.wait_for_timeout(500);b=pg.query_selector('#map').bounding_box();pg.mouse.click(b['x']+b['width']*.7,b['y']+b['height']*.6);pg.wait_for_timeout(1800);print('carte',PR(pg,'.leaflet-popup .zh b'));chk('zones carte')
+    pg.evaluate("location.hash='#s=n10072469888@45.9713,6.3468'");pg.wait_for_timeout(1500);pg.evaluate("[...document.querySelectorAll('#spot button')].find(b=>b.textContent.trim()==='×').click()");pg.wait_for_timeout(700);b=pg.query_selector('#map').bounding_box();pg.mouse.click(b['x']+b['width']*.35,b['y']+b['height']*.6);pg.wait_for_timeout(2200);print('légende et bulle',pg.evaluate("['#legend','.leaflet-popup'].map(q=>{const r=document.querySelector(q)?.getBoundingClientRect();return r&&[r.left,r.right,r.top,r.bottom].map(Math.round)})"));print('carte',PR(pg,'.leaflet-popup .zh b'));chk('zones carte')
 def s_applis(pg,chk,clk):
     pg.evaluate("location.hash='#v=identifier'");pg.wait_for_timeout(900)
     for i in range(7):clk('#drawer [data-app]',i);pg.wait_for_timeout(120)
