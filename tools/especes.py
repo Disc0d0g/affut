@@ -16,6 +16,10 @@ UA = 'Affut-especes/1.0 (+https://disc0d0g.github.io/affut/)'
 # Poissons : pas de classe Actinopterygii dans le référentiel GBIF, on prend les ordres de poissons d'eau douce suivis par l'appli (FISH_ORD dans index.html)
 FISH_ORD = [1153, 587, 548, 708, 495, 549, 590, 771, 550, 1313, 538, 1103, 547, 588, 1067]
 GROUPS = [('o', [212], 1000), ('m', [359], 300), ('p', FISH_ORD, 250)]
+# Groupes ajoutés le 30/12/2026, dans un fichier à part (index-nature.json) que l'appli ne charge que si on en a besoin.
+# Champignons : Agaricomycètes et Pézizomycètes, sans les lichens. Reptiles : « ordre » = famille (le référentiel GBIF n'a pas d'ordre pour eux).
+NATURE = [('a', [131], 70), ('r', [11592253, 11418114], 70), ('l', [797], 600), ('d', [789], 120), ('v', [6], 1600), ('f', [186, 316], 450)]
+NOMS = {'o': 'Oiseau', 'm': 'Mammifère', 'p': 'Poisson', 'a': 'Amphibien', 'r': 'Reptile', 'l': 'Papillon', 'd': 'Libellule', 'v': 'Plante', 'f': 'Champignon'}
 AREA = 'country=FR&country=CH&decimalLatitude=41,51.5&decimalLongitude=-5.5,10.6'
 
 
@@ -81,13 +85,13 @@ def one(item):
     fr = fr_best(vn)
     if not fr and ' ' in sci:
         fr = taxref_fr(sci)
-    return [int(key), fr, sci, en_best(vn), g, n, sp.get('order') or '']
+    return [int(key), fr, sci, en_best(vn), g, n, (sp.get('family') if g == 'r' else sp.get('order')) or '']
 
 
-def main():
+def releve(groups):
     y = datetime.date.today().year
     items = []
-    for g, taxa, lim in GROUPS:
+    for g, taxa, lim in groups:
         taxon = '&taxonKey='.join(map(str, taxa))
         j = get(GBIF + f'occurrence/search?{AREA}&taxonKey={taxon}&year={y - 20},{y}&occurrenceStatus=PRESENT&hasGeospatialIssue=false&limit=0&facet=speciesKey&facetLimit={lim}')
         counts = ((j or {}).get('facets') or [{}])[0].get('counts') or []
@@ -98,10 +102,49 @@ def main():
         rows = list(ex.map(one, items))
     rows = [r for r in rows if r[2]]
     rows.sort(key=lambda r: -r[5])
-    out = {'d': datetime.date.today().isoformat(), 'src': 'GBIF.org, TAXREF (MNHN)', 'g': {'o': 'Oiseau', 'm': 'Mammifère', 'p': 'Poisson'}, 's': rows}
-    with open(os.path.join(ROOT, 'index-especes.json'), 'w', encoding='utf-8') as f:
+    return rows
+
+
+def ecrit(nom, rows, **plus):
+    out = {'d': datetime.date.today().isoformat(), 'src': 'GBIF.org, TAXREF (MNHN)', 'g': {k: NOMS[k] for k in dict.fromkeys(r[4] for r in rows)}, **plus, 's': rows}
+    with open(os.path.join(ROOT, nom), 'w', encoding='utf-8') as f:
         json.dump(out, f, ensure_ascii=False, separators=(',', ':'))
-    print(f'{len(rows)} espèces, {sum(1 for r in rows if not r[1])} sans nom français', flush=True)
+    print(f'{nom} : {len(rows)} espèces, {sum(1 for r in rows if not r[1])} sans nom français', flush=True)
+
+
+def sensibles():
+    """Clés GBIF et noms acceptés des espèces de tools/sensibles.json : l'appli les cherche par leur clé, et masque aussi leurs synonymes."""
+    d = json.load(open(os.path.join(ROOT, 'tools', 'sensibles.json'), encoding='utf-8'))
+    noms = [(g, n) for g in 'arldvf' for n in d[g]]
+
+    def cle(x):
+        g, n = x
+        roy = {'v': 'Plantae', 'f': 'Fungi'}.get(g, 'Animalia')
+        j = get(GBIF + 'species/match?' + urllib.parse.urlencode({'name': n, 'kingdom': roy, 'rank': 'SPECIES', 'strict': 'true'})) or {}
+        k = j.get('acceptedUsageKey') or j.get('usageKey')
+        if not k or j.get('rank') != 'SPECIES':
+            return g, n, None, ''
+        a = j.get('species') or n
+        return g, n, k, a
+
+    with cf.ThreadPoolExecutor(8) as ex:
+        res = list(ex.map(cle, noms))
+    print('sensibles sans clé GBIF :', [n for _, n, k, _ in res if not k], flush=True)
+    keys = {}
+    for g, _, k, _ in res:
+        if k:
+            keys.setdefault(g, set()).add(k)
+    return {g: sorted(v) for g, v in keys.items()}, sorted({a for _, n, k, a in res if k and a and a not in {x[1] for x in noms}})
+
+
+def main():
+    o = releve(GROUPS)
+    if len(o) > 500:
+        ecrit('index-especes.json', o)
+    keys, syn = sensibles()
+    n = releve(NATURE)
+    if len(n) > 1000:
+        ecrit('index-nature.json', n, x=keys, xn=syn)
 
 
 if __name__ == '__main__':
