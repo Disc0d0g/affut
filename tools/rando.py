@@ -5,6 +5,8 @@ Demandé par Disc0d0g le 29/12/2026. Lancé le 1er du mois par GitHub Actions (.
 Pour chaque spot de spots/, on cherche les itinéraires de randonnée qui ont un nom et qui passent à moins de 300 m.
 Sortie : rando/<carreau>.json = {"r": {id: [nom, numéro, réseau, km, lien, ffr]}, "s": {spot: [ids]}} et rando/index.json.
   réseau : i international, n national, r régional, l local ; ffr : 1 pour les GR et GR de Pays.
+tools/rando-sites.json = {carreau: [adresses des pages de tous ses sentiers, proches d'un spot ou non]}, lu par liens.py : l'appli
+peut ouvrir n'importe quel sentier depuis la carte, il faut donc savoir lesquels de ces liens sont morts.
 Les tracés des GR appartiennent à la Fédération française de randonnée : l'appli les nomme et renvoie vers mongr.fr,
 sans jamais les dessiner. Données © les contributeurs d'OpenStreetMap, licence ODbL.
 """
@@ -14,8 +16,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import spots as S
 
 OUT = os.path.join(S.ROOT, 'rando')
+SITES = os.path.join(S.ROOT, 'tools', 'rando-sites.json')
 FRESH_DAYS = 25
-METHODE = 2   # à augmenter quand la recherche change : tous les carreaux sont alors refaits
+METHODE = 3   # à augmenter quand la recherche change : tous les carreaux sont alors refaits
 RAYON = 300   # mètres
 MAXI = 8      # sentiers gardés par spot
 # Mêmes règles que RDFFR, RDREF et RDOP dans index.html : à changer aux deux endroits.
@@ -113,7 +116,7 @@ def passe(la, lo, ls):
     return False
 
 
-def carreau(k, res, counts, dates, today):
+def carreau(k, res, counts, dates, sites, today):
     """Range les sentiers proches de chaque spot du carreau dans rando/<carreau>.json."""
     infos, traces = res
     rows = json.load(open(os.path.join(S.OUT, k + '.json'), encoding='utf-8'))
@@ -151,6 +154,7 @@ def carreau(k, res, counts, dates, today):
             json.dump({'r': {d: rel[d] for d in sorted(rel, key=int)}, 's': dict(sorted(par.items()))}, f, ensure_ascii=False, separators=(',', ':'))
     elif os.path.exists(path):
         os.remove(path)
+    sites[k] = sorted({x[4] for _, x, _ in bons if x[4]})
     counts[k], dates[k] = len(par), today.isoformat()
     print(f'{k} : {len(rows)} spots, {len(par)} avec un sentier, {len(rel)} sentiers', flush=True)
 
@@ -163,6 +167,10 @@ def main():
     except (OSError, ValueError):
         old = {}
     counts, dates = dict(old.get('t', {})), dict(old.get('u', {})) if old.get('m') == METHODE else {}
+    try:
+        sites = json.load(open(SITES, encoding='utf-8'))
+    except (OSError, ValueError):
+        sites = {}
     today = datetime.date.today()
     fresh = lambda k: k in dates and (today - datetime.date.fromisoformat(dates[k])).days < FRESH_DAYS
     todo = sorted((k for k, n in idxs.items() if n and not fresh(k)), key=lambda k: dates.get(k, ''))
@@ -184,7 +192,7 @@ def main():
         time.sleep(1 if res else 60)
         if res:
             for k in ks:
-                carreau(k, res, counts, dates, today)
+                carreau(k, res, counts, dates, sites, today)
         elif len(ks) > 1:   # réponse trop grosse ou coupée : un carreau à la fois
             print(f'{" ".join(ks)} : échec, repris un par un', flush=True)
             suite += [[k] for k in ks]
@@ -196,6 +204,8 @@ def main():
     with open(os.path.join(OUT, 'index.json'), 'w', encoding='utf-8') as f:
         json.dump({'d': today.isoformat(), 'm': METHODE, 'src': 'OpenStreetMap (ODbL)', 't': {k: v for k, v in sorted(counts.items()) if k in keep},
                    'u': {k: v for k, v in sorted(dates.items()) if k in keep}, 'err': err, 'reste': reste}, f, ensure_ascii=False, separators=(',', ':'))
+    with open(SITES, 'w', encoding='utf-8') as f:
+        json.dump({k: sites[k] for k in sorted(sites) if k in keep}, f, ensure_ascii=False, indent=0)
     print(f'{sum(counts.values())} spots avec un sentier balisé, {len(err)} carreaux en échec, {reste} jamais faits', flush=True)
     if os.environ.get('GITHUB_OUTPUT'):
         with open(os.environ['GITHUB_OUTPUT'], 'a') as f:
