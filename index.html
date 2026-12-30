@@ -146,6 +146,8 @@ h3 small{font:500 14px 'Source Sans 3',sans-serif;color:var(--mut)}
 .btn{min-height:42px;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg2);font-weight:600}
 .btn.pri{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
 .btn.ghost{background:none}
+.btn.dgr{background:#a3261b;border-color:#a3261b;color:#fff}
+.raz{margin:12px 0;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--bg2)}.raz b{display:block}#razQ{outline:none}.raz p{margin:6px 0 10px}.raz .btn{min-height:46px}.raz .btn.ghost{background:var(--bg)}.raz.ask{border-color:#a3261b}
 .btn.sm{min-height:38px;padding:5px 12px;font-size:15px}
 .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .lnk{border:0;background:none;color:var(--acc);padding:4px 0;font-size:15px;text-decoration:underline}
@@ -769,7 +771,8 @@ const NBSP='\u00a0';
 const safeUrl=u=>{u=String(u||'').trim();return /^https?:\/\//i.test(u)?u:''};
 const toText=h=>{try{return new DOMParser().parseFromString(String(h||''),'text/html').body.textContent.replace(/\s+\n/g,'\n').trim()}catch(e){return ''}};
 let toastT;function toast(m,ms=3400,k){const t=$('#toast');t.textContent=m;t.classList.toggle('err',k==='err');t.classList.toggle('ok',k==='ok');t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),ms)}
-const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
+let RAZ=false;   // vrai pendant une remise à zéro : plus rien ne s'enregistre avant la réouverture
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){if(RAZ)return true;try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
 /* Mesure d'audience GoatCounter, sans cookie ni identifiant (27/12/2026). STAT : code du compte (« xyz » pour xyz.goatcounter.com) ;
    vide : rien n'est envoyé. On compte seulement la partie de l'appli ouverte, jamais un lieu, un spot ou une espèce.
    Compte partagé avec Speedfly map depuis le 28/12/2026 : STATP range les pages d'Affût à part (« /affut/… », Speedfly map envoie « / » et « /appli »). */
@@ -2869,9 +2872,35 @@ let pView=null,pSeg='',aView=null,aNext=null;
 const P_TITLES={carnet:'Mon carnet',spots:'Mes spots',vues:'Mes espèces vues',niveau:'Mon niveau',comptes:'Mes comptes',affichage:'Affichage',sauvegarde:'Sauvegarde',apropos:'À propos'};
 const A_TITLES={urgence:'Un animal en détresse',contacts:'Contacts utiles',loi:'Ce que dit la loi',identifier:'Identifier une espèce',signaler:'Signaler'};
 function paRender(top){const db=$('#drawer .db'),t=db?db.scrollTop:0;renderDrawer();const n=$('#drawer .db');if(n)n.scrollTop=top?0:t}
+/* Remise à zéro (30/12/2026, demandée par Disc0d0g) : les réglages seulement, ou tout ce que l'appli garde sur l'appareil.
+   Toujours deux gestes. Le choix de ne pas être compté dans les statistiques survit à la remise des réglages. */
+let razK='';
+function razBilan(){const n=(k,a,b)=>k?k+' '+(k>1?b:a):'',g=B.garden,l=[
+  n(Object.values(B.spots).filter(v=>v&&(v.st||v.fav||v.note||(v.sorties||[]).length)).length,'spot de ton carnet','spots de ton carnet'),n(B.mine.length,'spot perso','spots perso'),
+  n(Object.keys(B.life).length,'espèce vue','espèces vues'),n((B.defis||[]).length,'défi réussi','défis réussis'),n((B.trips||[]).length,'séjour','séjours'),n(Object.keys(B.hide||{}).length,'spot masqué','spots masqués'),g&&(g.goals||[]).length?'ton plan de jardin':''].filter(Boolean);
+  return l.length?l.slice(0,-1).join(', ')+(l.length>1?' et ':'')+l[l.length-1]:''}
+function razHTML(){const x=razBilan();
+  return (razK==='set'?`<div class="raz ask" role="group" aria-label="Confirmer"><b tabindex="-1" id="razQ">Revenir aux réglages de départ ?</b><p>Ton niveau, tes groupes d’espèces, ta commune et l’affichage sont remis à zéro. Ton carnet et ton jardin restent.</p><div class="row"><button class="btn dgr" data-a="razok">Oui, remettre à zéro</button><button class="btn ghost" data-a="raz" data-v="">Annuler</button></div></div>`
+    :`<div class="raz"><b>Réglages</b><p>L’appli te repose les questions de la première visite. Ton carnet et ton jardin restent.</p><button class="btn" data-a="raz" data-v="set">Revenir aux réglages de départ</button></div>`)
+  +(razK==='all'?`<div class="raz ask" role="group" aria-label="Confirmer"><b tabindex="-1" id="razQ">Tout effacer, pour de bon ?</b><p>${x?`Tu vas perdre ${x}. `:''}Il n’y a pas de retour en arrière.${x?' Exporte d’abord ton carnet si tu veux pouvoir le retrouver.':''}</p><div class="row">${x?'<button class="btn pri" data-a="export">Exporter mon carnet</button>':''}<button class="btn dgr" data-a="razok">Tout effacer</button><button class="btn ghost" data-a="raz" data-v="">Annuler</button></div></div>`
+    :`<div class="raz"><b>Toutes mes données</b><p>Carnet, spots perso, espèces vues, jardin, réglages et cartes gardées hors ligne : tout disparaît de cet appareil.</p><button class="btn" data-a="raz" data-v="all">Tout effacer</button></div>`)}
+async function razDo(){const all=razK==='all';
+  if(!all){const h=B.home;delete B.home;if(!store.set(K.book,B)){B.home=h;toast('Remise à zéro impossible : le stockage du navigateur est désactivé');return}}
+  RAZ=true;
+  try{(all?Object.keys(localStorage).filter(k=>k.startsWith('affut.')):[K.set,K.view]).forEach(k=>localStorage.removeItem(k));
+    if(!all&&S.noStat)localStorage.setItem(K.set,JSON.stringify({noStat:S.noStat}));sessionStorage.setItem('affut.raz',all?'all':'set')}catch(e){}
+  /* cartes et listes gardées hors ligne : elles montrent où l'on est allé */
+  if(all&&window.caches)try{for(const k of await caches.keys()){if(!k.startsWith('affut-'))continue;if(k.startsWith('affut-tiles'))await caches.delete(k);
+    else{const c=await caches.open(k);for(const r of await c.keys())if(/\/(spots|voir|rando)\//.test(new URL(r.url).pathname))await c.delete(r)}}}catch(e){}
+  history.replaceState(null,'',location.pathname);location.reload()}
+/* l'appli ouverte dans un autre onglet ne doit pas réécrire ce qui vient d'être effacé */
+addEventListener('storage',e=>{if(e.key===K.set&&e.newValue===null){RAZ=true;history.replaceState(null,'',location.pathname);location.reload()}});
+try{const z=sessionStorage.getItem('affut.raz');if(z){sessionStorage.removeItem('affut.raz');setTimeout(()=>toast(z==='all'?'Tout est effacé de cet appareil':'Réglages remis à zéro',5000,'ok'),600)}}catch(e){}
 function paClick(t){const a=t.dataset.a,f=q=>{const b=$(q);if(b)b.focus()};
+  if(a==='raz'){const k=razK;razK=t.dataset.v;paRender(false);f(razK?'#razQ':`#drawer [data-a=raz][data-v="${k}"]`);return true}
+  if(a==='razok'){razDo();return true}
   if(a==='tstart'){tIntro();return true}
-  if(a==='pview'){pView=t.dataset.v;pSeg='';paRender(true);f('#drawer .dh .gbk');return true}
+  if(a==='pview'){pView=t.dataset.v;pSeg='';razK='';paRender(true);f('#drawer .dh .gbk');return true}
   if(a==='pback'){const k=pView;pView=null;paRender(true);f(`#drawer [data-a=pview][data-v="${k}"]`);return true}
   if(a==='pseg'){pSeg=t.dataset.v;paRender(false);f(`#drawer [data-a=pseg][data-v="${pSeg}"]`);return true}
   if(a==='aview'){aView=t.dataset.v;paRender(true);f('#drawer .dh .gbk');return true}
@@ -2910,7 +2939,7 @@ function drawerHTML(){
       ['niveau','badge','o','Mon niveau',S.lvl?lvlLine():'À tester en 10 photos'],
       ['comptes','user','v','Mes comptes',[ac.inat?'iNaturalist':'',ac.ebird||ac.ebirdD?'eBird':'',ac.bubo?'Bubo':''].filter(Boolean).join(', ')||'eBird, iNaturalist, Bubo'],
       ['affichage','sun','o','Affichage','Accueil, noms anglais, zoom'],
-      ['sauvegarde','share','g','Sauvegarde','Exporter ou importer ton carnet'],
+      ['sauvegarde','share','g','Sauvegarde','Exporter, importer, repartir de zéro'],
       ['apropos','leaf','v','À propos','Confidentialité, sources, test']].map(tile).join('')}</section></div>`;
     if(v==='carnet'){
       const sg=[['sorties','Sorties',all.length],['todo','À visiter',ntodo],['fav','Favoris',nfav],['vu','Visités',nvu],['defis','Défis',(B.defis||[]).length]],cur=sg.some(x=>x[0]===pSeg)?pSeg:(sg.find(x=>x[2])||sg[0])[0];
@@ -2935,13 +2964,14 @@ function drawerHTML(){
     if(v==='sauvegarde')return ph+`<div class="db"><p>Ton carnet vit dans ce navigateur. Exporte-le pour le garder en lieu sûr ou le passer sur un autre appareil.</p>
     <div class="row"><button class="btn pri" data-a="export">Exporter mon carnet</button><button class="btn" data-a="import">Importer</button></div>
     <h3>Avec un GPS</h3><p class="hint">Locus Map, OsmAnd, Garmin… : exporte tes spots en GPX. « Importer » accepte aussi les fichiers GPX et KML.</p>
-    <div class="row"><button class="btn" data-a="gpx">Exporter mes spots en GPX</button></div></div>`;
+    <div class="row"><button class="btn" data-a="gpx">Exporter mes spots en GPX</button></div>
+    <h3>Repartir de zéro</h3>${razHTML()}</div>`;
     return ph+`<div class="db">
     ${installEvt?'<div class="row"><button class="btn pri" data-a="install">Installer l’application</button></div>':''}
     <p>Affût aide à trouver où observer la faune, sans la déranger. <a href="presentation.html" target="_blank" rel="noopener">La page de présentation</a> a un QR code à montrer ou à imprimer.</p>
     <h3>Donner ton avis</h3><p>Trois missions, trois questions : ça nous aide à améliorer l’appli.</p><div class="row"><button class="btn" data-a="tstart">Tester l’appli en 5 minutes</button></div>
     <h3>Confidentialité</h3><ul class="law small">
-      <li><b>Sur ton appareil${NBSP}:</b> ton carnet, ton niveau, ta commune, tes séjours et ton plan de jardin restent dans ce navigateur. Affût n’a pas de compte et ne reçoit rien de tout ça.</li>
+      <li><b>Sur ton appareil${NBSP}:</b> ton carnet, ton niveau, ta commune, tes séjours et ton plan de jardin restent dans ce navigateur. Affût n’a pas de compte et ne reçoit rien de tout ça. Tu peux tout effacer dans Profil, « Sauvegarde ».</li>
       <li><b>Services extérieurs${NBSP}:</b> pour la carte, les espèces, la météo et les fiches, l’appli interroge OpenTopoMap, l’IGN, swisstopo, Esri, OpenStreetMap, GBIF, Wikipédia et Wikimedia Commons, Hub’Eau, Biodiv’Sports et Open-Meteo. Comme tout site web, ils voient ton adresse IP et la zone demandée.</li>
       <li><b>Formulaires${NBSP}:</b> les avis, les signalements et les demandes de conseil passent par Google Forms, seulement si tu les envoies.</li>
       ${STAT?`<li><b>Mesure d’audience${NBSP}:</b> GoatCounter compte les parties ouvertes (Saison, Mon jardin…), avec le pays, le navigateur et le site d’où tu viens, sans cookie ni identifiant. Ni ta position, ni les spots, ni les espèces que tu regardes ne sont transmis.</li>`:''}</ul>
