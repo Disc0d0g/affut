@@ -1874,9 +1874,9 @@ async function rdOpen(id,f){
   el.innerHTML=head(t.name||x&&x[0]||'Sentier balisé',[(km<10?fmt(km,1):fmt(Math.round(km)))+' km',RDN[(t.network||'l')[0]]||RDN.l,o.loop?'en boucle':''].filter(Boolean).join(' · '))
     +`<div class="sb">${ft?`<p>${esc(ft)}</p>`:''}<h3>S’y rendre</h3><ul class="rda" id="rdA"></ul><p class="load" id="rdL">Recherche des parkings et des arrêts…</p>${u?`<p><a href="${esc(u)}" target="_blank" rel="noopener">Page du sentier</a></p>`:''}<p class="hint">Tracé, parkings et arrêts relevés par les contributeurs d’OpenStreetMap (ODbL). Vérifie sur place : le balisage fait foi.</p></div>`;
   nearLayer.clearLayers();const[a,b]=rdLine(o.all,{interactive:false});a.addTo(nearLayer);b.addTo(nearLayer);b.bringToBack();a.bringToBack();
-  $('#rdA').innerHTML=rdRow('d',o.a,o.loop?'Boucle : début noté':'Début du sentier',t.from?t.from:o.loop?'Tu peux partir de n’importe quel point':'Premier point du tracé, pas toujours accessible en voiture');
+  $('#rdA').innerHTML=rdRow('d',o.a,o.loop?'Départ de la boucle':'Début du sentier',t.from?t.from:o.loop?'Tu peux partir de n’importe quel point':'Premier point du tracé, pas toujours accessible en voiture');
   const bbx=b.getBounds(),big=bbx.getNorthEast().distanceTo(bbx.getSouthWest())>25000;
-  setTimeout(()=>{if(zoneView!==v)return;if(big)focusOn(f||o.a,13);else{const p=pad(),lg=$('#legend');if(innerWidth>720&&lg.open)p.paddingTopLeft[0]=Math.max(p.paddingTopLeft[0],lg.offsetWidth+30);map.fitBounds(bbx,Object.assign({maxZoom:16},p))}},60);
+  setTimeout(()=>{if(zoneView!==v)return;if(big)focusOn(f||o.a,13);else{const p=pad(),lg=$('#legend');if(innerWidth>720&&lg.open)p.paddingTopLeft[0]=Math.max(p.paddingTopLeft[0],lg.offsetWidth+30);/* place pour les pastilles P, B et D au bord du cadre */const g=v=>[v[0]+16,v[1]+18];map.fitBounds(bbx,Object.assign({maxZoom:16},p,{paddingTopLeft:g(p.paddingTopLeft),paddingBottomRight:g(p.paddingBottomRight)}))}},60);
   rdPlus(v,o,f)}
 async function rdPlus(v,o,f){
   let A;try{A=await rdAcces(o,f)}catch(e){const l=$('#rdL');if(zoneView===v&&l){l.className='hint';l.innerHTML='Les parkings et les arrêts ne se chargent pas pour le moment. <button class="lnk" data-a="rdac">Réessayer</button>'}return}
