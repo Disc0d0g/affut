@@ -9,8 +9,7 @@ on:
     - cron: '41 4 1 * *'   # le 1er du mois : index des espèces
     - cron: '23 1 1 * *'   # le 1er du mois : listes « À voir ici »
     - cron: '11 6 1 * *'   # le 1er du mois : photos des espèces
-    - cron: '37 7 1 * *'   # le 1er du mois : sentiers balisés à côté des spots
-    - cron: '29 9 1 * *'   # le 1er du mois : contrôle des liens
+    - cron: '37 7 1 * *'   # le 1er du mois : sentiers balisés à côté des spots (rando.yml lance ensuite le contrôle des liens)
 permissions:
   actions: write
 jobs:
@@ -36,6 +35,3 @@ jobs:
       - name: Sentiers balisés
         if: github.event.schedule == '37 7 1 * *'
         run: gh workflow run rando.yml -R "$R" --ref gh-pages
-      - name: Contrôle des liens
-        if: github.event.schedule == '29 9 1 * *'
-        run: gh workflow run liens.yml -R "$R" --ref gh-pages
