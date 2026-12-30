@@ -4149,7 +4149,8 @@ const ZOV=Object.keys(OV).filter(k=>!['bio','fish','rando','eau'].includes(k));
 map.on('click',async e=>{
   if(picking){pickAt(e);return}
   if(!S.ov.some(k=>ZOV.includes(k))||map.getZoom()<9)return;
-  const pop=L.popup({maxWidth:300}).setLatLng(e.latlng).setContent('<p class="load">Recherche des zones…</p>').openOn(map);
+  const lb=$('#legend').getBoundingClientRect(),lx=lb.width&&innerWidth-lb.right>360?lb.right+8:5;
+  const pop=L.popup({maxWidth:300,autoPanPaddingTopLeft:[lx,5]}).setLatLng(e.latlng).setContent('<p class="load">Recherche des zones…</p>').openOn(map);
   const r=await zonesAt(e.latlng.lat,e.latlng.lng);if(!map.hasLayer(pop))return;
   pop.setContent(r&&r.length?zGroups(r).map(([g,l])=>zHead(g)+l.map(({z,lab})=>`<div class="zp"><span>${esc(z.name||z.lab)}</span><small>${esc(lab)}</small><button class="lnk" data-zone="${zref(z)}">Bilan naturaliste</button></div>`).join('')).join(''):r===null?'<small>Services cartographiques injoignables pour le moment.</small>':'<small>Aucun espace protégé ni inventaire recensé ici.</small>');
 });
