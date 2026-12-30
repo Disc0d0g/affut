@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Affût : sentiers balisés qui passent à côté des spots (France et Suisse), d'après OpenStreetMap.
 
-Demandé par Disc0d0g le 29/12/2026. Lancé le 1er du mois par GitHub Actions (.github/workflows/rando.yml).
+Demandé par Disc0d0g le 29/12/2026. Lancé le 1er du mois par GitHub Actions (.github/workflows/rando.yml), qui relance la suite jusqu'à 4 passages.
 Pour chaque spot de spots/, on cherche les itinéraires de randonnée qui ont un nom et qui passent à moins de 300 m.
 Sortie : rando/<carreau>.json = {"r": {id: [nom, numéro, réseau, km, lien, ffr]}, "s": {spot: [ids]}} et rando/index.json.
   réseau : i international, n national, r régional, l local ; ffr : 1 pour les GR et GR de Pays.
@@ -172,13 +172,15 @@ def main():
         la, lo = coins(k)
         blocs.setdefault((la // 2, lo // 2), []).append(k)
     suite = [ks for _, ks in sorted(blocs.items(), key=lambda b: min(dates.get(k, '') for k in b[1]))]
+    rates = 0
     while suite:
-        if S.over():
-            print('Temps écoulé : la suite au prochain passage', flush=True)
+        if S.over() or rates >= 4:
+            print('Temps écoulé ou serveur en panne : la suite au prochain passage', flush=True)
             break
         ks = suite.pop(0)
         res = demande(ks)
-        time.sleep(1)
+        rates = 0 if res else rates + 1
+        time.sleep(1 if res else 60)
         if res:
             for k in ks:
                 carreau(k, res, counts, dates, today)
@@ -194,6 +196,9 @@ def main():
         json.dump({'d': today.isoformat(), 'm': METHODE, 'src': 'OpenStreetMap (ODbL)', 't': {k: v for k, v in sorted(counts.items()) if k in keep},
                    'u': {k: v for k, v in sorted(dates.items()) if k in keep}, 'err': err, 'reste': reste}, f, ensure_ascii=False, separators=(',', ':'))
     print(f'{sum(counts.values())} spots avec un sentier balisé, {len(err)} carreaux en échec, {reste} jamais faits', flush=True)
+    if os.environ.get('GITHUB_OUTPUT'):
+        with open(os.environ['GITHUB_OUTPUT'], 'a') as f:
+            f.write(f"suite={'oui' if suite or err or reste else 'non'}\n")
 
 
 if __name__ == '__main__':

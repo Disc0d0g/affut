@@ -2,12 +2,17 @@
 name: Sentiers balisés
 on:
   workflow_dispatch:
+    inputs:
+      passe:
+        description: 'Numéro du passage (la suite est relancée jusqu au 4e)'
+        default: '1'
   push:
     branches: [gh-pages]
     paths: ['tools/rando.py', '.github/workflows/rando.yml']
 permissions:
   contents: write
   pages: write
+  actions: write
 concurrency:
   group: rando
   cancel-in-progress: ${{ github.event_name == 'push' }}
@@ -17,7 +22,11 @@ jobs:
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
+      - name: Laisser souffler le serveur avant une reprise
+        if: fromJSON(inputs.passe || '1') > 1
+        run: sleep 600
       - name: Chercher les sentiers
+        id: releve
         run: python3 tools/rando.py
         env:
           SPOTS_BUDGET_MIN: '90'
@@ -34,3 +43,8 @@ jobs:
         run: |
           curl -s -X POST -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" -H "Accept: application/vnd.github+json" \
             https://api.github.com/repos/${{ github.repository }}/pages/builds || true
+      - name: Relancer la suite
+        if: steps.releve.outputs.suite == 'oui' && fromJSON(inputs.passe || '1') < 4
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run rando.yml --ref gh-pages -f passe=$(( ${{ inputs.passe || '1' }} + 1 ))
