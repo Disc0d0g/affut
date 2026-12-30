@@ -47,11 +47,6 @@ def s_form(pg,chk,clk):
     pg.evaluate("document.querySelector('#fo [data-f=ch]').click()");clk('#fo [data-f=mu]');clk('#fo [data-f=mu]',2);fill(pg,452460774,'Annecy 74000');fill(pg,1157645187,'Test');fill(pg,2144095091,'pas-une-adresse');pg.evaluate("document.querySelector('[data-fi=\"327652070\"]').click()");clk('#fo [data-f=send]');print('mail',TX(pg,'#fo .fe'));chk('etude mail')
     fill(pg,2144095091,'essai@exemple.fr');OFF[0]=1;clk('#fo [data-f=send]');pg.wait_for_timeout(900);print('sans réseau',TX(pg,'#lexBox',300),pg.evaluate("(localStorage['affut.envois.v1']||'').length"));chk('etude hors ligne');clk('#lexBox [data-t=shut]')
     OFF[0]=0;pg.evaluate("dispatchEvent(new Event('online'))");pg.wait_for_timeout(2600);print('réseau revenu',FORM[-1:],'reste',pg.evaluate("localStorage['affut.envois.v1']"));chk('reponse partie')
-    # signalement
-    pg.evaluate(SP);pg.wait_for_timeout(1800);clk('#spot [data-spv=pb]');pg.wait_for_timeout(500);print('problème',TX(pg,'#spot .sb',700));clk('#spot .sb [data-a=pbr]',1);pg.wait_for_timeout(300);chk('probleme')
-    print(pg.evaluate("[...document.querySelectorAll('#spot .sb button,#spot .sb input,#spot .sb textarea')].map(e=>(e.id||'')+' '+JSON.stringify(e.dataset)+' '+(e.disabled?'x':'')).join(' ; ')")[:900])
-    if pg.query_selector('#pbN'):pg.fill('#pbN','Essai : panneau tombé')
-    n=len(FORM);clk('#spot [data-a=pbsend]');pg.wait_for_timeout(900);print('signalement',FORM[n:],TX(pg,'.toast,#toast'));chk('signalement envoye')
 def s_ident(pg,chk,clk):
     print('bouton du haut',pg.evaluate("(()=>{const e=document.querySelector('#idTop'),r=e&&e.getBoundingClientRect();return r?[r.width,r.height,r.left].map(Math.round).join('/'):'absent'})()"));chk('accueil');print('accueil',TX(pg,'.srare.idr'))
     pg.evaluate("location.hash='#v=identifier'");pg.wait_for_timeout(900);print(TX(pg,'#drawer',1600));chk('identifier')

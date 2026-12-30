@@ -1451,16 +1451,18 @@
    },
    {
     "id": "birdnet",
-    "t": "BirdNET",
+    "t": "BirdNET Live",
     "a": "BN",
     "c": "#2b5c8a",
-    "d": "Les chants d'oiseaux : tu enregistres, il propose un nom. Gratuit.",
+    "d": "Les chants en direct : oiseaux surtout, mais aussi grenouilles, insectes et mammifères. Gratuit, marche sans réseau. Prévois 300 Mo.",
     "g": [
-     "bird"
+     "bird",
+     "amph"
     ],
-    "and": "de.tu_chemnitz.mi.kahst.birdnet",
-    "ios": 1541842885,
-    "web": "https://birdnet.cornell.edu/"
+    "and": "de.tu_chemnitz.mi.kahst.birdnet_live",
+    "ios": 6776168518,
+    "lkI": "birdnetlive://listen",
+    "web": "https://birdnet.cornell.edu/live-app/"
    },
    {
     "id": "inat",
@@ -1471,6 +1473,7 @@
     "g": [
      "*"
     ],
+    "lkA": "https://www.inaturalist.org/people/{inat}",
     "and": "org.inaturalist.android",
     "ios": 6475737561,
     "web": "https://www.inaturalist.org/"

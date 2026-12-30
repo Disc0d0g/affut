@@ -1,0 +1,5 @@
+{
+ "_info": "Spots ajoutés à l'appli pour tout le monde, après une proposition vérifiée. Une ligne par spot. cat : h observatoire, t tour, b panneau ou sentier nature. id : 'a' suivi d'un numéro, jamais réutilisé. Le mieux est de l'ajouter aussi à OpenStreetMap : quand le relevé mensuel l'aura repris, retirer la ligne ici.",
+ "_exemple": { "id": "a1", "cat": "h", "lat": 45.90000, "lng": 6.13000, "name": "Observatoire de la roselière", "t": { "description": "Accès libre" } },
+ "spots": []
+}
