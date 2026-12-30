@@ -31,6 +31,8 @@ Référencement coupé jusqu'au lancement : `<meta name="robots" content="noinde
 
 - Mise à jour du 29/12/2026 : photos sur les cartes « À voir ici » et « À voir ce mois-ci » (`photos.json`, refait chaque mois par `tools/photos.py`, licences libres seulement, auteurs crédités ; photo d'une espèce à changer dans `tools/photos-choix.json`) ; zones protégées réunies en 8 familles, une case par famille, avec une fenêtre « C'est quoi ? » (`ZG` et `ZT` dans `index.html`) ; Profil et Aide en tuiles ; défi limité à une réussite par semaine ; test de 5 minutes pour les testeurs (lien `#v=test`, formulaire Google branché avec `TEST_URL` et `TEST_E`) ; l'homme et les animaux domestiques ne sont plus proposés.
 
+- Mise à jour du 30/12/2026 : six nouveaux groupes d'espèces en test (amphibiens, reptiles, papillons, libellules, plantes, champignons), décochés au départ, à choisir dans Profil. Leurs espèces sont dans `index-nature.json` (robot `tools/especes.py`, noms choisis à la main dans `tools/noms-fr.json`) et leurs photos dans `photos-nature.json` (robot `tools/photos.py`) ; ces deux fichiers ne se chargent que si on en a besoin. Hors saison, l'appli dit quand revenir et montre les espèces des meilleurs mois. Espèces à ne pas localiser : `tools/sensibles.json` (listes officielles et ajouts à relire), copiées dans `SENSN` de `index.html`. Champignons : l'appli ne dit jamais si une espèce se mange. Qualité de l'eau des rivières de France (Hub'Eau, limites de l'arrêté du 25 janvier 2010) dans la tuile « Rivières » et sur la carte.
+
 ## Installer sur Android
 Ouvre l'adresse dans Chrome, puis menu ⋮ et « Installer l'application ».
 
