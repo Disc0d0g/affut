@@ -61,7 +61,7 @@ bases = {}
 # groupes de index-nature.json : nombre d'espèces avec photo (les plus observées)
 NATURE = {'a': 70, 'r': 70, 'l': 260, 'd': 80, 'v': 520, 'f': 200}
 # planches dessinées, cartes et schémas : on préfère la photo de Wikipédia en anglais, sinon rien
-DESSIN = re.compile(r'illustration|k(ö|oe|o)hler|medizinal|thom[eéè]|\bsturm\d*|lindman|flora[ _]batava|nordens flora|deutschlands|flora von|bilder|billeder|plate[ _]|tafel|atlas|britton|curtis|\bmap\b|range|herbar|\.(svg|gif|tiff?)$', re.I)
+DESSIN = re.compile(r'illustration|k(ö|oe|o)hler|medizinal|thom[eéè]|\bsturm\d*|lindman|flora[ _]batava|nordens flora|deutschlands|flora von|bilder|billeder|plate[ _]|tafel|atlas|britton|curtis|\bmap\b|range|herbar|farm weeds|abbildung|bollettino|album des|naturalis|^koeh|^\d{2,3}[ _][A-Z][a-zé]+|\.(svg|gif|tiff?)$', re.I)
 
 
 def text(s):
