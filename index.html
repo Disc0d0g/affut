@@ -1694,7 +1694,7 @@ async function regFill(s){
 async function rdReg(v,lat,lng){
   let t='';try{t=await regNames(lat,lng)}catch(e){return}
   const b=$('#rdReg');if(!b||zoneView!==v||!t)return;
-  b.innerHTML=`<h3>Dans la région</h3><p>${esc(cap(t))} ${/ et |, /.test(t)?'vivent':'vit'} à moins de 25 km environ de ce sentier. ${REGT} Si tu en croises une, garde tes distances et ne publie pas l’endroit.</p>${sensSection(regGeo(lat,lng),lat,lng,'Ces espèces ont été signalées à 25 km environ autour du sentier au cours des 10 dernières années.')}`;
+  b.innerHTML=`<h3>Dans la région</h3><p>${esc(cap(t))} ${/ et |, /.test(t)?'vivent ou passent':'vit ou passe'} à moins de 25 km environ de ce sentier. ${REGT} Si tu en croises une, garde tes distances et ne publie pas l’endroit.</p>${sensSection(regGeo(lat,lng),lat,lng,'Ces espèces ont été signalées à 25 km environ autour du sentier au cours des 10 dernières années.')}`;
 }
 /* Distance annoncée : la maille officielle de l'espèce, jamais plus fine */
 async function sensDist(r,ref){
