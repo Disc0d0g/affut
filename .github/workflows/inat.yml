@@ -1,0 +1,29 @@
+# Affût : espèces dont iNaturalist cache les lieux d'office, en France et en Suisse (méthode dans tools/inat.py).
+# Lancé quand le script change, ou à la main ; le relevé mensuel est fait par especes.yml.
+name: Espèces cachées par iNaturalist
+on:
+  workflow_dispatch:
+  push:
+    branches: [gh-pages]
+    paths: ['tools/inat.py', '.github/workflows/inat.yml']
+permissions:
+  contents: write
+concurrency:
+  group: inat
+  cancel-in-progress: true
+jobs:
+  inat:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Relever
+        run: python3 tools/inat.py
+      - name: Enregistrer dans le dépôt
+        run: |
+          git config user.name "affut-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tools/inat.json
+          if git diff --cached --quiet; then echo "Rien de nouveau"; exit 0; fi
+          git commit -m "Espèces cachées par iNaturalist : relevé du $(date +%d/%m/%Y)"
+          for i in 1 2 3; do git pull --rebase origin gh-pages && git push origin HEAD:gh-pages && break; sleep 10; done
