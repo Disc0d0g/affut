@@ -1,5 +1,5 @@
 /* Affût : cache de l'appli, des spots de la zone test et des fonds de carte déjà vus */
-const APP = 'affut-app-v44';
+const APP = 'affut-app-v45';
 const TILES = 'affut-tiles-v1';
 const MAX_TILES = 3000;
 const SHELL = ['./', './manifest.webmanifest', './spots-leman.json', './especes.json', './agenda.json', './guide.json', './jardin.json', './jour.json', './photos.json', './icon-192.png', './icon-512.png',
@@ -43,7 +43,7 @@ self.addEventListener('fetch', e => {
   }
 
   // Données de l'appli (spots, fiches espèces, agenda) : réseau d'abord, cache hors ligne
-  if (['./spots-leman.json', './especes.json', './agenda.json', './guide.json', './jardin.json', './jour.json', './index-especes.json', './lexique.json', './exclus.json', './photos.json', './morts.json'].some(f => u.href === new URL(f, self.location).href)) {
+  if (['./spots-leman.json', './especes.json', './agenda.json', './guide.json', './jardin.json', './jour.json', './index-especes.json', './lexique.json', './exclus.json', './photos.json', './morts.json', './index-nature.json', './photos-nature.json'].some(f => u.href === new URL(f, self.location).href)) {
     e.respondWith(fetch(req.url, { cache: 'no-cache' }).then(r => { if (r.ok) { const cp = r.clone(); caches.open(APP).then(c => c.put(req, cp)); } return r; })
       .catch(() => caches.match(req)));
     return;

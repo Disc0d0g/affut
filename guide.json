@@ -1326,6 +1326,11 @@
     "t": "Guides de La Salamandre",
     "d": "Guides papier et magazines nature pour petits et grands.",
     "url": "https://www.salamandre.org/"
+   },
+   {
+    "t": "Pl@ntNet",
+    "d": "Les plantes, à partir d'une photo. Gratuit, créé par des organismes de recherche français.",
+    "url": "https://identify.plantnet.org/fr"
    }
   ],
   "report": [
@@ -1365,7 +1370,82 @@
     "url": "https://sentinellesdelanature.fr/",
     "country": "FR"
    }
-  ]
+  ],
+  "nature": {
+   "amph": {
+    "t": "Regarde la peau (lisse ou granuleuse), la forme de la pupille et la longueur des pattes, et écoute le chant. Compare avec",
+    "l": [
+     {
+      "t": "iNaturalist",
+      "url": "https://www.inaturalist.org/"
+     },
+     {
+      "t": "Société herpétologique de France",
+      "url": "https://lashf.org/"
+     }
+    ]
+   },
+   "rept": {
+    "t": "Pour un serpent, ne t'approche pas pour vérifier : une photo prise de loin suffit. Une vipère a la pupille en fente verticale et beaucoup de petites écailles sur la tête ; une couleuvre a la pupille ronde et de grandes plaques. Compare avec",
+    "l": [
+     {
+      "t": "iNaturalist",
+      "url": "https://www.inaturalist.org/"
+     },
+     {
+      "t": "Société herpétologique de France",
+      "url": "https://lashf.org/"
+     }
+    ]
+   },
+   "lepi": {
+    "t": "Photographie le dessus et le dessous des ailes, et note la plante où il se pose. Compare avec",
+    "l": [
+     {
+      "t": "iNaturalist",
+      "url": "https://www.inaturalist.org/"
+     },
+     {
+      "t": "Seek",
+      "url": "https://www.inaturalist.org/pages/seek_app"
+     },
+     {
+      "t": "Lépi'Net",
+      "url": "https://www.lepinet.fr/"
+     }
+    ]
+   },
+   "odo": {
+    "t": "Ailes écartées au repos : c'est une libellule ; ailes repliées le long du corps : c'est une demoiselle, le plus souvent. Photographie le corps de côté et le bout de l'abdomen. Compare avec",
+    "l": [
+     {
+      "t": "iNaturalist",
+      "url": "https://www.inaturalist.org/"
+     },
+     {
+      "t": "le guide des libellules en accès libre (Opie)",
+      "url": "https://insectes.org/wp-content/uploads/2026/04/Wendler-Nuss-1997-Libellules-Fr-ccOpie-odonates.pdf"
+     }
+    ]
+   },
+   "plant": {
+    "t": "Photographie la fleur, une feuille et la plante entière, puis compare avec",
+    "l": [
+     {
+      "t": "Pl@ntNet",
+      "url": "https://identify.plantnet.org/fr"
+     },
+     {
+      "t": "iNaturalist",
+      "url": "https://www.inaturalist.org/"
+     }
+    ]
+   },
+   "fungi": {
+    "t": "Un champignon se reconnaît au dessous du chapeau, au pied jusqu'à sa base, à l'odeur et à l'arbre voisin, jamais à la seule photo. Une association de mycologie près de chez toi est la meilleure école.",
+    "l": []
+   }
+  }
  },
  "invasive": {
   "Trachemys scripta": {

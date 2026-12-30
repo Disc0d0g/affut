@@ -111,6 +111,81 @@
    "r": "Les chauves-souris d'Europe sont insectivores : une pipistrelle peut consommer des centaines à quelques milliers de petits insectes par nuit.",
    "c": "N'entre pas dans les grottes et souterrains en hiver, ne dérange pas les colonies d'été. Ne touche jamais une chauve-souris à mains nues.",
    "a": "Gîte en bois sur une façade abritée, combles accessibles, jardin sans pesticides et éclairage extérieur éteint la nuit."
+  },
+  "g:amph": {
+   "r": "Grenouilles, crapauds, tritons et salamandres mangent beaucoup d'insectes, de limaces et de vers, et nourrissent à leur tour hérons, couleuvres et loutres. Ils passent d'un milieu à l'autre : une mare sans forêt ou sans prairie autour ne leur suffit pas.",
+   "c": "Regarde sans toucher : leur peau est fragile et tu pourrais leur transmettre une maladie, ou la porter d'une mare à l'autre. Ne déplace jamais d'œufs, de têtards ni d'adultes. Après une zone humide, nettoie et fais sécher tes bottes. La nuit, éclaire peu et regarde où tu poses les pieds.",
+   "a": "Une mare sans poissons, avec une pente douce et des plantes d'ici, des tas de bois et de feuilles, zéro pesticide. Laisse-les venir seuls : presque tous sont protégés en France, ne rapporte ni œufs ni têtards de la nature."
+  },
+  "Anura": {
+   "r": "Grenouilles, crapauds et rainettes mangent des quantités d'insectes, de limaces et de vers. Leurs têtards broutent les algues et nourrissent libellules, tritons et oiseaux.",
+   "c": "À la fin de l'hiver, des milliers d'entre eux traversent les routes la nuit pour rejoindre leur mare : ralentis par temps doux et pluvieux. Écoute les chants depuis la rive, sans entrer dans l'eau. Ne les prends pas en main et ne déplace ni pontes ni têtards.",
+   "a": "Une mare sans poissons, avec une pente douce, des tas de bois et de feuilles autour, zéro pesticide. Laisse-les venir seuls."
+  },
+  "Caudata": {
+   "r": "Tritons et salamandres mangent vers, larves et petits crustacés. Les tritons ne vivent dans l'eau qu'une partie de l'année ; le reste du temps, ils se cachent à terre, sous le bois mort et les pierres.",
+   "c": "Ne les prends pas en main : leur peau est fragile et un champignon venu d'Asie, mortel pour eux, se transmet facilement. Si tu soulèves un tronc ou une pierre, repose-le doucement à sa place. Après une zone humide, nettoie et fais sécher tes chaussures.",
+   "a": "Une mare sans poissons et, tout près, une haie, un tas de bois ou de pierres pour passer l'hiver."
+  },
+  "g:rept": {
+   "r": "Lézards et serpents régulent insectes, limaces et petits rongeurs, et nourrissent rapaces, hérissons et belettes. Ils dépendent du soleil pour se réchauffer : lisières, murets et tas de pierres sont essentiels.",
+   "c": "Observe à quelques mètres, sans le toucher ni lui couper la route. Un serpent cherche toujours à fuir : laisse-lui le passage. En France, tous les serpents et les lézards d'ici sont protégés : il est interdit de les tuer.",
+   "a": "Un tas de pierres ou de bois au soleil, une bande d'herbes hautes, un tas de compost. Garde le chat à l'intérieur aux heures chaudes du printemps si tu peux."
+  },
+  "Viperidae": {
+   "r": "Les vipères mangent surtout des campagnols et d'autres petits rongeurs.",
+   "c": "Recule de quelques pas et laisse-la partir : elle ne mord que si on la touche ou si on marche dessus. Porte des chaussures montantes, et regarde où tu poses les mains et où tu t'assois. En cas de morsure : reste calme, allonge-toi, enlève bagues et montre, et appelle le 15 ou le 112. Ne fais ni garrot, ni incision, ni succion.",
+   "a": "Pas d'aménagement particulier. Si une vipère s'installe près de la maison, ne la déplace pas toi-même : contacte une association de protection des reptiles."
+  },
+  "Colubridae": {
+   "r": "Les couleuvres mangent, selon l'espèce, des rongeurs, des lézards, des grenouilles ou des poissons. Elles n'ont pas de venin dangereux pour l'humain.",
+   "c": "Laisse-lui le passage et ne la touche pas. Se dresser, siffler ou faire la morte, c'est de la peur, pas une attaque. Elle est protégée : il est interdit de la tuer.",
+   "a": "Un tas de compost ou de foin peut servir à la ponte des couleuvres helvétiques. Garde aussi un tas de pierres au soleil et des herbes hautes."
+  },
+  "Natricidae": {
+   "r": "Les couleuvres mangent, selon l'espèce, des rongeurs, des lézards, des grenouilles ou des poissons. Elles n'ont pas de venin dangereux pour l'humain.",
+   "c": "Laisse-lui le passage et ne la touche pas. Se dresser, siffler ou faire la morte, c'est de la peur, pas une attaque. Elle est protégée : il est interdit de la tuer.",
+   "a": "Un tas de compost ou de foin peut servir à la ponte des couleuvres helvétiques. Garde aussi un tas de pierres au soleil et des herbes hautes."
+  },
+  "Lacertidae": {
+   "r": "Ils mangent insectes, araignées et limaces, et sont mangés à leur tour par les oiseaux, les couleuvres et les hérissons.",
+   "c": "Observe à distance, sans l'attraper : il peut perdre sa queue pour s'échapper, ce qui lui coûte beaucoup d'énergie.",
+   "a": "Un muret ou un tas de pierres au soleil, avec des herbes hautes juste à côté."
+  },
+  "Anguidae": {
+   "r": "Ils mangent insectes, araignées et limaces, et sont mangés à leur tour par les oiseaux, les couleuvres et les hérissons.",
+   "c": "Observe à distance, sans l'attraper : il peut perdre sa queue pour s'échapper, ce qui lui coûte beaucoup d'énergie.",
+   "a": "Un muret ou un tas de pierres au soleil, avec des herbes hautes juste à côté."
+  },
+  "g:lepi": {
+   "r": "Les adultes butinent et pollinisent, les chenilles nourrissent une foule d'oiseaux et de chauves-souris. Chaque espèce a besoin de ses plantes à elle : sans elles, pas de chenilles.",
+   "c": "Approche lentement, sans que ton ombre passe sur lui. Ne le prends pas par les ailes, elles perdent leurs écailles. Reste sur le sentier dans les prairies fleuries : les œufs et les chenilles sont dans l'herbe. Évite de toucher les chenilles poilues, certaines sont urticantes.",
+   "a": "Des fleurs d'ici du printemps à l'automne, un carré d'orties au soleil, un coin de prairie fauché une seule fois en fin d'été. Éteins les lumières dehors la nuit et n'utilise pas de pesticides."
+  },
+  "Lepidoptera": {
+   "r": "Les adultes butinent et pollinisent, les chenilles nourrissent une foule d'oiseaux et de chauves-souris. Chaque espèce a besoin de ses plantes à elle : sans elles, pas de chenilles.",
+   "c": "Approche lentement, sans que ton ombre passe sur lui. Ne le prends pas par les ailes, elles perdent leurs écailles. Reste sur le sentier dans les prairies fleuries : les œufs et les chenilles sont dans l'herbe. Évite de toucher les chenilles poilues, certaines sont urticantes.",
+   "a": "Des fleurs d'ici du printemps à l'automne, un carré d'orties au soleil, un coin de prairie fauché une seule fois en fin d'été. Éteins les lumières dehors la nuit et n'utilise pas de pesticides."
+  },
+  "g:odo": {
+   "r": "Les libellules chassent moustiques et moucherons en vol. Leurs larves vivent dans l'eau de quelques mois à plusieurs années et y chassent aussi : elles racontent l'état d'une mare ou d'un ruisseau.",
+   "c": "Observe depuis la berge, sans piétiner la végétation : c'est là que les larves sortent de l'eau et que les adultes sèchent leurs ailes. Ne touche pas une libellule qui vient d'émerger, ses ailes sont encore molles.",
+   "a": "Une mare au soleil, sans poissons, avec des plantes d'ici qui dépassent de l'eau."
+  },
+  "Odonata": {
+   "r": "Les libellules chassent moustiques et moucherons en vol. Leurs larves vivent dans l'eau de quelques mois à plusieurs années et y chassent aussi : elles racontent l'état d'une mare ou d'un ruisseau.",
+   "c": "Observe depuis la berge, sans piétiner la végétation : c'est là que les larves sortent de l'eau et que les adultes sèchent leurs ailes. Ne touche pas une libellule qui vient d'émerger, ses ailes sont encore molles.",
+   "a": "Une mare au soleil, sans poissons, avec des plantes d'ici qui dépassent de l'eau."
+  },
+  "g:plant": {
+   "r": "Les plantes sont à la base de tout : elles nourrissent les insectes, qui nourrissent les oiseaux et les chauves-souris. Beaucoup d'insectes ne vivent que sur une ou deux plantes.",
+   "c": "Prends des photos plutôt que des bouquets : fleur, feuille et plante entière suffisent souvent pour l'identifier. Reste sur le sentier. Beaucoup de plantes sont protégées et certaines, même jolies, sont toxiques : ne goûte rien que tu ne connais pas avec certitude.",
+   "a": "Laisse pousser les plantes d'ici dans un coin de jardin. Pour planter ou semer, choisis des espèces locales et ne prélève rien dans la nature."
+  },
+  "g:fungi": {
+   "r": "Les champignons recyclent le bois mort et les feuilles, et beaucoup vivent associés aux racines des arbres : ils leur apportent de l'eau et des minéraux, l'arbre leur donne des sucres. Sans eux, la forêt s'étoufferait.",
+   "c": "Regarde le dessous du chapeau, le pied, l'odeur et l'arbre voisin, puis laisse-le en place : il nourrit limaces, insectes et écureuils. Ne donne pas de coup de pied dans ceux qui ne t'intéressent pas. La cueillette appartient au propriétaire du terrain et beaucoup de communes la limitent.",
+   "a": "Garde du bois mort et des feuilles au pied des arbres, et ne mets ni engrais ni fongicide."
   }
  },
  "species": {
@@ -311,6 +386,60 @@
   "Ondatra zibethicus": {
    "r": "Le rat musqué est une espèce introduite d'Amérique du Nord qui fragilise les berges.",
    "c": "Ne le nourris pas."
+  },
+  "Bufo spinosus": {
+   "c": "C'est le plus gros crapaud de France, et il est inoffensif : ne le touche pas, sa peau irrite les yeux. De la fin de l'hiver au printemps, il marche vers sa mare et traverse les routes la nuit : ralentis par temps doux et pluvieux."
+  },
+  "Bufo bufo": {
+   "c": "Il est inoffensif, mais ne le touche pas : sa peau irrite les yeux. De la fin de l'hiver au printemps, il marche vers sa mare et traverse les routes la nuit : ralentis par temps doux et pluvieux."
+  },
+  "Salamandra salamandra": {
+   "c": "Cherche-la la nuit par temps doux et pluvieux, en forêt, près des ruisseaux. Ne la touche pas : sa peau produit un venin irritant, et un champignon mortel pour elle se transmet par contact. Regarde où tu marches et où tu roules."
+  },
+  "Bombina variegata": {
+   "r": "Ce petit crapaud au ventre jaune et noir pond dans des ornières et des flaques ensoleillées.",
+   "c": "Contourne les ornières pleines d'eau en forêt, à pied comme à vélo : ses œufs et ses têtards y sont peut-être. Ne le retourne pas pour voir son ventre."
+  },
+  "Anguis fragilis": {
+   "r": "L'orvet a l'air d'un serpent, mais c'est un lézard sans pattes : il a des paupières et peut perdre sa queue. Il mange limaces et vers de terre.",
+   "c": "Il est inoffensif et protégé. Regarde avant de passer la débroussailleuse ou de retourner le compost, il s'y cache souvent."
+  },
+  "Natrix helvetica": {
+   "r": "La couleuvre helvétique vit près de l'eau et mange surtout des amphibiens. Elle n'est pas venimeuse.",
+   "c": "Laisse-lui le passage. Si on l'approche trop, elle peut faire la morte, gueule ouverte : éloigne-toi, elle repartira."
+  },
+  "Parnassius apollo": {
+   "r": "Grand papillon blanc de montagne à taches rouges. Sa chenille mange des orpins et des joubarbes, sur les pentes rocheuses ensoleillées.",
+   "c": "Il est protégé en France : regarde-le, photographie-le, ne le capture jamais. Reste sur le sentier, ses plantes poussent dans les éboulis."
+  },
+  "Thaumetopoea pityocampa": {
+   "r": "La processionnaire du pin nourrit mésanges, huppes et chauves-souris.",
+   "c": "Ne touche ni les chenilles ni leurs nids blancs dans les pins, même vides, et tiens ton chien en laisse : leurs poils provoquent des réactions graves. En cas de contact avec les yeux ou de gêne pour respirer, appelle le 15. Si ton chien en a léché, va tout de suite chez un vétérinaire."
+  },
+  "Heracleum mantegazzianum": {
+   "c": "La berce du Caucase brûle la peau : sa sève, avec le soleil, provoque des cloques graves. Ne la touche pas. En cas de contact, lave à l'eau et au savon, protège la peau du soleil et demande un avis médical."
+  },
+  "Colchicum autumnale": {
+   "c": "Le colchique est une plante très toxique, parfois mortelle. Au printemps, ses feuilles ressemblent à celles de l'ail des ours : regarde-le, ne le cueille pas."
+  },
+  "Allium ursinum": {
+   "c": "Au printemps, ses feuilles se confondent avec celles du colchique et du muguet, très toxiques, qui poussent parfois au même endroit. L'odeur d'ail reste sur les doigts et ne suffit pas pour trier. Au moindre doute, ne mange rien."
+  },
+  "Aconitum napellus": {
+   "c": "L'aconit est l'une des plantes les plus toxiques d'Europe : ne la touche pas à mains nues et ne la cueille pas."
+  },
+  "Digitalis purpurea": {
+   "c": "Toute la plante est toxique pour le cœur : regarde-la sans la cueillir."
+  },
+  "Atropa bella-donna": {
+   "c": "Ses baies noires et brillantes ressemblent à des cerises et sont très toxiques. Montre-la aux enfants pour qu'ils n'y touchent pas."
+  },
+  "Ambrosia artemisiifolia": {
+   "c": "Son pollen provoque de fortes allergies. Si tu en vois, signale-la sur signalement-ambroisie.atlasante.fr ou à ta mairie."
+  },
+  "Amanita phalloides": {
+   "r": "Elle vit associée aux racines des chênes, des hêtres et d'autres feuillus.",
+   "c": "C'est le champignon qui cause le plus de décès. Son chapeau va du blanc au vert olive : aucune astuce ne permet de la reconnaître à coup sûr. Laisse-la en place."
   }
  },
  "sensitive": {
@@ -470,6 +599,26 @@
    "c": "N'entre pas dans les grottes, mines et souterrains de novembre à mars ; en été, ne dérange pas les colonies dans les combles ou sous les ponts. Ne touche jamais une chauve-souris à mains nues. Si tu en trouves une au sol ou chez toi, contacte SOS Chauves-souris (réseau de la SFEPM) ou un centre de soins.",
    "r": "Insectivores, elles consomment chaque nuit d'énormes quantités de papillons de nuit, moucherons et autres insectes.",
    "a": "Gîte en bois sur une façade abritée, combles accessibles, jardin sans pesticides et éclairage extérieur éteint la nuit."
+  },
+  "g:amph": {
+   "w": "Très localisée et fragile. Trop de visites, ou la capture, peuvent faire disparaître une petite population.",
+   "c": "Ne la touche pas, ne la déplace pas, et ne publie pas le lieu exact. Reste sur le sentier et ne soulève pas les pierres."
+  },
+  "g:rept": {
+   "w": "Rare, et menacée par la capture ou la destruction : son lieu de vie ne doit pas être montré.",
+   "c": "Garde tes distances, ne la touche pas et ne publie pas le lieu exact."
+  },
+  "g:lepi": {
+   "w": "Elle ne vit que dans quelques prairies ou zones humides, où le piétinement et la collecte peuvent la faire disparaître.",
+   "c": "Reste sur le sentier, ne la capture pas et ne publie pas le lieu exact."
+  },
+  "g:plant": {
+   "w": "Rare ou recherchée par les cueilleurs : son emplacement est jugé sensible, souvent par la liste officielle de la région Auvergne-Rhône-Alpes.",
+   "c": "Ne la cueille pas, ne marche pas autour, et ne publie pas le lieu exact ni une photo qui permette de le retrouver."
+  },
+  "g:fungi": {
+   "w": "L'appli ne montre jamais où se trouve cette espèce.",
+   "c": "Laisse-la en place."
   }
  }
 }
