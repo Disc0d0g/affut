@@ -43,6 +43,23 @@ def cap(s):
     return s[:1].upper() + s[1:]
 
 
+def sans_article(s):
+    """« Grenouille rousse (La) » et « La Sylvaine » : l'article en moins (écriture de TAXREF)"""
+    s = re.split(r"\s*\((?:Le|La|Les|L['’])\)", s or '')[0]
+    return cap(re.sub(r"^(?:(?:Le|La|Les)\s+|L['’])(?=[A-ZÉÈ])", '', s))
+
+
+def nettoie(rows):
+    """Groupes de index-nature.json : noms sans article, noms choisis à la main (tools/noms-fr.json)"""
+    choix = json.load(open(os.path.join(ROOT, 'tools', 'noms-fr.json'), encoding='utf-8'))
+    for r in rows:
+        r[1] = sans_article(r[1])
+        fr, sci = choix.get(r[2], ['', ''])
+        if fr:
+            r[1], r[2] = fr, sci or r[2]
+    return rows
+
+
 def fr_best(vn):
     fr = [v for v in vn if v.get('language') == 'fra' and v.get('vernacularName')]
     best = next((v for v in fr if re.search('taxref', v.get('source') or '', re.I)), None) \
@@ -113,7 +130,9 @@ def ecrit(nom, rows, **plus):
 
 
 def sensibles():
-    """Clés GBIF et noms acceptés des espèces de tools/sensibles.json : l'appli les cherche par leur clé, et masque aussi leurs synonymes."""
+    """Clés GBIF et noms acceptés des espèces de tools/sensibles.json : l'appli les cherche par leur clé, et masque aussi leurs synonymes.
+    Quand GBIF range l'espèce comme sous-espèce d'une autre, plus commune, on garde la clé de la sous-espèce sans masquer l'autre.
+    Correspondances à relire : tools/sensibles-gbif.json."""
     d = json.load(open(os.path.join(ROOT, 'tools', 'sensibles.json'), encoding='utf-8'))
     noms = [(g, n) for g in 'arldvf' for n in d[g]]
 
@@ -124,12 +143,11 @@ def sensibles():
         k = j.get('acceptedUsageKey') or j.get('usageKey')
         if not k or j.get('rank') != 'SPECIES':
             return g, n, None, ''
-        a = j.get('species') or n
-        return g, n, k, a
+        return g, n, k, (j.get('species') or n) if k == j.get('speciesKey') else ''
 
     with cf.ThreadPoolExecutor(8) as ex:
         res = list(ex.map(cle, noms))
-    print('sensibles sans clé GBIF :', [n for _, n, k, _ in res if not k], flush=True)
+    json.dump({n: [k, a] for _, n, k, a in res}, open(os.path.join(ROOT, 'tools', 'sensibles-gbif.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
     keys = {}
     for g, _, k, _ in res:
         if k:
@@ -142,7 +160,7 @@ def main():
     if len(o) > 500:
         ecrit('index-especes.json', o)
     keys, syn = sensibles()
-    n = releve(NATURE)
+    n = nettoie(releve(NATURE))
     if len(n) > 1000:
         ecrit('index-nature.json', n, x=keys, xn=syn)
 
