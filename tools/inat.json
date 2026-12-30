@@ -1,0 +1,6257 @@
+{
+"d": "2026-12-30",
+"cache": {
+"Alytes obstetricans": {
+"k": 2426612,
+"g": "a",
+"ou": [
+"CH"
+],
+"CH": [
+58,
+1.0,
+50
+]
+},
+"Bombina variegata": {
+"k": 2423435,
+"g": "a",
+"ou": [
+"FR",
+"CH"
+],
+"FR": [
+2463,
+0.998,
+43
+],
+"CH": [
+259,
+1.0,
+89
+]
+},
+"Calotriton asper": {
+"k": 2431824,
+"g": "a",
+"ou": [
+"FR"
+],
+"FR": [
+224,
+1.0,
+66
+]
+},
+"Discoglossus montalentii": {
+"k": 2426621,
+"g": "a",
+"ou": [
+"FR"
+],
+"FR": [
+143,
+0.993,
+95
+]
+},
+"Discoglossus sardus": {
+"k": 2426615,
+"g": "a",
+"ou": [
+"FR"
+],
+"FR": [
+197,
+1.0,
+93
+]
+},
+"Epidalea calamita": {
+"k": 2422507,
+"g": "a",
+"ou": [
+"CH"
+],
+"CH": [
+48,
+1.0,
+43
+]
+},
+"Hyla arborea": {
+"k": 2427573,
+"g": "a",
+"ou": [
+"CH"
+],
+"FR": [
+599,
+0.344,
+11
+],
+"CH": [
+104,
+1.0,
+91
+]
+},
+"Hyla intermedia": {
+"k": 2427598,
+"g": "a",
+"ou": [
+"CH"
+],
+"CH": [
+14,
+0.929,
+11
+]
+},
+"Hyla molleri": {
+"k": 2427580,
+"g": "a",
+"ou": [
+"FR"
+],
+"FR": [
+16,
+1.0,
+7
+]
+},
+"Lissotriton helveticus": {
+"k": 5218410,
+"g": "a",
+"ou": [
+"CH"
+],
+"CH": [
+74,
+1.0,
+68
+]
+},
+"Pelobates cultripes": {
+"k": 2430565,
+"g": "a",
+"ou": [
+"FR"
+],
+"FR": [
+585,
+0.998,
+67
+]
+},
+"Pelobates fuscus": {
+"k": 2430567,
+"g": "a",
+"ou": [
+"FR"
+],
+"FR": [
+97,
+1.0,
+30
+]
+},
+"Rana arvalis": {
+"k": 2426789,
+"g": "a",
+"ou": [
+"FR"
+],
+"FR": [
+7,
+1.0,
+7
+]
+},
+"Rana dalmatina": {
+"k": 2426760,
+"g": "a",
+"ou": [
+"CH"
+],
+"CH": [
+30,
+1.0,
+28
+]
+},
+"Rana pyrenaica": {
+"k": 2426793,
+"g": "a",
+"ou": [
+"FR"
+],
+"FR": [
+81,
+1.0,
+27
+]
+},
+"Salamandra corsica": {
+"k": 2431779,
+"g": "a",
+"ou": [
+"FR"
+],
+"FR": [
+273,
+0.985,
+96
+]
+},
+"Salamandra lanzai": {
+"k": 2431780,
+"g": "a",
+"ou": [
+"FR"
+],
+"FR": [
+60,
+0.983,
+35
+]
+},
+"Speleomantes strinatii": {
+"k": 2431453,
+"g": "a",
+"ou": [
+"FR"
+],
+"FR": [
+1350,
+0.999,
+40
+]
+},
+"Triturus cristatus": {
+"k": 2431885,
+"g": "a",
+"ou": [
+"FR",
+"CH"
+],
+"FR": [
+788,
+0.997,
+38
+],
+"CH": [
+25,
+0.96,
+23
+]
+},
+"Aeshna subarctica": {
+"k": 1425166,
+"g": "d",
+"ou": [
+"CH"
+],
+"FR": [
+15,
+0.6,
+5
+],
+"CH": [
+5,
+1.0,
+5
+]
+},
+"Coenagrion hastulatum": {
+"k": 1422001,
+"g": "d",
+"ou": [
+"CH"
+],
+"CH": [
+24,
+1.0,
+23
+]
+},
+"Sympecma paedisca": {
+"k": 1424202,
+"g": "d",
+"ou": [
+"CH"
+],
+"CH": [
+6,
+1.0,
+6
+]
+},
+"Calonarius dalecarlicus": {
+"k": 12074006,
+"g": "f",
+"ou": [
+"FR"
+],
+"FR": [
+5,
+1.0,
+5
+]
+},
+"Fomitopsis officinalis": {
+"k": 2543474,
+"g": "f",
+"ou": [
+"CH"
+],
+"CH": [
+10,
+1.0,
+10
+]
+},
+"Phlegmacium eucaeruleum": {
+"k": 11951868,
+"g": "f",
+"ou": [
+"FR"
+],
+"FR": [
+6,
+1.0,
+6
+]
+},
+"Psilocybe cyanescens": {
+"k": 5242465,
+"g": "f",
+"ou": [
+"FR"
+],
+"FR": [
+5,
+1.0,
+5
+]
+},
+"Psilocybe semilanceata": {
+"k": 5242507,
+"g": "f",
+"ou": [
+"CH"
+],
+"FR": [
+63,
+0.476,
+24
+],
+"CH": [
+41,
+1.0,
+36
+]
+},
+"Agrotis simplonia": {
+"k": 1770773,
+"g": "l",
+"ou": [
+"FR",
+"CH"
+],
+"FR": [
+35,
+1.0,
+35
+],
+"CH": [
+164,
+1.0,
+100
+]
+},
+"Apatura ilia": {
+"k": 8138711,
+"g": "l",
+"ou": [
+"CH"
+],
+"CH": [
+134,
+0.993,
+99
+]
+},
+"Coenonympha hero": {
+"k": 1911168,
+"g": "l",
+"ou": [
+"FR"
+],
+"FR": [
+24,
+1.0,
+17
+]
+},
+"Coenonympha oedippus": {
+"k": 1911093,
+"g": "l",
+"ou": [
+"CH"
+],
+"CH": [
+6,
+1.0,
+6
+]
+},
+"Coenonympha tullia": {
+"k": 1911112,
+"g": "l",
+"ou": [
+"FR"
+],
+"FR": [
+25,
+1.0,
+20
+],
+"CH": [
+8,
+0.625,
+0
+]
+},
+"Colostygia multistrigaria": {
+"k": 1988602,
+"g": "l",
+"ou": [
+"FR"
+],
+"FR": [
+91,
+1.0,
+90
+]
+},
+"Diaphora sordida": {
+"k": 8302139,
+"g": "l",
+"ou": [
+"FR",
+"CH"
+],
+"FR": [
+7,
+1.0,
+7
+],
+"CH": [
+7,
+1.0,
+7
+]
+},
+"Emmiltis pygmaearia": {
+"k": 7905361,
+"g": "l",
+"ou": [
+"CH"
+],
+"CH": [
+22,
+1.0,
+22
+]
+},
+"Erebia christi": {
+"k": 5134777,
+"g": "l",
+"ou": [
+"CH"
+],
+"CH": [
+6,
+1.0,
+2
+]
+},
+"Erebia flavofasciata": {
+"k": 11046092,
+"g": "l",
+"ou": [
+"CH"
+],
+"CH": [
+28,
+1.0,
+25
+]
+},
+"Erebia gorgone": {
+"k": 5134607,
+"g": "l",
+"ou": [
+"FR"
+],
+"FR": [
+38,
+0.947,
+36
+]
+},
+"Erebia lappona": {
+"k": 7516776,
+"g": "l",
+"ou": [
+"FR"
+],
+"FR": [
+5,
+1.0,
+4
+]
+},
+"Erebia nivalis": {
+"k": 5134884,
+"g": "l",
+"ou": [
+"CH"
+],
+"CH": [
+30,
+1.0,
+30
+]
+},
+"Erebia triarius": {
+"k": 7509928,
+"g": "l",
+"ou": [
+"FR",
+"CH"
+],
+"FR": [
+190,
+0.989,
+95
+],
+"CH": [
+43,
+1.0,
+41
+]
+},
+"Glossotrophia confinaria": {
+"k": 1985760,
+"g": "l",
+"ou": [
+"CH"
+],
+"CH": [
+9,
+1.0,
+9
+]
+},
+"Gortyna borelii": {
+"k": 1768308,
+"g": "l",
+"ou": [
+"FR"
+],
+"FR": [
+8,
+1.0,
+6
+]
+},
+"Graellsia isabellae": {
+"k": 5124512,
+"g": "l",
+"ou": [
+"FR",
+"CH"
+],
+"FR": [
+59,
+0.983,
+48
+],
+"CH": [
+7,
+1.0,
+7
+]
+},
+"Idaea alyssumata": {
+"k": 5147099,
+"g": "l",
+"ou": [
+"FR"
+],
+"FR": [
+28,
+1.0,
+28
+]
+},
+"Idaea flaveolaria": {
+"k": 5147534,
+"g": "l",
+"ou": [
+"FR",
+"CH"
+],
+"FR": [
+84,
+1.0,
+81
+],
+"CH": [
+54,
+1.0,
+53
+]
+},
+"Isturgia limbaria": {
+"k": 1987578,
+"g": "l",
+"ou": [
+"FR"
+],
+"FR": [
+196,
+0.99,
+93
+]
+},
+"Kretania trappi": {
+"k": 10854079,
+"g": "l",
+"ou": [
+"CH"
+],
+"CH": [
+37,
+1.0,
+30
+]
+},
+"Lycia isabellae": {
+"k": 7609033,
+"g": "l",
+"ou": [
+"CH"
+],
+"CH": [
+7,
+1.0,
+7
+]
+},
+"Lycophotia erythrina": {
+"k": 1794609,
+"g": "l",
+"ou": [
+"FR"
+],
+"FR": [
+19,
+1.0,
+16
+]
+},
+"Lythria plumularia": {
+"k": 1959728,
+"g": "l",
+"ou": [
+"FR",
+"CH"
+],
+"FR": [
+11,
+1.0,
+11
+],
+"CH": [
+18,
+1.0,
+18
+]
+},
+"Maculinea nausithous": {
+"k": 1922343,
+"g": "l",
+"ou": [
+"CH"
+],
+"FR": [
+40,
+0.525,
+16
+],
+"CH": [
+25,
+1.0,
+23
+]
+},
+"Melanthia alaudaria": {
+"k": 4523669,
+"g": "l",
+"ou": [
+"CH"
+],
+"CH": [
+7,
+1.0,
+7
+]
+},
+"Mellicta asteria": {
+"k": 1913371,
+"g": "l",
+"ou": [
+"CH"
+],
+"CH": [
+43,
+1.0,
+18
+]
+},
+"Mniotype anilis": {
+"k": 4533350,
+"g": "l",
+"ou": [
+"FR"
+],
+"FR": [
+5,
+1.0,
+5
+]
+},
+"Nychiodes obscuraria": {
+"k": 1955883,
+"g": "l",
+"ou": [
+"FR"
+],
+"FR": [
+45,
+1.0,
+42
+]
+},
+"Omia cymbalariae": {
+"k": 5113552,
+"g": "l",
+"ou": [
+"FR",
+"CH"
+],
+"FR": [
+23,
+1.0,
+22
+],
+"CH": [
+9,
+1.0,
+8
+]
+},
+"Orectis massiliensis": {
+"k": 5110025,
+"g": "l",
+"ou": [
+"FR"
+],
+"FR": [
+6,
+1.0,
+6
+]
+},
+"Oxicesta nervosa": {
+"k": 1764713,
+"g": "l",
+"ou": [
+"FR"
+],
+"FR": [
+15,
+1.0,
+15
+]
+},
+"Perizoma lugdunaria": {
+"k": 1972374,
+"g": "l",
+"ou": [
+"FR"
+],
+"FR": [
+9,
+1.0,
+9
+]
+},
+"Phengaris teleius": {
+"k": 4535172,
+"g": "l",
+"ou": [
+"CH"
+],
+"CH": [
+51,
+1.0,
+50
+]
+},
+"Sciadia tenebraria": {
+"k": 1968356,
+"g": "l",
+"ou": [
+"CH"
+],
+"CH": [
+8,
+1.0,
+8
+]
+},
+"Scotopteryx angularia": {
+"k": 4524320,
+"g": "l",
+"ou": [
+"FR"
+],
+"FR": [
+23,
+1.0,
+23
+]
+},
+"Selidosema brunnearia": {
+"k": 1970227,
+"g": "l",
+"ou": [
+"FR",
+"CH"
+],
+"FR": [
+61,
+1.0,
+59
+],
+"CH": [
+7,
+1.0,
+7
+]
+},
+"Setina aurita": {
+"k": 8165185,
+"g": "l",
+"ou": [
+"FR",
+"CH"
+],
+"FR": [
+87,
+1.0,
+85
+],
+"CH": [
+78,
+0.987,
+77
+]
+},
+"Standfussiana wiskotti": {
+"k": 1778524,
+"g": "l",
+"ou": [
+"CH"
+],
+"CH": [
+75,
+1.0,
+75
+]
+},
+"Stilbia anomala": {
+"k": 1789481,
+"g": "l",
+"ou": [
+"FR"
+],
+"FR": [
+10,
+1.0,
+10
+]
+},
+"Zygaena anthyllidis": {
+"k": 5106821,
+"g": "l",
+"ou": [
+"FR"
+],
+"FR": [
+30,
+1.0,
+27
+]
+},
+"Zygaena contaminei": {
+"k": 5105993,
+"g": "l",
+"ou": [
+"FR"
+],
+"FR": [
+6,
+1.0,
+6
+]
+},
+"Barbastella barbastellus": {
+"k": 2432582,
+"g": "m",
+"ou": [
+"FR",
+"CH"
+],
+"FR": [
+175,
+0.989,
+84
+],
+"CH": [
+10,
+1.0,
+8
+]
+},
+"Canis lupus": {
+"k": 5219173,
+"g": "m",
+"ou": [
+"FR",
+"CH"
+],
+"FR": [
+158,
+0.987,
+79
+],
+"CH": [
+20,
+0.9,
+16
+]
+},
+"Galemys pyrenaicus": {
+"k": 5219516,
+"g": "m",
+"ou": [
+"FR"
+],
+"FR": [
+5,
+1.0,
+5
+]
+},
+"Lynx lynx": {
+"k": 2435240,
+"g": "m",
+"ou": [
+"FR",
+"CH"
+],
+"FR": [
+27,
+0.963,
+15
+],
+"CH": [
+32,
+1.0,
+25
+]
+},
+"Micromys minutus": {
+"k": 5219833,
+"g": "m",
+"ou": [
+"CH"
+],
+"FR": [
+48,
+0.375,
+13
+],
+"CH": [
+27,
+1.0,
+21
+]
+},
+"Miniopterus schreibersii": {
+"k": 9796816,
+"g": "m",
+"ou": [
+"FR"
+],
+"FR": [
+71,
+1.0,
+30
+]
+},
+"Myotis bechsteinii": {
+"k": 2432427,
+"g": "m",
+"ou": [
+"FR",
+"CH"
+],
+"FR": [
+49,
+1.0,
+27
+],
+"CH": [
+13,
+1.0,
+7
+]
+},
+"Myotis blythii": {
+"k": 2432414,
+"g": "m",
+"ou": [
+"FR"
+],
+"FR": [
+6,
+1.0,
+3
+]
+},
+"Myotis capaccinii": {
+"k": 2432430,
+"g": "m",
+"ou": [
+"FR"
+],
+"FR": [
+15,
+1.0,
+7
+]
+},
+"Myotis daubentonii": {
+"k": 2432439,
+"g": "m",
+"ou": [
+"CH"
+],
+"FR": [
+169,
+0.373,
+12
+],
+"CH": [
+27,
+1.0,
+23
+]
+},
+"Myotis emarginatus": {
+"k": 2432470,
+"g": "m",
+"ou": [
+"CH"
+],
+"CH": [
+10,
+1.0,
+6
+]
+},
+"Myotis myotis": {
+"k": 2432416,
+"g": "m",
+"ou": [
+"CH"
+],
+"FR": [
+141,
+0.39,
+26
+],
+"CH": [
+13,
+1.0,
+10
+]
+},
+"Myotis punicus": {
+"k": 4266337,
+"g": "m",
+"ou": [
+"FR"
+],
+"FR": [
+6,
+1.0,
+6
+]
+},
+"Nyctalus leisleri": {
+"k": 5218522,
+"g": "m",
+"ou": [
+"FR",
+"CH"
+],
+"FR": [
+88,
+1.0,
+82
+],
+"CH": [
+8,
+1.0,
+7
+]
+},
+"Nyctalus noctula": {
+"k": 5218524,
+"g": "m",
+"ou": [
+"FR",
+"CH"
+],
+"FR": [
+35,
+1.0,
+33
+],
+"CH": [
+14,
+1.0,
+13
+]
+},
+"Physeter macrocephalus": {
+"k": 8123917,
+"g": "m",
+"ou": [
+"FR"
+],
+"FR": [
+61,
+0.902,
+55
+]
+},
+"Pipistrellus nathusii": {
+"k": 5218471,
+"g": "m",
+"ou": [
+"FR"
+],
+"FR": [
+16,
+0.938,
+13
+]
+},
+"Plecotus auritus": {
+"k": 5218507,
+"g": "m",
+"ou": [
+"CH"
+],
+"CH": [
+13,
+1.0,
+10
+]
+},
+"Plecotus austriacus": {
+"k": 5739437,
+"g": "m",
+"ou": [
+"FR",
+"CH"
+],
+"FR": [
+121,
+0.992,
+74
+],
+"CH": [
+6,
+1.0,
+3
+]
+},
+"Plecotus macrobullaris": {
+"k": 5787719,
+"g": "m",
+"ou": [
+"FR",
+"CH"
+],
+"FR": [
+10,
+1.0,
+9
+],
+"CH": [
+9,
+1.0,
+7
+]
+},
+"Rhinolophus euryale": {
+"k": 2432621,
+"g": "m",
+"ou": [
+"FR"
+],
+"FR": [
+22,
+1.0,
+9
+]
+},
+"Rhinolophus hipposideros": {
+"k": 2432614,
+"g": "m",
+"ou": [
+"FR",
+"CH"
+],
+"FR": [
+613,
+0.997,
+71
+],
+"CH": [
+23,
+1.0,
+21
+]
+},
+"Sorex alpinus": {
+"k": 2435986,
+"g": "m",
+"ou": [
+"CH"
+],
+"CH": [
+42,
+1.0,
+42
+]
+},
+"Tadarida teniotis": {
+"k": 2433009,
+"g": "m",
+"ou": [
+"FR"
+],
+"FR": [
+43,
+1.0,
+39
+]
+},
+"Actitis hypoleucos": {
+"k": 2481800,
+"g": "o",
+"ou": [
+"CH"
+],
+"CH": [
+199,
+1.0,
+100
+]
+},
+"Aegolius funereus": {
+"k": 5739298,
+"g": "o",
+"ou": [
+"FR",
+"CH"
+],
+"FR": [
+25,
+1.0,
+18
+],
+"CH": [
+6,
+1.0,
+3
+]
+},
+"Aegypius monachus": {
+"k": 5229165,
+"g": "o",
+"ou": [
+"CH"
+],
+"FR": [
+344,
+0.77,
+86
+],
+"CH": [
+10,
+1.0,
+10
+]
+},
+"Alectoris graeca": {
+"k": 2474055,
+"g": "o",
+"ou": [
+"CH"
+],
+"CH": [
+41,
+1.0,
+24
+]
+},
+"Anthus campestris": {
+"k": 2490274,
+"g": "o",
+"ou": [
+"CH"
+],
+"CH": [
+9,
+1.0,
+9
+]
+},
+"Anthus pratensis": {
+"k": 2490266,
+"g": "o",
+"ou": [
+"CH"
+],
+"CH": [
+57,
+1.0,
+57
+]
+},
+"Apus pallidus": {
+"k": 5228695,
+"g": "o",
+"ou": [
+"CH"
+],
+"CH": [
+15,
+1.0,
+14
+]
+},
+"Ardea purpurea": {
+"k": 2480934,
+"g": "o",
+"ou": [
+"CH"
+],
+"CH": [
+192,
+1.0,
+95
+]
+},
+"Asio otus": {
+"k": 2497306,
+"g": "o",
+"ou": [
+"CH"
+],
+"CH": [
+91,
+1.0,
+62
+]
+},
+"Athene noctua": {
+"k": 2497266,
+"g": "o",
+"ou": [
+"CH"
+],
+"CH": [
+22,
+0.955,
+5
+]
+},
+"Aythya nyroca": {
+"k": 2498259,
+"g": "o",
+"ou": [
+"CH"
+],
+"CH": [
+146,
+0.986,
+100
+]
+},
+"Branta ruficollis": {
+"k": 5232451,
+"g": "o",
+"ou": [
+"CH"
+],
+"CH": [
+95,
+1.0,
+94
+]
+},
+"Bubo bubo": {
+"k": 5959092,
+"g": "o",
+"ou": [
+"CH"
+],
+"FR": [
+542,
+0.48,
+0
+],
+"CH": [
+58,
+0.983,
+45
+]
+},
+"Cacatua sulphurea": {
+"k": 2479893,
+"g": "o",
+"ou": [
+"FR"
+],
+"FR": [
+13,
+1.0,
+10
+]
+},
+"Carpodacus erythrinus": {
+"k": 2494459,
+"g": "o",
+"ou": [
+"CH"
+],
+"CH": [
+16,
+1.0,
+15
+]
+},
+"Cettia cetti": {
+"k": 2493012,
+"g": "o",
+"ou": [
+"CH"
+],
+"CH": [
+70,
+1.0,
+70
+]
+},
+"Ciconia nigra": {
+"k": 2481909,
+"g": "o",
+"ou": [
+"FR"
+],
+"FR": [
+450,
+0.993,
+90
+]
+},
+"Circus aeruginosus": {
+"k": 2480482,
+"g": "o",
+"ou": [
+"CH"
+],
+"CH": [
+144,
+0.986,
+98
+]
+},
+"Circus pygargus": {
+"k": 2480495,
+"g": "o",
+"ou": [
+"CH"
+],
+"CH": [
+15,
+1.0,
+15
+]
+},
+"Coturnix coturnix": {
+"k": 2474156,
+"g": "o",
+"ou": [
+"CH"
+],
+"CH": [
+11,
+1.0,
+10
+]
+},
+"Emberiza calandra": {
+"k": 7634625,
+"g": "o",
+"ou": [
+"CH"
+],
+"CH": [
+39,
+1.0,
+39
+]
+},
+"Emberiza hortulana": {
+"k": 2491482,
+"g": "o",
+"ou": [
+"CH"
+],
+"FR": [
+158,
+0.899,
+87
+],
+"CH": [
+19,
+1.0,
+19
+]
+},
+"Falco naumanni": {
+"k": 9584698,
+"g": "o",
+"ou": [
+"FR"
+],
+"FR": [
+336,
+0.997,
+84
+]
+},
+"Falco peregrinus": {
+"k": 2481047,
+"g": "o",
+"ou": [
+"CH"
+],
+"CH": [
+125,
+0.992,
+69
+]
+},
+"Gallinago gallinago": {
+"k": 2481819,
+"g": "o",
+"ou": [
+"CH"
+],
+"CH": [
+364,
+1.0,
+97
+]
+},
+"Geronticus eremita": {
+"k": 2480770,
+"g": "o",
+"ou": [
+"CH"
+],
+"FR": [
+19,
+0.579,
+8
+],
+"CH": [
+135,
+1.0,
+87
+]
+},
+"Glareola nordmanni": {
+"k": 2480758,
+"g": "o",
+"ou": [
+"CH"
+],
+"CH": [
+6,
+1.0,
+6
+]
+},
+"Glaucidium passerinum": {
+"k": 5232162,
+"g": "o",
+"ou": [
+"FR"
+],
+"FR": [
+115,
+0.991,
+43
+]
+},
+"Ichthyaetus melanocephalus": {
+"k": 8151548,
+"g": "o",
+"ou": [
+"CH"
+],
+"CH": [
+64,
+1.0,
+64
+]
+},
+"Lagopus muta": {
+"k": 5227679,
+"g": "o",
+"ou": [
+"FR",
+"CH"
+],
+"FR": [
+171,
+1.0,
+84
+],
+"CH": [
+115,
+1.0,
+81
+]
+},
+"Lanius excubitor": {
+"k": 9444556,
+"g": "o",
+"ou": [
+"CH"
+],
+"CH": [
+38,
+1.0,
+38
+]
+},
+"Lanius minor": {
+"k": 2492854,
+"g": "o",
+"ou": [
+"CH"
+],
+"CH": [
+6,
+1.0,
+4
+]
+},
+"Lanius senator": {
+"k": 2492867,
+"g": "o",
+"ou": [
+"CH"
+],
+"CH": [
+5,
+1.0,
+5
+]
+},
+"Lullula arborea": {
+"k": 2490604,
+"g": "o",
+"ou": [
+"CH"
+],
+"CH": [
+11,
+1.0,
+11
+]
+},
+"Luscinia svecica": {
+"k": 4408732,
+"g": "o",
+"ou": [
+"CH"
+],
+"CH": [
+41,
+1.0,
+35
+]
+},
+"Lyrurus tetrix": {
+"k": 2473682,
+"g": "o",
+"ou": [
+"FR",
+"CH"
+],
+"FR": [
+126,
+0.984,
+78
+],
+"CH": [
+98,
+0.98,
+83
+]
+},
+"Mareca strepera": {
+"k": 9362027,
+"g": "o",
+"ou": [
+"CH"
+],
+"CH": [
+608,
+1.0,
+100
+]
+},
+"Melanitta fusca": {
+"k": 2498238,
+"g": "o",
+"ou": [
+"CH"
+],
+"CH": [
+12,
+0.917,
+11
+]
+},
+"Mergus serrator": {
+"k": 2498375,
+"g": "o",
+"ou": [
+"CH"
+],
+"CH": [
+34,
+1.0,
+34
+]
+},
+"Monticola solitarius": {
+"k": 2490955,
+"g": "o",
+"ou": [
+"CH"
+],
+"CH": [
+17,
+1.0,
+16
+]
+},
+"Motacilla flava": {
+"k": 9701857,
+"g": "o",
+"ou": [
+"CH"
+],
+"CH": [
+114,
+1.0,
+100
+]
+},
+"Neophron percnopterus": {
+"k": 2480696,
+"g": "o",
+"ou": [
+"FR"
+],
+"FR": [
+263,
+0.981,
+89
+]
+},
+"Numenius arquata": {
+"k": 2481792,
+"g": "o",
+"ou": [
+"CH"
+],
+"CH": [
+192,
+1.0,
+99
+]
+},
+"Nycticorax nycticorax": {
+"k": 2480863,
+"g": "o",
+"ou": [
+"CH"
+],
+"CH": [
+186,
+0.995,
+91
+]
+},
+"Pandion haliaetus": {
+"k": 2480726,
+"g": "o",
+"ou": [
+"CH"
+],
+"CH": [
+52,
+1.0,
+48
+]
+},
+"Panurus biarmicus": {
+"k": 2493367,
+"g": "o",
+"ou": [
+"CH"
+],
+"CH": [
+40,
+1.0,
+38
+]
+},
+"Phylloscopus sibillatrix": {
+"k": 8128385,
+"g": "o",
+"ou": [
+"CH"
+],
+"CH": [
+23,
+1.0,
+23
+]
+},
+"Phylloscopus trochilus": {
+"k": 2493052,
+"g": "o",
+"ou": [
+"CH"
+],
+"CH": [
+103,
+1.0,
+96
+]
+},
+"Picus canus": {
+"k": 2478548,
+"g": "o",
+"ou": [
+"FR",
+"CH"
+],
+"FR": [
+24,
+1.0,
+23
+],
+"CH": [
+6,
+1.0,
+5
+]
+},
+"Porzana parva": {
+"k": 2474627,
+"g": "o",
+"ou": [
+"CH"
+],
+"CH": [
+20,
+1.0,
+19
+]
+},
+"Porzana porzana": {
+"k": 2474621,
+"g": "o",
+"ou": [
+"CH"
+],
+"CH": [
+20,
+1.0,
+17
+]
+},
+"Pterocles alchata": {
+"k": 2480204,
+"g": "o",
+"ou": [
+"FR"
+],
+"FR": [
+47,
+1.0,
+36
+]
+},
+"Pyrrhocorax pyrrhocorax": {
+"k": 2482552,
+"g": "o",
+"ou": [
+"CH"
+],
+"CH": [
+17,
+1.0,
+14
+]
+},
+"Remiz pendulinus": {
+"k": 2487385,
+"g": "o",
+"ou": [
+"CH"
+],
+"FR": [
+254,
+0.327,
+0
+],
+"CH": [
+96,
+1.0,
+83
+]
+},
+"Riparia riparia": {
+"k": 2489160,
+"g": "o",
+"ou": [
+"CH"
+],
+"CH": [
+48,
+1.0,
+48
+]
+},
+"Saxicola rubetra": {
+"k": 2492521,
+"g": "o",
+"ou": [
+"CH"
+],
+"CH": [
+270,
+1.0,
+100
+]
+},
+"Scolopax rusticola": {
+"k": 2481700,
+"g": "o",
+"ou": [
+"CH"
+],
+"CH": [
+19,
+1.0,
+15
+]
+},
+"Spatula clypeata": {
+"k": 8332393,
+"g": "o",
+"ou": [
+"CH"
+],
+"CH": [
+329,
+1.0,
+100
+]
+},
+"Streptopelia turtur": {
+"k": 2495708,
+"g": "o",
+"ou": [
+"CH"
+],
+"CH": [
+82,
+1.0,
+79
+]
+},
+"Sylvia borin": {
+"k": 2492942,
+"g": "o",
+"ou": [
+"CH"
+],
+"CH": [
+63,
+1.0,
+60
+]
+},
+"Tetrao urogallus": {
+"k": 2473577,
+"g": "o",
+"ou": [
+"FR",
+"CH"
+],
+"FR": [
+28,
+1.0,
+21
+],
+"CH": [
+15,
+0.933,
+10
+]
+},
+"Tetrastes bonasia": {
+"k": 2473663,
+"g": "o",
+"ou": [
+"CH"
+],
+"CH": [
+11,
+1.0,
+7
+]
+},
+"Tetrax tetrax": {
+"k": 5228228,
+"g": "o",
+"ou": [
+"FR"
+],
+"FR": [
+263,
+0.996,
+77
+]
+},
+"Tringa totanus": {
+"k": 2481714,
+"g": "o",
+"ou": [
+"CH"
+],
+"CH": [
+36,
+1.0,
+36
+]
+},
+"Upupa epops": {
+"k": 2498415,
+"g": "o",
+"ou": [
+"CH"
+],
+"CH": [
+128,
+1.0,
+98
+]
+},
+"Vanellus vanellus": {
+"k": 2480242,
+"g": "o",
+"ou": [
+"CH"
+],
+"CH": [
+250,
+1.0,
+97
+]
+},
+"Anguis veronensis": {
+"k": 7567645,
+"g": "r",
+"ou": [
+"CH"
+],
+"CH": [
+17,
+1.0,
+14
+]
+},
+"Archaeolacerta bedriagae": {
+"k": 9107061,
+"g": "r",
+"ou": [
+"FR"
+],
+"FR": [
+449,
+0.982,
+96
+]
+},
+"Coronella austriaca": {
+"k": 5959617,
+"g": "r",
+"ou": [
+"CH"
+],
+"CH": [
+235,
+0.987,
+94
+]
+},
+"Emys orbicularis": {
+"k": 8909809,
+"g": "r",
+"ou": [
+"FR",
+"CH"
+],
+"FR": [
+1082,
+0.996,
+88
+],
+"CH": [
+83,
+1.0,
+80
+]
+},
+"Euleptes europaea": {
+"k": 2446608,
+"g": "r",
+"ou": [
+"FR"
+],
+"FR": [
+340,
+1.0,
+31
+]
+},
+"Hierophis viridiflavus": {
+"k": 2458916,
+"g": "r",
+"ou": [
+"CH"
+],
+"CH": [
+110,
+0.991,
+91
+]
+},
+"Iberolacerta aranica": {
+"k": 7837038,
+"g": "r",
+"ou": [
+"FR"
+],
+"FR": [
+66,
+0.985,
+43
+]
+},
+"Iberolacerta aurelioi": {
+"k": 2468520,
+"g": "r",
+"ou": [
+"FR"
+],
+"FR": [
+85,
+0.988,
+38
+]
+},
+"Iberolacerta bonnali": {
+"k": 2468525,
+"g": "r",
+"ou": [
+"FR"
+],
+"FR": [
+151,
+0.993,
+78
+]
+},
+"Lacerta agilis": {
+"k": 6159223,
+"g": "r",
+"ou": [
+"CH"
+],
+"CH": [
+347,
+0.994,
+84
+]
+},
+"Lacerta bilineata": {
+"k": 6159243,
+"g": "r",
+"ou": [
+"CH"
+],
+"CH": [
+430,
+0.995,
+99
+]
+},
+"Mauremys leprosa": {
+"k": 2443341,
+"g": "r",
+"ou": [
+"FR"
+],
+"FR": [
+47,
+0.936,
+34
+]
+},
+"Natrix helvetica": {
+"k": 9350124,
+"g": "r",
+"ou": [
+"CH"
+],
+"CH": [
+499,
+0.996,
+92
+]
+},
+"Natrix maura": {
+"k": 6161340,
+"g": "r",
+"ou": [
+"CH"
+],
+"CH": [
+16,
+1.0,
+15
+]
+},
+"Natrix natrix": {
+"k": 6161347,
+"g": "r",
+"ou": [
+"CH"
+],
+"CH": [
+43,
+1.0,
+39
+]
+},
+"Testudo graeca": {
+"k": 2441461,
+"g": "r",
+"ou": [
+"FR"
+],
+"FR": [
+30,
+0.967,
+29
+]
+},
+"Testudo hermanni": {
+"k": 2441454,
+"g": "r",
+"ou": [
+"FR"
+],
+"FR": [
+809,
+0.983,
+65
+]
+},
+"Vipera aspis": {
+"k": 2444339,
+"g": "r",
+"ou": [
+"CH"
+],
+"FR": [
+2387,
+0.454,
+34
+],
+"CH": [
+280,
+0.989,
+78
+]
+},
+"Vipera berus": {
+"k": 5960862,
+"g": "r",
+"ou": [
+"FR",
+"CH"
+],
+"FR": [
+551,
+0.993,
+84
+],
+"CH": [
+152,
+1.0,
+87
+]
+},
+"Vipera seoanei": {
+"k": 5960884,
+"g": "r",
+"ou": [
+"FR"
+],
+"FR": [
+147,
+0.993,
+24
+]
+},
+"Vipera ursinii": {
+"k": 9807306,
+"g": "r",
+"ou": [
+"FR"
+],
+"FR": [
+196,
+0.985,
+38
+]
+},
+"Zamenis longissimus": {
+"k": 2458538,
+"g": "r",
+"ou": [
+"CH"
+],
+"CH": [
+109,
+1.0,
+88
+]
+},
+"Adonis vernalis": {
+"k": 5371711,
+"g": "v",
+"ou": [
+"CH"
+],
+"CH": [
+72,
+1.0,
+72
+]
+},
+"Agrostemma githago": {
+"k": 3085368,
+"g": "v",
+"ou": [
+"CH"
+],
+"CH": [
+72,
+1.0,
+72
+]
+},
+"Aldrovanda vesiculosa": {
+"k": 3190715,
+"g": "v",
+"ou": [
+"CH"
+],
+"CH": [
+6,
+1.0,
+3
+]
+},
+"Allium angulosum": {
+"k": 2855717,
+"g": "v",
+"ou": [
+"CH"
+],
+"CH": [
+9,
+1.0,
+8
+]
+},
+"Anacamptis coriophora": {
+"k": 2808461,
+"g": "v",
+"ou": [
+"CH"
+],
+"FR": [
+414,
+0.411,
+39
+],
+"CH": [
+9,
+1.0,
+3
+]
+},
+"Anacamptis morio": {
+"k": 2808565,
+"g": "v",
+"ou": [
+"CH"
+],
+"CH": [
+2442,
+1.0,
+97
+]
+},
+"Anacamptis palustris": {
+"k": 2808399,
+"g": "v",
+"ou": [
+"CH"
+],
+"FR": [
+138,
+0.348,
+2
+],
+"CH": [
+32,
+1.0,
+28
+]
+},
+"Anchusa crispa": {
+"k": 8257208,
+"g": "v",
+"ou": [
+"FR"
+],
+"FR": [
+21,
+1.0,
+17
+]
+},
+"Androsace maxima": {
+"k": 3169329,
+"g": "v",
+"ou": [
+"CH"
+],
+"CH": [
+6,
+1.0,
+4
+]
+},
+"Anemone sylvestris": {
+"k": 3922888,
+"g": "v",
+"ou": [
+"CH"
+],
+"CH": [
+18,
+1.0,
+17
+]
+},
+"Aneura mirabilis": {
+"k": 5836651,
+"g": "v",
+"ou": [
+"FR"
+],
+"FR": [
+5,
+1.0,
+2
+]
+},
+"Armeria soleirolii": {
+"k": 8333551,
+"g": "v",
+"ou": [
+"FR"
+],
+"FR": [
+5,
+1.0,
+5
+]
+},
+"Asparagus tenuifolius": {
+"k": 2768817,
+"g": "v",
+"ou": [
+"CH"
+],
+"CH": [
+21,
+1.0,
+21
+]
+},
+"Asplenium cuneifolium": {
+"k": 7310930,
+"g": "v",
+"ou": [
+"FR"
+],
+"FR": [
+10,
+1.0,
+6
+]
+},
+"Baldellia ranunculoides": {
+"k": 2864546,
+"g": "v",
+"ou": [
+"FR"
+],
+"FR": [
+130,
+1.0,
+90
+]
+},
+"Betula nana": {
+"k": 5332004,
+"g": "v",
+"ou": [
+"CH"
+],
+"CH": [
+13,
+1.0,
+5
+]
+},
+"Botrychium simplex": {
+"k": 2650180,
+"g": "v",
+"ou": [
+"FR"
+],
+"FR": [
+9,
+1.0,
+7
+]
+},
+"Buxus sempervirens": {
+"k": 2984671,
+"g": "v",
+"ou": [
+"CH"
+],
+"CH": [
+40,
+1.0,
+39
+]
+},
+"Caucalis platycarpos": {
+"k": 3034523,
+"g": "v",
+"ou": [
+"CH"
+],
+"CH": [
+13,
+1.0,
+11
+]
+},
+"Chamorchis alpina": {
+"k": 2791364,
+"g": "v",
+"ou": [
+"FR"
+],
+"FR": [
+61,
+1.0,
+48
+]
+},
+"Chara hispida": {
+"k": 5270814,
+"g": "v",
+"ou": [
+"CH"
+],
+"CH": [
+6,
+1.0,
+6
+]
+},
+"Chara vulgaris": {
+"k": 8405500,
+"g": "v",
+"ou": [
+"CH"
+],
+"CH": [
+9,
+1.0,
+9
+]
+},
+"Cistus crispus": {
+"k": 3595767,
+"g": "v",
+"ou": [
+"FR"
+],
+"FR": [
+69,
+1.0,
+65
+]
+},
+"Cypripedium calceolus": {
+"k": 2820517,
+"g": "v",
+"ou": [
+"FR",
+"CH"
+],
+"FR": [
+440,
+1.0,
+66
+],
+"CH": [
+270,
+1.0,
+79
+]
+},
+"Dracocephalum austriacum": {
+"k": 3903269,
+"g": "v",
+"ou": [
+"FR"
+],
+"FR": [
+20,
+1.0,
+19
+],
+"CH": [
+6,
+1.0,
+0
+]
+},
+"Epipogium aphyllum": {
+"k": 2849252,
+"g": "v",
+"ou": [
+"FR",
+"CH"
+],
+"FR": [
+97,
+1.0,
+64
+],
+"CH": [
+24,
+1.0,
+17
+]
+},
+"Eryngium alpinum": {
+"k": 3633778,
+"g": "v",
+"ou": [
+"FR",
+"CH"
+],
+"FR": [
+178,
+0.994,
+98
+],
+"CH": [
+160,
+1.0,
+99
+]
+},
+"Eryngium viviparum": {
+"k": 3641026,
+"g": "v",
+"ou": [
+"FR"
+],
+"FR": [
+14,
+1.0,
+9
+]
+},
+"Exaculum pusillum": {
+"k": 3841586,
+"g": "v",
+"ou": [
+"FR"
+],
+"FR": [
+44,
+1.0,
+39
+]
+},
+"Geum heterocarpum": {
+"k": 5369961,
+"g": "v",
+"ou": [
+"FR"
+],
+"FR": [
+7,
+1.0,
+5
+]
+},
+"Gymnadenia austriaca": {
+"k": 2840564,
+"g": "v",
+"ou": [
+"CH"
+],
+"FR": [
+77,
+0.325,
+0
+],
+"CH": [
+35,
+1.0,
+21
+]
+},
+"Gypsophila vaccaria": {
+"k": 8091998,
+"g": "v",
+"ou": [
+"CH"
+],
+"CH": [
+6,
+1.0,
+5
+]
+},
+"Hammarbya paludosa": {
+"k": 2817361,
+"g": "v",
+"ou": [
+"FR"
+],
+"FR": [
+5,
+1.0,
+4
+]
+},
+"Helosciadium crassipes": {
+"k": 3631563,
+"g": "v",
+"ou": [
+"FR"
+],
+"FR": [
+7,
+1.0,
+7
+]
+},
+"Herminium monorchis": {
+"k": 5310578,
+"g": "v",
+"ou": [
+"FR",
+"CH"
+],
+"FR": [
+44,
+1.0,
+40
+],
+"CH": [
+22,
+1.0,
+20
+]
+},
+"Hormathophylla pyrenaica": {
+"k": 3050689,
+"g": "v",
+"ou": [
+"FR"
+],
+"FR": [
+5,
+1.0,
+4
+]
+},
+"Hymenophyllum wilsonii": {
+"k": 7315550,
+"g": "v",
+"ou": [
+"FR"
+],
+"FR": [
+6,
+1.0,
+5
+]
+},
+"Isoetes delilei": {
+"k": 5792178,
+"g": "v",
+"ou": [
+"FR"
+],
+"FR": [
+6,
+1.0,
+5
+]
+},
+"Lathyrus bauhini": {
+"k": 5356666,
+"g": "v",
+"ou": [
+"CH"
+],
+"CH": [
+13,
+1.0,
+11
+]
+},
+"Lathyrus palustris": {
+"k": 5356412,
+"g": "v",
+"ou": [
+"CH"
+],
+"CH": [
+9,
+1.0,
+8
+]
+},
+"Liparis loeselii": {
+"k": 5323092,
+"g": "v",
+"ou": [
+"FR"
+],
+"FR": [
+53,
+0.981,
+40
+]
+},
+"Lotus tetragonolobus": {
+"k": 5356862,
+"g": "v",
+"ou": [
+"FR"
+],
+"FR": [
+6,
+1.0,
+6
+]
+},
+"Ludwigia palustris": {
+"k": 5421025,
+"g": "v",
+"ou": [
+"CH"
+],
+"CH": [
+7,
+1.0,
+7
+]
+},
+"Malaxis monophyllos": {
+"k": 2808211,
+"g": "v",
+"ou": [
+"CH"
+],
+"CH": [
+6,
+1.0,
+5
+]
+},
+"Marsilea quadrifolia": {
+"k": 5274875,
+"g": "v",
+"ou": [
+"CH"
+],
+"CH": [
+5,
+1.0,
+4
+]
+},
+"Myosurus minimus": {
+"k": 3033605,
+"g": "v",
+"ou": [
+"CH"
+],
+"CH": [
+11,
+1.0,
+5
+]
+},
+"Neotinea conica": {
+"k": 2812431,
+"g": "v",
+"ou": [
+"FR"
+],
+"FR": [
+24,
+1.0,
+24
+]
+},
+"Neotinea tridentata": {
+"k": 2812392,
+"g": "v",
+"ou": [
+"CH"
+],
+"CH": [
+15,
+1.0,
+14
+]
+},
+"Ophrys apifera": {
+"k": 2792998,
+"g": "v",
+"ou": [
+"CH"
+],
+"CH": [
+174,
+1.0,
+90
+]
+},
+"Ophrys araneola": {
+"k": 9087404,
+"g": "v",
+"ou": [
+"CH"
+],
+"CH": [
+46,
+1.0,
+42
+]
+},
+"Ophrys bombyliflora": {
+"k": 2793699,
+"g": "v",
+"ou": [
+"FR"
+],
+"FR": [
+209,
+1.0,
+80
+]
+},
+"Ophrys holosericea": {
+"k": 7884558,
+"g": "v",
+"ou": [
+"CH"
+],
+"CH": [
+430,
+1.0,
+91
+]
+},
+"Ophrys insectifera": {
+"k": 2792588,
+"g": "v",
+"ou": [
+"CH"
+],
+"CH": [
+225,
+0.996,
+86
+]
+},
+"Ophrys sphegodes": {
+"k": 2793334,
+"g": "v",
+"ou": [
+"CH"
+],
+"CH": [
+38,
+1.0,
+16
+]
+},
+"Orchis pallens": {
+"k": 2810078,
+"g": "v",
+"ou": [
+"CH"
+],
+"CH": [
+230,
+1.0,
+92
+]
+},
+"Orchis purpurea": {
+"k": 8794742,
+"g": "v",
+"ou": [
+"CH"
+],
+"CH": [
+101,
+1.0,
+93
+]
+},
+"Orchis simia": {
+"k": 2812415,
+"g": "v",
+"ou": [
+"CH"
+],
+"CH": [
+167,
+1.0,
+98
+]
+},
+"Phelipanche purpurea": {
+"k": 8245539,
+"g": "v",
+"ou": [
+"CH"
+],
+"CH": [
+13,
+1.0,
+13
+]
+},
+"Pilularia globulifera": {
+"k": 3913526,
+"g": "v",
+"ou": [
+"FR"
+],
+"FR": [
+48,
+1.0,
+45
+]
+},
+"Poa laxa": {
+"k": 2704212,
+"g": "v",
+"ou": [
+"CH"
+],
+"CH": [
+8,
+1.0,
+8
+]
+},
+"Primula matthioli": {
+"k": 9764749,
+"g": "v",
+"ou": [
+"FR"
+],
+"FR": [
+14,
+1.0,
+14
+]
+},
+"Romulea arnaudii": {
+"k": 2743973,
+"g": "v",
+"ou": [
+"FR"
+],
+"FR": [
+10,
+1.0,
+8
+]
+},
+"Rumex rupestris": {
+"k": 4036610,
+"g": "v",
+"ou": [
+"FR"
+],
+"FR": [
+18,
+1.0,
+17
+]
+},
+"Saxifraga giziana": {
+"k": 10868802,
+"g": "v",
+"ou": [
+"FR"
+],
+"FR": [
+10,
+1.0,
+7
+]
+},
+"Saxifraga hirculus": {
+"k": 3032811,
+"g": "v",
+"ou": [
+"CH"
+],
+"CH": [
+20,
+1.0,
+18
+]
+},
+"Saxifraga valdensis": {
+"k": 3754286,
+"g": "v",
+"ou": [
+"FR"
+],
+"FR": [
+44,
+1.0,
+39
+]
+},
+"Schoenoplectiella mucronata": {
+"k": 5827389,
+"g": "v",
+"ou": [
+"CH"
+],
+"CH": [
+19,
+1.0,
+17
+]
+},
+"Serapias neglecta": {
+"k": 5314746,
+"g": "v",
+"ou": [
+"FR"
+],
+"FR": [
+647,
+0.997,
+73
+]
+},
+"Serapias vomeracea": {
+"k": 5314764,
+"g": "v",
+"ou": [
+"CH"
+],
+"CH": [
+10,
+1.0,
+8
+]
+},
+"Soldanella villosa": {
+"k": 4004972,
+"g": "v",
+"ou": [
+"FR"
+],
+"FR": [
+5,
+1.0,
+5
+]
+},
+"Spiranthes aestivalis": {
+"k": 2805343,
+"g": "v",
+"ou": [
+"FR",
+"CH"
+],
+"FR": [
+73,
+1.0,
+45
+],
+"CH": [
+10,
+1.0,
+8
+]
+},
+"Spiranthes spiralis": {
+"k": 2805322,
+"g": "v",
+"ou": [
+"CH"
+],
+"CH": [
+36,
+1.0,
+36
+]
+},
+"Trifolium saxatile": {
+"k": 5359144,
+"g": "v",
+"ou": [
+"FR"
+],
+"FR": [
+11,
+1.0,
+11
+]
+},
+"Veronica longifolia": {
+"k": 3172118,
+"g": "v",
+"ou": [
+"FR"
+],
+"FR": [
+14,
+1.0,
+14
+]
+},
+"Vicia orobus": {
+"k": 2975152,
+"g": "v",
+"ou": [
+"CH"
+],
+"CH": [
+5,
+1.0,
+5
+]
+},
+"Viola hispida": {
+"k": 5663414,
+"g": "v",
+"ou": [
+"FR"
+],
+"FR": [
+27,
+1.0,
+22
+]
+},
+"Viola pumila": {
+"k": 7499288,
+"g": "v",
+"ou": [
+"FR"
+],
+"FR": [
+5,
+1.0,
+4
+]
+},
+"Woodwardia radicans": {
+"k": 5275359,
+"g": "v",
+"ou": [
+"FR"
+],
+"FR": [
+12,
+1.0,
+7
+]
+}
+},
+"partiel": {
+"Bufotes viridis": {
+"k": 9529916,
+"g": "a",
+"ou": [],
+"FR": [
+527,
+0.328,
+0
+]
+},
+"Lissotriton vulgaris": {
+"k": 5218405,
+"g": "a",
+"ou": [],
+"FR": [
+262,
+0.767,
+90
+]
+},
+"Pelodytes punctatus": {
+"k": 2424293,
+"g": "a",
+"ou": [],
+"FR": [
+1686,
+0.314,
+25
+]
+},
+"Pelophylax lessonae": {
+"k": 2426654,
+"g": "a",
+"ou": [],
+"CH": [
+12,
+0.75,
+9
+]
+},
+"Xenopus laevis": {
+"k": 5217334,
+"g": "a",
+"ou": [],
+"FR": [
+27,
+0.407,
+0
+]
+},
+"Aeshna caerulea": {
+"k": 1425216,
+"g": "d",
+"ou": [],
+"FR": [
+10,
+0.9,
+0
+]
+},
+"Leucorrhinia albifrons": {
+"k": 1429199,
+"g": "d",
+"ou": [],
+"FR": [
+58,
+0.724,
+35
+]
+},
+"Leucorrhinia caudalis": {
+"k": 1429178,
+"g": "d",
+"ou": [],
+"FR": [
+109,
+0.394,
+30
+]
+},
+"Leucorrhinia pectoralis": {
+"k": 1429194,
+"g": "d",
+"ou": [],
+"FR": [
+117,
+0.521,
+53
+]
+},
+"Lindenia tetraphylla": {
+"k": 5051794,
+"g": "d",
+"ou": [],
+"FR": [
+9,
+0.556,
+0
+]
+},
+"Somatochlora arctica": {
+"k": 1429997,
+"g": "d",
+"ou": [],
+"FR": [
+64,
+0.344,
+16
+]
+},
+"Somatochlora flavomaculata": {
+"k": 1429969,
+"g": "d",
+"ou": [],
+"FR": [
+189,
+0.386,
+62
+]
+},
+"Aleurodiscus amorphus": {
+"k": 9200548,
+"g": "f",
+"ou": [],
+"FR": [
+9,
+0.333,
+0
+]
+},
+"Amanita caesarea": {
+"k": 5240269,
+"g": "f",
+"ou": [],
+"CH": [
+12,
+0.5,
+0
+]
+},
+"Amanita franchetii": {
+"k": 5240284,
+"g": "f",
+"ou": [],
+"CH": [
+12,
+0.583,
+0
+]
+},
+"Butyriboletus fechtneri": {
+"k": 7554180,
+"g": "f",
+"ou": [],
+"CH": [
+5,
+0.4,
+0
+]
+},
+"Butyriboletus fuscoroseus": {
+"k": 8137685,
+"g": "f",
+"ou": [],
+"FR": [
+7,
+0.571,
+0
+]
+},
+"Calocybe ionides": {
+"k": 8973629,
+"g": "f",
+"ou": [],
+"CH": [
+7,
+0.429,
+0
+]
+},
+"Cortinarius flexipes": {
+"k": 2529402,
+"g": "f",
+"ou": [],
+"FR": [
+6,
+0.667,
+0
+]
+},
+"Cortinarius trivialis": {
+"k": 2529014,
+"g": "f",
+"ou": [],
+"CH": [
+7,
+0.429,
+0
+]
+},
+"Exidia pithya": {
+"k": 3314481,
+"g": "f",
+"ou": [],
+"FR": [
+5,
+0.4,
+0
+]
+},
+"Gomphidius maculatus": {
+"k": 2525039,
+"g": "f",
+"ou": [],
+"FR": [
+5,
+0.4,
+0
+]
+},
+"Hebeloma sinapizans": {
+"k": 8396400,
+"g": "f",
+"ou": [],
+"CH": [
+6,
+0.667,
+0
+]
+},
+"Hydnellum fuligineoviolaceum": {
+"k": 10434876,
+"g": "f",
+"ou": [],
+"FR": [
+13,
+0.385,
+0
+]
+},
+"Hydropus marginellus": {
+"k": 9171173,
+"g": "f",
+"ou": [],
+"FR": [
+7,
+0.571,
+0
+]
+},
+"Hygrocybe punicea": {
+"k": 2538552,
+"g": "f",
+"ou": [],
+"FR": [
+20,
+0.3,
+0
+]
+},
+"Hygrophorus russula": {
+"k": 2538807,
+"g": "f",
+"ou": [],
+"CH": [
+8,
+0.5,
+0
+]
+},
+"Hymenochaete cruenta": {
+"k": 8873774,
+"g": "f",
+"ou": [],
+"FR": [
+7,
+0.429,
+0
+]
+},
+"Inosperma erubescens": {
+"k": 10776858,
+"g": "f",
+"ou": [],
+"CH": [
+13,
+0.385,
+0
+]
+},
+"Lentinellus cochleatus": {
+"k": 2550371,
+"g": "f",
+"ou": [],
+"FR": [
+5,
+0.4,
+0
+]
+},
+"Morchella esculenta": {
+"k": 2594602,
+"g": "f",
+"ou": [],
+"CH": [
+66,
+0.318,
+0
+]
+},
+"Morchella semilibera": {
+"k": 2594649,
+"g": "f",
+"ou": [],
+"CH": [
+15,
+0.533,
+0
+]
+},
+"Peniophora limitata": {
+"k": 9146864,
+"g": "f",
+"ou": [],
+"CH": [
+7,
+0.429,
+0
+]
+},
+"Pluteus leoninus": {
+"k": 5241259,
+"g": "f",
+"ou": [],
+"CH": [
+9,
+0.333,
+0
+]
+},
+"Rubroboletus rubrosanguineus": {
+"k": 7895858,
+"g": "f",
+"ou": [],
+"CH": [
+15,
+0.333,
+0
+]
+},
+"Strobilurus tenacellus": {
+"k": 8903955,
+"g": "f",
+"ou": [],
+"CH": [
+10,
+0.3,
+0
+]
+},
+"Thaxterogaster croceocoeruleus": {
+"k": 12043682,
+"g": "f",
+"ou": [],
+"CH": [
+5,
+0.4,
+0
+]
+},
+"Tricholoma atrosquamosum": {
+"k": 7242238,
+"g": "f",
+"ou": [],
+"FR": [
+5,
+0.4,
+0
+]
+},
+"Tricholoma pessundatum": {
+"k": 5241789,
+"g": "f",
+"ou": [],
+"CH": [
+8,
+0.625,
+0
+]
+},
+"Tuber aestivum": {
+"k": 7364443,
+"g": "f",
+"ou": [],
+"FR": [
+13,
+0.385,
+0
+]
+},
+"Amephana anarrhini": {
+"k": 1775299,
+"g": "l",
+"ou": [],
+"FR": [
+33,
+0.485,
+0
+]
+},
+"Apaidia rufeola": {
+"k": 1805530,
+"g": "l",
+"ou": [],
+"FR": [
+5,
+0.4,
+0
+]
+},
+"Apamea remissa": {
+"k": 7438067,
+"g": "l",
+"ou": [],
+"FR": [
+6,
+0.333,
+0
+]
+},
+"Archanara dissoluta": {
+"k": 1789849,
+"g": "l",
+"ou": [],
+"FR": [
+18,
+0.667,
+0
+]
+},
+"Atethmia ambusta": {
+"k": 1759159,
+"g": "l",
+"ou": [],
+"FR": [
+6,
+1.0,
+0
+]
+},
+"Boloria aquilonaris": {
+"k": 1912372,
+"g": "l",
+"ou": [],
+"FR": [
+48,
+0.375,
+15
+]
+},
+"Colias palaeno": {
+"k": 5137582,
+"g": "l",
+"ou": [],
+"FR": [
+65,
+0.4,
+22
+]
+},
+"Drepana curvatula": {
+"k": 5143147,
+"g": "l",
+"ou": [],
+"CH": [
+8,
+0.75,
+0
+]
+},
+"Erebia tyndarus": {
+"k": 8233062,
+"g": "l",
+"ou": [],
+"FR": [
+177,
+0.599,
+100
+]
+},
+"Eucosma metzneriana": {
+"k": 5103736,
+"g": "l",
+"ou": [],
+"FR": [
+5,
+0.8,
+0
+]
+},
+"Euphydryas maturna": {
+"k": 4535817,
+"g": "l",
+"ou": [],
+"FR": [
+30,
+0.4,
+0
+]
+},
+"Helleia helle": {
+"k": 1925962,
+"g": "l",
+"ou": [],
+"FR": [
+101,
+0.713,
+59
+]
+},
+"Hyles dahlii": {
+"k": 1862894,
+"g": "l",
+"ou": [],
+"FR": [
+13,
+0.769,
+10
+]
+},
+"Iolana iolas": {
+"k": 1923019,
+"g": "l",
+"ou": [],
+"CH": [
+18,
+0.611,
+0
+]
+},
+"Lemonia dumi": {
+"k": 5125104,
+"g": "l",
+"ou": [],
+"CH": [
+9,
+0.444,
+0
+]
+},
+"Nematopogon adansoniella": {
+"k": 4522911,
+"g": "l",
+"ou": [],
+"CH": [
+5,
+0.4,
+0
+]
+},
+"Nemophora associatella": {
+"k": 1860767,
+"g": "l",
+"ou": [],
+"CH": [
+6,
+0.333,
+0
+]
+},
+"Nemophora raddaella": {
+"k": 1860857,
+"g": "l",
+"ou": [],
+"CH": [
+7,
+0.857,
+0
+]
+},
+"Pammene rhediella": {
+"k": 1744763,
+"g": "l",
+"ou": [],
+"CH": [
+6,
+0.5,
+0
+]
+},
+"Pancalia leuwenhoekella": {
+"k": 1842695,
+"g": "l",
+"ou": [],
+"CH": [
+11,
+0.727,
+0
+]
+},
+"Perizoma obsoletata": {
+"k": 7671056,
+"g": "l",
+"ou": [],
+"CH": [
+14,
+0.714,
+10
+]
+},
+"Photedes fluxa": {
+"k": 1792377,
+"g": "l",
+"ou": [],
+"FR": [
+6,
+0.333,
+0
+]
+},
+"Pseudophilotes baton": {
+"k": 1922584,
+"g": "l",
+"ou": [],
+"CH": [
+57,
+0.316,
+0
+]
+},
+"Pyropteron chrysidiforme": {
+"k": 4525859,
+"g": "l",
+"ou": [],
+"CH": [
+13,
+0.308,
+0
+]
+},
+"Senta flammea": {
+"k": 1778127,
+"g": "l",
+"ou": [],
+"FR": [
+5,
+0.8,
+0
+]
+},
+"Tomares ballus": {
+"k": 1926385,
+"g": "l",
+"ou": [],
+"FR": [
+155,
+0.613,
+0
+]
+},
+"Xanthodes albago": {
+"k": 5114409,
+"g": "l",
+"ou": [],
+"FR": [
+9,
+0.333,
+0
+]
+},
+"Zygaena corsica": {
+"k": 5105941,
+"g": "l",
+"ou": [],
+"FR": [
+13,
+0.769,
+0
+]
+},
+"Zygaena cynarae": {
+"k": 5108049,
+"g": "l",
+"ou": [],
+"FR": [
+12,
+0.833,
+7
+]
+},
+"Zygaena occitanica": {
+"k": 8102790,
+"g": "l",
+"ou": [],
+"FR": [
+232,
+0.397,
+85
+]
+},
+"Balaenoptera physalus": {
+"k": 2440718,
+"g": "m",
+"ou": [],
+"FR": [
+117,
+0.855,
+99
+]
+},
+"Grampus griseus": {
+"k": 5220027,
+"g": "m",
+"ou": [],
+"FR": [
+43,
+0.605,
+26
+]
+},
+"Myotis mystacinus": {
+"k": 9754263,
+"g": "m",
+"ou": [],
+"FR": [
+54,
+0.704,
+0
+]
+},
+"Myotis nattereri": {
+"k": 2432389,
+"g": "m",
+"ou": [],
+"FR": [
+45,
+0.356,
+0
+]
+},
+"Rhinolophus ferrumequinum": {
+"k": 2432655,
+"g": "m",
+"ou": [],
+"FR": [
+325,
+0.892,
+63
+]
+},
+"Tursiops truncatus": {
+"k": 2440447,
+"g": "m",
+"ou": [],
+"FR": [
+340,
+0.538,
+95
+]
+},
+"Ursus arctos": {
+"k": 2433433,
+"g": "m",
+"ou": [],
+"FR": [
+28,
+0.643,
+11
+]
+},
+"Anser caerulescens": {
+"k": 2498167,
+"g": "o",
+"ou": [],
+"FR": [
+5,
+0.4,
+0
+]
+},
+"Aquila fasciata": {
+"k": 5844449,
+"g": "o",
+"ou": [],
+"FR": [
+167,
+0.641,
+60
+]
+},
+"Botaurus stellaris": {
+"k": 2480910,
+"g": "o",
+"ou": [],
+"CH": [
+280,
+0.793,
+0
+]
+},
+"Charadrius morinellus": {
+"k": 2480281,
+"g": "o",
+"ou": [],
+"CH": [
+16,
+0.438,
+0
+]
+},
+"Circus macrourus": {
+"k": 2480491,
+"g": "o",
+"ou": [],
+"CH": [
+5,
+0.4,
+1
+]
+},
+"Crex crex": {
+"k": 4408498,
+"g": "o",
+"ou": [],
+"FR": [
+18,
+0.611,
+6
+]
+},
+"Falco cherrug": {
+"k": 2481034,
+"g": "o",
+"ou": [],
+"FR": [
+11,
+0.818,
+9
+]
+},
+"Gypaetus barbatus": {
+"k": 2480649,
+"g": "o",
+"ou": [],
+"FR": [
+1130,
+0.486,
+76
+]
+},
+"Lanius meridionalis": {
+"k": 7341500,
+"g": "o",
+"ou": [],
+"FR": [
+231,
+0.628,
+87
+]
+},
+"Limosa limosa": {
+"k": 2481685,
+"g": "o",
+"ou": [],
+"FR": [
+1162,
+0.686,
+99
+]
+},
+"Lymnocryptes minimus": {
+"k": 2481835,
+"g": "o",
+"ou": [],
+"CH": [
+53,
+0.717,
+0
+]
+},
+"Otus scops": {
+"k": 2497701,
+"g": "o",
+"ou": [],
+"CH": [
+6,
+0.833,
+4
+]
+},
+"Puffinus mauretanicus": {
+"k": 5229360,
+"g": "o",
+"ou": [],
+"FR": [
+170,
+0.429,
+73
+]
+},
+"Puffinus yelkouan": {
+"k": 5229377,
+"g": "o",
+"ou": [],
+"FR": [
+231,
+0.442,
+96
+]
+},
+"Sterna dougallii": {
+"k": 5229249,
+"g": "o",
+"ou": [],
+"FR": [
+19,
+0.316,
+4
+]
+},
+"Streptopelia orientalis": {
+"k": 2495681,
+"g": "o",
+"ou": [],
+"CH": [
+5,
+0.4,
+2
+]
+},
+"Caretta caretta": {
+"k": 8894817,
+"g": "r",
+"ou": [],
+"FR": [
+91,
+0.857,
+69
+]
+},
+"Acis fabrei": {
+"k": 5326570,
+"g": "v",
+"ou": [],
+"FR": [
+21,
+0.81,
+0
+]
+},
+"Acis nicaeensis": {
+"k": 5326577,
+"g": "v",
+"ou": [],
+"FR": [
+99,
+0.434,
+38
+]
+},
+"Adiantum capillus-veneris": {
+"k": 2651816,
+"g": "v",
+"ou": [],
+"CH": [
+17,
+0.471,
+0
+]
+},
+"Allium carinatum": {
+"k": 2855968,
+"g": "v",
+"ou": [],
+"FR": [
+62,
+0.613,
+37
+]
+},
+"Allium siculum": {
+"k": 2856204,
+"g": "v",
+"ou": [],
+"FR": [
+6,
+0.667,
+3
+]
+},
+"Alyssum loiseleurii": {
+"k": 3044795,
+"g": "v",
+"ou": [],
+"FR": [
+5,
+0.6,
+0
+]
+},
+"Amblyodon dealbatus": {
+"k": 8428680,
+"g": "v",
+"ou": [],
+"FR": [
+5,
+0.4,
+0
+]
+},
+"Anacamptis menosii": {
+"k": 2808544,
+"g": "v",
+"ou": [],
+"FR": [
+5,
+0.6,
+0
+]
+},
+"Anacamptis parvifolia": {
+"k": 2808381,
+"g": "v",
+"ou": [],
+"FR": [
+6,
+0.833,
+0
+]
+},
+"Andreaea rothii": {
+"k": 5283980,
+"g": "v",
+"ou": [],
+"FR": [
+7,
+1.0,
+0
+]
+},
+"Andreaea rupestris": {
+"k": 5283962,
+"g": "v",
+"ou": [],
+"FR": [
+6,
+0.333,
+0
+]
+},
+"Androsace cylindrica": {
+"k": 7290761,
+"g": "v",
+"ou": [],
+"FR": [
+14,
+0.357,
+0
+]
+},
+"Androsace septentrionalis": {
+"k": 3169326,
+"g": "v",
+"ou": [],
+"FR": [
+12,
+0.333,
+0
+]
+},
+"Andryala cossyrensis": {
+"k": 3105532,
+"g": "v",
+"ou": [],
+"FR": [
+6,
+0.667,
+0
+]
+},
+"Arundo donaciformis": {
+"k": 9334788,
+"g": "v",
+"ou": [],
+"FR": [
+5,
+0.4,
+0
+]
+},
+"Asperula tinctoria": {
+"k": 2916767,
+"g": "v",
+"ou": [],
+"FR": [
+8,
+0.5,
+0
+]
+},
+"Asterella lindenbergiana": {
+"k": 8281141,
+"g": "v",
+"ou": [],
+"FR": [
+5,
+0.4,
+0
+]
+},
+"Barbilophozia hatcheri": {
+"k": 2689433,
+"g": "v",
+"ou": [],
+"FR": [
+9,
+0.333,
+0
+]
+},
+"Bartramia aprica": {
+"k": 8895658,
+"g": "v",
+"ou": [],
+"FR": [
+11,
+0.364,
+0
+]
+},
+"Blasia pusilla": {
+"k": 2688661,
+"g": "v",
+"ou": [],
+"FR": [
+7,
+1.0,
+0
+]
+},
+"Blepharostoma trichophyllum": {
+"k": 5286361,
+"g": "v",
+"ou": [],
+"FR": [
+31,
+0.323,
+0
+]
+},
+"Blindia acuta": {
+"k": 2670176,
+"g": "v",
+"ou": [],
+"FR": [
+11,
+0.455,
+0
+]
+},
+"Brachypodium hybridum": {
+"k": 7367661,
+"g": "v",
+"ou": [],
+"FR": [
+12,
+0.333,
+0
+]
+},
+"Brachypodium stacei": {
+"k": 7560481,
+"g": "v",
+"ou": [],
+"FR": [
+5,
+0.4,
+0
+]
+},
+"Buxbaumia aphylla": {
+"k": 2682840,
+"g": "v",
+"ou": [],
+"FR": [
+5,
+0.8,
+0
+]
+},
+"Caldesia parnassifolia": {
+"k": 5329163,
+"g": "v",
+"ou": [],
+"FR": [
+10,
+0.3,
+0
+]
+},
+"Calliergon giganteum": {
+"k": 2681676,
+"g": "v",
+"ou": [],
+"FR": [
+6,
+0.5,
+0
+]
+},
+"Calypogeia azurea": {
+"k": 4276969,
+"g": "v",
+"ou": [],
+"FR": [
+8,
+0.5,
+0
+]
+},
+"Campylophyllum halleri": {
+"k": 5283590,
+"g": "v",
+"ou": [],
+"FR": [
+6,
+0.5,
+0
+]
+},
+"Campylopus pyriformis": {
+"k": 5281948,
+"g": "v",
+"ou": [],
+"FR": [
+7,
+0.429,
+0
+]
+},
+"Carex dioica": {
+"k": 2728870,
+"g": "v",
+"ou": [],
+"FR": [
+5,
+0.4,
+0
+]
+},
+"Carex limosa": {
+"k": 2725881,
+"g": "v",
+"ou": [],
+"FR": [
+39,
+0.359,
+10
+]
+},
+"Carpesium cernuum": {
+"k": 3094841,
+"g": "v",
+"ou": [],
+"FR": [
+10,
+0.8,
+0
+]
+},
+"Centaurium favargeri": {
+"k": 5595078,
+"g": "v",
+"ou": [],
+"FR": [
+9,
+1.0,
+0
+]
+},
+"Cephaloziella baumgartneri": {
+"k": 6096603,
+"g": "v",
+"ou": [],
+"FR": [
+6,
+0.667,
+0
+]
+},
+"Clevea hyalina": {
+"k": 5710061,
+"g": "v",
+"ou": [],
+"FR": [
+8,
+0.375,
+0
+]
+},
+"Codonoblepharon forsteri": {
+"k": 7683852,
+"g": "v",
+"ou": [],
+"FR": [
+29,
+0.379,
+0
+]
+},
+"Codriophorus aquaticus": {
+"k": 7622470,
+"g": "v",
+"ou": [],
+"FR": [
+9,
+0.444,
+0
+]
+},
+"Colura calyptrifolia": {
+"k": 2688820,
+"g": "v",
+"ou": [],
+"FR": [
+6,
+1.0,
+0
+]
+},
+"Crocus ligusticus": {
+"k": 2747814,
+"g": "v",
+"ou": [],
+"FR": [
+5,
+0.4,
+0
+]
+},
+"Crossocalyx hellerianus": {
+"k": 2689424,
+"g": "v",
+"ou": [],
+"FR": [
+6,
+0.667,
+0
+]
+},
+"Cucurbita moschata": {
+"k": 7393329,
+"g": "v",
+"ou": [],
+"FR": [
+5,
+0.4,
+0
+]
+},
+"Cynodontium bruntonii": {
+"k": 2675179,
+"g": "v",
+"ou": [],
+"FR": [
+5,
+0.4,
+0
+]
+},
+"Dactylorhiza elata": {
+"k": 7861697,
+"g": "v",
+"ou": [],
+"FR": [
+84,
+0.345,
+3
+]
+},
+"Dianthus glacialis": {
+"k": 7419348,
+"g": "v",
+"ou": [],
+"CH": [
+44,
+0.841,
+0
+]
+},
+"Dicranodontium denudatum": {
+"k": 2675239,
+"g": "v",
+"ou": [],
+"FR": [
+10,
+0.4,
+0
+]
+},
+"Dicranum majus": {
+"k": 2675427,
+"g": "v",
+"ou": [],
+"FR": [
+14,
+0.357,
+0
+]
+},
+"Diphyscium foliosum": {
+"k": 2682864,
+"g": "v",
+"ou": [],
+"FR": [
+25,
+0.32,
+0
+]
+},
+"Distichium capillaceum": {
+"k": 2675901,
+"g": "v",
+"ou": [],
+"FR": [
+10,
+0.5,
+0
+]
+},
+"Ditrichum pallidum": {
+"k": 5282337,
+"g": "v",
+"ou": [],
+"FR": [
+5,
+0.8,
+3
+]
+},
+"Draba ladina": {
+"k": 3049722,
+"g": "v",
+"ou": [],
+"CH": [
+5,
+1.0,
+0
+]
+},
+"Dracocephalum ruyschiana": {
+"k": 3901967,
+"g": "v",
+"ou": [],
+"CH": [
+33,
+0.364,
+0
+]
+},
+"Drepanolejeunea hamatifolia": {
+"k": 2688814,
+"g": "v",
+"ou": [],
+"FR": [
+5,
+1.0,
+0
+]
+},
+"Drosera obovata": {
+"k": 3190848,
+"g": "v",
+"ou": [],
+"CH": [
+11,
+0.727,
+0
+]
+},
+"Echinospartum horridum": {
+"k": 2959222,
+"g": "v",
+"ou": [],
+"FR": [
+9,
+0.333,
+0
+]
+},
+"Echium montenielluense": {
+"k": 10532583,
+"g": "v",
+"ou": [],
+"FR": [
+5,
+0.4,
+0
+]
+},
+"Ehrharta erecta": {
+"k": 2702863,
+"g": "v",
+"ou": [],
+"FR": [
+6,
+0.5,
+0
+]
+},
+"Encalypta ciliata": {
+"k": 5280166,
+"g": "v",
+"ou": [],
+"FR": [
+5,
+0.4,
+0
+]
+},
+"Entosthodon obtusus": {
+"k": 2674037,
+"g": "v",
+"ou": [],
+"FR": [
+6,
+0.5,
+0
+]
+},
+"Epipactis bugacensis": {
+"k": 5318875,
+"g": "v",
+"ou": [],
+"FR": [
+14,
+0.357,
+0
+]
+},
+"Epipactis phyllanthes": {
+"k": 5318980,
+"g": "v",
+"ou": [],
+"FR": [
+12,
+0.75,
+4
+]
+},
+"Epipterygium tozeri": {
+"k": 2677025,
+"g": "v",
+"ou": [],
+"FR": [
+6,
+0.333,
+0
+]
+},
+"Eudianthe laeta": {
+"k": 3814137,
+"g": "v",
+"ou": [],
+"FR": [
+20,
+0.3,
+0
+]
+},
+"Fabronia pusilla": {
+"k": 2681444,
+"g": "v",
+"ou": [],
+"FR": [
+12,
+0.5,
+0
+]
+},
+"Fissidens adianthoides": {
+"k": 5281267,
+"g": "v",
+"ou": [],
+"FR": [
+10,
+0.3,
+0
+]
+},
+"Fossombronia wondraczekii": {
+"k": 7527936,
+"g": "v",
+"ou": [],
+"FR": [
+7,
+0.571,
+0
+]
+},
+"Frullania fragilifolia": {
+"k": 5836834,
+"g": "v",
+"ou": [],
+"FR": [
+10,
+0.5,
+0
+]
+},
+"Fuscocephaloziopsis connivens": {
+"k": 9443095,
+"g": "v",
+"ou": [],
+"FR": [
+7,
+0.571,
+0
+]
+},
+"Gagea apulica": {
+"k": 9567115,
+"g": "v",
+"ou": [],
+"FR": [
+10,
+0.4,
+0
+]
+},
+"Gagea spathacea": {
+"k": 5299797,
+"g": "v",
+"ou": [],
+"FR": [
+6,
+0.667,
+0
+]
+},
+"Galium scabrum": {
+"k": 2913208,
+"g": "v",
+"ou": [],
+"FR": [
+5,
+0.4,
+0
+]
+},
+"Gladiolus palustris": {
+"k": 2750279,
+"g": "v",
+"ou": [],
+"FR": [
+18,
+0.333,
+0
+]
+},
+"Gongylanthus ericetorum": {
+"k": 2689501,
+"g": "v",
+"ou": [],
+"FR": [
+12,
+0.583,
+0
+]
+},
+"Grimmia dissimulata": {
+"k": 5281775,
+"g": "v",
+"ou": [],
+"FR": [
+6,
+0.5,
+0
+]
+},
+"Grimmia tergestina": {
+"k": 7777829,
+"g": "v",
+"ou": [],
+"FR": [
+6,
+0.333,
+0
+]
+},
+"Gymnocolea inflata": {
+"k": 2689446,
+"g": "v",
+"ou": [],
+"FR": [
+5,
+0.6,
+0
+]
+},
+"Habrodon perpusillus": {
+"k": 2681316,
+"g": "v",
+"ou": [],
+"FR": [
+7,
+0.571,
+0
+]
+},
+"Hamatocaulis vernicosus": {
+"k": 2681714,
+"g": "v",
+"ou": [],
+"FR": [
+5,
+0.4,
+0
+]
+},
+"Heterocladium flaccidum": {
+"k": 7599742,
+"g": "v",
+"ou": [],
+"FR": [
+5,
+1.0,
+0
+]
+},
+"Himantoglossum robertianum": {
+"k": 5324959,
+"g": "v",
+"ou": [],
+"CH": [
+32,
+0.406,
+0
+]
+},
+"Hornungia procumbens": {
+"k": 5376158,
+"g": "v",
+"ou": [],
+"CH": [
+10,
+1.0,
+0
+]
+},
+"Hyocomium armoricum": {
+"k": 2682400,
+"g": "v",
+"ou": [],
+"FR": [
+18,
+0.444,
+0
+]
+},
+"Hypericum gentianoides": {
+"k": 3189514,
+"g": "v",
+"ou": [],
+"FR": [
+11,
+0.364,
+0
+]
+},
+"Iris tuberosa": {
+"k": 5298224,
+"g": "v",
+"ou": [],
+"FR": [
+13,
+0.308,
+0
+]
+},
+"Jubula hutchinsiae": {
+"k": 5286320,
+"g": "v",
+"ou": [],
+"FR": [
+7,
+1.0,
+0
+]
+},
+"Jungermannia atrovirens": {
+"k": 2689392,
+"g": "v",
+"ou": [],
+"FR": [
+6,
+0.5,
+0
+]
+},
+"Lejeunea cavifolia": {
+"k": 8871572,
+"g": "v",
+"ou": [],
+"FR": [
+19,
+0.368,
+0
+]
+},
+"Limonium contortirameum": {
+"k": 4088594,
+"g": "v",
+"ou": [],
+"FR": [
+10,
+0.3,
+0
+]
+},
+"Lophocolea fragrans": {
+"k": 7868065,
+"g": "v",
+"ou": [],
+"FR": [
+7,
+0.857,
+0
+]
+},
+"Lophocolea minor": {
+"k": 4276910,
+"g": "v",
+"ou": [],
+"FR": [
+12,
+0.333,
+0
+]
+},
+"Lophozia silvicola": {
+"k": 4277247,
+"g": "v",
+"ou": [],
+"FR": [
+6,
+0.667,
+0
+]
+},
+"Lycopodiella inundata": {
+"k": 2688345,
+"g": "v",
+"ou": [],
+"FR": [
+81,
+0.321,
+15
+]
+},
+"Malva nicaeensis": {
+"k": 3152367,
+"g": "v",
+"ou": [],
+"FR": [
+5,
+0.6,
+0
+]
+},
+"Malva parviflora": {
+"k": 3152378,
+"g": "v",
+"ou": [],
+"FR": [
+10,
+0.4,
+0
+]
+},
+"Mannia fragrans": {
+"k": 5286289,
+"g": "v",
+"ou": [],
+"FR": [
+9,
+0.333,
+0
+]
+},
+"Mannia triandra": {
+"k": 5286287,
+"g": "v",
+"ou": [],
+"FR": [
+5,
+0.6,
+0
+]
+},
+"Marchantia paleacea": {
+"k": 2688573,
+"g": "v",
+"ou": [],
+"FR": [
+5,
+0.8,
+0
+]
+},
+"Marchesinia mackaii": {
+"k": 2688877,
+"g": "v",
+"ou": [],
+"FR": [
+8,
+0.75,
+0
+]
+},
+"Marsupella emarginata": {
+"k": 2689264,
+"g": "v",
+"ou": [],
+"FR": [
+14,
+0.429,
+0
+]
+},
+"Medicago secundiflora": {
+"k": 2965236,
+"g": "v",
+"ou": [],
+"FR": [
+11,
+0.364,
+0
+]
+},
+"Mesoptychia turbinata": {
+"k": 9105396,
+"g": "v",
+"ou": [],
+"FR": [
+7,
+0.429,
+0
+]
+},
+"Metzgeria conjugata": {
+"k": 5710215,
+"g": "v",
+"ou": [],
+"FR": [
+9,
+0.333,
+0
+]
+},
+"Metzgeria violacea": {
+"k": 5286379,
+"g": "v",
+"ou": [],
+"FR": [
+5,
+0.4,
+0
+]
+},
+"Microlejeunea ulicina": {
+"k": 2688792,
+"g": "v",
+"ou": [],
+"FR": [
+26,
+0.308,
+0
+]
+},
+"Moehringia lebrunii": {
+"k": 3810382,
+"g": "v",
+"ou": [],
+"FR": [
+15,
+0.467,
+0
+]
+},
+"Myosotis rehsteineri": {
+"k": 7930390,
+"g": "v",
+"ou": [],
+"CH": [
+12,
+0.5,
+0
+]
+},
+"Myurella julacea": {
+"k": 5283520,
+"g": "v",
+"ou": [],
+"FR": [
+5,
+0.4,
+0
+]
+},
+"Neotinea lactea": {
+"k": 2812434,
+"g": "v",
+"ou": [],
+"FR": [
+206,
+0.34,
+22
+]
+},
+"Nepeta nuda": {
+"k": 7309059,
+"g": "v",
+"ou": [],
+"CH": [
+6,
+0.333,
+0
+]
+},
+"Odontoschisma sphagni": {
+"k": 2689176,
+"g": "v",
+"ou": [],
+"FR": [
+6,
+0.833,
+0
+]
+},
+"Oligotrichum hercynicum": {
+"k": 2683049,
+"g": "v",
+"ou": [],
+"FR": [
+7,
+0.429,
+0
+]
+},
+"Ophioglossum vulgatum": {
+"k": 2650133,
+"g": "v",
+"ou": [],
+"CH": [
+13,
+0.385,
+0
+]
+},
+"Ophrys castroviejoi": {
+"k": 7454031,
+"g": "v",
+"ou": [],
+"FR": [
+22,
+0.409,
+0
+]
+},
+"Ophrys daneschiana": {
+"k": 3655933,
+"g": "v",
+"ou": [],
+"FR": [
+10,
+0.4,
+0
+]
+},
+"Ophrys flavicans": {
+"k": 2792725,
+"g": "v",
+"ou": [],
+"FR": [
+384,
+0.365,
+29
+]
+},
+"Ophrys heraultii": {
+"k": 2792789,
+"g": "v",
+"ou": [],
+"FR": [
+10,
+0.5,
+0
+]
+},
+"Ophrys minuticauda": {
+"k": 2792966,
+"g": "v",
+"ou": [],
+"FR": [
+6,
+0.5,
+0
+]
+},
+"Ophrys speculum": {
+"k": 2792665,
+"g": "v",
+"ou": [],
+"FR": [
+153,
+0.725,
+37
+]
+},
+"Ophrys tenthredinifera": {
+"k": 2793126,
+"g": "v",
+"ou": [],
+"FR": [
+78,
+0.692,
+28
+]
+},
+"Orchis macra": {
+"k": 2809928,
+"g": "v",
+"ou": [],
+"FR": [
+6,
+0.333,
+0
+]
+},
+"Orchis spitzelii": {
+"k": 2849584,
+"g": "v",
+"ou": [],
+"FR": [
+148,
+0.318,
+0
+]
+},
+"Orobanche alsatica": {
+"k": 7332642,
+"g": "v",
+"ou": [],
+"FR": [
+19,
+0.316,
+0
+]
+},
+"Orthodicranum tauricum": {
+"k": 7600680,
+"g": "v",
+"ou": [],
+"FR": [
+8,
+0.375,
+0
+]
+},
+"Oxymitra incrassata": {
+"k": 5286292,
+"g": "v",
+"ou": [],
+"FR": [
+18,
+0.389,
+0
+]
+},
+"Paeonia corsica": {
+"k": 3614218,
+"g": "v",
+"ou": [],
+"FR": [
+8,
+0.375,
+0
+]
+},
+"Paeonia mascula": {
+"k": 7155281,
+"g": "v",
+"ou": [],
+"FR": [
+8,
+0.375,
+0
+]
+},
+"Phaeoceros laevis": {
+"k": 2689611,
+"g": "v",
+"ou": [],
+"FR": [
+5,
+0.4,
+0
+]
+},
+"Pinguicula longifolia": {
+"k": 8072967,
+"g": "v",
+"ou": [],
+"FR": [
+69,
+0.304,
+16
+]
+},
+"Plantago macrorhiza": {
+"k": 4155415,
+"g": "v",
+"ou": [],
+"FR": [
+5,
+0.6,
+0
+]
+},
+"Plasteurhynchium meridionale": {
+"k": 7351936,
+"g": "v",
+"ou": [],
+"FR": [
+5,
+0.6,
+0
+]
+},
+"Platygyrium repens": {
+"k": 2682514,
+"g": "v",
+"ou": [],
+"FR": [
+18,
+0.333,
+0
+]
+},
+"Pohlia cruda": {
+"k": 5282641,
+"g": "v",
+"ou": [],
+"FR": [
+13,
+0.308,
+0
+]
+},
+"Pohlia wahlenbergii": {
+"k": 5282635,
+"g": "v",
+"ou": [],
+"FR": [
+8,
+0.5,
+0
+]
+},
+"Porella arboris-vitae": {
+"k": 5836724,
+"g": "v",
+"ou": [],
+"FR": [
+25,
+0.36,
+0
+]
+},
+"Porella pinnata": {
+"k": 5286318,
+"g": "v",
+"ou": [],
+"FR": [
+5,
+1.0,
+0
+]
+},
+"Potamogeton pusillus": {
+"k": 8351789,
+"g": "v",
+"ou": [],
+"FR": [
+9,
+0.444,
+0
+]
+},
+"Pseudoleskeella catenulata": {
+"k": 2681352,
+"g": "v",
+"ou": [],
+"FR": [
+6,
+0.5,
+0
+]
+},
+"Pseudomarsupidium decipiens": {
+"k": 5837545,
+"g": "v",
+"ou": [],
+"FR": [
+5,
+1.0,
+0
+]
+},
+"Ptilidium pulcherrimum": {
+"k": 2688707,
+"g": "v",
+"ou": [],
+"FR": [
+10,
+0.7,
+0
+]
+},
+"Ptilostemon casabonae": {
+"k": 3096880,
+"g": "v",
+"ou": [],
+"FR": [
+106,
+0.396,
+0
+]
+},
+"Pulicaria sicula": {
+"k": 3095659,
+"g": "v",
+"ou": [],
+"FR": [
+5,
+0.8,
+0
+]
+},
+"Pulsatilla vulgaris": {
+"k": 3033621,
+"g": "v",
+"ou": [],
+"CH": [
+48,
+0.312,
+0
+]
+},
+"Rhynchospora fusca": {
+"k": 8388555,
+"g": "v",
+"ou": [],
+"FR": [
+6,
+0.333,
+2
+]
+},
+"Rhynchostegium murale": {
+"k": 2680190,
+"g": "v",
+"ou": [],
+"FR": [
+6,
+0.333,
+0
+]
+},
+"Riccia bifurca": {
+"k": 5710080,
+"g": "v",
+"ou": [],
+"FR": [
+10,
+0.4,
+0
+]
+},
+"Romulea ligustica": {
+"k": 2743991,
+"g": "v",
+"ou": [],
+"FR": [
+6,
+1.0,
+0
+]
+},
+"Romulea revelierei": {
+"k": 2743835,
+"g": "v",
+"ou": [],
+"FR": [
+22,
+0.318,
+0
+]
+},
+"Rumex nivalis": {
+"k": 4037955,
+"g": "v",
+"ou": [],
+"CH": [
+10,
+0.3,
+0
+]
+},
+"Saccogyna viticulosa": {
+"k": 2689016,
+"g": "v",
+"ou": [],
+"FR": [
+13,
+0.615,
+0
+]
+},
+"Sagina pilifera": {
+"k": 8181150,
+"g": "v",
+"ou": [],
+"FR": [
+5,
+0.4,
+0
+]
+},
+"Santolina corsica": {
+"k": 4252927,
+"g": "v",
+"ou": [],
+"FR": [
+9,
+0.556,
+0
+]
+},
+"Saponaria bellidifolia": {
+"k": 3812815,
+"g": "v",
+"ou": [],
+"FR": [
+8,
+0.75,
+0
+]
+},
+"Saxifraga cernua": {
+"k": 3032869,
+"g": "v",
+"ou": [],
+"CH": [
+9,
+0.333,
+0
+]
+},
+"Saxifraga rosacea": {
+"k": 3032758,
+"g": "v",
+"ou": [],
+"FR": [
+9,
+0.333,
+3
+]
+},
+"Scapania cuspiduligera": {
+"k": 8306353,
+"g": "v",
+"ou": [],
+"FR": [
+7,
+0.571,
+0
+]
+},
+"Scapania umbrosa": {
+"k": 4277183,
+"g": "v",
+"ou": [],
+"FR": [
+9,
+0.667,
+0
+]
+},
+"Scapania undulata": {
+"k": 2689218,
+"g": "v",
+"ou": [],
+"FR": [
+21,
+0.381,
+0
+]
+},
+"Scheuchzeria palustris": {
+"k": 2865260,
+"g": "v",
+"ou": [],
+"CH": [
+10,
+0.6,
+0
+]
+},
+"Schistostega pennata": {
+"k": 2679339,
+"g": "v",
+"ou": [],
+"FR": [
+14,
+0.5,
+0
+]
+},
+"Scorpidium scorpioides": {
+"k": 2681641,
+"g": "v",
+"ou": [],
+"FR": [
+5,
+0.6,
+0
+]
+},
+"Senecio serpentinicola": {
+"k": 4218437,
+"g": "v",
+"ou": [],
+"FR": [
+6,
+0.5,
+0
+]
+},
+"Serapias nurrica": {
+"k": 5314882,
+"g": "v",
+"ou": [],
+"FR": [
+11,
+0.818,
+9
+]
+},
+"Serapias strictiflora": {
+"k": 5314820,
+"g": "v",
+"ou": [],
+"FR": [
+36,
+0.722,
+3
+]
+},
+"Serapicamptis ligustica": {
+"k": 2813964,
+"g": "v",
+"ou": [],
+"FR": [
+9,
+1.0,
+0
+]
+},
+"Solenostoma gracillimum": {
+"k": 5710187,
+"g": "v",
+"ou": [],
+"FR": [
+8,
+0.625,
+0
+]
+},
+"Southbya nigrella": {
+"k": 8211140,
+"g": "v",
+"ou": [],
+"FR": [
+18,
+0.5,
+0
+]
+},
+"Southbya tophacea": {
+"k": 2689503,
+"g": "v",
+"ou": [],
+"FR": [
+8,
+0.375,
+0
+]
+},
+"Sphaerocarpos europaeus": {
+"k": 9013466,
+"g": "v",
+"ou": [],
+"FR": [
+6,
+0.333,
+0
+]
+},
+"Sphagnum compactum": {
+"k": 2668959,
+"g": "v",
+"ou": [],
+"CH": [
+16,
+0.688,
+0
+]
+},
+"Sphagnum divinum": {
+"k": 10025353,
+"g": "v",
+"ou": [],
+"FR": [
+5,
+0.4,
+0
+]
+},
+"Sphagnum fimbriatum": {
+"k": 2668979,
+"g": "v",
+"ou": [],
+"FR": [
+8,
+0.5,
+0
+]
+},
+"Sphagnum inundatum": {
+"k": 2669060,
+"g": "v",
+"ou": [],
+"FR": [
+5,
+0.4,
+0
+]
+},
+"Sphagnum papillosum": {
+"k": 2668996,
+"g": "v",
+"ou": [],
+"FR": [
+6,
+0.667,
+0
+]
+},
+"Sphagnum pylaesii": {
+"k": 2669149,
+"g": "v",
+"ou": [],
+"FR": [
+7,
+1.0,
+0
+]
+},
+"Sphagnum russowii": {
+"k": 2668970,
+"g": "v",
+"ou": [],
+"FR": [
+5,
+0.4,
+0
+]
+},
+"Sphagnum teres": {
+"k": 12245166,
+"g": "v",
+"ou": [],
+"FR": [
+5,
+0.4,
+0
+]
+},
+"Sphenolobus minutus": {
+"k": 2689422,
+"g": "v",
+"ou": [],
+"FR": [
+10,
+0.6,
+0
+]
+},
+"Syntrichia virescens": {
+"k": 2671254,
+"g": "v",
+"ou": [],
+"FR": [
+9,
+0.333,
+0
+]
+},
+"Tellamia contorta": {
+"k": 2639913,
+"g": "v",
+"ou": [],
+"FR": [
+5,
+0.4,
+0
+]
+},
+"Teucrium capitatum": {
+"k": 7308670,
+"g": "v",
+"ou": [],
+"FR": [
+20,
+0.3,
+0
+]
+},
+"Timmia austriaca": {
+"k": 5282506,
+"g": "v",
+"ou": [],
+"FR": [
+5,
+1.0,
+0
+]
+},
+"Trifolium bocconei": {
+"k": 5359041,
+"g": "v",
+"ou": [],
+"FR": [
+14,
+0.5,
+0
+]
+},
+"Trifolium ligusticum": {
+"k": 5359328,
+"g": "v",
+"ou": [],
+"FR": [
+9,
+0.444,
+0
+]
+},
+"Trifolium michelianum": {
+"k": 5359169,
+"g": "v",
+"ou": [],
+"FR": [
+6,
+0.333,
+0
+]
+},
+"Tritomaria exsectiformis": {
+"k": 2689223,
+"g": "v",
+"ou": [],
+"FR": [
+18,
+0.333,
+0
+]
+},
+"Tuberaria praecox": {
+"k": 3595580,
+"g": "v",
+"ou": [],
+"FR": [
+12,
+0.75,
+0
+]
+},
+"Ulota hutchinsiae": {
+"k": 2671915,
+"g": "v",
+"ou": [],
+"FR": [
+6,
+0.333,
+0
+]
+},
+"Utricularia minor": {
+"k": 3172414,
+"g": "v",
+"ou": [],
+"CH": [
+5,
+0.6,
+0
+]
+},
+"Vaccinium microcarpum": {
+"k": 8344892,
+"g": "v",
+"ou": [],
+"CH": [
+10,
+0.5,
+0
+]
+},
+"Vandenboschia speciosa": {
+"k": 3606863,
+"g": "v",
+"ou": [],
+"FR": [
+26,
+0.385,
+0
+]
+},
+"Vicia laeta": {
+"k": 2974885,
+"g": "v",
+"ou": [],
+"FR": [
+20,
+0.85,
+16
+]
+},
+"Zygodon conoideus": {
+"k": 5280968,
+"g": "v",
+"ou": [],
+"FR": [
+5,
+0.4,
+0
+]
+}
+}
+}
