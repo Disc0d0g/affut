@@ -16,6 +16,8 @@ au-delà de 3 km elle passe « dans le secteur », au-delà de 10 km elle est re
 Format d'un carreau : {"v": 2, "m": mois (0 à 11), "r": 3, "d": date, "k": [clés GBIF], "l": [liste, ...], "s": {id du spot: n° de liste}}
 Une liste : [total oiseaux, sensibles oiseaux, [n° de clé, nombre, ...], total mammifères, sensibles mammifères, [n° de clé, nombre, ...],
 oiseaux du secteur [n° de clé, nombre, ...], mammifères du secteur [n° de clé, nombre, ...]]
+Reprise : chaque emplacement terminé est noté dans .voir-cache/ (gardé d'un passage à l'autre par GitHub Actions). Un passage arrêté au milieu
+d'un carreau, ou une demande sans réponse, ne fait donc plus rien recommencer.
 Données : GBIF.org et ses fournisseurs de données.
 """
 import concurrent.futures as cf
@@ -35,20 +37,50 @@ SPOTS, OUT = os.path.join(ROOT, 'spots'), os.path.join(ROOT, 'voir')
 GBIF = 'https://api.gbif.org/v1/'
 UA = 'Affut-voir/1.0 (+https://disc0d0g.github.io/affut/)'
 BUDGET = float(os.environ.get('VOIR_BUDGET_MIN', '150')) * 60
-WORKERS = int(os.environ.get('VOIR_WORKERS', '5'))
+WORKERS = int(os.environ.get('VOIR_WORKERS', '8'))
 RADIUS, LIM_B, LIM_M, LIM_S, FORMAT = 3, 30, 15, 12, 2
+CACHE = os.path.join(ROOT, '.voir-cache', 'reprise.json')
 STEP = 0.005  # environ 500 m : les spots d'une même case partagent la liste du premier
 START = time.time()
 over = lambda: time.time() - START > BUDGET
 SPECIES, LOCK = {}, threading.Lock()  # clé GBIF : (groupe 'o', 'm' ou '', maille en km si elle est sensible, sinon 0, nommée dans SENS)
 
 
+DONE, STATS = {}, {'demandes': 0, 'attente': 0.0, 'refus': 0}  # emplacements déjà faits : résultat de query()
+
+
+def reprise(month):
+    """Relit ce que les passages précédents ont déjà fait pour ce mois."""
+    try:
+        j = json.load(open(CACHE, encoding='utf-8'))
+        if j['m'] == month and j['v'] == FORMAT and (datetime.date.today() - datetime.date.fromisoformat(j['d'])).days < 20:
+            DONE.update(j['c'])
+            STATS['debut'] = j['d']
+        SPECIES.update({k: tuple(x) for k, x in j['e'].items()})
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        pass
+
+
+def garder(month):
+    os.makedirs(os.path.dirname(CACHE), exist_ok=True)
+    with LOCK:
+        j = {'v': FORMAT, 'm': month, 'd': STATS.get('debut') or datetime.date.today().isoformat(), 'c': dict(DONE), 'e': {k: x for k, x in SPECIES.items() if x[1] != 99}}
+    with open(CACHE + '.tmp', 'w', encoding='utf-8') as f:
+        json.dump(j, f, separators=(',', ':'))
+    os.replace(CACHE + '.tmp', CACHE)
+
+
 def get(url, tries=5):
     for i in range(tries):
         try:
+            t0 = time.time()
             with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': UA}), timeout=90) as r:
-                return json.loads(r.read().decode('utf-8'))
+                j = json.loads(r.read().decode('utf-8'))
+            STATS['demandes'] += 1
+            STATS['attente'] += time.time() - t0
+            return j
         except (urllib.error.URLError, TimeoutError, OSError, ValueError) as e:
+            STATS['refus'] += 1
             if i == tries - 1:
                 print('  échec', url[:150], e, flush=True)
                 return None
@@ -98,17 +130,21 @@ def query(lat, lng, month):
     fac = {f['field']: {c['name']: c['count'] for c in f['counts']} for f in j.get('facets') or []}
     moy = {}
     if j.get('count'):
-        # GBIF ne sait pas filtrer « précise ou non indiquée » : on compte tout, puis on retire les positions larges
-        for bande in (f'{RADIUS * 1000},10000', '10001,10000000'):
+        # GBIF ne sait pas filtrer « précise ou non indiquée » : on compte tout, puis on retire les positions larges.
+        # La bande du milieu n'est demandée que s'il y a des positions larges.
+        for bande in (f'{RADIUS * 1000},10000000', f'{RADIUS * 1000},10000'):
             w = get(GBIF + 'occurrence/search?' + urllib.parse.urlencode(q + [('coordinateUncertaintyInMeters', bande)]))
             if w is None:
                 return None
             for f in w.get('facets') or []:
                 for c in f['counts']:
-                    if c['name'] in fac.get(f['field'], {}):
+                    if bande.endswith(',10000'):
+                        if f['field'] == 'SPECIES_KEY':
+                            moy[c['name']] = c['count']
+                    elif c['name'] in fac.get(f['field'], {}):
                         fac[f['field']][c['name']] = max(0, fac[f['field']][c['name']] - c['count'])
-                    if f['field'] == 'SPECIES_KEY' and bande.endswith(',10000'):
-                        moy[c['name']] = c['count']
+            if not w.get('count'):
+                break
     cls = fac.get('CLASS_KEY', {})
     out = {'o': [cls.get('212', 0), 0, [], []], 'm': [cls.get('359', 0), 0, [], []]}
     lim = {'o': LIM_B, 'm': LIM_M}
@@ -144,9 +180,24 @@ def tile(name, month, pool):
     for r in rows:
         groups.setdefault((round(r[2] / STEP), round(r[3] / (STEP * 1.4))), []).append(r)
     cells = list(groups.values())
-    res = list(pool.map(lambda c: None if over() else query(c[0][2], c[0][3], month), cells))
+    clef = lambda c: f'{c[0][2]:.5f},{c[0][3]:.5f}'
+
+    def un(c):
+        k = clef(c)
+        if k not in DONE and not over():
+            r = query(c[0][2], c[0][3], month)
+            if r is not None:
+                with LOCK:
+                    DONE[k] = r
+        return DONE.get(k)
+
+    for lot in range(0, len(cells), 100):
+        list(pool.map(un, cells[lot:lot + 100]))
+        garder(month)
+    res = list(pool.map(un, cells))  # deuxième essai pour les demandes restées sans réponse
     if any(r is None for r in res):
-        return None, len(cells)
+        garder(month)
+        return None, sum(r is not None for r in res)
     keys, kidx, lists, lidx, spots = [], {}, [], {}, {}
 
     def pack(pairs):
@@ -187,6 +238,8 @@ def main():
             pass
         todo.append(t)
     print(f'{len(todo)} carreaux à faire sur {len(tiles)}, mois {month + 1}', flush=True)
+    reprise(month)
+    print(f'{len(DONE)} emplacements repris', flush=True)
     fail = []
     with cf.ThreadPoolExecutor(WORKERS) as pool:
         for i, t in enumerate(todo):
@@ -196,7 +249,7 @@ def main():
             data, n = tile(t, month, pool)
             if data is None:
                 fail.append(t)
-                print(f'{t} : incomplet, à refaire', flush=True)
+                print(f'{t} : incomplet, {n} emplacements gardés pour la suite', flush=True)
                 continue
             with open(os.path.join(OUT, t + '.json'), 'w', encoding='utf-8') as f:
                 json.dump(data, f, separators=(',', ':'))
@@ -204,6 +257,8 @@ def main():
     ok = [t for t in tiles if t not in fail and os.path.exists(os.path.join(OUT, t + '.json'))]
     with open(os.path.join(OUT, 'index.json'), 'w', encoding='utf-8') as f:
         json.dump({'m': month, 'd': datetime.date.today().isoformat(), 'r': RADIUS, 'src': 'GBIF.org (CC0 et CC BY 4.0)', 't': ok, 'reste': len(fail)}, f, separators=(',', ':'))
+    garder(month)
+    print(f"{STATS['demandes']} demandes, {STATS['attente'] / max(1, STATS['demandes']):.1f} s en moyenne, {STATS['refus']} refus ou pannes, {len(DONE)} emplacements faits", flush=True)
     print(f'{len(ok)} carreaux prêts, {len(fail)} à refaire, {len(SPECIES)} espèces', flush=True)
     if os.environ.get('GITHUB_OUTPUT'):
         with open(os.environ['GITHUB_OUTPUT'], 'a') as f:
