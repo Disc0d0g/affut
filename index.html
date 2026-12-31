@@ -1025,8 +1025,10 @@ async function tuileMere(l,c){
     const im=await createImageBitmap(await r.blob()),w=im.width/n,cv=document.createElement('canvas');cv.width=cv.height=256;const g=cv.getContext('2d');g.imageSmoothingQuality='high';
     g.drawImage(im,(c.x-x*n)*w,(c.y-y*n)*w,w,w,0,0,256,256);return new Promise(ok=>cv.toBlob(b=>ok(b?URL.createObjectURL(b):null)))}
   return null}
-const avecMere=(C,base)=>C.extend({createTile:function(c,done){const l=this,t=base.prototype.createTile.call(l,c,(e,x)=>{if(!e||t._mere)return done(e,x);t._mere=1;
-  tuileMere(l,c).then(u=>{if(!u)return done(e,x);tmN++;t.addEventListener('load',()=>URL.revokeObjectURL(u),{once:true});t.src=u}).catch(()=>done(e,x))});return t}});
+/* Avec du réseau, une tuile perdue en route est redemandée trois fois (1,5 s, 5 s et 15 s) : elle ne reste pas floue ou vide jusqu'au prochain déplacement. */
+function redemande(t,u,k){if(k>2||HL())return;setTimeout(async()=>{if(!t.isConnected||HL())return;let b=null;try{const r=await fetch(u,{mode:'cors',credentials:'omit'});if(r.ok)b=await r.blob()}catch(e){}if(!t.isConnected)return;if(!b){redemande(t,u,k+1);return}const v=URL.createObjectURL(b);t._vu=1;t.addEventListener('load',()=>URL.revokeObjectURL(v),{once:true});t.src=v},[1500,5000,15000][k])}
+const avecMere=(C,base)=>C.extend({createTile:function(c,done){const l=this,u0=l.getTileUrl(c),t=base.prototype.createTile.call(l,c,(e,x)=>{if(!e||t._mere)return done(e,x);t._mere=1;redemande(t,u0,0);
+  tuileMere(l,c).then(u=>{if(t._vu){if(u)URL.revokeObjectURL(u);return}if(!u)return done(e,x);tmN++;t.addEventListener('load',()=>URL.revokeObjectURL(u),{once:true});t.src=u}).catch(()=>done(e,x))});return t}});
 const Tuiles=avecMere(L.TileLayer,L.TileLayer),TuilesWms=avecMere(L.TileLayer.WMS,L.TileLayer);
 const tl=(u,o)=>new Tuiles(u,Object.assign({maxZoom:18,keepBuffer:4,updateWhenZooming:false},o));
 const BASES={
@@ -4211,7 +4213,7 @@ $('#drawer').addEventListener('click',e=>{
   else if(a==='import')$('#fileIn').click();
   else if(a==='install'&&installEvt){installEvt.prompt();installEvt.userChoice.finally(()=>{installEvt=null;renderDrawer()})}
 });
-$('#drawer').addEventListener('change',e=>{const t=e.target;if(t.dataset.base)setBase(t.dataset.base);else if(t.dataset.ovg)setOvg(t.dataset.ovg,t.checked||!!t.dataset.part);else if(t.dataset.gdone)gToggleDone(t.dataset.gdone,t.checked);else if(t.dataset.acc)accChange(t);else if(t.dataset.pref)setPref(t.dataset.pref,t.checked);else if(t.dataset.mpl!=null)gSetPlanted(t.dataset.mpl,t.value);else if(t.dataset.glpo!=null){const g=gp();if(g){g.lpo=g.lpo||{};if(t.checked)g.lpo[t.dataset.glpo]=1;else delete g.lpo[t.dataset.glpo];saveB();const db=$('#drawer .db'),top=db?db.scrollTop:0;renderDrawer();const nn=$('#drawer .db');if(nn)nn.scrollTop=top}}});
+$('#drawer').addEventListener('change',e=>{const t=e.target;if(t.dataset.base){setBase(t.dataset.base);if(HL())toast('Pas de réseau : chaque fond de carte ne montre que ce que tu as déjà regardé avec lui.',6000)}else if(t.dataset.ovg)setOvg(t.dataset.ovg,t.checked||!!t.dataset.part);else if(t.dataset.gdone)gToggleDone(t.dataset.gdone,t.checked);else if(t.dataset.acc)accChange(t);else if(t.dataset.pref)setPref(t.dataset.pref,t.checked);else if(t.dataset.mpl!=null)gSetPlanted(t.dataset.mpl,t.value);else if(t.dataset.glpo!=null){const g=gp();if(g){g.lpo=g.lpo||{};if(t.checked)g.lpo[t.dataset.glpo]=1;else delete g.lpo[t.dataset.glpo];saveB();const db=$('#drawer .db'),top=db?db.scrollTop:0;renderDrawer();const nn=$('#drawer .db');if(nn)nn.scrollTop=top}}});
 function gSetPlanted(id,v){const g=gp();if(!g)return;g.pl=g.pl||{};if(v)g.pl[id]={y:+v};else delete g.pl[id];saveB();gOpenMod.add(id);gOpenMod.add('care-'+id);
   const db=$('#drawer .db'),top=db?db.scrollTop:0;renderDrawer();const n=$('#drawer .db');if(n)n.scrollTop=top;if(v)toast('Entretien des premières années calé sur ta plantation')}
 function setPref(k,on){S[k]=!!on;saveS();
