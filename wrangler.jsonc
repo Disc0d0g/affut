@@ -6,5 +6,7 @@
   // Pas d'adresse en workers.dev : elle contiendrait le nom du compte. L'appli répond seulement sur son domaine.
   "workers_dev": false,
   "preview_urls": false,
+  // Adresse d'essai avant la bascule. Ensuite : affut-nature.fr et www.affut-nature.fr, et l'essai disparaît.
+  "routes": [{ "pattern": "essai.affut-nature.fr", "custom_domain": true }],
   "assets": { "directory": "./" }
 }
