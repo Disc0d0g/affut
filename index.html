@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<script>/* une seule adresse : avec www ou sans https, le carnet serait rangé à part */if(/(^|\.)affut-nature\.fr$/.test(location.hostname)&&(/^www\./.test(location.hostname)||location.protocol==='http:'))location.replace('https://affut-nature.fr'+location.pathname+location.search+location.hash)</script>
+<script>/* une seule adresse : avec www ou sans https, le carnet serait rangé à part */if(/(^|\.)affut-nature\.fr$/.test(location.hostname)&&(/^(www|essai)\./.test(location.hostname)||location.protocol==='http:'))location.replace('https://affut-nature.fr'+location.pathname+location.search+location.hash)</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Affût · où observer la faune</title>
 <meta name="description" content="Où observer la faune près de chez toi : les spots, les espèces du moment et les bons gestes pour l’accueillir dans ton jardin.">
@@ -4345,7 +4345,7 @@ addEventListener('online',()=>{hlSync();bioG=null;if(tmN){tmN=0;map.eachLayer(l=
 /* Première visite : sw.js arrive après les premières demandes. On lui donne la liste, il les garde aussi. */
 try{performance.setResourceTimingBufferSize(1500)}catch(e){}
 if('serviceWorker'in navigator&&!navigator.serviceWorker.controller)navigator.serviceWorker.addEventListener('controllerchange',()=>setTimeout(()=>{try{const c=navigator.serviceWorker.controller;if(c)c.postMessage({garde:performance.getEntriesByType('resource').map(x=>x.name)})}catch(e){}},2500),{once:true});
-if('serviceWorker'in navigator&&!/^www\./.test(location.hostname)&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker'in navigator&&!/^(www|essai)\./.test(location.hostname)&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>
 </body>
