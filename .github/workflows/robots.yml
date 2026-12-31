@@ -7,7 +7,7 @@ on:
   schedule:
     - cron: '17 3 * * 1'   # chaque lundi : spots d'OpenStreetMap (les carreaux de plus de 25 jours sont refaits)
     - cron: '41 4 1 * *'   # le 1er du mois : index des espèces
-    - cron: '23 1 1 * *'   # le 1er du mois : listes « À voir ici »
+    - cron: '23 1 26 * *'  # le 26 du mois : listes « À voir ici » du mois suivant (il faut une quinzaine d'heures)
     - cron: '11 6 1 * *'   # le 1er du mois : photos des espèces
     - cron: '37 7 1 * *'   # le 1er du mois : sentiers balisés à côté des spots (rando.yml lance ensuite le contrôle des liens)
 permissions:
@@ -27,7 +27,7 @@ jobs:
         if: github.event.schedule == '41 4 1 * *'
         run: gh workflow run especes.yml -R "$R" --ref gh-pages
       - name: À voir ici
-        if: github.event.schedule == '23 1 1 * *'
+        if: github.event.schedule == '23 1 26 * *'
         run: gh workflow run voir.yml -R "$R" --ref gh-pages
       - name: Photos des espèces
         if: github.event.schedule == '11 6 1 * *'
