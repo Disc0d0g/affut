@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Affût : prépare la liste « À voir ici » de chaque spot de France et de Suisse, pour le mois en cours.
+"""Affût : prépare la liste « À voir ici » de chaque spot de France et de Suisse, pour le mois en cours,
+ou pour le mois suivant à partir du 26.
 
-Lancé chaque mois par GitHub Actions (.github/workflows/voir.yml), ou à la main : python3 tools/voir.py
+Lancé le 26 de chaque mois par GitHub Actions (.github/workflows/voir.yml), ou à la main : python3 tools/voir.py
 Sortie : voir/<lat>_<lon>.json, un fichier par carreau de spots, et voir/index.json (mois, date, avancement).
 L'appli lit ces fichiers au lieu d'interroger GBIF à l'ouverture d'une fiche : la liste s'affiche tout de suite,
 et reste disponible hors ligne. Pour un autre mois ou un autre rayon, elle interroge GBIF comme avant.
@@ -170,7 +171,9 @@ def tile(name, month, pool):
 
 def main():
     os.makedirs(OUT, exist_ok=True)
-    month = int(os.environ['VOIR_MOIS']) - 1 if os.environ.get('VOIR_MOIS') else datetime.date.today().month - 1
+    # à partir du 26, le robot prépare le mois suivant : il lui faut une quinzaine d'heures, et l'appli accepte déjà ces listes (vrMois)
+    jour = datetime.date.today()
+    month = int(os.environ['VOIR_MOIS']) - 1 if os.environ.get('VOIR_MOIS') else (jour.month - 1 + (jour.day >= 26)) % 12
     tiles = [k for k, n in sorted(json.load(open(os.path.join(SPOTS, 'index.json'), encoding='utf-8'))['t'].items(), key=lambda x: -x[1]) if n]
     todo, tag = [], (month, datetime.date.today().year)
     for t in tiles:
