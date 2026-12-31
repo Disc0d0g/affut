@@ -6,7 +6,10 @@
   // Pas d'adresse en workers.dev : elle contiendrait le nom du compte. L'appli répond seulement sur son domaine.
   "workers_dev": false,
   "preview_urls": false,
-  // Adresse d'essai avant la bascule. Ensuite : affut-nature.fr et www.affut-nature.fr, et l'essai disparaît.
-  "routes": [{ "pattern": "essai.affut-nature.fr", "custom_domain": true }],
+  // Le domaine, servi par Cloudflare depuis le 31/12/2026 (avant : GitHub Pages, qui reste prêt en secours).
+  "routes": [
+    { "pattern": "affut-nature.fr", "custom_domain": true },
+    { "pattern": "essai.affut-nature.fr", "custom_domain": true }
+  ],
   "assets": { "directory": "./" }
 }
