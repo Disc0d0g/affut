@@ -12,6 +12,7 @@
   "routes": [
     { "pattern": "affut-nature.fr/*", "zone_name": "affut-nature.fr" },
     { "pattern": "www.affut-nature.fr/*", "zone_name": "affut-nature.fr" },
+    // adresse d'essai du 31/12/2026 : index.html la renvoie vers le vrai domaine, comme www
     { "pattern": "essai.affut-nature.fr", "custom_domain": true }
   ],
   "assets": { "directory": "./" }
