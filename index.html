@@ -437,7 +437,7 @@ body.pg #legend{display:none}
 .hsp span{display:flex;flex-direction:column;line-height:1.25}
 .hsp b{font-weight:600;font-size:15.5px}.hsp small{color:var(--mut);font-size:14px}
 .hmapr .btn{display:inline-flex;align-items:center;gap:8px}
-.hmapr .ti{display:block}.rmb{display:inline-flex;align-items:center;gap:8px;margin:4px 0 10px}.rmb .ti{display:block}#rarebar[hidden]{display:none}@media (max-width:720px){body.bnd #rarebar{left:auto;right:10px;transform:none}}.hsais{margin-top:4px}.qlv{margin:4px 0;font-weight:700;font-size:15px}.leaflet-popup-content .qlv{color:#3d3a33}.qlv.qx{color:var(--bad)}.qlv.qh,.qlv.qs{color:var(--hott)}.leaflet-popup-content .qlv.qx{color:#991b1b}.leaflet-popup-content .qlv.qh,.leaflet-popup-content .qlv.qs{color:#9a3412}
+.hmapr .ti{display:block}.rmb{display:inline-flex;align-items:center;gap:8px;margin:4px 0 10px}.rmb .ti{display:block}#rarebar[hidden]{display:none}@media (max-width:720px){body.bnd #rarebar{left:auto;right:10px;transform:none}}.hsais{margin-top:4px}.qll{list-style:none;margin:4px 0;padding:0}.qll li{margin:0;padding:0;border:0}.qll a{display:inline-block;padding:5px 0;font-size:15.5px}.qor{margin:2px 0 6px}.qor summary{font-size:15px}.leaflet-popup-content .qor p{margin:4px 0}.qlv{margin:4px 0;font-weight:700;font-size:15px}.leaflet-popup-content .qlv{color:#3d3a33}.qlv.qx{color:var(--bad)}.qlv.qh,.qlv.qs{color:var(--hott)}.leaflet-popup-content .qlv.qx{color:#991b1b}.leaflet-popup-content .qlv.qh,.leaflet-popup-content .qlv.qs{color:#9a3412}
 .hq{margin:14px 0 10px;font:700 24px/1.15 'Archivo Narrow',sans-serif}
 .htiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .htile{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-height:124px;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--bg);text-align:left}
@@ -476,7 +476,9 @@ body.pg #legend{display:none}
   .drawer.full:not(.page) .hdrop{max-height:calc(100vh - 170px - var(--nb))}
   .drawer.page{top:56px;height:auto;border-radius:0}
   .drawer{z-index:1060}
-  .sh{cursor:ns-resize}
+  .sh,.drawer:not(.page) .dh{cursor:ns-resize}
+  .drawer:not(.page) .dh{position:relative;touch-action:none;padding-top:18px}
+  .drawer:not(.page) .dh::before{content:'';position:absolute;top:7px;left:50%;width:38px;height:4px;margin-left:-19px;border-radius:2px;background:var(--line)}
   #map .leaflet-control-attribution{font-size:11px;line-height:1.35}#map .leaflet-bottom.leaflet-left{margin-bottom:var(--ah,18px)}
   #legend{bottom:calc(var(--ah,18px) + 32px + var(--nb));left:6px}
   body.drw #legend,body.sht #legend{left:6px;top:64px;bottom:auto}
@@ -1127,7 +1129,8 @@ const GLYPH={
   t:'<path d="M-3.4 6.5L-1.8-2.6H1.8L3.4 6.5Z M-5.2-2.6H5.2V-5.6H-5.2Z" fill="#fff"/>',
   s:'<ellipse rx="6.2" ry="4.2" fill="none" stroke="#fff" stroke-width="2.4"/><path d="M-6.2 0H6.2" stroke="#fff" stroke-width="1.4"/>',
   f:'<circle cx="-3" cy="-4.2" r="2.3" fill="#fff"/><path d="M-5.8 6V0a2.8 2.8 0 0 1 5.6 0V6Z" fill="#fff"/><circle cx="3.7" cy="-0.9" r="1.9" fill="#fff"/><path d="M1.6 6V3a2.1 2.1 0 0 1 4.2 0V6Z" fill="#fff"/>',
-  p:'<path d="M-3.8 6.8V-6.6" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path d="M-3.2-6.4H6L3.4-3.2 6 0H-3.2Z" fill="#fff"/>'
+  p:'<path d="M-3.8 6.8V-6.6" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path d="M-3.2-6.4H6L3.4-3.2 6 0H-3.2Z" fill="#fff"/>',
+  b:'<path d="M0 1.5V7" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><rect x="-6.4" y="-6.2" width="12.8" height="8.6" rx="1.2" fill="#fff"/><path d="M-4-3.7H4M-4-.7H1.6" stroke="COL" stroke-width="1.5" stroke-linecap="round"/>'
 };
 function iconFor(s){
   const b=bkr(s.id),col=TYPES[s.cat][1];
@@ -1191,7 +1194,7 @@ const POPG={fish:'<path d="M-6.5 0C-4-3.8 1-3.8 4 0 1 3.8-4 3.8-6.5 0zM4 0l3-2.6
 /* o : bg fond, g dessin, t nom, s sous-titre, a attribut du bouton, b libellé du bouton */
 function miniPop(ll,o){L.popup({maxWidth:290,minWidth:210,className:'mpop'}).setLatLng(ll).setContent(`<div class="mph">${popIco(o.bg,o.g)}<span><b>${esc(ty(o.t))}</b><small>${esc(ty(o.s))}</small></span></div><button class="btn pri mpb" ${o.a}>${o.b}</button>`).openOn(map)}
 function spotPop(s){const b=bkr(s.id),km=B.home&&B.home.lat!=null?hav([B.home.lat,B.home.lng],[s.lat,s.lng])/1000:null;
-  miniPop([s.lat,s.lng],{bg:TYPES[s.cat][1],g:GLYPH[s.cat].replace(/COL/g,TYPES[s.cat][1]),t:title(s),s:[nrm(title(s))===nrm(TYPES[s.cat][0])?'':TYPES[s.cat][0],km!=null&&km<300?'à '+(km<10?fmt(km,1):fmt(Math.round(km)))+' km de chez toi':'',b.st==='vu'?'déjà visité':b.st==='todo'?'à visiter':'',b.fav?'favori':''].filter(Boolean).join(' · '),a:`data-pop="${esc(s.id)}"`,b:'Voir la fiche'})}
+  miniPop([s.lat,s.lng],{bg:TYPES[s.cat][1],g:(GLYPH[s.cat]||'').replace(/COL/g,TYPES[s.cat][1]),t:title(s),s:[nrm(title(s))===nrm(TYPES[s.cat][0])?'':TYPES[s.cat][0],km!=null&&km<300?'à '+(km<10?fmt(km,1):fmt(Math.round(km)))+' km de chez toi':'',b.st==='vu'?'déjà visité':b.st==='todo'?'à visiter':'',b.fav?'favori':''].filter(Boolean).join(' · '),a:`data-pop="${esc(s.id)}"`,b:'Voir la fiche'})}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-pop]');if(!t)return;map.closePopup();const s=byId.get(t.dataset.pop);if(s)openSpot(s.id)});
 function onSpotClick(s,e){if(picking){if(e)pickAt(e);return}if(tapPop())spotPop(s);else{map.closePopup();openSpot(s.id,true)}}
 function updHere(){const z=map.getZoom()>=10&&dataReady&&!covered(map.getBounds());$('#here').hidden=!z||picking}
@@ -1290,12 +1293,15 @@ const vrIdx=()=>VR.p||(VR.p=getJSON('voir/index.json',{},8000).then(j=>j&&Array.
 function vrTile(k){
   if(!VR.t.has(k)){VR.t.set(k,getJSON('voir/'+k+'.json',{},12000).then(j=>j&&j.s&&j.l?j:null).catch(()=>{VR.t.delete(k);return null}));while(VR.t.size>6)VR.t.delete(VR.t.keys().next().value)}
   return VR.t.get(k)}
+/* Le robot prépare le mois suivant dès le 26 et y passe des heures. Chaque liste couvre trois mois : celle du mois voisin sert donc aussi,
+   la suivante à partir du 26, la précédente jusqu'au 5 (seulement pour « ce mois-ci »). */
+const vrMois=(a,m)=>{if(a===m)return true;const n=new Date(),d=n.getDate();return m===n.getMonth()&&(d>=26&&a===(m+1)%12||d<=5&&a===(m+11)%12)};
 async function vrList(s,cls,m,r,any){
   if(GRP[cls].nat)return null;   // le robot ne prépare que les oiseaux et les mammifères
   if(s.src!=='osm')return null;if(!any&&r!==3)return null;
-  const k=tKey(Math.floor(s.lat),Math.floor(s.lng)),ix=await vrIdx();if(!ix||!ix.t.includes(k))return null;
-  const j=await vrTile(k);if(!j||j.s[s.id]==null)return null;
-  if(!any&&(j.m!==m||Date.now()-Date.parse(j.d)>75*864e5))return null;
+  const k=tKey(Math.floor(s.lat),Math.floor(s.lng)),ix=await vrIdx();if(!ix)return null;
+  const j=await vrTile(k);if(!j||!(j.v>=2)||j.s[s.id]==null)return null;
+  if(!any&&(!vrMois(j.m,m)||Date.now()-Date.parse(j.d)>75*864e5))return null;
   const L=j.l[j.s[s.id]],o=cls==='bird'?0:3,a=L[o+2],w=L[o?7:6]||[],it=[];for(let i=0;i<a.length;i+=2)it.push({key:String(j.k[a[i]]),n:a[i+1]});for(let i=0;i<w.length;i+=2)it.push({key:String(j.k[w[i]]),n:w[i+1],lg:1});
   const names=await pool(it.map(x=>x.key),8,nameOf);store.set(K.names,NAMES);const f=finList(it,names,3,99),list=f.list,hidden=L[o+1]+f.hidden;
   return{total:L[o],hidden,list,m:j.m,d:j.d,old:!!any}}
@@ -1304,7 +1310,7 @@ async function spotList(s,cls,m,r){
   try{return await speciesList(geoSpot(s,r),cls,m)}catch(e){const b=await vrList(s,cls,m,r,true).catch(()=>null);if(b)return b;throw e}}
 /* Les listes des carreaux affichés sont gardées d'avance pour le hors ligne */
 let vrT;function vrWarm(){clearTimeout(vrT);const c=navigator.connection;if(c&&c.saveData)return;
-  vrT=setTimeout(async()=>{if(map.getZoom()<11||navigator.onLine===false)return;const ix=await vrIdx();if(ix)tilesIn(map.getBounds()).filter(k=>ix.t.includes(k)).slice(0,2).forEach(vrTile)},4000)}
+  vrT=setTimeout(async()=>{if(map.getZoom()<11||navigator.onLine===false)return;const ix=await vrIdx();if(ix)tilesIn(map.getBounds()).slice(0,2).forEach(vrTile)},4000)}
 const life=k=>!!(B.life&&B.life[k])||!!(NAMES[k]&&NAMES[k].sci&&lifeIdx().has(nrmSci(NAMES[k].sci)));
 /* Noms français absents ou mal orthographiés dans GBIF */
 const FRFIX={'Pipistrellus kuhlii':'Pipistrelle de Kuhl','Rhinolophus hipposideros':'Petit rhinolophe','Rhinolophus ferrumequinum':'Grand rhinolophe','Myotis mystacinus':'Murin à moustaches','Hypsugo savii':'Vespère de Savi','Tadarida teniotis':'Molosse de Cestoni'};
@@ -1970,7 +1976,26 @@ const quLab=p=>[QUL[quInf(p).lv],quTxt(p)].filter(Boolean).join(', ');
 const quSort=(a,b)=>quNow(b.properties)-quNow(a.properties)||QUO.indexOf(quInf(a.properties).lv)-QUO.indexOf(quInf(b.properties).lv);
 function bioStyle(p){const lv=quInf(p).lv;if(!quNow(p))return{color:'#8a6a4a',weight:1,dashArray:'4 4',fillColor:'#c8a27c',fillOpacity:.06};
   return lv==='x'?{color:'#991b1b',weight:2,fillColor:'#dc2626',fillOpacity:.26}:lv==='c'?{color:'#a16207',weight:1.2,dashArray:'5 4',fillColor:'#eab308',fillOpacity:.08}:{color:'#c2410c',weight:1.6,fillColor:'#f97316',fillOpacity:.2}}
-function bioPopup(p,id){const info=safeUrl(p.info_url),d=toText(p.description);return `<b>${esc(p.name||'Zone de quiétude')}</b><p class="qlv q${quNow(p)?quInf(p).lv:'n'}">${esc(quLab(p))}${quNow(p)?'':'. Pas en vigueur en ce moment'}</p><p>${esc(d.slice(0,600))}${d.length>600?'…':''}</p>${info?`<a href="${esc(info)}" target="_blank" rel="noopener">Plus d’infos</a> · `:''}<button class="lnk" data-bio="${esc(String(id))}">Bilan naturaliste de la zone</button><small>Source : Biodiv’Sports</small>`}
+/* Texte des zones de quiétude (31/12/2026, note de Disc0d0g). Le texte d'origine contenait des fautes et un « en cliquant ici » sans lien :
+   l'appli écrit sa propre règle (niveau et dates), montre les liens en clair, et garde le texte du gestionnaire replié, nettoyé et annoncé comme tel.
+   Pour les ZQFS de la Haute Chaîne du Jura, tout est écrit ici, d'après la page de la réserve. */
+const RNJ='https://www.rnn-hautechainedujura.fr/',QUN={'La Calame - La Ramas':'La Calame, La Ramaz','La Vattay - Turet - Vieille Maison':'La Vattay, Turet, Vieille Maison','Col du Sac - Gralet - Poutouille':'Col du Sac, Gralet, Poutouille','La Maréchaude - Chalet - Cabaret':'La Maréchaude, Chalet, Cabaret'};
+const quClean=t=>t.split(/\n+|(?<=[.!?…])\s+(?=[A-ZÀ-Ý«(])/).map(x=>x.replace(/\s+/g,' ').replace(/ +([,.)])/g,'$1').replace(/,(?=[^\s\d])/g,', ').replace(/\.(?=[A-ZÀ-Ý][a-zà-ÿ])/g,'. ').replace(/\( /g,'(').trim()).filter(x=>x&&!/cliqu(ant|ez|er)|t[ée]l[ée]charger/i.test(x)).join(' ');
+function quDoc(p){
+  if(p._d)return p._d;let links=[],text='';const info=safeUrl(p.info_url),add=(u,t)=>{u=safeUrl(u);if(u&&!links.some(x=>x[0]===u))links.push([u,t])};
+  const nm=String(p.name||'').trim(),jur=/^zone de qui[ée]tude de la faune sauvage /i.test(nm)&&/hautechainedujura/.test(p.info_url+' '+p.description);
+  if(jur){const k=nm.replace(/^zone de qui[ée]tude de la faune sauvage /i,''),x=quInf(p).lv==='x';
+    add(RNJ+'reglementation/zones-de-quietude-de-la-faune-sauvage/','La règle, sur le site de la réserve');add(RNJ+'composants/uploads/2017/02/AP_ZQFS-2017-carto.pdf','L’arrêté préfectoral (PDF)');add(RNJ+'cartographie/?default_layer=3'+(x?'':',21'),x?'La carte des zones':'La carte des sentiers balisés pour la période');
+    return p._d={t:QUN[k]||k,s:'Zone de quiétude de la faune sauvage, Haute Chaîne du Jura',r:x?'Personne n’entre dans cette zone pendant la période, à pied, à ski ou en raquettes. Amende possible.':'Pendant la période, reste sur les sentiers balisés exprès, à pied, à ski ou en raquettes.',l:links,o:''}}
+  try{const h=String(p.description||'').replace(/<(br|\/p|\/li|\/div|\/h\d)\b[^>]*>/gi,'\n$&'),d=new DOMParser().parseFromString(h,'text/html');
+    d.querySelectorAll('a[href]').forEach(a=>{const t=a.textContent.replace(/\s+/g,' ').trim(),u=a.getAttribute('href'),near=(a.parentElement?a.parentElement.textContent:'').toLowerCase(),pdf=/\.pdf(\?|$)/i.test(u);
+      add(u,t.length>9&&!/^(https?:|www\.|cliqu|en savoir)/i.test(t)?cap(t.slice(0,70)):pdf&&/arr[êe]t[ée]|d[ée]cret/.test(near)?'L’arrêté (PDF)':pdf?'Le document (PDF)':'La page du gestionnaire')});
+    text=quClean(d.body.textContent)}catch(e){text=quClean(toText(p.description))}
+  add(info,'Plus d’infos');
+  return p._d={t:nm||'Zone de quiétude',s:'',r:'',l:links,o:text}}
+const quLinks=d=>d.l.length?`<ul class="qll">${d.l.slice(0,4).map(([u,t])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join('')}</ul>`:'';
+const quBody=p=>{const d=quDoc(p),n=quNow(p);return `<p class="qlv q${n?quInf(p).lv:'n'}">${esc(quLab(p))}${n?'':'. Pas en vigueur en ce moment'}</p>${d.r?`<p>${esc(d.r)}</p>`:''}${quLinks(d)}${d.o?`<details class="qor"><summary>Le texte du gestionnaire</summary><p class="small">${esc(cut(d.o,900))}</p></details>`:''}`};
+function bioPopup(p,id){const d=quDoc(p);return `<b>${esc(d.t)}</b>${d.s?`<small>${esc(d.s)}</small>`:''}${quBody(p)}<button class="lnk" data-bio="${esc(String(id))}">Bilan naturaliste de la zone</button><small>Source : Biodiv’Sports. Les panneaux sur place font foi.</small>`}
 const BIOF=new Map();
 async function bioFetch(bb){
   let url=BIO+'&in_bbox='+[bb.getWest(),bb.getSouth(),bb.getEast(),bb.getNorth()].map(x=>x.toFixed(4)).join(','),out=[],n=0;
@@ -1978,10 +2003,11 @@ async function bioFetch(bb){
   out=out.filter(f=>f&&f.properties&&quOK(f.properties));out.forEach(f=>BIOF.set(String(f.id),f));return out;
 }
 let bioT,bioWarned=false;
+const bioBack=()=>[false,true].forEach(c=>bioLayer.eachLayer(l=>{if(l.feature&&l.bringToBack&&(quInf(l.feature.properties).lv==='c')===c)l.bringToBack()}));
 async function loadBio(){
   if(!S.ov.includes('bio'))return;
   if(map.getZoom()<10){if(!bioWarned){toast('Zoome davantage pour afficher les zones de quiétude');bioWarned=true}return}
-  try{const f=await bioFetch(map.getBounds());f.forEach(x=>{if(!bioSeen.has(x.id)){bioSeen.add(x.id);bioLayer.addData(x)}});bioLayer.eachLayer(l=>{if(l.feature&&quInf(l.feature.properties).lv==='c'&&l.bringToBack)l.bringToBack()})}catch(e){toast("Biodiv’Sports injoignable pour le moment")}
+  try{const f=await bioFetch(map.getBounds());f.forEach(x=>{if(!bioSeen.has(x.id)){bioSeen.add(x.id);bioLayer.addData(x)}});bioBack()}catch(e){toast("Biodiv’Sports injoignable pour le moment")}
 }
 async function loadQuiet(s){
   let r=quietCache.get(s.id);
@@ -1991,8 +2017,8 @@ async function loadQuiet(s){
   if(!r.length){if(box)box.innerHTML="<p class=\"hint\">Aucune zone de quiétude connue à moins de 2 km. La source, Biodiv’Sports, couvre surtout la France : en Suisse, active « Zones de tranquillité » dans l’onglet Carte.</p>";return}
   const sorted=[...r].sort(quSort);
   [...sorted].reverse().forEach(f=>{const g=L.geoJSON(f,{bubblingMouseEvents:false,style:{...bioStyle(f.properties),weight:1.4},onEachFeature:(x,l)=>l.on('click',e=>L.popup({maxWidth:320}).setLatLng(e.latlng).setContent(bioPopup(f.properties,f.id)).openOn(map))});g.addTo(nearLayer);if(quInf(f.properties).lv==='c')g.bringToBack()});
-  if(box)box.innerHTML=`<ul class="qz">${sorted.map(f=>{const p=f.properties,info=safeUrl(p.info_url),d=toText(p.description);
-    return `<li class="${quNow(p)?'cur':''}"><b>${esc(p.name||'Zone de quiétude')}</b><p class="qlv q${quNow(p)?quInf(p).lv:'n'}">${esc(quLab(p))}${quNow(p)?'':'. Pas en vigueur en ce moment'}</p>${d?`<details><summary>Détails et consignes</summary><p class="small">${esc(d.slice(0,700))}${d.length>700?'…':''}</p>${info?`<a href="${esc(info)}" target="_blank" rel="noopener">Plus d’infos</a>`:''}</details>`:''}<button class="lnk" data-bio="${esc(String(f.id))}">Bilan naturaliste de la zone</button></li>`}).join('')}</ul><p class="hint">Les panneaux sur place font foi. Source : Biodiv’Sports, pour les activités à pied, à ski ou à vélo.</p>`;
+  if(box)box.innerHTML=`<ul class="qz">${sorted.map(f=>{const p=f.properties,d=quDoc(p);
+    return `<li class="${quNow(p)?'cur':''}"><b>${esc(d.t)}</b>${d.s?`<small>${esc(d.s)}</small>`:''}${quBody(p)}<button class="lnk" data-bio="${esc(String(f.id))}">Bilan naturaliste de la zone</button></li>`}).join('')}</ul><p class="hint">Les panneaux sur place font foi. Source : Biodiv’Sports, pour les activités à pied, à ski ou à vélo.</p>`;
 }
 
 /* ---------- lumière et météo ---------- */
@@ -3425,7 +3451,7 @@ function sClick(t){
 }
 
 function renderDrawer(){const d=$('#drawer'),db=d.querySelector('.db'),top=db?db.scrollTop:0;d.innerHTML=drawerHTML();const n=d.querySelector('.db');if(n)n.scrollTop=top;renderMarkers();if(tab==='season'){loadZoneSpecies();sAfter()}if(tab==='book')loadInatObs();if(tab==='home')loadHome()}
-function openDrawer(t){pushSheet();const was=tab;tab=t;if(was!==t)vu({home:'accueil',filt:'carte',season:'saison',jardin:'jardin',book:'profil',aide:'aide',ident:'identifier'}[t]||t,{home:'Accueil',filt:'Carte (réglages)',season:'Saison',jardin:'Mon jardin',book:'Profil',aide:'Aide',ident:'Identifier une espèce'}[t]||t);$('#drawer').hidden=false;const pg=t==='jardin'||(t==='home'&&(S.hs||'a')!=='b');if(t==='home'&&was!=='home'){hSub=null;hPanel=false;hForm=null}if(t==='jardin'&&was!=='jardin'){gView=null;gSheet=null;gRem=false;gSkip=0}if(t==='book'&&was!=='book'){pView=null;pSeg=''}if(t==='aide'&&was!=='aide'){aView=aNext;aNext=null}if(t==='season'&&was!=='season'){sView=sNext;sNext=null;sSheet=null;sMo=false;sKind=''}$('#drawer').classList.toggle('page',pg);$('#drawer').classList.toggle('home',t==='home');if(pg)$('#drawer').classList.remove('full');if(was!==t){const db=$('#drawer .db');if(db)db.scrollTop=0}renderDrawer();document.querySelectorAll('.tool').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===t));if(innerWidth<=720&&(selId||editing))$('#spot').hidden=true}
+function openDrawer(t){pushSheet();const was=tab;tab=t;if(was!==t)vu({home:'accueil',filt:'carte',season:'saison',jardin:'jardin',book:'profil',aide:'aide',ident:'identifier'}[t]||t,{home:'Accueil',filt:'Carte (réglages)',season:'Saison',jardin:'Mon jardin',book:'Profil',aide:'Aide',ident:'Identifier une espèce'}[t]||t);$('#drawer').hidden=false;const pg=t==='jardin'||(t==='home'&&(S.hs||'a')!=='b');if(t==='home'&&was!=='home'){hSub=null;hPanel=false;hForm=null}if(t==='jardin'&&was!=='jardin'){gView=null;gSheet=null;gRem=false;gSkip=0}if(t==='book'&&was!=='book'){pView=null;pSeg=''}if(t==='aide'&&was!=='aide'){aView=aNext;aNext=null}if(t==='season'&&was!=='season'){sView=sNext;sNext=null;sSheet=null;sMo=false;sKind=''}if(was!==t)$('#drawer').classList.remove('full');$('#drawer').classList.toggle('page',pg);$('#drawer').classList.toggle('home',t==='home');if(pg)$('#drawer').classList.remove('full');if(was!==t){const db=$('#drawer .db');if(db)db.scrollTop=0}renderDrawer();document.querySelectorAll('.tool').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===t));if(innerWidth<=720&&(selId||editing))$('#spot').hidden=true}
 function closeDrawer(){tab=null;$('#drawer').hidden=true;$('#drawer').classList.remove('full','page','home');document.querySelectorAll('.tool').forEach(b=>b.setAttribute('aria-pressed','false'));if(innerWidth<=720&&(selId||editing))$('#spot').hidden=false}
 /* Légende (19/12/2026, demande de Disc0d0g) : les spots, puis les espaces naturels affichés, aux couleurs des serveurs
    (lues dans legend/, récupérées par tools/legendes.py ; les couches WMS sont affichées à 50 % d'opacité). */
@@ -4157,6 +4183,13 @@ function spStep(d){const el=$('#spot'),c=el.classList,k=Math.max(0,Math.min(2,(c
 {let y0=null;const el=$('#spot');
   el.addEventListener('touchstart',e=>{const h=e.target.closest('.sh');y0=h&&e.touches.length===1&&innerWidth<=720&&!editing?[e.touches[0].clientX,e.touches[0].clientY]:null},{passive:true});
   el.addEventListener('touchend',e=>{if(!y0)return;const t=e.changedTouches[0],dx=t.clientX-y0[0],dy=t.clientY-y0[1];y0=null;if(Math.abs(dy)>26&&Math.abs(dy)>Math.abs(dx))spStep(dy>0?-1:1)},{passive:true})}
+/* Carte, Saison, Profil, Aide et Identifier (demande de Disc0d0g, 31/12/2026) : on tire l'en-tête vers le haut pour le plein écran, vers le bas pour
+   revenir à la hauteur habituelle, puis pour fermer. Toucher l'en-tête fait pareil. Chaque ouverture repart de la hauteur habituelle. */
+{const el=$('#drawer'),ok=()=>innerWidth<=720&&!el.classList.contains('page');let y0=null,mv=0;
+  el.addEventListener('touchstart',e=>{mv=0;y0=e.target.closest('.dh')&&!e.target.closest('input,select')&&e.touches.length===1&&ok()?[e.touches[0].clientX,e.touches[0].clientY]:null},{passive:true});
+  el.addEventListener('touchend',e=>{if(!y0)return;const t=e.changedTouches[0],dx=t.clientX-y0[0],dy=t.clientY-y0[1];y0=null;if(Math.abs(dy)<=26||Math.abs(dy)<=Math.abs(dx))return;mv=Date.now();
+    if(dy<0)el.classList.add('full');else if(el.classList.contains('full'))el.classList.remove('full');else{closeDrawer();syncBack()}},{passive:true});
+  el.addEventListener('click',e=>{if(ok()&&Date.now()-mv>400&&e.target.closest('.dh')&&!e.target.closest('button,a,input,select,label,summary,[data-a]'))el.classList.toggle('full')})}
 map.on('dragstart',()=>{const el=$('#spot');if(innerWidth<=720&&!el.hidden&&!editing&&!el.classList.contains('full')&&!el.classList.contains('mini'))spStep(-1)});
 $('#spot').addEventListener('click',e=>{
   const t=e.target.closest('[data-a],[data-sp],[data-open],[data-life],[data-inv],[data-fsp],[data-spv],[data-spcard]');if(!t)return;
