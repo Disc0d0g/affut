@@ -6,9 +6,12 @@
   // Pas d'adresse en workers.dev : elle contiendrait le nom du compte. L'appli répond seulement sur son domaine.
   "workers_dev": false,
   "preview_urls": false,
-  // Le domaine, servi par Cloudflare depuis le 31/12/2026 (avant : GitHub Pages, qui reste prêt en secours).
+  // affut-nature.fr et www : des « routes », posées devant les lignes DNS existantes (GitHub Pages). Elles agissent quand ces lignes
+  // sont en « Proxied » (nuage orange) chez Cloudflare ; en « DNS only » (nuage gris), GitHub Pages répond comme avant.
+  // Un « custom_domain » est refusé sur la racine tant que les quatre lignes A existent (essai du 31/12/2026).
   "routes": [
-    { "pattern": "affut-nature.fr", "custom_domain": true },
+    { "pattern": "affut-nature.fr/*", "zone_name": "affut-nature.fr" },
+    { "pattern": "www.affut-nature.fr/*", "zone_name": "affut-nature.fr" },
     { "pattern": "essai.affut-nature.fr", "custom_domain": true }
   ],
   "assets": { "directory": "./" }
