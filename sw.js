@@ -1,5 +1,5 @@
 /* Affût : cache de l'appli, des spots de la zone test et des fonds de carte déjà vus */
-const APP = 'affut-app-v52';
+const APP = 'affut-app-v53';
 const TILES = 'affut-tiles-v1';
 const MAX_TILES = 3000;
 // Réponses des services (espèces, zones, rivières, météo) : une fiche déjà ouverte reste complète hors ligne
