@@ -20,14 +20,20 @@ concurrency:
 jobs:
   voir:
     runs-on: ubuntu-latest
-    timeout-minutes: 200
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
+      # Emplacements déjà faits par les passages précédents (voir .voir-cache dans tools/voir.py)
+      - uses: actions/cache@v4
+        with:
+          path: .voir-cache
+          key: voir-${{ github.run_id }}
+          restore-keys: voir-
       - name: Préparer les listes
         id: listes
         run: python3 tools/voir.py
         env:
-          VOIR_BUDGET_MIN: '150'
+          VOIR_BUDGET_MIN: '300'
       - name: Enregistrer dans le dépôt
         run: |
           git config user.name "affut-bot"
