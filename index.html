@@ -2,6 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<script>/* une seule adresse : avec www ou sans https, le carnet serait rangé à part */if(/(^|\.)affut-nature\.fr$/.test(location.hostname)&&(/^www\./.test(location.hostname)||location.protocol==='http:'))location.replace('https://affut-nature.fr'+location.pathname+location.search+location.hash)</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Affût · où observer la faune</title>
 <meta name="description" content="Où observer la faune près de chez toi : les spots, les espèces du moment et les bons gestes pour l’accueillir dans ton jardin.">
@@ -108,6 +109,7 @@ button{cursor:pointer}
 .rdm{background:none;border:0}
 .rdlist button{display:block;width:100%;padding:9px 0;border:0;border-top:1px solid var(--line);background:none;color:var(--acc);font:600 15.5px/1.25 'Source Sans 3',sans-serif;text-align:left}.rdlist small{display:block;color:var(--mut);font-weight:400}
 #map.picking,#map.picking .leaflet-interactive{cursor:crosshair}
+#offl{position:fixed;right:10px;top:68px;z-index:950;min-height:36px;padding:4px 14px;border:0;border-radius:18px;background:var(--ink);color:var(--bg);font-size:15px;font-weight:600;box-shadow:var(--sh)}#offl[hidden]{display:none}@media (min-width:721px){body.sht #offl{right:420px}}
 #here{position:fixed;left:50%;top:68px;transform:translateX(-50%);z-index:1000;min-height:40px;padding:6px 16px;border:0;border-radius:20px;background:var(--acc);color:var(--onacc);font-weight:600;box-shadow:var(--sh)}
 /* tiroir et fiche */
 .drawer,.spot{position:fixed;top:56px;bottom:var(--nb);background:var(--bg);box-shadow:var(--sh);z-index:1050;display:flex;flex-direction:column}
@@ -758,6 +760,7 @@ button.lex:hover,button.lex:focus{color:var(--acc)}
   </nav>
 </header>
 <div id="map"></div>
+<button id="offl" hidden>Hors ligne</button>
 <button id="here" hidden>Chercher les spots dans cette zone</button>
 <aside id="drawer" class="drawer" hidden aria-label="Panneau d'outils"></aside>
 <aside id="spot" class="spot" hidden aria-label="Fiche du spot"></aside>
@@ -807,6 +810,11 @@ function vu(p,t){if(!statOk())return;const n=Date.now();if(n-(vuT.get(p)||0)<300
   const q=new URLSearchParams({p:STATP+p,t:'Affût · '+(t||p),rnd:Math.random().toString(36).slice(2)});if(p==='ouverture'&&document.referrer)q.set('r',document.referrer);
   try{new Image().src=`https://${STAT}.goatcounter.com/count?${q}`}catch(e){}}
 async function getJSON(url,opt={},ms=20000){const ac=new AbortController(),t=setTimeout(()=>ac.abort(),ms);try{const r=await fetch(url,{...opt,signal:ac.signal});if(!r.ok)throw new Error('HTTP '+r.status);return await r.json()}finally{clearTimeout(t)}}
+/* Hors ligne (essai de Disc0d0g en mode avion, 31/12/2026). HL : pas de réseau du tout. panne : ce qu'on écrit à la place d'un contenu
+   absent. panneT : message bref, jamais hors ligne (la pastille le dit déjà) et une fois toutes les dix minutes au plus. */
+const HL=()=>navigator.onLine===false;
+const panne=(q,f)=>HL()?'Pas de réseau, et cette partie n’a pas encore été gardée sur ton appareil. Ouvre-la une fois avec du réseau : elle restera ensuite disponible.':`${q} ne répond pas pour le moment. ${f?'Referme et rouvre pour réessayer.':'Réessaie plus tard.'}`;
+const pnT=new Map();function panneT(t){if(HL()||Date.now()-(pnT.get(t)||0)<6e5)return;pnT.set(t,Date.now());toast(t)}
 async function pool(items,n,fn){const out=new Array(items.length);let i=0;await Promise.all(Array.from({length:Math.min(n,items.length)},async()=>{while(i<items.length){const k=i++;try{out[k]=await fn(items[k])}catch(e){out[k]=null}}}));return out}
 
 /* ---------- constantes ---------- */
@@ -1008,7 +1016,19 @@ function locate(){
     e=>toast(e.code===1?'Localisation refusée : autorise-la dans les réglages du navigateur':'Position introuvable pour le moment',5000,'err'),{enableHighAccuracy:true,timeout:15000,maximumAge:60000});
 }
 const wmts=(layer,f)=>`https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=${layer}&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}&FORMAT=${f}`;
-const tl=(u,o)=>L.tileLayer(u,Object.assign({maxZoom:18,keepBuffer:4,updateWhenZooming:false},o));
+/* Tuile absente (hors ligne, ou serveur muet) : on agrandit la plus proche déjà gardée, jusqu'à cinq niveaux au-dessus. */
+let tmN=0;
+const tuileUrl=(l,x,y,z)=>l.wmsParams?l.getTileUrl(L.Util.extend(L.point(x,y),{z})):L.Util.template(l._url,L.Util.extend({r:'',s:l._getSubdomain(L.point(x,y)),x,y,z},l.options));
+async function tuileMere(l,c){
+  if(!window.caches||!window.createImageBitmap)return null;const ch=await caches.open('affut-tiles-v1');
+  for(let k=1;k<=5&&c.z-k>2;k++){const n=2**k,x=Math.floor(c.x/n),y=Math.floor(c.y/n),r=await ch.match(tuileUrl(l,x,y,c.z-k));if(!r)continue;
+    const im=await createImageBitmap(await r.blob()),w=im.width/n,cv=document.createElement('canvas');cv.width=cv.height=256;const g=cv.getContext('2d');g.imageSmoothingQuality='high';
+    g.drawImage(im,(c.x-x*n)*w,(c.y-y*n)*w,w,w,0,0,256,256);return new Promise(ok=>cv.toBlob(b=>ok(b?URL.createObjectURL(b):null)))}
+  return null}
+const avecMere=(C,base)=>C.extend({createTile:function(c,done){const l=this,t=base.prototype.createTile.call(l,c,(e,x)=>{if(!e||t._mere)return done(e,x);t._mere=1;
+  tuileMere(l,c).then(u=>{if(!u)return done(e,x);tmN++;t.addEventListener('load',()=>URL.revokeObjectURL(u),{once:true});t.src=u}).catch(()=>done(e,x))});return t}});
+const Tuiles=avecMere(L.TileLayer,L.TileLayer),TuilesWms=avecMere(L.TileLayer.WMS,L.TileLayer);
+const tl=(u,o)=>new Tuiles(u,Object.assign({maxZoom:18,keepBuffer:4,updateWhenZooming:false},o));
 const BASES={
   otm:['OpenTopoMap','Europe, courbes de niveau',()=>tl('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png',{subdomains:'abc',maxNativeZoom:17,attribution:'© OpenStreetMap, SRTM, © OpenTopoMap (CC-BY-SA)'})],
   ign:['IGN Plan','France',()=>tl(wmts('GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2','image/png'),{maxNativeZoom:18,attribution:'© IGN'})],
@@ -1018,7 +1038,7 @@ const BASES={
 };
 const baseInst={};let baseCur=null;
 function setBase(k){if(!BASES[k])k='otm';if(baseCur)map.removeLayer(baseCur);baseCur=baseInst[k]||(baseInst[k]=BASES[k][2]());baseCur.addTo(map);baseCur.bringToBack();S.base=k;saveS()}
-const wms=(url,layers,attr)=>L.tileLayer.wms(url,{layers,format:'image/png',transparent:true,version:'1.3.0',opacity:.5,maxZoom:18,attribution:attr,zIndex:5,bounds:url===CH_WMS?[[45.7,5.8],[47.9,10.6]]:[[41.2,-5.8],[51.4,9.8]]});
+const wms=(url,layers,attr)=>new TuilesWms(url,{layers,format:'image/png',transparent:true,version:'1.3.0',opacity:.5,maxZoom:18,attribution:attr,zIndex:5,bounds:url===CH_WMS?[[45.7,5.8],[47.9,10.6]]:[[41.2,-5.8],[51.4,9.8]]});
 const bioSeen=new Set();
 const bioLayer=L.geoJSON(null,{bubblingMouseEvents:false,style:f=>bioStyle(f.properties),onEachFeature:(f,l)=>l.on('click',e=>{if(picking)pickAt(e);else L.popup({maxWidth:320}).setLatLng(e.latlng).setContent(bioPopup(f.properties,f.id)).openOn(map)})});
 const OV={
@@ -1266,6 +1286,7 @@ function finList(L,names,km,lim,uni){let hidden=0;const list=[],far=[];
     T.push(lg?{...c,nm,lg:1}:{...c,nm})});
   if(uni)list.sort((a,b)=>b.n-a.n);far.sort((a,b)=>sensUn(b.nm)-sensUn(a.nm)||b.n-a.n);
   return{list:list.slice(0,lim).concat(far.slice(0,FARMAX)),hidden}}
+const oldTxt=r=>`Pas de réseau : liste gardée sur ton appareil, ${winTxt(r.m)}, à moins de 3 km${r.vois?' du spot voisin « '+esc(r.vois)+' »':''}.`;
 const obsT=x=>x.lg?'Dans le secteur':fmt(x.n)+' obs.';
 async function speciesList(geo,cls,m,brut){
   if(GRP[cls].nat)await natIndex();
@@ -1296,21 +1317,26 @@ function vrTile(k){
 /* Le robot prépare le mois suivant dès le 26 et y passe des heures. Chaque liste couvre trois mois : celle du mois voisin sert donc aussi,
    la suivante à partir du 26, la précédente jusqu'au 5 (seulement pour « ce mois-ci »). */
 const vrMois=(a,m)=>{if(a===m)return true;const n=new Date(),d=n.getDate();return m===n.getMonth()&&(d>=26&&a===(m+1)%12||d<=5&&a===(m+11)%12)};
+/* any : secours (pas de réseau). Balades, stations et spots perso n'ont pas de liste à eux : on prend celle du spot le plus proche, à 2,5 km au plus
+   (10 km pour l'accueil et la saison, src « lieu »). */
+const vrVois=s=>{let v=null,d=s.src==='lieu'?10000:2500;for(const x of ALL){if(x.src!=='osm'||Math.abs(x.lat-s.lat)>.1)continue;const k=hav([s.lat,s.lng],[x.lat,x.lng]);if(k<d){d=k;v=x}}return v};
 async function vrList(s,cls,m,r,any){
   if(GRP[cls].nat)return null;   // le robot ne prépare que les oiseaux et les mammifères
-  if(s.src!=='osm')return null;if(!any&&r!==3)return null;
-  const k=tKey(Math.floor(s.lat),Math.floor(s.lng)),ix=await vrIdx();if(!ix)return null;
+  if(!any&&(s.src!=='osm'||r!==3))return null;
+  const v=s.src==='osm'?null:vrVois(s);if(s.src!=='osm'&&!v)return null;if(v)s=v;
+  const k=tKey(Math.floor(s.lat),Math.floor(s.lng));if(!any&&!await vrIdx())return null;
   const j=await vrTile(k);if(!j||!(j.v>=2)||j.s[s.id]==null)return null;
   if(!any&&(!vrMois(j.m,m)||Date.now()-Date.parse(j.d)>75*864e5))return null;
   const L=j.l[j.s[s.id]],o=cls==='bird'?0:3,a=L[o+2],w=L[o?7:6]||[],it=[];for(let i=0;i<a.length;i+=2)it.push({key:String(j.k[a[i]]),n:a[i+1]});for(let i=0;i<w.length;i+=2)it.push({key:String(j.k[w[i]]),n:w[i+1],lg:1});
   const names=await pool(it.map(x=>x.key),8,nameOf);store.set(K.names,NAMES);const f=finList(it,names,3,99),list=f.list,hidden=L[o+1]+f.hidden;
-  return{total:L[o],hidden,list,m:j.m,d:j.d,old:!!any}}
+  return{total:L[o],hidden,list,m:j.m,d:j.d,old:!!any,vois:v?title(v):''}}
+const vrLieu=(lat,lng,cls,m)=>HL()?vrList({id:'',src:'lieu',lat,lng},cls,m,3,true).catch(()=>null):null;
 async function spotList(s,cls,m,r){
   const a=await vrList(s,cls,m,r).catch(()=>null);if(a)return a;
   try{return await speciesList(geoSpot(s,r),cls,m)}catch(e){const b=await vrList(s,cls,m,r,true).catch(()=>null);if(b)return b;throw e}}
 /* Les listes des carreaux affichés sont gardées d'avance pour le hors ligne */
 let vrT;function vrWarm(){clearTimeout(vrT);const c=navigator.connection;if(c&&c.saveData)return;
-  vrT=setTimeout(async()=>{if(map.getZoom()<11||navigator.onLine===false)return;const ix=await vrIdx();if(ix)tilesIn(map.getBounds()).slice(0,2).forEach(vrTile)},4000)}
+  vrT=setTimeout(async()=>{if(map.getZoom()<10||HL())return;const ix=await vrIdx();if(ix)tilesIn(map.getBounds()).slice(0,2).forEach(vrTile)},4000)}
 const life=k=>!!(B.life&&B.life[k])||!!(NAMES[k]&&NAMES[k].sci&&lifeIdx().has(nrmSci(NAMES[k].sci)));
 /* Noms français absents ou mal orthographiés dans GBIF */
 const FRFIX={'Pipistrellus kuhlii':'Pipistrelle de Kuhl','Rhinolophus hipposideros':'Petit rhinolophe','Rhinolophus ferrumequinum':'Grand rhinolophe','Myotis mystacinus':'Murin à moustaches','Hypsugo savii':'Vespère de Savi','Tadarida teniotis':'Molosse de Cestoni'};
@@ -1329,7 +1355,7 @@ function spListHTML(r,geo,emptyMsg,ref,allYear){
     return (l.length?spListHTML({...r,list:l},geo,emptyMsg,ref,allYear):`<p class="hint">${r.total?emptyMsg:'Aucune observation assez précise pour ce lieu, pour ces mois.'}</p>`)+farHTML(far,geo,ref)}
   const mx=r.list[0].n||1;
   return `<ul class="sp" data-geo="${esc(geo)}" data-ref="${esc(ref)}">${r.list.map(x=>`<li><button data-sp="${esc(x.key)}" aria-expanded="false"><span class="nm"><b>${esc(nmTxt(x.nm))}${isSens(x.nm)?'<span class="tg sn">Sensible</span>':''}${lifeTag(x.key)}${invTag(x.nm)}</b>${sciLine(x.nm)}</span><span class="bar"><i style="width:${Math.max(4,Math.round(x.n/mx*100))}%"></i></span><small>${fmt(x.n)}</small></button><div class="ses" hidden></div></li>`).join('')}</ul>
-  <p class="hint">${fmt(r.total)} observation${r.total>1?'s':''} sur 10 ans${allYear?'':' pour ces mois'}. Le nombre reflète aussi le passage des observateurs, pas seulement l’abondance. Touche une espèce pour sa fiche.${r.old?` Liste gardée pour le hors ligne : ${winTxt(r.m)}, dans un rayon de 3 km.`:''}</p>${sensNote(r.hidden)}`;
+  <p class="hint">${fmt(r.total)} observation${r.total>1?'s':''} sur 10 ans${allYear?'':' pour ces mois'}. Le nombre reflète aussi le passage des observateurs, pas seulement l’abondance. Touche une espèce pour sa fiche.${r.old?' '+oldTxt(r):''}</p>${sensNote(r.hidden)}`;
 }
 
 /* ---------- espèces rares ---------- */
@@ -1375,7 +1401,7 @@ async function rareMap(geo,btn){
   btn.disabled=true;btn.textContent='Recherche des lieux…';
   try{const q=gbifQ(geo,l.map(x=>encodeURIComponent(x.key)).join('&taxonKey='),null).replace('&limit=0','&limit=300');
     for(let o=0;o<900;o+=300){const j=await getJSON(q+'&offset='+o,{},30000);rows=rows.concat(j.results||[]);if(j.endOfRecords!==false)break}}
-  catch(e){toast('GBIF ne répond pas pour le moment. Réessaie plus tard.',4000,'err');return}
+  catch(e){toast(HL()?'Pas de réseau pour le moment':'GBIF ne répond pas pour le moment. Réessaie plus tard.',4000,'err');return}
   finally{btn.disabled=false;btn.innerHTML=t0}
   if(seq!==rareSeq)return;
   const pts=new Map(),sp=new Set();
@@ -1428,7 +1454,8 @@ async function phoFill(box){
   if(!box)return;await phoLoad();if(!(PHO||PHO2)||!box.isConnected)return;
   box.querySelectorAll('.sph[data-ph]').forEach(e=>{if(!e.querySelector('img'))e.insertAdjacentHTML('beforeend',phoImg(e.dataset.ph))});phoCredits(box);
 }
-document.addEventListener('error',e=>{const t=e.target;if(t&&t.matches&&t.matches('.sph img')){const box=t.closest('#spRow,#zoneRow');t.remove();if(box)phoCredits(box)}},true);
+document.addEventListener('error',e=>{const t=e.target;if(t&&t.matches&&t.matches('.sph img')){const box=t.closest('#spRow,#zoneRow');t.remove();if(box)phoCredits(box)}
+  else if(t&&t.matches&&t.matches('.fiche figure img,#hEsp img,#lexW img'))t.style.display='none'},true);   // photo absente : pas d'image cassée
 /* la fiche montre la même photo que la carte, avec son auteur */
 const phoOver=(key,w)=>{const p=phoOf(key);return p?Object.assign({},w||{},{img:p.src,by:p.by,lic:p.lic,page:p.page}):w};
 
@@ -1763,7 +1790,7 @@ async function loadSens(det){
   if(det.dataset.done)return;det.dataset.done='1';const box=det.querySelector('.sbox');
   try{const r=await sensList(det.dataset.sgeo);if(det.dataset.reg)await sensDist(r,det.dataset.ref);
     box.innerHTML=r.length?`<ul class="sp sensl" data-sens="1" data-geo="" data-ref="${esc(det.dataset.ref)}">${r.map(x=>`<li><button data-sp="${esc(x.key)}" aria-expanded="false"><span class="nm"><b>${esc(nmTxt(x.nm))}</b><i>${x.dt?`<em class="sdt">${esc(cap(x.dt))}</em>`:''}${x.bats?esc(x.bats.length+' espèce'+(x.bats.length>1?'s':'')+' : '+x.bats.map(nmTxt).join(', ')):esc(x.nm.sci)+enTxt(x.nm)}</i></span><small>Fiche</small></button><div class="ses" hidden></div></li>`).join('')}</ul>`:'<p class="hint">Aucune espèce sensible de la liste n’a été signalée ici sur GBIF.</p>';
-  }catch(e){det.dataset.done='';box.innerHTML='<p class="hint">GBIF ne répond pas pour le moment. Referme et rouvre pour réessayer.</p>'}
+  }catch(e){det.dataset.done='';box.innerHTML=`<p class="hint">${panne('GBIF',1)}</p>`}
 }
 
 /* ---------- agenda et stations ---------- */
@@ -1832,7 +1859,7 @@ async function loadSpecies(s){
   const m=curMonth(),r=S.radius,cls=S.cls,ck=cls==='rare'?[s.id,r,'rare'].join('|'):[s.id,m,r,cls].join('|'),box=$('#spBox');if(!box)return;
   const geo=geoSpot(s,r),ref=refOf(s.lat,s.lng);
   let res=spCache.get(ck);
-  if(!res){box.innerHTML=`<p class="load">${cls==='rare'?'Recherche des raretés (comparaison avec la région)…':'Recherche des observations GBIF…'}</p>`;try{res=cls==='rare'?await rareList(geo,s.lat,s.lng):await spotList(s,cls,m,r);if(!res.old)spCache.set(ck,res)}catch(e){if(selId===s.id&&$('#spBox'))$('#spBox').innerHTML='<p class="hint">GBIF ne répond pas pour le moment. Réessaie plus tard.</p>';return}}
+  if(!res){box.innerHTML=`<p class="load">${cls==='rare'?'Recherche des raretés (comparaison avec la région)…':'Recherche des observations GBIF…'}</p>`;try{res=cls==='rare'?await rareList(geo,s.lat,s.lng):await spotList(s,cls,m,r);if(!res.old)spCache.set(ck,res)}catch(e){if(selId===s.id&&$('#spBox'))$('#spBox').innerHTML=`<p class="hint">${panne('GBIF')}</p>`;return}}
   const b=$('#spBox');if(selId!==s.id||!b||zoneView||S.cls!==cls)return;
   const h=$('#spHead');if(h)h.innerHTML=spHead(m);
   if(cls==='rare'){b.innerHTML=rareHTML(res,geo,ref);fillLast(b,geo,res.list)}
@@ -1869,7 +1896,7 @@ async function loadZones(s){
   let r=zoneCache.get(s.id);if(r===undefined){r=await zonesAt(s.lat,s.lng);if(r)zoneCache.set(s.id,r)}
   if(selId===s.id)spSum(s);
   const box=$('#zoneBox');if(selId!==s.id||!box)return;
-  if(r===null){box.innerHTML='<p class="hint">Services cartographiques injoignables pour le moment.</p>';return}
+  if(r===null){box.innerHTML=`<p class="hint">${HL()?panne(''):'Services cartographiques injoignables pour le moment.'}</p>`;return}
   {const c=$('#cntZones');if(c)c.textContent=r.length?r.length+(r.length>1?' zones ici':' zone ici'):'aucune zone ici'}
   box.innerHTML=r.length?zGroups(r).map(([g,l])=>zHead(g)+`<ul class="zl">${l.map(({z,lab})=>`<li><b>${esc(z.name||z.lab)}</b><small>${esc(lab)}${z.gest?' · '+esc(z.gest):''}${z.url?` · <a href="${esc(z.url)}" target="_blank" rel="noopener">fiche</a>`:''}</small><button class="lnk" data-zone="${zref(z)}">Bilan naturaliste de la zone</button></li>`).join('')}</ul>`).join(''):'<p class="hint">Hors des espaces protégés et inventaires recensés (France et Suisse).</p>';
 }
@@ -1923,14 +1950,14 @@ function renderZone(){
 async function loadZoneKpi(){
   const v=zoneView;if(!v||!v.geo)return;
   if(!v.stats){try{const [b,m]=await Promise.all([212,359].map(t=>getJSON(gbifQ(v.geo,t,null,'&facet=speciesKey&facetLimit=1000'),{},30000)));const nb=x=>x.facets&&x.facets[0]?x.facets[0].counts.length:0;v.stats={b:b.count||0,m:m.count||0,n:nb(b)+nb(m)}}
-    catch(e){if(zoneView===v&&$('#zKpi'))$('#zKpi').innerHTML='<p class="hint">GBIF ne répond pas pour le moment.</p>';return}}
+    catch(e){if(zoneView===v&&$('#zKpi'))$('#zKpi').innerHTML=`<p class="hint">${panne('GBIF')}</p>`;return}}
   if(zoneView!==v||!$('#zKpi'))return;
   $('#zKpi').innerHTML=`<div class="kpi"><div><b>${fmt(v.stats.b)}</b><span>observations d’oiseaux</span></div><div><b>${fmt(v.stats.m)}</b><span>observations de mammifères</span></div><div><b>${fmt(v.stats.n)}</b><span>espèces, sensibles comprises</span></div></div>`;
 }
 async function loadZoneSp(){
   const v=zoneView;if(!v||!v.geo)return;const cls=S.cls,box=$('#zSp');if(!box)return;
   let r=v.res[cls];
-  if(!r){box.innerHTML='<p class="load">Recherche des observations GBIF…</p>';try{r=cls==='rare'?await rareList(v.geo,v.c.lat,v.c.lng):await speciesList(v.geo,cls,null);v.res[cls]=r}catch(e){if(zoneView===v&&$('#zSp'))$('#zSp').innerHTML='<p class="hint">GBIF ne répond pas pour le moment.</p>';return}}
+  if(!r){box.innerHTML='<p class="load">Recherche des observations GBIF…</p>';try{r=cls==='rare'?await rareList(v.geo,v.c.lat,v.c.lng):await speciesList(v.geo,cls,null);v.res[cls]=r}catch(e){if(zoneView===v&&$('#zSp'))$('#zSp').innerHTML=`<p class="hint">${panne('GBIF')}</p>`;return}}
   const b=$('#zSp');if(zoneView!==v||!b||S.cls!==cls)return;const ref=refOf(v.c.lat,v.c.lng);
   if(cls==='rare'){b.innerHTML=rareHTML(r,v.geo,ref,'');fillLast(b,v.geo,r.list)}
   else b.innerHTML=spListHTML(r,v.geo,'Aucune observation partagée sous licence libre dans cette zone.',ref,true);
@@ -1997,7 +2024,11 @@ const quLinks=d=>d.l.length?`<ul class="qll">${d.l.slice(0,4).map(([u,t])=>`<li>
 const quBody=p=>{const d=quDoc(p),n=quNow(p);return `<p class="qlv q${n?quInf(p).lv:'n'}">${esc(quLab(p))}${n?'':'. Pas en vigueur en ce moment'}</p>${d.r?`<p>${esc(d.r)}</p>`:''}${quLinks(d)}${d.o?`<details class="qor"><summary>Le texte du gestionnaire</summary><p class="small">${esc(cut(d.o,900))}</p></details>`:''}`};
 function bioPopup(p,id){const d=quDoc(p);return `<b>${esc(d.t)}</b>${d.s?`<small>${esc(d.s)}</small>`:''}${quBody(p)}<button class="lnk" data-bio="${esc(String(id))}">Bilan naturaliste de la zone</button><small>Source : Biodiv’Sports. Les panneaux sur place font foi.</small>`}
 const BIOF=new Map();
-async function bioFetch(bb){
+/* Zones de quiétude déjà vues, relues dans ce que sw.js a gardé : la règle reste lisible sur le terrain, sans réseau. */
+let bioG=null;
+const bioGard=()=>bioG||(bioG=(async()=>{const m=new Map();try{const c=await caches.open('affut-data-v1');for(const q of await c.keys()){if(!/^https:\/\/biodiv-sports\.fr\//.test(q.url))continue;const j=await (await c.match(q)).json();(j.features||[]).forEach(f=>{if(f&&f.properties&&quOK(f.properties))m.set(String(f.id),f)})}}catch(e){}m.forEach((f,k)=>BIOF.set(k,f));return[...m.values()]})());
+async function bioFetch(bb){try{const r=await bioNet(bb);bioG=null;return r}catch(e){const r=(await bioGard()).filter(f=>{try{return L.geoJSON(f).getBounds().intersects(bb)}catch(x){return false}});if(!r.length)throw e;r.gard=1;return r}}
+async function bioNet(bb){
   let url=BIO+'&in_bbox='+[bb.getWest(),bb.getSouth(),bb.getEast(),bb.getNorth()].map(x=>x.toFixed(4)).join(','),out=[],n=0;
   while(url&&n<4){const j=await getJSON(url);out=out.concat(j.features||[]);url=j.next&&/^https:\/\/biodiv-sports\.fr\//.test(j.next)?j.next:null;n++}
   out=out.filter(f=>f&&f.properties&&quOK(f.properties));out.forEach(f=>BIOF.set(String(f.id),f));return out;
@@ -2007,25 +2038,27 @@ const bioBack=()=>[false,true].forEach(c=>bioLayer.eachLayer(l=>{if(l.feature&&l
 async function loadBio(){
   if(!S.ov.includes('bio'))return;
   if(map.getZoom()<10){if(!bioWarned){toast('Zoome davantage pour afficher les zones de quiétude');bioWarned=true}return}
-  try{const f=await bioFetch(map.getBounds());f.forEach(x=>{if(!bioSeen.has(x.id)){bioSeen.add(x.id);bioLayer.addData(x)}});bioBack()}catch(e){toast("Biodiv’Sports injoignable pour le moment")}
+  try{const f=await bioFetch(map.getBounds());f.forEach(x=>{if(!bioSeen.has(x.id)){bioSeen.add(x.id);bioLayer.addData(x)}});bioBack()}catch(e){panneT('Biodiv’Sports injoignable pour le moment')}
 }
 async function loadQuiet(s){
   let r=quietCache.get(s.id);
-  if(!r){try{r=await bioFetch(L.latLngBounds([s.lat-.02,s.lng-.03],[s.lat+.02,s.lng+.03]));quietCache.set(s.id,r)}catch(e){const b=$('#quietBox');if(b&&selId===s.id)b.innerHTML="<p class=\"hint\">Biodiv’Sports injoignable pour le moment.</p>";return}}
+  if(!r){try{r=await bioFetch(L.latLngBounds([s.lat-.02,s.lng-.03],[s.lat+.02,s.lng+.03]));if(!r.gard)quietCache.set(s.id,r)}catch(e){const b=$('#quietBox');if(b&&selId===s.id)b.innerHTML=`<p class="hint">${panne('Biodiv’Sports')}</p>`;return}}
   if(selId!==s.id||zoneView)return;spSum(s);const box=$('#quietBox');nearLayer.clearLayers();
   {const c=$('#cntQuiet'),na=r.filter(f=>quNow(f.properties)).length;if(c)c.textContent=r.length?r.length+' zone'+(r.length>1?'s':'')+(na?', dont '+na+' en vigueur':''):'aucune à moins de 2 km'}
   if(!r.length){if(box)box.innerHTML="<p class=\"hint\">Aucune zone de quiétude connue à moins de 2 km. La source, Biodiv’Sports, couvre surtout la France : en Suisse, active « Zones de tranquillité » dans l’onglet Carte.</p>";return}
   const sorted=[...r].sort(quSort);
   [...sorted].reverse().forEach(f=>{const g=L.geoJSON(f,{bubblingMouseEvents:false,style:{...bioStyle(f.properties),weight:1.4},onEachFeature:(x,l)=>l.on('click',e=>L.popup({maxWidth:320}).setLatLng(e.latlng).setContent(bioPopup(f.properties,f.id)).openOn(map))});g.addTo(nearLayer);if(quInf(f.properties).lv==='c')g.bringToBack()});
   if(box)box.innerHTML=`<ul class="qz">${sorted.map(f=>{const p=f.properties,d=quDoc(p);
-    return `<li class="${quNow(p)?'cur':''}"><b>${esc(d.t)}</b>${d.s?`<small>${esc(d.s)}</small>`:''}${quBody(p)}<button class="lnk" data-bio="${esc(String(f.id))}">Bilan naturaliste de la zone</button></li>`}).join('')}</ul><p class="hint">Les panneaux sur place font foi. Source : Biodiv’Sports, pour les activités à pied, à ski ou à vélo.</p>`;
+    return `<li class="${quNow(p)?'cur':''}"><b>${esc(d.t)}</b>${d.s?`<small>${esc(d.s)}</small>`:''}${quBody(p)}<button class="lnk" data-bio="${esc(String(f.id))}">Bilan naturaliste de la zone</button></li>`}).join('')}</ul><p class="hint">${r.gard?'Pas de réseau : seules les zones déjà vues sur cet appareil sont listées, il peut y en avoir d’autres. ':''}Les panneaux sur place font foi. Source : Biodiv’Sports, pour les activités à pied, à ski ou à vélo.</p>`;
 }
 
 /* ---------- lumière et météo ---------- */
+/* Une prévision gardée peut dater d'hier : on enlève les jours passés, et on refuse celle qui n'a plus aujourd'hui. */
+function wxJour(d){const i=d.time.indexOf(today());if(i<0){if(HL())throw new Error('prévision passée');return d}if(!i)return d;return Object.fromEntries(Object.entries(d).map(([k,v])=>[k,Array.isArray(v)?v.slice(i):v]))}
 async function loadWx(s){
   let w=wxCache.get(s.id);
-  if(!w||Date.now()-w.t>36e5){try{const j=await getJSON(`https://api.open-meteo.com/v1/forecast?latitude=${s.lat.toFixed(3)}&longitude=${s.lng.toFixed(3)}&daily=sunrise,sunset,weather_code,precipitation_sum,wind_speed_10m_max,temperature_2m_min,temperature_2m_max&forecast_days=3&timezone=auto`);w={t:Date.now(),d:j.daily};wxCache.set(s.id,w)}
-    catch(e){const b=$('#wxBox');if(b&&selId===s.id)b.innerHTML='<p class="hint">Prévisions indisponibles pour le moment.</p>';return}}
+  if(!w||Date.now()-w.t>36e5){try{const j=await getJSON(`https://api.open-meteo.com/v1/forecast?latitude=${s.lat.toFixed(3)}&longitude=${s.lng.toFixed(3)}&daily=sunrise,sunset,weather_code,precipitation_sum,wind_speed_10m_max,temperature_2m_min,temperature_2m_max&forecast_days=3&timezone=auto`);w={t:Date.now(),d:wxJour(j.daily)};wxCache.set(s.id,w)}
+    catch(e){const b=$('#wxBox');if(b&&selId===s.id)b.innerHTML=`<p class="hint">${HL()?panne(''):'Prévisions indisponibles pour le moment.'}</p>`;return}}
   if(selId===s.id)spSum(s);
   const box=$('#wxBox');if(selId!==s.id||!box)return;const d=w.d,hm=x=>x?x.slice(11,16).replace(':',' h ').replace(/^0/,''):'?';
   {const c=$('#cntWx');if(c)c.textContent='Lever '+hm(d.sunrise[0])+', coucher '+hm(d.sunset[0])}
@@ -2145,7 +2178,7 @@ async function loadRando(){
       const g=(r.members||[]).filter(m=>m.type==='way'&&m.geometry).flatMap(m=>{const o=[];let c=[];m.geometry.forEach(p=>{if(p)c.push([p.lat,p.lon]);else{if(c.length>1)o.push(c);c=[]}});if(c.length>1)o.push(c);return o});if(!g.length)return;
       const l=fat(L.polyline(g,{color:'#a3154f',weight:3,opacity:.75,bubblingMouseEvents:false}),16,6);l.rd={id:r.id,n:t.name,k:RDN[(t.network||'l')[0]]||'sentier balisé'};
       l.on('click',rdTap);l.addTo(randoLayer);if(map.hasLayer(l))l.bringToBack()})}
-    catch(e){RD.cells.delete(k);if(!RD.err){RD.err=1;toast('Sentiers indisponibles pour le moment : OpenStreetMap ne répond pas');setTimeout(()=>{RD.err=0},6e4)}return}}
+    catch(e){RD.cells.delete(k);panneT('Sentiers indisponibles pour le moment : OpenStreetMap ne répond pas');return}}
 }
 /* un toucher peut couvrir plusieurs sentiers : on propose la liste */
 let rdLL=null;
@@ -2249,7 +2282,7 @@ async function loadSpRow(s){
   const grp=spGrp();if(!grp.length)return;
   const m=curMonth(),r=S.radius;let res;
   try{res=await Promise.all(grp.map(async c=>{const ck=[s.id,m,r,c].join('|');let x=spCache.get(ck);if(!x){x=await spotList(s,c,m,r);if(!x.old)spCache.set(ck,x)}return[c,x]}))}
-  catch(e){const b=$('#spRow');if(b&&selId===s.id&&!spV)b.innerHTML='<p class="hint">GBIF ne répond pas pour le moment. Réessaie plus tard.</p>';return}
+  catch(e){const b=$('#spRow');if(b&&selId===s.id&&!spV)b.innerHTML=`<p class="hint">${panne('GBIF')}</p>`;return}
   const box=$('#spRow');if(selId!==s.id||!box||spV)return;
   const n=res.reduce((a,[,x])=>a+x.list.length+(x.off?x.off.list.length:0),0),N=$('#spN');if(N)N.textContent=n?' · '+n:'';
   const many=grp.length>1,lists=res.map(([c,x])=>[many&&c==='bird'?2:1,offCards(x,c,many?(c==='bird'?6:3):10).map(([y,tg,of])=>[c,y,tg,of])]),tot=lists.reduce((a,[,l])=>a+l.length,0),cards=[];
@@ -2258,6 +2291,7 @@ async function loadSpRow(s){
     return `<button class="scd sp1" data-spcard="${c}|${esc(x.key)}">${sph(x.key,c)}<b>${esc(nmTxt(x.nm))}</b>${cardSci(x.nm,c)}<small${iv?' class="inv"':of?' class="offc"':tg?' class="rare"':''}>${iv?'Envahissante':of?of:x.lg?obsT(x):tg?tg+' · '+obsT(x):lv?'✓ Déjà vue':obsT(x)}</small></button>`}).join('')}</div>`
     :'<p class="hint">Aucune observation partagée sous licence libre à moins de '+r+' km pour ces mois. « Tout voir » permet d’élargir le rayon.</p>';
   {const h=res.filter(([,x])=>x.off).map(([c])=>GRP[c].l.toLowerCase());if(h.length&&cards.length)box.insertAdjacentHTML('beforeend',`<p class="hint offn">Hors saison en ce moment : ${etL(h)}. Les cartes avec des mois montrent ce qu’on y voit à la bonne période.</p>`)}
+  {const o=res.map(([,x])=>x).find(x=>x.old);if(o)box.insertAdjacentHTML('beforeend',`<p class="hint">${oldTxt(o)}</p>`)}
   phoFill(box);
 }
 /* « Bon à savoir » et compteurs des tuiles, à partir des données déjà chargées */
@@ -2288,9 +2322,17 @@ function openSpot(id,garde){   // garde : toucher un autre repère laisse le ban
   if(prev&&prev!==id)updMarker(byId.get(prev));updMarker(s);
   pushSheet();try{history.replaceState(history.state,'',spotHash(s))}catch(e){}
   if(!garde)$('#spot').classList.remove('mini');$('#spot').hidden=false;renderSpot(s);focusOn([s.lat,s.lng],14);
-  loadSpecies(s);loadZones(s);loadQuiet(s);loadWx(s);
+  loadSpecies(s);loadZones(s);loadQuiet(s);loadWx(s);prevoir(s);
 }
 function refreshSpot(id){const s=byId.get(id);if(!s)return;updMarker(s);if(selId===id&&!zoneView){renderSpot(s);loadSpecies(s);loadZones(s);loadQuiet(s);loadWx(s)}renderMarkers();if(tab==='book')renderDrawer()}
+/* Fiche ouverte plus de quatre secondes : la rubrique « Envahissantes » est demandée d'avance, le reste l'est déjà. sw.js garde les réponses. */
+let pvT;function prevoir(s){clearTimeout(pvT);if(HL())return;const c=navigator.connection;if(c&&c.saveData)return;pvT=setTimeout(()=>{if(selId===s.id)invList(geoSpot(s,5)).catch(()=>{})},4000)}
+/* « À visiter » ou « Favori » : toute la fiche est gardée. Pas la carte : OpenStreetMap, OpenTopoMap, swisstopo et Esri interdisent de
+   précharger leurs tuiles (réponse du 19/12/2026 dans Notion). Les tuiles déjà regardées, elles, restent. */
+async function garder(s){
+  const c=navigator.connection;if(HL()||c&&c.saveData||!navigator.serviceWorker||!navigator.serviceWorker.controller)return;
+  const r=await Promise.all([spotList(s,'bird',curMonth(),S.radius),zonesAt(s.lat,s.lng),invList(geoSpot(s,5)),sensList(regGeo(s.lat,s.lng)).then(l=>sensDist(l.map(x=>({...x})),refOf(s.lat,s.lng))),hasI('fish')?fishGbif(s.lat,s.lng):1].map(p=>Promise.resolve(p).then(()=>1,()=>0)));
+  if(r.every(Boolean))toast('Fiche gardée pour le hors ligne. Pour la carte, parcours le coin en zoomant avant de partir.',5000,'ok')}
 function closeSpot(){
   zoneView=null;if(spxView){closeSpx();return}
   if(!selId&&!editing){$('#spot').hidden=true;return}
@@ -2359,7 +2401,7 @@ async function loadInv(det){
   if(det.dataset.done)return;det.dataset.done='1';const box=det.querySelector('.ibox');
   try{const r=await invList(det.dataset.igeo);
     box.innerHTML=r.length?`<ul class="sp invl" data-ref="${esc(det.dataset.ref)}">${r.map(x=>`<li><button data-inv="${esc(x.sci)}" aria-expanded="false"><span class="nm"><b>${esc(x.iv.fr)}</b><i>${esc(x.sci)} · ${esc(x.iv.g)}</i></span><small>${fmt(x.n)} obs.</small></button><div class="ses" hidden></div></li>`).join('')}</ul><p class="hint">Observations des 10 dernières années partagées sur GBIF sous licence libre.</p>`:'<p class="hint">Aucune des espèces exotiques envahissantes suivies par l’appli n’a été signalée ici sur GBIF.</p>';
-  }catch(e){det.dataset.done='';box.innerHTML='<p class="hint">GBIF ne répond pas pour le moment. Referme et rouvre pour réessayer.</p>'}
+  }catch(e){det.dataset.done='';box.innerHTML=`<p class="hint">${panne('GBIF',1)}</p>`}
 }
 async function toggleInv(btn){
   const li=btn.parentElement,box=li.querySelector('.ses'),open=btn.getAttribute('aria-expanded')==='true';
@@ -2436,7 +2478,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-app],[data
 function aideHTML(){
   if(aView&&!A_TITLES[aView])aView=null;
   const c=map.getCenter(),h=GD.help||{},v=aView,t=GD.tools||{},cs=!v||v==='urgence'||v==='contacts'?contactsNear(c.lat,c.lng):[];
-  const head=`<div class="dh gdh">${v?`<button class="gbk" data-a="aback" aria-label="Retour à l’aide">${ico('back')}</button>`:''}<div class="gdt"><h2>${v?A_TITLES[v]:'Aide et contacts'}</h2>${v==='urgence'||v==='contacts'?'<p>Près de la zone affichée sur la carte</p>':''}</div><button class="x" data-a="closeDrawer" aria-label="Fermer">×</button></div>`;
+  const head=`<div class="dh gdh">${v?`<button class="gbk" data-a="aback" aria-label="${aDe&&v==='urgence'?'Retour à la fiche':'Retour à l’aide'}">${ico('back')}</button>`:''}<div class="gdt"><h2>${v?A_TITLES[v]:'Aide et contacts'}</h2>${v==='urgence'||v==='contacts'?'<p>Près de la zone affichée sur la carte</p>':''}</div><button class="x" data-a="closeDrawer" aria-label="Fermer">×</button></div>`;
   const ctc=cs.length?`<ul class="ev ct">${cs.map(o=>contactItem(o,c.lat,c.lng)).join('')}</ul>`:'<p class="hint">Pas encore de contact enregistré pour ce secteur. En Suisse, les gardes-faune du canton ; en France, le service départemental de l’OFB.</p>';
   const prop=PROP_URL?`<p class="hint">Il manque un contact ? ${propA('c','Le proposer')}</p>`:'';
   let b='';
@@ -2626,7 +2668,7 @@ async function loadFish(){
   if(!map.hasLayer(fishLayer))return;
   if(map.getZoom()<9){if(!fishWarned){toast('Zoome davantage pour afficher les stations de suivi des poissons');fishWarned=true}return}
   const b=map.getBounds(),bb=[b.getWest(),b.getSouth(),b.getEast(),b.getNorth()].map(x=>x.toFixed(4)).join(',');
-  try{const j=await hubGet(`stations?bbox=${bb}&size=2000&format=json&fields=${STF}`);(j.data||[]).forEach(addFish)}catch(e){toast('Hub’Eau injoignable pour le moment')}
+  try{const j=await hubGet(`stations?bbox=${bb}&size=2000&format=json&fields=${STF}`);(j.data||[]).forEach(addFish)}catch(e){panneT('Hub’Eau injoignable pour le moment')}
 }
 const OBSF='code_lot,effectif_lot,nom_commun_taxon,nom_latin_taxon';
 function sumLots(rows){const lots=new Map();(rows||[]).forEach(r=>{const k=r.code_lot!=null?r.code_lot:r.nom_latin_taxon;if(!lots.has(k))lots.set(k,r)});
@@ -2657,7 +2699,7 @@ async function openFish(key){
   const v=zoneView={z:{},back,fish:key};const bs=back&&byId.get(back);
   const el=$('#spot');el.hidden=false;el.classList.remove('mini');
   el.innerHTML=`<div class="sh" data-a="sheet"><div class="st">${bs?`<button class="back" data-a="zback">← ${esc(title(bs))}</button>`:''}<h2 id="fTitle">Rivière</h2><p id="fSub">Station de suivi des poissons</p></div>${mnBtn()}<button class="x" data-a="zclose" aria-label="Fermer">×</button></div><div class="sb"><div id="fBody"><p class="load">Chargement des pêches…</p></div></div>`;
-  let d;try{d=await fishData(key)}catch(e){if(zoneView===v)$('#fBody').innerHTML='<p class="hint">Hub’Eau ne répond pas pour le moment. Réessaie plus tard.</p>';return}
+  let d;try{d=await fishData(key)}catch(e){if(zoneView===v)$('#fBody').innerHTML=`<p class="hint">${panne('Hub’Eau')}</p>`;return}
   if(zoneView!==v)return;const st=d.st||{};
   $('#fTitle').textContent=riverName(st);$('#fSub').textContent=[stPlace(st),'station de suivi des poissons'].filter(Boolean).join(' · ');
   if(st.latitude!=null){nearLayer.clearLayers();L.circleMarker([st.latitude,st.longitude],{radius:11,color:'#0e7490',weight:3,fill:false,interactive:false}).addTo(nearLayer);focusOn([st.latitude,st.longitude],13)}
@@ -2699,7 +2741,7 @@ async function fishRiver(code){
     (sj.data||[]).forEach(st=>{const k=fKey(st);if(st.latitude==null||!k)return;if(!fishSeen.has(k))fishSeen.set(k,st);L.circleMarker([st.latitude,st.longitude],{radius:5,color:'#fff',weight:1.5,fillColor:'#0e7490',fillOpacity:.9,bubblingMouseEvents:false}).on('click',e=>fishTap(st,e)).addTo(nearLayer)});
     const oldest=yearOf(ops[ops.length-1].date_operation);
     $('#fRiv').innerHTML=`<h3>Poissons de toute la rivière</h3><p class="hint">D’après les ${res.length} dernière${res.length>1?'s':''} pêche${res.length>1?'s':''} publiée${res.length>1?'s':''} (depuis ${oldest}) sur ${pts.size} station${pts.size>1?'s':''}. Les stations de la rivière sont affichées sur la carte.</p><ul class="sp fishl">${list.map(e=>fishSpBtn(e,(e.pts.size>1?e.pts.size+' stations':'1 station')+' · '+e.y)).join('')}</ul>`;
-  }catch(e){if($('#fRiv'))$('#fRiv').innerHTML='<p class="hint">Hub’Eau ne répond pas pour le moment. Réessaie plus tard.</p>'}
+  }catch(e){if($('#fRiv'))$('#fRiv').innerHTML=`<p class="hint">${panne('Hub’Eau')}</p>`}
 }
 async function toggleFishSp(btn){
   const li=btn.parentElement,box=li.querySelector('.ses'),open=btn.getAttribute('aria-expanded')==='true';
@@ -2728,7 +2770,7 @@ async function loadFishNear0(det){
     const recent=rows.filter(x=>yearOf(x.dd.last.date)>=limit),list=(recent.length?recent:rows).slice(0,4);
     if(!list.length){box.innerHTML='<p class="hint">Les stations proches n’ont pas de pêche publiée.</p>';return}
     box.innerHTML=`<ul class="fishn">${list.map(x=>{const d=x.dd;const sp=[...d.last.sp.values()].sort((a,b)=>b.n-a.n);return `<li><b>${esc(riverName(x.s))}</b><small>${esc([stPlace(x.s),fmt(x.d/1000,1)+' km','dernière pêche en '+yearOf(d.last.date)].filter(Boolean).join(' · '))}</small>${d.ipr[0]?`<p>${iprChip(d.ipr[0])}</p>`:''}${sp.length?`<p class="small">${esc(sp.slice(0,5).map(e=>e.fr).join(', '))}${sp.length>5?' et '+(sp.length-5)+' autre'+(sp.length>6?'s':''):''}</p>`:''}<button class="lnk" data-fish="${esc(x.k)}">Voir les poissons pêchés ici</button></li>`}).join('')}</ul>${recent.length?'':'<p class="hint">Aucune pêche depuis 10 ans près d’ici : ces données sont anciennes.</p>'}<p class="hint">Pêches scientifiques de l’OFB et de ses partenaires, données Hub’Eau.</p>`;
-  }catch(e){det.dataset.done='';box.innerHTML='<p class="hint">Hub’Eau ne répond pas pour le moment. Referme et rouvre pour réessayer.</p>'}
+  }catch(e){det.dataset.done='';box.innerHTML=`<p class="hint">${panne('Hub’Eau',1)}</p>`}
 }
 
 /* ---------- qualité de l'eau des rivières (Hub'Eau, France) : 30/12/2026, demandé par Disc0d0g ---------- */
@@ -2767,7 +2809,7 @@ async function loadEauNear(s){
     l.forEach(x=>eauData.set(String(x.x.code_station),x.o));const b=box();if(!b)return;
     b.innerHTML=l.length?`<ul class="fishn">${l.slice(0,3).map(({x,o,d})=>`<li><b>${esc(eauName(x))}</b><small>${esc([stPlace(x),fmt(d/1000,1)+' km','mesuré en '+MOL[+o.last.slice(5,7)-1]+' '+yearOf(o.last)].filter(Boolean).join(' · '))}</small><p>${o.c==null?'<span class="hint">Trop peu de mesures pour donner un repère</span>':eauChip(o.c)}</p><button class="lnk" data-eau="${esc(x.code_station)}">Voir les mesures</button></li>`).join('')}</ul>`
       :`<p class="hint">Pas de mesure publiée depuis 3 ans à moins de 5 km.</p>`;
-  }catch(e){const b=box();if(b)b.innerHTML='<p class="hint">Hub’Eau ne répond pas pour le moment. Réessaie plus tard.</p>'}
+  }catch(e){const b=box();if(b)b.innerHTML=`<p class="hint">${panne('Hub’Eau')}</p>`}
 }
 let eauWarned=false;
 async function loadEau(){
@@ -2776,7 +2818,7 @@ async function loadEau(){
   const b=map.getBounds(),bb=[b.getWest(),b.getSouth(),b.getEast(),b.getNorth()].map(x=>x.toFixed(4)).join(',');
   try{const j=await eauGet(`station_pc?bbox=${bb}&`+EAUF);(j.data||[]).forEach(x=>{const k=String(x.code_station);if(x.latitude==null)return;const o=eauSeen.get(k);if(o&&o._m)return;eauSeen.set(k,x);
       x._m=L.circleMarker([x.latitude,x.longitude],{radius:6,color:'#fff',weight:2,fillColor:'#2563a8',fillOpacity:1,bubblingMouseEvents:false}).on('click',e=>{if(picking){pickAt(e);return}if(!tapPop()){map.closePopup();openEau(k);return}miniPop([x.latitude,x.longitude],{bg:'#2563a8',g:POPG.eau,t:eauName(x),s:['Qualité de l’eau',stPlace(x)].filter(Boolean).join(' · '),a:`data-eau="${esc(k)}"`,b:'Voir les mesures'})}).addTo(eauLayer)})}
-  catch(e){toast('Hub’Eau injoignable pour le moment')}
+  catch(e){panneT('Hub’Eau injoignable pour le moment')}
 }
 async function openEau(k){
   const back=zoneView?zoneView.back:selId;pushSheet();if(innerWidth<=720)closeDrawer();
@@ -2787,7 +2829,7 @@ async function openEau(k){
   try{const q='code_station='+encodeURIComponent(k)+'&';
     if(!st){st=((await eauGet('station_pc?'+q+EAUF)).data||[])[0]||{};eauSeen.set(k,st)}
     if(!o){o=eauSum((await eauGet('analyse_pc?'+q+EAUQ())).data).get(k)||{p:{},last:'',c:null};eauData.set(k,o)}
-  }catch(e){if(zoneView===v)el.querySelector('.sb').innerHTML='<p class="hint">Hub’Eau ne répond pas pour le moment. Réessaie plus tard.</p>';return}
+  }catch(e){if(zoneView===v)el.querySelector('.sb').innerHTML=`<p class="hint">${panne('Hub’Eau')}</p>`;return}
   if(zoneView!==v)return;
   if(st.latitude!=null){nearLayer.clearLayers();L.circleMarker([st.latitude,st.longitude],{radius:11,color:'#2563a8',weight:3,fill:false,interactive:false}).addTo(nearLayer);focusOn([st.latitude,st.longitude],13)}
   const L0=['1311','1340','1433','1335','1301'].filter(p=>o.p[p]).sort((a,b)=>(o.p[b].c??-1)-(o.p[a].c??-1)),f=x=>fmt(x,x<1?2:x<20?1:0);
@@ -3234,7 +3276,7 @@ function gToggleDone(id,on){const g=gp();if(!g)return;g.done=g.done||{};const a=
 const chip=(v,t,on,extra='')=>`<button class="chip" data-type="${v}" aria-pressed="${on}">${t}${extra}</button>`;
 let zoneRes=null,zoneKey='';
 /* Profil et Aide en tuiles (29/12/2026, suggestion validée) : une chose à la fois, comme Mon jardin et Saison */
-let pView=null,pSeg='',aView=null,aNext=null;
+let pView=null,pSeg='',aView=null,aNext=null,aDe='';   // aDe : 'spot' quand on arrive d'une fiche, le retour y ramène
 const P_TITLES={carnet:'Mon carnet',spots:'Mes spots',vues:'Mes espèces vues',niveau:'Mon niveau',comptes:'Mes comptes',affichage:'Affichage',sauvegarde:'Sauvegarde',apropos:'À propos'};
 const A_TITLES={urgence:'Un animal en détresse',contacts:'Contacts utiles',loi:'Ce que dit la loi',signaler:'Signaler'};
 function paRender(top){const db=$('#drawer .db'),t=db?db.scrollTop:0;renderDrawer();const n=$('#drawer .db');if(n)n.scrollTop=top?0:t}
@@ -3256,7 +3298,7 @@ async function razDo(){const all=razK==='all';
   try{(all?Object.keys(localStorage).filter(k=>k.startsWith('affut.')):[K.set,K.view]).forEach(k=>localStorage.removeItem(k));
     if(!all&&S.noStat)localStorage.setItem(K.set,JSON.stringify({noStat:S.noStat}));sessionStorage.setItem('affut.raz',all?'all':'set')}catch(e){}
   /* cartes et listes gardées hors ligne : elles montrent où l'on est allé */
-  if(all&&window.caches)try{for(const k of await caches.keys()){if(!k.startsWith('affut-'))continue;if(k.startsWith('affut-tiles'))await caches.delete(k);
+  if(all&&window.caches)try{for(const k of await caches.keys()){if(!k.startsWith('affut-'))continue;if(/^affut-(tiles|data|photos)/.test(k))await caches.delete(k);
     else{const c=await caches.open(k);for(const r of await c.keys())if(/\/(spots|voir|rando)\//.test(new URL(r.url).pathname))await c.delete(r)}}}catch(e){}
   history.replaceState(null,'',location.pathname);location.reload()}
 /* l'appli ouverte dans un autre onglet ne doit pas réécrire ce qui vient d'être effacé */
@@ -3270,6 +3312,7 @@ function paClick(t){const a=t.dataset.a,f=q=>{const b=$(q);if(b)b.focus()};
   if(a==='pback'){const k=pView;pView=null;paRender(true);f(`#drawer [data-a=pview][data-v="${k}"]`);return true}
   if(a==='pseg'){pSeg=t.dataset.v;paRender(false);f(`#drawer [data-a=pseg][data-v="${pSeg}"]`);return true}
   if(a==='aview'){aView=t.dataset.v;paRender(true);f('#drawer .dh .gbk');return true}
+  if(a==='aback'&&aDe&&aView==='urgence'){aDe='';closeDrawer();syncBack();f('#spot [data-a=aide]');return true}
   if(a==='aback'){const k=aView;aView=null;paRender(true);f(`#drawer [data-a=aview][data-v="${k}"]`);return true}
   return false}
 function drawerHTML(){
@@ -3358,7 +3401,7 @@ async function loadZoneSpecies(force){
     if(bx&&(rare?sView==='rare':sView==='sp'&&sCls()===cls)){if(rare){bx.innerHTML=rareHTML(r,geo,ref,'Dézoome la carte pour chercher plus large.');fillLast(bx,geo,r.list)}else bx.innerHTML=spListHTML(r,geo,'Aucune observation partagée sous licence libre ici pour ces mois.',ref,false)}};
   if(k===zoneKey&&zoneRes&&!force){show(zoneRes);return}
   try{const r=rare?await rareList(geo,c.lat,c.lng):await speciesList(geo,cls,m);zoneRes=r;zoneKey=k;show(r)}
-  catch(e){const el=$('#zoneRow')||$('#zoneSp');if(el&&tab==='season')el.innerHTML='<p class="hint">GBIF ne répond pas pour le moment.</p>'}
+  catch(e){const v=rare?null:await vrLieu(c.lat,c.lng,cls,m);if(v){show(v);return}const el=$('#zoneRow')||$('#zoneSp');if(el&&tab==='season')el.innerHTML=`<p class="hint">${panne('GBIF')}</p>`}
 }
 /* Saison simplifiée (11/12/2026, d'après les maquettes validées) : un « Le saviez-vous ? » du mois, des rangées à faire défiler
    (espèces du moment, sorties et comptages) avec « Tout voir », des tuiles pour le reste, la fiche d'une espèce dans un volet. */
@@ -3451,7 +3494,7 @@ function sClick(t){
 }
 
 function renderDrawer(){const d=$('#drawer'),db=d.querySelector('.db'),top=db?db.scrollTop:0;d.innerHTML=drawerHTML();const n=d.querySelector('.db');if(n)n.scrollTop=top;renderMarkers();if(tab==='season'){loadZoneSpecies();sAfter()}if(tab==='book')loadInatObs();if(tab==='home')loadHome()}
-function openDrawer(t){pushSheet();const was=tab;tab=t;if(was!==t)vu({home:'accueil',filt:'carte',season:'saison',jardin:'jardin',book:'profil',aide:'aide',ident:'identifier'}[t]||t,{home:'Accueil',filt:'Carte (réglages)',season:'Saison',jardin:'Mon jardin',book:'Profil',aide:'Aide',ident:'Identifier une espèce'}[t]||t);$('#drawer').hidden=false;const pg=t==='jardin'||(t==='home'&&(S.hs||'a')!=='b');if(t==='home'&&was!=='home'){hSub=null;hPanel=false;hForm=null}if(t==='jardin'&&was!=='jardin'){gView=null;gSheet=null;gRem=false;gSkip=0}if(t==='book'&&was!=='book'){pView=null;pSeg=''}if(t==='aide'&&was!=='aide'){aView=aNext;aNext=null}if(t==='season'&&was!=='season'){sView=sNext;sNext=null;sSheet=null;sMo=false;sKind=''}if(was!==t)$('#drawer').classList.remove('full');$('#drawer').classList.toggle('page',pg);$('#drawer').classList.toggle('home',t==='home');if(pg)$('#drawer').classList.remove('full');if(was!==t){const db=$('#drawer .db');if(db)db.scrollTop=0}renderDrawer();document.querySelectorAll('.tool').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===t));if(innerWidth<=720&&(selId||editing))$('#spot').hidden=true}
+function openDrawer(t){pushSheet();const was=tab;tab=t;if(was!==t)vu({home:'accueil',filt:'carte',season:'saison',jardin:'jardin',book:'profil',aide:'aide',ident:'identifier'}[t]||t,{home:'Accueil',filt:'Carte (réglages)',season:'Saison',jardin:'Mon jardin',book:'Profil',aide:'Aide',ident:'Identifier une espèce'}[t]||t);$('#drawer').hidden=false;const pg=t==='jardin'||(t==='home'&&(S.hs||'a')!=='b');if(t==='home'&&was!=='home'){hSub=null;hPanel=false;hForm=null}if(t==='jardin'&&was!=='jardin'){gView=null;gSheet=null;gRem=false;gSkip=0}if(t==='book'&&was!=='book'){pView=null;pSeg=''}if(t==='aide'&&was!=='aide'){aView=aNext;aDe=aNext?'spot':'';aNext=null}if(t==='season'&&was!=='season'){sView=sNext;sNext=null;sSheet=null;sMo=false;sKind=''}if(was!==t)$('#drawer').classList.remove('full');$('#drawer').classList.toggle('page',pg);$('#drawer').classList.toggle('home',t==='home');if(pg)$('#drawer').classList.remove('full');if(was!==t){const db=$('#drawer .db');if(db)db.scrollTop=0}renderDrawer();document.querySelectorAll('.tool').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===t));if(innerWidth<=720&&(selId||editing))$('#spot').hidden=true}
 function closeDrawer(){tab=null;$('#drawer').hidden=true;$('#drawer').classList.remove('full','page','home');document.querySelectorAll('.tool').forEach(b=>b.setAttribute('aria-pressed','false'));if(innerWidth<=720&&(selId||editing))$('#spot').hidden=false}
 /* Légende (19/12/2026, demande de Disc0d0g) : les spots, puis les espaces naturels affichés, aux couleurs des serveurs
    (lues dans legend/, récupérées par tools/legendes.py ; les couches WMS sont affichées à 50 % d'opacité). */
@@ -3741,7 +3784,7 @@ function hSaveForm(){
 /* espèces du moment autour du lieu (rayon 10 km, du mois d'avant au mois d'après) */
 async function hSpecies(P,m){
   const out={},geo=geoSpot(P,10);
-  await Promise.all(GKEYS.filter(hasI).map(async cls=>{const k=['h',P.lat.toFixed(3),P.lng.toFixed(3),m,cls].join('|');let r=spCache.get(k);if(!r){try{r=await speciesList(geo,cls,m)}catch(e){if(GRP[cls].nat)return;throw e}spCache.set(k,r)}out[cls]=r}));
+  await Promise.all(GKEYS.filter(hasI).map(async cls=>{const k=['h',P.lat.toFixed(3),P.lng.toFixed(3),m,cls].join('|');let r=spCache.get(k);if(!r){try{r=await speciesList(geo,cls,m);spCache.set(k,r)}catch(e){if(GRP[cls].nat)return;r=await vrLieu(P.lat,P.lng,cls,m);if(!r)throw e}}out[cls]=r}));
   return out;
 }
 function hHash(s){let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0}
@@ -3844,7 +3887,7 @@ function hSpHTML(sp,geo,ref){
 async function hWx(P){
   if(P.trip&&P.trip.d1&&P.trip.d1>addDays(today(),2))return null;
   const id='h'+P.lat.toFixed(2)+','+P.lng.toFixed(2);let w=wxCache.get(id);
-  if(!w||Date.now()-w.t>36e5){const j=await getJSON(`https://api.open-meteo.com/v1/forecast?latitude=${P.lat.toFixed(3)}&longitude=${P.lng.toFixed(3)}&daily=sunrise,sunset,weather_code,precipitation_sum,wind_speed_10m_max,temperature_2m_min,temperature_2m_max&forecast_days=3&timezone=auto`);w={t:Date.now(),d:j.daily};wxCache.set(id,w)}
+  if(!w||Date.now()-w.t>36e5){const j=await getJSON(`https://api.open-meteo.com/v1/forecast?latitude=${P.lat.toFixed(3)}&longitude=${P.lng.toFixed(3)}&daily=sunrise,sunset,weather_code,precipitation_sum,wind_speed_10m_max,temperature_2m_min,temperature_2m_max&forecast_days=3&timezone=auto`);w={t:Date.now(),d:wxJour(j.daily)};wxCache.set(id,w)}
   return w.d;
 }
 function hWxHTML(d){
@@ -3894,7 +3937,7 @@ function homeHTML(){
 async function hLoadRare(){
   const P=placeCur(),geo=geoSpot(P,10),ref=refOf(P.lat,P.lng),k=['hr',P.lat.toFixed(3),P.lng.toFixed(3)].join('|');
   const box=$('#hRare');if(box)box.innerHTML='<p class="load">Recherche des raretés (comparaison avec la région)…</p>';
-  let r=spCache.get(k);if(!r){try{r=await rareList(geo,P.lat,P.lng);spCache.set(k,r)}catch(e){const b=$('#hRare');if(b)b.innerHTML='<p class="hint">GBIF ne répond pas pour le moment. Réessaie plus tard.</p>';return}}
+  let r=spCache.get(k);if(!r){try{r=await rareList(geo,P.lat,P.lng);spCache.set(k,r)}catch(e){const b=$('#hRare');if(b)b.innerHTML=`<p class="hint">${panne('GBIF')}</p>`;return}}
   const b=$('#hRare');if(b&&tab==='home'){b.innerHTML=rareHTML(r,geo,ref,'');fillLast(b,geo,r.list)}
 }
 async function loadHome(){
@@ -3908,7 +3951,7 @@ async function loadHome(){
   if(need)hEnsureSpots(P).then(()=>{if(ok())fillSpots(false)}).catch(()=>{if(ok())fillSpots(false)});
   hWx(P).then(d=>{if(!ok())return;const el=$('#hWx');if(el)el.innerHTML=d?hWxHTML(d):'<p class="hint">Les prévisions s’afficheront deux jours avant ton arrivée.</p>'}).catch(()=>{const el=$('#hWx');if(el&&ok())el.innerHTML='<p class="hint">Prévisions indisponibles pour le moment.</p>'});
   if(hRare&&$('#hRare'))hLoadRare();
-  let sp;try{sp=await hSpecies(P,placeMonth(P))}catch(e){if(!ok())return;const a=$('#hSp');if(a)a.innerHTML='<p class="hint">GBIF ne répond pas pour le moment. Réessaie plus tard.</p>';const c=$('#hEsp .load');if(c)c.outerHTML='<p class="hint">Indisponible pour le moment.</p>';const t=$('#hTesp');if(t)t.textContent='Indisponible';return}
+  let sp;try{sp=await hSpecies(P,placeMonth(P))}catch(e){if(!ok())return;const a=$('#hSp');if(a)a.innerHTML=`<p class="hint">${panne('GBIF')}</p>`;const c=$('#hEsp .load');if(c)c.outerHTML='<p class="hint">Indisponible pour le moment.</p>';const t=$('#hTesp');if(t)t.textContent='Indisponible';return}
   if(!ok())return;
   hLast={P,sp};{const b=$('#hDefi [data-a=hdefi]');if(b)b.disabled=!defiPick(P,sp,defiWins().length+1,0)}phoLoad().then(()=>{const x=$('#hDefi .dfs');if(x&&B.defi&&B.defi.key&&!x.querySelector('.dfi')){const im=phoImg(B.defi.key);if(im)x.insertAdjacentHTML('afterbegin','<span class="dfi">'+im+'</span>')}});
   const geo=geoSpot(P,10),ref=refOf(P.lat,P.lng),a=$('#hSp');if(a)a.innerHTML=hSpHTML(sp,geo,ref);
@@ -4080,7 +4123,7 @@ async function openSpx(key){
   el.innerHTML=`<div class="sh" data-a="sheet"><div class="st"><h2>Espèce</h2></div><button class="x" data-a="spxclose" aria-label="Fermer">×</button></div><div class="sb"><p class="load">Chargement de l’espèce…</p></div>`;
   let nm=null;try{nm=await nameOf(key)}catch(e){}
   if(spxView!==v)return;
-  if(!nm){el.querySelector('.sb').innerHTML='<p class="hint">GBIF ne répond pas pour le moment. Réessaie plus tard.</p>';return}
+  if(!nm){el.querySelector('.sb').innerHTML=`<p class="hint">${panne('GBIF')}</p>`;return}
   const g=gL(nm),sens=isSens(nm),geo=`geoDistance=${P.lat.toFixed(4)},${P.lng.toFixed(4)},25km`;
   el.innerHTML=`<div class="sh" data-a="sheet"><div class="st"><h2>${esc(nmTxt(nm))}</h2><p>${lvN(grpOf(nm))===0&&nmTxt(nm)!==nm.sci?'':`<i>${esc(nm.sci)}</i>`}${S.en&&nm.en?' · '+esc(nm.en):''}${g?' · '+SPG[g]:''}</p></div>${shBtn('e:'+key)}${mnBtn()}<button class="x" data-a="spxclose" aria-label="Fermer">×</button></div>
   <div class="sb">
@@ -4094,7 +4137,7 @@ async function spxReg(v,key){
   const nm=NAMES[key]||{},km=Math.max(3,maiOf(nm)),q=g=>getJSON(gbifQ(g,key,null),{},20000).then(j=>j.count||0),P=v.P;let a=null,n=null;
   try{[a,n]=await Promise.all([km<=20?q(`geoDistance=${P.lat.toFixed(4)},${P.lng.toFixed(4)},${km}km`):0,q(regGeo(P.lat,P.lng))])}catch(e){}
   const b=spxView===v?$('#spxW'):null;if(!b)return;
-  b.innerHTML=`<p><b>${n==null?'GBIF ne répond pas pour le moment.':a>1?`Cette espèce est signalée à moins de ${km} km.`:n>1?'Cette espèce est présente dans la région, à 25 km environ autour.':'Cette espèce n’a pas été signalée dans la région, à 25 km environ autour.'}</b>${n==null?'':' Observations des 10 dernières années.'}</p><p class="hint">Espèce sensible : l’appli reste à cette distance, pour la protéger, et ne propose pas de spot. Si tu la croises, ne publie pas l’endroit, même sur les réseaux.</p>`;
+  b.innerHTML=`<p><b>${n==null?(HL()?'Pas de réseau : impossible de vérifier pour le moment.':'GBIF ne répond pas pour le moment.'):a>1?`Cette espèce est signalée à moins de ${km} km.`:n>1?'Cette espèce est présente dans la région, à 25 km environ autour.':'Cette espèce n’a pas été signalée dans la région, à 25 km environ autour.'}</b>${n==null?'':' Observations des 10 dernières années.'}</p><p class="hint">Espèce sensible : l’appli reste à cette distance, pour la protéger, et ne propose pas de spot. Si tu la croises, ne publie pas l’endroit, même sur les réseaux.</p>`;
 }
 async function spxWhere(v,key){
   const P=v.P,near=ALL.filter(s=>s.cat!=='b'&&s.cat!=='p').map(s=>({s,d:hav([P.lat,P.lng],[s.lat,s.lng])})).filter(x=>x.d<40000).sort((a,b)=>a.d-b.d).slice(0,20);
@@ -4221,7 +4264,7 @@ $('#spot').addEventListener('click',e=>{
   else if(a==='delspot'){if(t.dataset.sure){const id=editing.m.id;B.mine=B.mine.filter(m=>m.id!==id);delete B.spots[id];saveB();editing=null;pickLayer.clearLayers();$('#spot').hidden=true;buildAll();renderMarkers();if(tab==='book')renderDrawer();toast('Spot supprimé');syncBack()}else{t.dataset.sure='1';t.textContent='Confirmer la suppression'}}
   else if(!s)return;
   else if(a==='rdgo')rdOpen(t.dataset.k);
-  else if(a==='st'){const b=bk(s.id),v=t.dataset.v;if(v==='fav')b.fav=!b.fav;else b.st=b.st===v?'':v;saveB();updMarker(s);renderMarkers();
+  else if(a==='st'){const b=bk(s.id),v=t.dataset.v;if(v==='fav')b.fav=!b.fav;else b.st=b.st===v?'':v;saveB();updMarker(s);renderMarkers();if(v==='fav'?b.fav:v==='todo'&&b.st===v)garder(s);
     document.querySelectorAll('#spot .bookb button,#spot .spact button[data-a=st]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v==='fav'?!!b.fav:b.st===x.dataset.v));if(tab==='book')renderDrawer()}
   else if(a==='radius'){S.radius=+t.dataset.v;saveS();document.querySelectorAll('#spot [data-a=radius]').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.v===S.radius));loadSpecies(s)}
   else if(a==='cls'){S.cls=t.dataset.v;saveS();document.querySelectorAll('#spot [data-a=cls]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===S.cls));tabIn($('#spot'));loadSpecies(s)}
@@ -4289,10 +4332,18 @@ function lgSync(){const d=$('#drawer'),sp=$('#spot'),dOn=!d.hidden,pg=dOn&&d.cla
 {const mo=new MutationObserver(lgSync);['#drawer','#spot'].forEach(q=>mo.observe($(q),{attributes:true,attributeFilter:['hidden','class']}));lgSync()}
 let installEvt=null;
 vu('ouverture','Ouverture de l’appli');
-legend();tBar();buildAll();renderMarkers();TL.ready=loadTileIdx();loadExtras();loadBundle();fitPlaceholder();
+legend();tBar();buildAll();renderMarkers();TL.ready=loadTileIdx();vrWarm();loadExtras();loadBundle();fitPlaceholder();
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e;if(tab==='book')renderDrawer()});
-addEventListener('offline',()=>toast('Hors ligne : spots, carnet et fonds de carte déjà vus restent disponibles. Les espèces et la météo reviendront avec le réseau.',5000));
-if('serviceWorker'in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+/* Pastille « Hors ligne » : une seule information, au lieu d'un message par service. Au retour du réseau, tout se remet à jour. */
+const HLT='Hors ligne : la carte déjà vue, les fiches déjà ouvertes, les spots et ton carnet restent disponibles. Le reste reviendra avec le réseau.';
+const hlSync=()=>{$('#offl').hidden=!HL()};hlSync();
+$('#offl').addEventListener('click',()=>toast(HLT,6000));
+addEventListener('offline',()=>{hlSync();toast(HLT,5000)});
+addEventListener('online',()=>{hlSync();bioG=null;if(tmN){tmN=0;map.eachLayer(l=>{if(l instanceof L.TileLayer)l.redraw()})}map.fire('moveend');if(selId&&!zoneView&&!editing&&spV!=='book')refreshSpot(selId)});
+/* Première visite : sw.js arrive après les premières demandes. On lui donne la liste, il les garde aussi. */
+try{performance.setResourceTimingBufferSize(1500)}catch(e){}
+if('serviceWorker'in navigator&&!navigator.serviceWorker.controller)navigator.serviceWorker.addEventListener('controllerchange',()=>setTimeout(()=>{try{const c=navigator.serviceWorker.controller;if(c)c.postMessage({garde:performance.getEntriesByType('resource').map(x=>x.name)})}catch(e){}},2500),{once:true});
+if('serviceWorker'in navigator&&!/^www\./.test(location.hostname)&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>
 </body>
